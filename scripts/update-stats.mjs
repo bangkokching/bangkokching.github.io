@@ -32,7 +32,7 @@ try {
       const h = await get(`https://www.youtube.com/channel/${CH}?hl=zh-TW`, { 'Accept-Language': 'zh-TW' }).then(r => r.text());
       const m = h.match(/"(?:content|simpleText)":"([\d.,]+)\s*(萬)?\s*位訂閱者"/);
       if (m) out.subscribers = Math.round(parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1e4 : 1));
-    } catch (e) { console.warn('subscribers:', e.message); }
+    } catch (e) { console.warn('subscribers:', e.message, e.cause && (e.cause.code || e.cause.message)); }
     out.source = 'rss';
   }
 } catch (e) { console.warn('update failed, keeping previous values:', e.message); }
