@@ -324,8 +324,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 <section class="band stats" aria-label="服務成績"><div class="wrap">
   <div class="stat"><b>300+</b><span>位客戶選擇我們協助在曼谷買房</span></div>
-  <div class="stat"><b>14 萬</b><span>單支影片觀看，分享曼谷買賣真相</span></div>
-  <div class="stat"><b>1,010</b><span>位 YouTube 訂閱者持續追蹤</span></div>
+  <div class="stat"><b id="st-views">15.4 萬</b><span>單支影片觀看，分享曼谷買賣真相</span></div>
+  <div class="stat"><b id="st-subs">1,060</b><span>位 YouTube 訂閱者持續追蹤</span></div>
   <div class="stat"><b>一條龍</b><span>從買房到代租管，泰國直營公司</span></div>
 </div></section>
 
@@ -579,14 +579,14 @@ const truth=[
 document.getElementById('truth').innerHTML=truth.map(([t,d,id])=>`<div class="card"><h3>${t}</h3><p>${d}</p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">看完整影片</a></div>`).join('');
 
 const vids=[
- ['wuvKdzgojvU','【曼谷買房血淚史】套房想賣賣不掉？揭開曼谷二手屋轉手真相與「安全下車」3 大關鍵','14 萬次觀看'],
+ ['wuvKdzgojvU','【曼谷買房血淚史】套房想賣賣不掉？揭開曼谷二手屋轉手真相與「安全下車」3 大關鍵','15.4 萬次觀看'],
  ['iKbf0sXuaiI','【曼谷買房真相】外國人買房當盤子？揭開仲介加價內幕與自保查底價 3 招','2,083 次觀看'],
  ['qd2qvVDUSOk','【曼谷旅居買房真相】新手移居泰國！長居簽證與買房必避的 5 大雷區','8,566 次觀看'],
  ['SCwusYCP1Zg','【曼谷房產開箱】總價 200 多萬入主曼谷市中心素坤逸！Aspire Rama 4 實地看屋','6,530 次觀看'],
  ['9zLfw2O8n-w','【曼谷買房 2026】Central GR9 千億計畫直擊：曼谷下一個新黃金十字路口','2,123 次觀看'],
  ['dckP_yH8ajE','2026 泰國買房真相！我勸你先別買泰國房！除非知道這 5 件事','4,007 次觀看']];
 const play='<span class="play"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#c99b46"/></svg></span>';
-document.getElementById('vids').innerHTML=vids.map(([id,t,v])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${play}</div><h3>${t}</h3><small>${v}</small></a>`).join('');
+document.getElementById('vids').innerHTML=vids.map(([id,t,v])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${play}</div><h3>${t}</h3><small data-vv="${id}">${v}</small></a>`).join('');
 
 const qs=[
  {e:2114316762,t:'請問您出於什麼原因想要投資泰國房產？',o:['自住使用','投資','投資與自住都考慮']},
@@ -666,6 +666,15 @@ const align=()=>{const h=location.hash.slice(1);if(moved||!h||h.startsWith('p-')
 window.realign=align;
 addEventListener('load',()=>{align();[600,1500,2600,4000].forEach(ms=>setTimeout(align,ms))});
 addEventListener('hashchange',()=>{moved=false;[400,1200].forEach(ms=>setTimeout(align,ms))});
+}
+/* live YouTube numbers from data/stats.json (refreshed by a scheduled GitHub Action); HTML values are the fallback */
+{
+const wan=n=>n>=1e4?(Math.round(n/1e3)/10).toString()+' 萬':n.toLocaleString('zh-TW');
+fetch('data/stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ if(d.topViews>0)document.getElementById('st-views').textContent=wan(d.topViews);
+ if(d.subscribers>0)document.getElementById('st-subs').textContent=d.subscribers.toLocaleString('zh-TW');
+ document.querySelectorAll('[data-vv]').forEach(e=>{const n=d.videos&&d.videos[e.dataset.vv];if(n>0)e.textContent=n>=1e4?wan(n)+'次觀看':n.toLocaleString('zh-TW')+' 次觀看'});
+}).catch(()=>{});
 }
 const faqs=[
  ['外國人可以在泰國買房嗎？','可以。外國人可以用自己的名字持有公寓（Condominium）產權，前提是該棟公寓的外國人持有比例未超過法定上限，且購屋款項需從海外匯入泰國。透天與土地的規定不同，諮詢時我會依你的情況說明。'],
