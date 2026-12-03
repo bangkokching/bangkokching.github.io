@@ -59,6 +59,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
+ if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))return;
+ e.preventDefault();var web=a.href,app='line://'+web.split('/R/')[1],t=setTimeout(function(){if(!document.hidden)location.href=web},1600);
+ document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v)}});
+ location.href=app;
+});
+</script>
 <nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷地產小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/#projects">推薦建案</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
 <header class="hd"><div class="w2"><span class="cat">流程</span><h1>外國人買房當盤子？揭開仲介加價內幕與自保查底價 3 招</h1><div class="meta"><img src="/img/sean-grey.jpg" alt="">曼谷地產小靖 Sean・2026 年 11 月 21 日</div></div></header>
 <main><article class="w2">

@@ -308,6 +308,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
 },true);
 </script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
+ if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))return;
+ e.preventDefault();var web=a.href,app='line://'+web.split('/R/')[1],t=setTimeout(function(){if(!document.hidden)location.href=web},1600);
+ document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v)}});
+ location.href=app;
+});
+</script>
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/mark-light.png" alt=""><span><b>曼谷地產小靖</b><small>BANGKOK CHING</small></span></a>
