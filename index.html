@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T2CGKXXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷地產小靖 Sean｜曼谷房地產顧問</title>
@@ -293,6 +299,15 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2CGKXXZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];dataLayer.push({event:'line_click',link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
+ else if(/#contact$/.test(h)){dataLayer.push({event:'consult_click',link_text:t,page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){dataLayer.push({event:'project_view',project_id:a.getAttribute('data-open')});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
+},true);
+</script>
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/mark-light.png" alt=""><span><b>曼谷地產小靖</b><small>BANGKOK CHING</small></span></a>
@@ -698,6 +713,7 @@ form.addEventListener('submit',async ev=>{
  const show=id=>{for(const el of form.children)el.style.display='none';document.getElementById(id).style.display='block'};
  try{
   await fetch(`https://docs.google.com/forms/d/e/${FORM}/formResponse`,{method:'POST',mode:'no-cors',body:data});
+  dataLayer.push({event:'generate_lead',form:'consult'});
   show('done');
  }catch(e){
   data.set('usp','pp_url');
