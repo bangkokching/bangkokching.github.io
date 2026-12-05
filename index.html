@@ -299,6 +299,41 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .reveal{animation:up .8s ease-out both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none}html{scroll-behavior:auto}}
+
+/* conversion upgrades */
+.hint-swipe{display:none}
+@media(max-width:820px){
+ .projs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:20px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .projs::-webkit-scrollbar{display:none}.projs .proj{flex:0 0 84%;scroll-snap-align:center}
+ .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:20px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 10px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.revs .rev{flex:0 0 84%;scroll-snap-align:center}
+ .hint-swipe{display:block;font-size:14px;color:var(--mute);margin:14px 0 0}
+ .floatline{display:none!important}
+ body{padding-bottom:76px}
+}
+.mbar{display:none}
+@media(max-width:820px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,26,51,.97);border-top:1px solid rgba(201,155,70,.45)}
+ .mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}}
+.magnet{background:linear-gradient(135deg,#13274a,var(--navy));color:#f3efe6;border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid rgba(201,155,70,.5)}
+.magnet h2{color:#f3efe6;margin:0 0 8px}.magnet p{color:#c4cbd8;margin:0}
+.magnet .gifts{display:grid;gap:10px}.magnet .gift{display:flex;gap:12px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(201,155,70,.35);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.magnet .gift b{color:var(--gold2);display:block;font-size:17px}.magnet .gift small{color:#c4cbd8}
+@media(max-width:820px){.magnet{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.calc .in{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
+.calc label{font-size:14px;font-weight:700;display:grid;gap:6px}.calc label small{font-weight:400;color:var(--mute)}
+.calc input{width:100%;min-height:46px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:inherit;background:light-dark(#fff,#0f1b30);color:inherit}
+.calc .out{background:var(--navy);color:#f3efe6;border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;border:1px solid rgba(201,155,70,.5)}
+.calc .row2{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.15);padding-bottom:8px;font-size:15px}.calc .row2 b{color:#fff}
+.calc .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}.calc .big div{background:rgba(255,255,255,.06);border-radius:12px;padding:12px;text-align:center}.calc .big b{display:block;font-size:30px;color:var(--gold2);font-family:"Noto Serif TC",serif}.calc .big span{font-size:13px;color:#c4cbd8}
+.calc .fine2{font-size:12px;color:#9aa4b5;margin:4px 0 0}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.calc .in{grid-template-columns:1fr 1fr;padding:16px}}
+.introv{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:none;border:0;color:#f3efe6;font:inherit;font-weight:700;cursor:pointer;padding:0}
+.introv img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1.5px solid var(--gold)}
+.introv span.pl{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1206;display:grid;place-items:center;font-size:14px;flex:none}
+#ivd{border:0;padding:0;background:#000;width:min(960px,94vw);border-radius:14px;overflow:hidden}#ivd::backdrop{background:rgba(5,10,20,.8)}
+#ivd .v{position:relative;aspect-ratio:16/9}#ivd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ivd button{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer}
+.step-note{font-size:14px;color:var(--gold2);font-weight:700;margin:0}
 </style>
 </head>
 <body>
@@ -339,7 +374,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/mark-light.png" alt=""><span><b>曼谷地產小靖</b><small>BANGKOK CHING</small></span></a>
-  <div class="links"><a href="#about">關於我</a><a href="#services">服務項目</a><a href="#projects">推薦建案</a><a href="#listings">中古屋・租屋</a><a href="#knowledge">置產知識</a><a href="#blog">小靖專欄</a><a href="#faq">常見問題</a></div>
+  <div class="links"><a href="#about">關於我</a><a href="#services">服務項目</a><a href="#projects">推薦建案</a><a href="#calc">收租試算</a><a href="#gift">免費資料</a><a href="#listings">中古屋・租屋</a><a href="#knowledge">置產知識</a><a href="#blog">小靖專欄</a><a href="#faq">常見問題</a></div>
   <a class="btn b-gold" href="#contact">預約諮詢</a>
   <button class="menubtn" type="button" id="menubtn" aria-expanded="false" aria-controls="mnav" aria-label="開啟選單"><span></span><span></span><span></span></button>
 </div>
@@ -355,8 +390,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <p class="lead">我是小靖 Sean，長期在曼谷生活與工作。從選房、驗屋、簽約過戶，到出租代管與裝潢代購，一條龍陪你安心落地曼谷置產。</p>
     <div class="cta">
       <a class="btn b-gold" href="#contact">立即預約 1 對 1 諮詢</a>
-      <a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE @bkkhouse</a>
+      <a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?123" target="_blank" rel="noopener">LINE 免費領買房入門書</a>
     </div>
+    <button class="introv" type="button" id="introv"><img src="https://i.ytimg.com/vi/6K35NFHsE44/mqdefault.jpg" alt="" loading="lazy"><span class="pl">▶</span><span>先認識小靖：為什麼我搬來曼谷？</span></button>
   </div>
   <div class="portrait reveal">
     <img class="rays" src="img/mark-light.png" alt="">
@@ -377,6 +413,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="pillar"><span class="ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V14M9 20V10M14 20V12M19 20V6M3 9l6-5 5 4 7-5"/></svg></span><div><h3>精準選物・安全投資</h3><p>嚴選優質建案，評估地段、租金與未來增值潛力。</p></div></div>
   <div class="pillar"><span class="ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 13l3 3 6-6"/><circle cx="12" cy="12" r="9"/></svg></span><div><h3>全程服務・安心省心</h3><p>從選房、簽約、過戶到代租代管，一條龍專業服務。</p></div></div>
 </div></section>
+
+<section class="band" id="gift" style="padding-top:0"><div class="wrap"><div class="magnet">
+  <div><h2>還在觀望？先免費拿資料</h2><p>加 LINE 傳送關鍵字，馬上收到小靖整理的資料。不用填表，也不會被推銷。</p></div>
+  <div class="gifts">
+    <div class="gift"><div><b>傳「123」</b><small>泰國不動產入門書</small></div><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?123" target="_blank" rel="noopener">免費領取</a></div>
+    <div class="gift"><div><b>傳「666」</b><small>泰國置產稅費與法律合規手冊</small></div><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?666" target="_blank" rel="noopener">免費領取</a></div>
+  </div>
+</div></div></section>
 
 <section class="band" id="about" style="padding-top:0"><div class="wrap about">
   <div class="ph"><img src="img/sean-side.jpg" alt="小靖 Sean" loading="lazy"></div>
@@ -424,15 +468,52 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </div></section>
 
+<section class="band" id="reviews" style="padding-top:0"><div class="wrap">
+  <h2>客戶怎麼說</h2>
+  <p class="lead">以下是新享物業 SIChomes 團隊客戶的真實評價。</p>
+  <p class="hint-swipe">← 左右滑動看更多評價 →</p>
+  <div class="revs" id="revs"><!--pre--><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>近期找SIC買了第一間曼谷的房產，未來也打算交由他們專業的團隊代為管理。他們服務細膩，說明詳細也很有耐心，讓我省去不少做功課的時間與心力，安心了不少</blockquote><figcaption><span aria-hidden="true">E</span><div>Eric Chen<small>購屋＋代管</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>服務非常好，從一開始我們看房到購買房屋，全程協助我們買到理想的房子，謝謝</blockquote><figcaption><span aria-hidden="true">H</span><div>Hsiu-Hua Chang<small>購屋</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>整個團隊讓我非常安心，專業與效率讓人無話可說，而且價格透明與團隊施工系統非常有效率，很值得投資海外得每位你們來試試。</blockquote><figcaption><span aria-hidden="true">C</span><div>Chenina Chen<small>裝修</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>曼谷專業代租管公司，除了裝潢軟裝很到位，出租效率高，值得信賴的好團隊！</blockquote><figcaption><span aria-hidden="true">O</span><div>Oliva Li<small>代租管</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>Been using SIC for a couple of years to lease my properties. Their service has been excellent. Responsive, attentive, and accommdating.. Make things really easy for a foreign investor.</blockquote><figcaption><span aria-hidden="true">S</span><div>Steven Liow<small>出租代管</small></div></figcaption></figure><!--/pre--></div>
+</div></section>
+
 <section class="band" id="projects"><div class="wrap">
   <div class="row"><div><h2>推薦建案</h2><p class="lead">小靖實地看過、親自篩選的曼谷建案。點選建案看重點介紹，也可以免費索取完整建案簡介。</p></div>
   <a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問最新建案</a></div>
   <div class="devs"><p>合作開發商</p><div class="devrow"><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Sansiri-Developer-150x150.webp" alt="Sansiri" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/AP-Developer-150x150.webp" alt="AP" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Noble-Developer-150x150.webp" alt="Noble" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Ananda-Developer-150x150.webp" alt="Ananda" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Supalai-Developer-150x150.webp" alt="Supalai" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/MQDC-Developer-150x150.webp" alt="MQDC" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Asset-Wise-Developer-150x150.webp" alt="Asset Wise" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Origin-Developer-150x150.webp" alt="Origin" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/SC-Asset-Developer-150x150.webp" alt="SC Asset" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Pruksa-Developer-150x150.webp" alt="Pruksa" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Real-Asset-Developer-150x150.webp" alt="Real Asset" loading="lazy" width="150" height="150"></span><span><img src="https://sichomes.com/wp-content/uploads/2025/09/Raimon-Land-Developer-150x150.webp" alt="Raimon Land" loading="lazy" width="150" height="150"></span></div></div>
   <div class="filters" role="group" aria-label="篩選建案"><button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="pre" aria-pressed="false">預售</button><button type="button" data-f="done" aria-pressed="false">已完工</button></div>
+  <p class="hint-swipe">← 左右滑動看全部 11 個建案 →</p>
   <div class="projs" id="projs"><!--pre--><article class="proj"><div class="pimg" data-open="goodday-101"><img src="img/projects/goodday-101.jpg" alt="Good Day Sukhumvit 101" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>Good Day Sukhumvit 101</h3><p class="desc">Sukhumvit 101／Punnawithi</p><p class="price">199 萬泰銖起</p><p class="blurb">AP 打造，199萬泰銖起，鄰 True Digital Park 與 Cloud 11，寵物友善。</p><div class="acts"><button class="btn b-gold" type="button" data-open="goodday-101">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AGood%20Day%20101" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="xt10-ekkamai"><img src="img/projects/xt10-ekkamai.jpg" alt="XT 10 Ekkamai" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>XT 10 Ekkamai</h3><p class="desc">Ekkamai 日本富人區</p><p class="price">390 萬泰銖起</p><p class="blurb">Sansiri 打造，Ekkamai 日本區稀有寵物宅，鄰 BTS 與 Donki，全戶型挑高。</p><div class="acts"><button class="btn b-gold" type="button" data-open="xt10-ekkamai">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AXT%2010%20Ekkamai" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="aspire"><img src="img/projects/g/aspire-1.jpg" alt="Aspire Sukhumvit-Rama 4" loading="lazy"><span class="st done">已完工</span></div><div class="pb"><h3>Aspire Sukhumvit-Rama 4</h3><p class="desc">Rama 4／BTS Phra Khanong</p><p class="price">200 多萬泰銖起</p><p class="blurb">BTS Phra Khanong 600 公尺，總價 200 多萬入主市中心，已完工，頂樓河景。</p><div class="acts"><button class="btn b-gold" type="button" data-open="aspire">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AAspire%20Rama%204" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="xelf"><img src="img/projects/xelf-card.jpg" alt="Xelf by Sansiri" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>Xelf by Sansiri</h3><p class="desc">通羅／Rama 4</p><p class="price">359 萬泰銖起</p><p class="blurb">通羅、拉瑪4雙核心，3分鐘到 BTS 通羅站，Sansiri 品牌，預售價入主精華區。</p><div class="acts"><button class="btn b-gold" type="button" data-open="xelf">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AXelf" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="nue-rama9"><img src="img/projects/nue-rama9.jpg" alt="諾博尚璽 Nue Epic Asok-Rama 9" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>諾博尚璽 Nue Epic Asok-Rama 9</h3><p class="desc">Rama 9 拉瑪九</p><p class="price">350 萬泰銖起</p><p class="blurb">拉瑪九新 CBD，MRT 步行6分鐘，單價每平方米12.8萬泰銖，未來再添橘線。</p><div class="acts"><button class="btn b-gold" type="button" data-open="nue-rama9">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9A%E8%AB%BE%E5%8D%9A%E5%B0%9A%E7%92%BD" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="life-rama4-asoke"><img src="img/projects/life-card.jpg" alt="Life Rama4-Asoke" loading="lazy"><span class="st done">已完工</span></div><div class="pb"><h3>Life Rama4-Asoke</h3><p class="desc">Rama 4 新商業區</p><p class="price">459 萬泰銖起</p><p class="blurb">AP 與日本三菱地所合建，鄰 One Bangkok，MRT 450 公尺，已完工。</p><div class="acts"><button class="btn b-gold" type="button" data-open="life-rama4-asoke">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9ALife%20Rama4-Asoke" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="valles-haus"><img src="img/projects/valles-haus.jpg" alt="Valles Haus" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>Valles Haus</h3><p class="desc">Onnut 安努／T77 社區</p><p class="price">440 萬泰銖起</p><p class="blurb">Sansiri 總部 T77 社區低密度寵物宅，7層庭園建築，2027年交屋。</p><div class="acts"><button class="btn b-gold" type="button" data-open="valles-haus">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AValles%20Haus" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="klos-ratchada7"><img src="img/projects/klos-ratchada7.jpg" alt="KLOS Ratchada 7 近悅" loading="lazy"><span class="st done">已完工</span></div><div class="pb"><h3>KLOS Ratchada 7 近悅</h3><p class="desc">Ratchada 泰國文化中心</p><p class="price">359 萬泰銖</p><p class="blurb">藍、橘雙線捷運交匯，BIG C 僅70公尺，低層抗震設計，已完工可收租。</p><div class="acts"><button class="btn b-gold" type="button" data-open="klos-ratchada7">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9AKLOS%20Ratchada%207" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="life-ratchada-rama9"><img src="https://sichomes.com/wp-content/uploads/2026/07/Life-Ratchada-Rama9-1920x800-1-1024x427.webp" alt="Life Ratchada-Rama 9" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>Life Ratchada-Rama 9</h3><p class="desc">Rama 9 新 CBD／Ratchada</p><p class="price">約 389 萬泰銖起</p><p class="blurb">AP 拉瑪九新 CBD 低層宅，距 MRT 750 公尺，步行到 Central Rama 9。</p><div class="acts"><button class="btn b-gold" type="button" data-open="life-ratchada-rama9">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9ALife%20Ratchada-Rama%209" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="love-charoen-nakhon"><img src="https://sichomes.com/wp-content/uploads/2026/02/Love-Chareon-Nakhon-1024x427.webp" alt="LOVE Charoen Nakhon" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>LOVE Charoen Nakhon</h3><p class="desc">Charoen Nakhon 河岸／近 ICONSIAM</p><p class="price">339 萬泰銖起（河景戶）</p><p class="blurb">Sansiri 與三井不動產合建，正面湄南河景，寵物友善，鄰 ICONSIAM。</p><div class="acts"><button class="btn b-gold" type="button" data-open="love-charoen-nakhon">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9ALOVE%20Charoen%20Nakhon" target="_blank" rel="noopener">索取資料</a></div></div></article><article class="proj"><div class="pimg" data-open="life-udomsuk-station"><img src="https://sichomes.com/wp-content/uploads/2026/02/Life-Udomsuk-Station-1280x800-1-1024x640.webp" alt="Life Udomsuk Station" loading="lazy"><span class="st pre">預售</span></div><div class="pb"><h3>Life Udomsuk Station</h3><p class="desc">Udomsuk／Bangna</p><p class="price">1 房約 399 萬泰銖起</p><p class="blurb">AP 打造，BTS Udomsuk 僅 100 公尺，鄰 Bangkok Mall 等大型開發。</p><div class="acts"><button class="btn b-gold" type="button" data-open="life-udomsuk-station">看建案重點</button><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E7%B4%A2%E5%8F%96%E5%BB%BA%E6%A1%88%E8%B3%87%E6%96%99%EF%BC%9ALife%20Udomsuk" target="_blank" rel="noopener">索取資料</a></div></div></article><!--/pre--></div>
   <p class="note">價格與戶數會隨銷售狀況變動，實際以建商最新報價為準。<a href="projects/" style="color:var(--gold);font-weight:700;margin-left:6px">看所有建案介紹頁 →</a></p>
 </div></section>
 <dialog id="pd" aria-labelledby="pd-t"><div class="dimg" id="pd-img"></div><button class="dclose" type="button" id="pd-x" aria-label="關閉">×</button><div class="dbody" id="pd-b"></div></dialog>
+
+<section class="band" id="calc" style="padding-top:0"><div class="wrap">
+  <h2>曼谷買房收租試算</h2>
+  <p class="lead">輸入總價和租金，馬上算出買進要準備多少錢、扣掉成本後實拿多少。預設值是常見情況，每一格都可以改成你看中的物件。</p>
+  <div class="calc">
+    <form class="in" id="cf" onsubmit="return false">
+      <label>房屋總價<small>萬泰銖</small><input type="number" inputmode="decimal" id="c-price" value="300" min="0" step="1"></label>
+      <label>室內面積<small>平方米</small><input type="number" inputmode="decimal" id="c-size" value="30" min="0" step="1"></label>
+      <label>預估月租金<small>泰銖／月</small><input type="number" inputmode="decimal" id="c-rent" value="15000" min="0" step="500"></label>
+      <label>管理費<small>泰銖／平方米／月</small><input type="number" inputmode="decimal" id="c-cam" value="60" min="0" step="5"></label>
+      <label>過戶費買方負擔<small>% 總價</small><input type="number" inputmode="decimal" id="c-xfer" value="1" min="0" step="0.5"></label>
+      <label>維修基金（一次）<small>泰銖／平方米</small><input type="number" inputmode="decimal" id="c-sink" value="500" min="0" step="50"></label>
+      <label>家具家電<small>萬泰銖（一次）</small><input type="number" inputmode="decimal" id="c-furn" value="15" min="0" step="1"></label>
+      <label>空租期<small>月／年</small><input type="number" inputmode="decimal" id="c-vac" value="1" min="0" max="12" step="0.5"></label>
+      <label>代管費<small>% 租金</small><input type="number" inputmode="decimal" id="c-mgmt" value="10" min="0" step="1"></label>
+      <label>租金所得稅等<small>% 租金</small><input type="number" inputmode="decimal" id="c-tax" value="5" min="0" step="1"></label>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="big"><div><b id="o-gross">-</b><span>帳面毛投報</span></div><div><b id="o-net">-</b><span>扣成本淨投報</span></div></div>
+      <div class="row2"><span>買進總準備金</span><b id="o-cash">-</b></div>
+      <div class="row2"><span>　其中過戶費＋維修基金＋家具</span><b id="o-extra">-</b></div>
+      <div class="row2"><span>一年租金收入（扣空租）</span><b id="o-inc">-</b></div>
+      <div class="row2"><span>一年管理費＋代管＋稅</span><b id="o-cost">-</b></div>
+      <div class="row2"><span>一年實拿</span><b id="o-take">-</b></div>
+      <a class="btn b-line" id="c-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener" style="margin-top:6px">把試算傳給小靖，幫我看這間</a>
+      <p class="fine2">試算僅供參考。實際稅費依物件、新屋或二手屋與個人身分不同，以泰國主管機關與合約為準。</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="band truth"><div class="wrap">
   <h2>買泰國房之前，你該先知道的事</h2>
@@ -488,16 +569,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </ol>
 </div></section>
 
-<section class="band" id="reviews" style="padding-top:0"><div class="wrap">
-  <h2>客戶怎麼說</h2>
-  <p class="lead">以下是新享物業 SIChomes 團隊客戶的真實評價。</p>
-  <div class="revs" id="revs"><!--pre--><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>近期找SIC買了第一間曼谷的房產，未來也打算交由他們專業的團隊代為管理。他們服務細膩，說明詳細也很有耐心，讓我省去不少做功課的時間與心力，安心了不少</blockquote><figcaption><span aria-hidden="true">E</span><div>Eric Chen<small>購屋＋代管</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>服務非常好，從一開始我們看房到購買房屋，全程協助我們買到理想的房子，謝謝</blockquote><figcaption><span aria-hidden="true">H</span><div>Hsiu-Hua Chang<small>購屋</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>整個團隊讓我非常安心，專業與效率讓人無話可說，而且價格透明與團隊施工系統非常有效率，很值得投資海外得每位你們來試試。</blockquote><figcaption><span aria-hidden="true">C</span><div>Chenina Chen<small>裝修</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>曼谷專業代租管公司，除了裝潢軟裝很到位，出租效率高，值得信賴的好團隊！</blockquote><figcaption><span aria-hidden="true">O</span><div>Oliva Li<small>代租管</small></div></figcaption></figure><figure class="rev"><span class="stars" aria-label="五星評價">★★★★★</span><blockquote>Been using SIC for a couple of years to lease my properties. Their service has been excellent. Responsive, attentive, and accommdating.. Make things really easy for a foreign investor.</blockquote><figcaption><span aria-hidden="true">S</span><div>Steven Liow<small>出租代管</small></div></figcaption></figure><!--/pre--></div>
-</div></section>
-
 <section class="band dark" id="contact"><div class="wrap formwrap">
   <div>
     <h2>曼谷地產諮詢報名</h2>
-    <p class="lead">請花約 2 分鐘留下需求與基本資料，我們會依你的狀況準備專屬的投資或置產方案。</p>
+    <p class="lead">第一步只要 20 秒：留下姓名、電話、LINE 和預算，小靖就能先跟你聯繫，再依你的狀況準備專屬方案。</p>
     <ul class="perks">
       <li>免費一對一諮詢，不強迫推銷</li>
       <li>可選線上視訊、曼谷碰面或安排考察</li>
@@ -510,6 +585,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 
   <form id="lead" novalidate>
+    <div id="st1" style="display:grid;gap:22px">
+    <p class="step-note">步驟 1／2・基本資料</p>
     <div>
       <div class="two">
         <div><label class="q" for="f-name">您的姓名 <span class="req">*</span></label><input id="f-name" type="text" name="entry.1138527195" autocomplete="name" required></div>
@@ -520,11 +597,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div><label class="q" for="f-line">LINE / WeChat ID <span class="req">*</span> <span class="hint">以免聯繫不上</span></label><input id="f-line" type="text" name="entry.1823831294" required></div>
       </div>
     </div>
+    <div id="qs1" style="display:grid;gap:22px"></div>
+    <p class="err" id="err1" role="alert"></p>
+    <button class="btn b-gold" type="button" id="next" style="justify-self:start">下一步（還有 6 題，約 30 秒）</button>
+    </div>
+    <div id="st2" style="display:none;gap:22px">
+    <p class="step-note">步驟 2／2・讓小靖更了解你 <button type="button" id="back" style="background:none;border:0;color:#c4cbd8;text-decoration:underline;cursor:pointer;font:inherit;font-weight:400;margin-left:8px">← 上一步</button></p>
     <div id="qs" style="display:grid;gap:22px"></div>
     <div><label class="q" for="f-note">其它想讓我知道的資訊或特別需求 <span class="hint">選填</span></label><textarea id="f-note" name="entry.1789652782"></textarea></div>
     <p class="err" id="err" role="alert"></p>
     <button class="btn b-gold" type="submit" id="send" style="justify-self:start">送出諮詢報名</button>
     <p class="privacy">送出即表示同意我們以上述方式與您聯繫。您的資料僅供團隊內部使用，不會提供給第三方。</p>
+    </div>
     <div class="done" id="done">
       <h3>已收到，謝謝你！</h3>
       <p>小靖會在你方便的時段主動聯繫。也可以先加 LINE @bkkhouse，傳「123」領取入門書。</p>
@@ -570,6 +654,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </footer>
 
 <a class="btn b-line floatline" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener" aria-label="加入 LINE 好友">LINE 諮詢</a>
+<div class="mbar" aria-label="快速聯絡"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a><a class="btn b-gold" href="https://line.me/R/oaMessage/@bkkhouse/?123" target="_blank" rel="noopener">免費領入門書</a></div>
+<dialog id="ivd" aria-label="小靖介紹影片"><button type="button" aria-label="關閉" id="ivx">×</button><div class="v" id="ivv"></div></dialog>
 
 <script>
 {
@@ -645,10 +731,12 @@ const qs=[
  {e:1975209428,t:'您打算多快在泰國置產？',s:['還沒有確定的時間','我現在就可以購買了']},
  {e:697714336,t:'該如何協助你？',o:['預約碰面諮詢','預約線上視訊會議','希望預約泰國考察']},
  {e:853987994,t:'請問方便聯繫時段？',o:['上午','中午','下午','晚上'],m:1,h:'可複選'}];
-document.getElementById('qs').innerHTML=qs.map(q=>{
+const qhtml=q=>{
  const ty=q.m?'checkbox':'radio',opts=q.s?['1','2','3','4','5']:q.o;
  const box=opts.map(o=>`<label class="opt"><input type="${ty}" name="entry.${q.e}" value="${o}"><span>${o}</span></label>`).join('');
- return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} <span class="req">*</span>${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`}).join('');
+ return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} <span class="req">*</span>${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`};
+document.getElementById('qs1').innerHTML=qs.filter(q=>q.e===226240836).map(qhtml).join('');
+document.getElementById('qs').innerHTML=qs.filter(q=>q.e!==226240836).map(qhtml).join('');
 
 const ytt=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const know=[
@@ -734,6 +822,15 @@ const faqs=[
 document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 const form=document.getElementById('lead'),err=document.getElementById('err');
+const st1=document.getElementById('st1'),st2=document.getElementById('st2'),err1=document.getElementById('err1');
+const goStep=n=>{st1.style.display=n===1?'grid':'none';st2.style.display=n===2?'grid':'none';form.scrollIntoView({behavior:'smooth',block:'start'})};
+document.getElementById('next').addEventListener('click',()=>{err1.textContent='';const miss=[];
+ for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
+ if(!form.querySelector('input[name="entry.226240836"]:checked'))miss.push(form.querySelector('fieldset[data-e="226240836"] input'));
+ const em=document.getElementById('f-email');if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err1.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
+ if(miss.length){err1.textContent=`還有 ${miss.length} 個必填欄位沒有填寫喔。`;miss[0].focus();return}
+ window.dataLayer&&dataLayer.push({event:'form_step1'});goStep(2);setTimeout(()=>{const f=st2.querySelector('input');f&&f.focus({preventScroll:true})},400)});
+document.getElementById('back').addEventListener('click',()=>goStep(1));
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();err.textContent='';
  const miss=[];
@@ -741,7 +838,7 @@ form.addEventListener('submit',async ev=>{
  const em=document.getElementById('f-email');
  if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
  for(const q of qs){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
- if(miss.length){err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
+ if(miss.length){if(miss[0].closest('#st1'))goStep(1);err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
  const data=new URLSearchParams(new FormData(form));
  if(!em.value.trim())data.set('entry.1887730510','未填'); // Google Form still requires Email
  const send=document.getElementById('send');send.disabled=true;send.textContent='傳送中…';
@@ -757,6 +854,22 @@ form.addEventListener('submit',async ev=>{
  }
 });
 }
+</script>
+<script>
+/* rental yield calculator */
+{const $=id=>document.getElementById(id),v=id=>Math.max(0,parseFloat($(id).value)||0),fm=n=>Math.round(n).toLocaleString('zh-TW')+' 泰銖',pc=n=>isFinite(n)?(Math.round(n*10)/10)+'%':'-';
+const calc=()=>{const price=v('c-price')*1e4,size=v('c-size'),rent=v('c-rent');
+ const extra=price*v('c-xfer')/100+size*v('c-sink')+v('c-furn')*1e4,cash=price+extra;
+ const inc=rent*(12-Math.min(12,v('c-vac'))),cost=size*v('c-cam')*12+inc*(v('c-mgmt')+v('c-tax'))/100,take=inc-cost;
+ $('o-gross').textContent=price?pc(rent*12/price*100):'-';$('o-net').textContent=cash?pc(take/cash*100):'-';
+ $('o-cash').textContent=fm(cash);$('o-extra').textContent=fm(extra);$('o-inc').textContent=fm(inc);$('o-cost').textContent=fm(cost);$('o-take').textContent=fm(take);
+ const msg=`我用網站試算：總價 ${v('c-price')} 萬泰銖、${size} 平方米、月租 ${rent} 泰銖，淨投報約 ${$('o-net').textContent}。想請小靖幫我看看這間/類似物件。`;
+ $('c-line').href='https://line.me/R/oaMessage/@bkkhouse/?'+encodeURIComponent(msg)};
+let used=false;$('cf').addEventListener('input',()=>{calc();if(!used){used=true;window.dataLayer&&dataLayer.push({event:'calc_use'})}});calc();}
+/* intro video */
+{const d=document.getElementById('ivd'),vv=document.getElementById('ivv'),INTRO='6K35NFHsE44';
+document.getElementById('introv').addEventListener('click',()=>{vv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${INTRO}?autoplay=1&rel=0" title="小靖介紹影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;d.showModal();window.dataLayer&&dataLayer.push({event:'intro_video_open'})});
+const close=()=>{vv.innerHTML='';if(d.open)d.close()};document.getElementById('ivx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{vv.innerHTML=''});}
 </script>
 </body>
 </html>
