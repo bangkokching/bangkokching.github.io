@@ -512,7 +512,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div><label class="q" for="f-phone">手機號碼 <span class="req">*</span> <span class="hint">請留台灣電話，方便與您聯繫</span></label><input id="f-phone" type="tel" name="entry.2074602204" autocomplete="tel" inputmode="tel" required></div>
       </div>
       <div class="two" style="margin-top:22px">
-        <div><label class="q" for="f-email">Email <span class="req">*</span></label><input id="f-email" type="email" name="entry.1887730510" autocomplete="email" required></div>
+        <div><label class="q" for="f-email">Email <span class="hint">選填</span></label><input id="f-email" type="email" name="entry.1887730510" autocomplete="email"></div>
         <div><label class="q" for="f-line">LINE / WeChat ID <span class="req">*</span> <span class="hint">以免聯繫不上</span></label><input id="f-line" type="text" name="entry.1823831294" required></div>
       </div>
     </div>
@@ -729,12 +729,13 @@ const form=document.getElementById('lead'),err=document.getElementById('err');
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();err.textContent='';
  const miss=[];
- for(const id of ['f-name','f-phone','f-email','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
+ for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
  const em=document.getElementById('f-email');
  if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
  for(const q of qs){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
  if(miss.length){err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
  const data=new URLSearchParams(new FormData(form));
+ if(!em.value.trim())data.set('entry.1887730510','未填'); // Google Form still requires Email
  const send=document.getElementById('send');send.disabled=true;send.textContent='傳送中…';
  const show=id=>{for(const el of form.children)el.style.display='none';document.getElementById(id).style.display='block'};
  try{
