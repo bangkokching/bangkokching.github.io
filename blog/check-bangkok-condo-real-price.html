@@ -1,9 +1,12 @@
 <!DOCTYPE html><html lang="zh-Hant"><head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9XQMJKB"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R05R8MS127"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-R05R8MS127');
+  window.track=function(n,p){gtag('event',n,p||{});};
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>外國人買房當盤子？揭開仲介加價內幕與自保查底價 3 招｜曼谷地產小靖</title><meta name="description" content="在泰國買房怎麼知道有沒有被加價？小靖揭開二手轉售加價、AB 合約、保證租金的手法，並示範用官方估價、DDproperty 等網站查真實行情，以及看懂建商合約與權狀。"><link rel="canonical" href="https://bangkokching.github.io/blog/check-bangkok-condo-real-price.html">
@@ -55,10 +58,10 @@ footer{background:#081224;color:#c4cbd8;padding:32px max(4vw,16px);font-size:14p
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];dataLayer.push({event:'line_click',link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
- else if(/#contact$/.test(h)){dataLayer.push({event:'consult_click',link_text:t,page_path:location.pathname});}
- else if(a.hasAttribute('data-open')){dataLayer.push({event:'project_view',project_id:a.getAttribute('data-open')});}
- else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',{link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
+ else if(/#contact$/.test(h)){track('consult_click',{link_text:t,page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open')});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
 },true);
 </script>
 <script>

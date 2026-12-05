@@ -1,9 +1,12 @@
 <!DOCTYPE html><html lang="zh-Hant"><head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9XQMJKB"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R05R8MS127"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-R05R8MS127');
+  window.track=function(n,p){gtag('event',n,p||{});};
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>套房想賣賣不掉？曼谷二手屋安全下車的 3 大關鍵｜曼谷地產小靖</title><meta name="description" content="曼谷房子不是租不出去，而是想賣的時候沒人接。小靖從代管 400 多套房屋的經驗，整理二手屋轉手最致命的盲點、泰國人會買的房子，以及出場成本怎麼算。"><link rel="canonical" href="https://bangkokching.github.io/blog/bangkok-resale-exit.html">
@@ -55,10 +58,10 @@ footer{background:#081224;color:#c4cbd8;padding:32px max(4vw,16px);font-size:14p
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];dataLayer.push({event:'line_click',link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
- else if(/#contact$/.test(h)){dataLayer.push({event:'consult_click',link_text:t,page_path:location.pathname});}
- else if(a.hasAttribute('data-open')){dataLayer.push({event:'project_view',project_id:a.getAttribute('data-open')});}
- else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',{link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
+ else if(/#contact$/.test(h)){track('consult_click',{link_text:t,page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open')});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
 },true);
 </script>
 <script>

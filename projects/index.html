@@ -1,9 +1,12 @@
 <!DOCTYPE html><html lang="zh-Hant"><head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9XQMJKB"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R05R8MS127"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-R05R8MS127');
+  window.track=function(n,p){gtag('event',n,p||{});};
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷推薦建案｜預售屋與成屋分析｜曼谷地產小靖</title><meta name="description" content="曼谷房地產顧問小靖 Sean 親自篩選的曼谷建案：價格、區域、開發商、重點與地圖一次看，LINE 免費索取完整建案資料。"><link rel="canonical" href="https://bangkokching.github.io/projects/">
@@ -66,10 +69,10 @@ table.sp th{width:7.5em;text-align:left;background:var(--soft);padding:10px 14px
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];dataLayer.push({event:'line_click',link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
- else if(/#contact$/.test(h)){dataLayer.push({event:'consult_click',link_text:t,page_path:location.pathname});}
- else if(a.hasAttribute('data-open')){dataLayer.push({event:'project_view',project_id:a.getAttribute('data-open')});}
- else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',{link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
+ else if(/#contact$/.test(h)){track('consult_click',{link_text:t,page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open')});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
 },true);
 </script>
 <script>

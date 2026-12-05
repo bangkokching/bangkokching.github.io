@@ -2,10 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9XQMJKB"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R05R8MS127"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-R05R8MS127');
+  window.track=function(n,p){gtag('event',n,p||{});};
 </script>
 <meta charset="utf-8">
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
@@ -333,17 +336,17 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #ivd{border:0;padding:0;background:#000;width:min(960px,94vw);border-radius:14px;overflow:hidden}#ivd::backdrop{background:rgba(5,10,20,.8)}
 #ivd .v{position:relative;aspect-ratio:16/9}#ivd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #ivd button{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer}
-.step-note{font-size:14px;color:var(--gold2);font-weight:700;margin:0}
+.step-note{font-size:14px;color:#8a6420;font-weight:700;margin:0}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];dataLayer.push({event:'line_click',link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
- else if(/#contact$/.test(h)){dataLayer.push({event:'consult_click',link_text:t,page_path:location.pathname});}
- else if(a.hasAttribute('data-open')){dataLayer.push({event:'project_view',project_id:a.getAttribute('data-open')});}
- else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){dataLayer.push({event:'social_click',link_url:h});}
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',{link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
+ else if(/#contact$/.test(h)){track('consult_click',{link_text:t,page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open')});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
 },true);
 </script>
 <script>
@@ -572,7 +575,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="band dark" id="contact"><div class="wrap formwrap">
   <div>
     <h2>曼谷地產諮詢報名</h2>
-    <p class="lead">第一步只要 20 秒：留下姓名、電話、LINE 和預算，小靖就能先跟你聯繫，再依你的狀況準備專屬方案。</p>
+    <p class="lead">只要 20 秒：留下姓名、電話、LINE、預算和希望的協助方式，小靖就能先跟你聯繫，再依你的狀況準備專屬方案。</p>
     <ul class="perks">
       <li>免費一對一諮詢，不強迫推銷</li>
       <li>可選線上視訊、曼谷碰面或安排考察</li>
@@ -599,10 +602,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
     <div id="qs1" style="display:grid;gap:22px"></div>
     <p class="err" id="err1" role="alert"></p>
-    <button class="btn b-gold" type="button" id="next" style="justify-self:start">下一步（還有 6 題，約 30 秒）</button>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn b-gold" type="button" id="next">下一步：多告訴小靖一些</button><button class="btn b-ghost" type="button" id="skip" style="color:var(--navy)">略過，直接送出</button></div>
+    <p class="privacy" style="margin:0">下一步 5 題皆為選填，約 30 秒；也可以直接送出，小靖會主動聯繫你。</p>
     </div>
     <div id="st2" style="display:none;gap:22px">
-    <p class="step-note">步驟 2／2・讓小靖更了解你 <button type="button" id="back" style="background:none;border:0;color:#c4cbd8;text-decoration:underline;cursor:pointer;font:inherit;font-weight:400;margin-left:8px">← 上一步</button></p>
+    <p class="step-note">步驟 2／2・讓小靖更了解你（皆為選填）<button type="button" id="back" style="background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-weight:400;margin-left:8px">← 上一步</button></p>
     <div id="qs" style="display:grid;gap:22px"></div>
     <div><label class="q" for="f-note">其它想讓我知道的資訊或特別需求 <span class="hint">選填</span></label><textarea id="f-note" name="entry.1789652782"></textarea></div>
     <p class="err" id="err" role="alert"></p>
@@ -734,9 +738,10 @@ const qs=[
 const qhtml=q=>{
  const ty=q.m?'checkbox':'radio',opts=q.s?['1','2','3','4','5']:q.o;
  const box=opts.map(o=>`<label class="opt"><input type="${ty}" name="entry.${q.e}" value="${o}"><span>${o}</span></label>`).join('');
- return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} <span class="req">*</span>${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`};
-document.getElementById('qs1').innerHTML=qs.filter(q=>q.e===226240836).map(qhtml).join('');
-document.getElementById('qs').innerHTML=qs.filter(q=>q.e!==226240836).map(qhtml).join('');
+ return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} ${[226240836,697714336].includes(q.e)?'<span class="req">*</span>':'<span class="hint">選填</span>'}${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`};
+const S1=[226240836,697714336];
+document.getElementById('qs1').innerHTML=qs.filter(q=>S1.includes(q.e)).map(qhtml).join('');
+document.getElementById('qs').innerHTML=qs.filter(q=>!S1.includes(q.e)).map(qhtml).join('');
 
 const ytt=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const know=[
@@ -826,26 +831,26 @@ const st1=document.getElementById('st1'),st2=document.getElementById('st2'),err1
 const goStep=n=>{st1.style.display=n===1?'grid':'none';st2.style.display=n===2?'grid':'none';form.scrollIntoView({behavior:'smooth',block:'start'})};
 document.getElementById('next').addEventListener('click',()=>{err1.textContent='';const miss=[];
  for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
- if(!form.querySelector('input[name="entry.226240836"]:checked'))miss.push(form.querySelector('fieldset[data-e="226240836"] input'));
+ for(const e of S1)if(!form.querySelector(`input[name="entry.${e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${e}"] input`));
  const em=document.getElementById('f-email');if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err1.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
- if(miss.length){err1.textContent=`還有 ${miss.length} 個必填欄位沒有填寫喔。`;miss[0].focus();return}
- window.dataLayer&&dataLayer.push({event:'form_step1'});goStep(2);setTimeout(()=>{const f=st2.querySelector('input');f&&f.focus({preventScroll:true})},400)});
+ if(miss.length){window.__skip=false;err1.textContent=`還有 ${miss.length} 個必填欄位沒有填寫喔。`;miss[0].focus();return}
+ track('form_step1',{});if(window.__skip){window.__skip=false;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));return}goStep(2);setTimeout(()=>{const f=st2.querySelector('input');f&&f.focus({preventScroll:true})},400)});
 document.getElementById('back').addEventListener('click',()=>goStep(1));
+document.getElementById('skip').addEventListener('click',()=>{const n=document.getElementById('next');window.__skip=true;n.click();});
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();err.textContent='';
  const miss=[];
  for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
  const em=document.getElementById('f-email');
  if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
- for(const q of qs){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
+ for(const q of qs.filter(q=>S1.includes(q.e))){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
  if(miss.length){if(miss[0].closest('#st1'))goStep(1);err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
  const data=new URLSearchParams(new FormData(form));
- if(!em.value.trim())data.set('entry.1887730510','未填'); // Google Form still requires Email
  const send=document.getElementById('send');send.disabled=true;send.textContent='傳送中…';
  const show=id=>{for(const el of form.children)el.style.display='none';document.getElementById(id).style.display='block'};
  try{
   await fetch(`https://docs.google.com/forms/d/e/${FORM}/formResponse`,{method:'POST',mode:'no-cors',body:data});
-  dataLayer.push({event:'generate_lead',form:'consult'});
+  track('generate_lead',{form:'consult'});
   show('done');
  }catch(e){
   data.set('usp','pp_url');
@@ -865,10 +870,10 @@ const calc=()=>{const price=v('c-price')*1e4,size=v('c-size'),rent=v('c-rent');
  $('o-cash').textContent=fm(cash);$('o-extra').textContent=fm(extra);$('o-inc').textContent=fm(inc);$('o-cost').textContent=fm(cost);$('o-take').textContent=fm(take);
  const msg=`我用網站試算：總價 ${v('c-price')} 萬泰銖、${size} 平方米、月租 ${rent} 泰銖，淨投報約 ${$('o-net').textContent}。想請小靖幫我看看這間/類似物件。`;
  $('c-line').href='https://line.me/R/oaMessage/@bkkhouse/?'+encodeURIComponent(msg)};
-let used=false;$('cf').addEventListener('input',()=>{calc();if(!used){used=true;window.dataLayer&&dataLayer.push({event:'calc_use'})}});calc();}
+let used=false;$('cf').addEventListener('input',()=>{calc();if(!used){used=true;track('calc_use',{})}});calc();}
 /* intro video */
 {const d=document.getElementById('ivd'),vv=document.getElementById('ivv'),INTRO='6K35NFHsE44';
-document.getElementById('introv').addEventListener('click',()=>{vv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${INTRO}?autoplay=1&rel=0" title="小靖介紹影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;d.showModal();window.dataLayer&&dataLayer.push({event:'intro_video_open'})});
+document.getElementById('introv').addEventListener('click',()=>{vv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${INTRO}?autoplay=1&rel=0" title="小靖介紹影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;d.showModal();track('intro_video_open',{})});
 const close=()=>{vv.innerHTML='';if(d.open)d.close()};document.getElementById('ivx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{vv.innerHTML=''});}
 </script>
 </body>
