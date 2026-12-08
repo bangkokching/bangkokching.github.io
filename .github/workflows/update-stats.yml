@@ -1,7 +1,7 @@
-name: Update YouTube stats
+name: Update YouTube stats and listing links
 on:
   schedule:
-    - cron: '17 */6 * * *'   # every 6 hours
+    - cron: '17 * * * *'   # every hour
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,11 +14,20 @@ jobs:
         with:
           node-version: 20
       - run: node --max-http-header-size=131072 scripts/update-stats.mjs
+        continue-on-error: true
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - run: node --max-http-header-size=131072 scripts/check-listing-links.mjs
+        continue-on-error: true
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/stats.json
-          git diff --cached --quiet || (git commit -m "Update YouTube stats" && git push)
+          # commit the link report only when the list of broken links changed, not just its timestamp
+          if git diff --quiet -- data/listing-links.json || ! git diff -- data/listing-links.json | grep -E '^[+-] ' | grep -vq '"checked"'; then
+            git checkout -- data/listing-links.json
+          else
+            git add data/listing-links.json
+          fi
+          git diff --cached --quiet || (git commit -m "Update YouTube stats / listing links" && git push)
