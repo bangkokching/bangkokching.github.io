@@ -1,26 +1,32 @@
 {
  "subscribers": 1120,
- "topViews": 165012,
+ "topViews": 165170,
  "videos": {
-  "wuvKdzgojvU": 165012,
-  "2JOYVX5RaFo": 1749,
-  "4QRHYleGJB4": 277,
-  "iKbf0sXuaiI": 2243,
-  "qd2qvVDUSOk": 8659,
+  "wuvKdzgojvU": 165170,
+  "2JOYVX5RaFo": 1759,
+  "4QRHYleGJB4": 283,
+  "iKbf0sXuaiI": 2247,
+  "qd2qvVDUSOk": 8660,
   "NTY4T1nPfa8": 931,
-  "VQpBtzhq61Y": 17840,
+  "VQpBtzhq61Y": 17841,
   "9zLfw2O8n-w": 2153,
   "KQdOBMSPKss": 538,
   "aqf9a1yuYZc": 2415,
-  "VMS9pVQKMc4": 2467,
+  "VMS9pVQKMc4": 2468,
   "SCwusYCP1Zg": 6564,
-  "6K35NFHsE44": 15273,
-  "dckP_yH8ajE": 4176,
-  "mZ5LcNOex_Q": 1570
+  "6K35NFHsE44": 15279,
+  "dckP_yH8ajE": 4182,
+  "mZ5LcNOex_Q": 1570,
+  "kDL4-QHUpBs": 117
  },
  "source": "rss",
- "updated": "2026-12-10T09:41:36.589Z",
+ "updated": "2026-12-10T18:21:44.427Z",
  "latest": [
+  {
+   "id": "kDL4-QHUpBs",
+   "t": "【曼谷房市分析】台灣人在泰國買房少一半！錢都跑去哪了？",
+   "d": "2026-12-10"
+  },
   {
    "id": "2JOYVX5RaFo",
    "t": "曼谷199萬泰銖公寓值得買嗎？租金、投報率、風險一次算給你看｜GOOD DAY 101",
@@ -45,11 +51,6 @@
    "id": "NTY4T1nPfa8",
    "t": "【曼谷買房真相】曼谷買房收租真的能躺賺？扣掉所有成本，你還剩多少？",
    "d": "2026-10-27"
-  },
-  {
-   "id": "VQpBtzhq61Y",
-   "t": "[泰國生活] 月花 4 萬台幣，在曼谷住高級公寓、天天叫車、每週按摩！真實開銷大公開",
-   "d": "2026-10-20"
   }
  ]
 }
