@@ -38,6 +38,23 @@ try {
   }
 } catch (e) { console.warn('update failed, keeping previous values:', e.message); }
 
+// Latest long-form uploads for the homepage "最新影片" section (RSS works with or without an API key; Shorts are skipped).
+try {
+  const x = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${CH}`).then(r => r.text());
+  const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const latest = [];
+  for (const e of x.split('<entry>').slice(1)) {
+    const id = (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1];
+    const link = (e.match(/<link rel="alternate" href="([^"]+)"/) || [])[1] || '';
+    if (!id || link.includes('/shorts/')) continue;
+    const views = (e.match(/views="(\d+)"/) || [])[1];
+    if (views && !KEY) out.videos[id] = +views;
+    latest.push({ id, t: dec((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''), d: ((e.match(/<published>([^<]+)<\/published>/) || [])[1] || '').slice(0, 10) });
+  }
+  if (latest.length >= 3) out.latest = latest.slice(0, 6);
+  console.log('latest videos:', latest.length);
+} catch (e) { console.warn('latest videos:', e.message); }
+
 const views = Object.values(out.videos);
 if (views.length) out.topViews = Math.max(...views, prev.topViews || 0);
 const changed = JSON.stringify({ ...out, updated: 0 }) !== JSON.stringify({ ...prev, updated: 0 });

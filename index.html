@@ -814,6 +814,8 @@ const wan=n=>n>=1e4?(Math.round(n/1e3)/10).toString()+' 萬':n.toLocaleString('z
 fetch('data/stats.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
  if(d.topViews>0)document.getElementById('st-views').textContent=wan(d.topViews);
  if(d.subscribers>0)document.getElementById('st-subs').textContent=d.subscribers.toLocaleString('zh-TW');
+ if(Array.isArray(d.latest)&&d.latest.length>=3){const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('vids').innerHTML=d.latest.map(v=>{const id=String(v.id).replace(/[^\w-]/g,'');return `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${play}</div><h3>${esc(v.t)}</h3><small data-vv="${id}"></small></a>`}).join('')}
  document.querySelectorAll('[data-vv]').forEach(e=>{const n=d.videos&&d.videos[e.dataset.vv];if(n>0)e.textContent=n>=1e4?wan(n)+'次觀看':n.toLocaleString('zh-TW')+' 次觀看'});
 }).catch(()=>{});
 }
