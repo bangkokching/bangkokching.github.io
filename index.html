@@ -322,6 +322,7 @@ textarea{min-height:110px;resize:vertical}
 .tinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
 .tinfo dt{color:#6b6250}.tinfo dd{margin:0;font-weight:600}
 @media(max-width:600px){.tinfo{top:8px;left:8px;width:auto;max-width:calc(100% - 16px);padding:10px 12px;font-size:12px}.tinfo h4{font-size:14px}.tinfo .tp{font-size:16px;margin:0 0 4px}.tinfo dl{display:flex;flex-wrap:wrap;gap:2px 10px}.tinfo dt{display:none}.tinfo dd+dd::before{content:""}}
+#tour [data-t=snd].on{background:var(--gold);color:#1a1206}
 #tvm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #tvm>img,#tvm>video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:tfade .35s ease both}
 @media(max-width:600px){.tgrid .tgh b{display:none}.tgrid .tgh .tgn{font-size:15px;font-weight:700;opacity:1}}
@@ -630,7 +631,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <dialog id="tour" aria-label="物件看房影片"><div class="tv" id="tv">
   <div class="tstage" id="tstage"></div>
   <div class="tbars"><i id="tbar"></i></div>
-  <div class="ttop"><span class="tcode" id="tcode"></span><button type="button" data-t="grid">全部照片</button><button type="button" data-t="snd" id="tsnd" aria-label="關閉背景音樂">♫ 音樂</button><button type="button" data-t="pause" id="tpause" aria-label="暫停">❚❚</button><button type="button" data-t="x" aria-label="關閉">×</button></div>
+  <div class="ttop"><span class="tcode" id="tcode"></span><button type="button" data-t="grid">全部照片</button><button type="button" data-t="snd" id="tsnd" class="on" aria-label="關閉背景音樂">♫ 音樂</button><button type="button" data-t="pause" id="tpause" aria-label="暫停">❚❚</button><button type="button" data-t="x" aria-label="關閉">×</button></div>
   <button type="button" class="tzone l" data-t="prev" aria-label="上一張"></button><button type="button" class="tzone r" data-t="next" aria-label="下一張"></button>
   <div class="tcap" id="tcap" aria-live="polite"></div>
   <div class="tload" id="tload" hidden><span class="sp"></span><b><span id="tload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div>
@@ -645,7 +646,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="btn b-ghost" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入小靖 LINE 好友</a>
     <div class="tsm"><button type="button" data-t="cont" id="tcont" hidden>▶ 繼續看房</button><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
   </div></div>
-  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><button type="button" data-t="snd" class="tgsnd" aria-label="關閉背景音樂">♫ 音樂</button><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tinfo" id="tinfo"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
+  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><button type="button" data-t="snd" class="tgsnd on" aria-label="關閉背景音樂">♫ 音樂</button><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tinfo" id="tinfo"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
 </div></dialog>
 
 <section class="band" id="blog"><div class="wrap">
@@ -993,7 +994,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   if(t==='x')close();else if(t==='next'){if(!ended){if(i<stop-1)go(i+1);else finish()}}
   else if(t==='prev'){if(ended){end.hidden=true;ended=false}go(Math.max(start0,i-1))}
   else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'){vw.querySelectorAll('video').forEach(v=>v.pause());play(grid.hidden?0:gi)}else if(t==='replay')play(0);else if(t==='cont'){end.hidden=true;pause(false);if(i<stop-1)go(i+1);else finish()}else if(t==='gnext')showG(gi+1);else if(t==='gprev')showG(gi-1);
-  else if(t==='snd'){muted=!muted;music(!muted);d.querySelectorAll('[data-t=snd]').forEach(b=>{b.textContent=muted?'♫ 靜音':'♫ 音樂';b.setAttribute('aria-label',muted?'開啟背景音樂':'關閉背景音樂')})}});
+  else if(t==='snd'){muted=!muted;music(!muted);d.querySelectorAll('[data-t=snd]').forEach(b=>{b.textContent=muted?'♫ 靜音':'♫ 音樂';b.classList.toggle('on',!muted);b.setAttribute('aria-label',muted?'開啟背景音樂':'關閉背景音樂')})}});
  d.addEventListener('keydown',e=>{if(!grid.hidden){if(e.key==='ArrowRight')showG(gi+1);else if(e.key==='ArrowLeft')showG(gi-1);return}if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
  d.addEventListener('close',()=>{clear();music(false)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open){pause(true);music(false)}else if(!document.hidden&&d.open&&!muted)music(true)});
