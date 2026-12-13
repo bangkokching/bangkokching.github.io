@@ -47,6 +47,11 @@
     var v = '?v=' + ((D.currentScript && D.currentScript.src.split('?v=')[1]) || '1');
     D.write('<script src="/js/i18n/en-core.js' + v + '"><\/script>' + (page ? '<script src="/js/i18n/en-' + page + '.js' + v + '" onerror="0"><\/script>' : ''));
     setTimeout(function () { H.classList.remove('i18n-wait'); }, 2500);
+    /* ?lang=en is the English URL that the sitemap lists: point its canonical at itself, not at the Chinese page */
+    if (qp === 'en') D.addEventListener('DOMContentLoaded', function () {
+      var c = D.querySelector('link[rel=canonical]');
+      if (c) c.href = location.origin + p + '?lang=en';
+    });
   }
 
   function switcher(cls) {
