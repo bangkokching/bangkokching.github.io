@@ -897,6 +897,9 @@ let BADPIC=new Set();const badp=fetch('data/listing-links.json',{cache:'no-cache
 let ALB={},cur=[];const albp=fetch('data/listing-photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{ALB=d.albums||{}}).catch(()=>{});
 const photos=x=>{const p=x.pic&&!BADPIC.has(x.pic)&&ALB[x.pic];return p&&p.length?p:null};
 /* tour: one continuous take through a listing's photos and album videos, then the LINE end card */
+/* fires once when a video reaches its end; Google's streams don't always send 'ended', so also watch the clock */
+const onEnd=(v,fn)=>{let done=false;const chk=()=>{if(done)return;const D=v.duration;if(v.ended||(D&&isFinite(D)&&D>1&&v.currentTime>=D-.4)){done=true;fn()}};
+ ['ended','timeupdate','pause'].forEach(e=>v.addEventListener(e,chk));v.addEventListener('seeked',()=>{if(v.currentTime<v.duration-1)done=false})};
 const isV=it=>typeof it==='object',U=it=>isV(it)?it.v:it;
 const cover=ph=>U(ph.find(it=>!isV(it))||ph[0]);
 const cnt=ph=>{const v=ph.filter(isV).length;return `${ph.length-v} 張照片${v?`・${v} 段影片`:''}`};
@@ -918,7 +921,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   if(isV(it)){m=document.createElement('video');m.muted=muted;m.playsInline=true;m.setAttribute('playsinline','');m.preload='auto';m.poster=big(U(it));m.src=U(it)+'=dv';
    const fail=()=>{if(m.dataset.f)return;m.dataset.f=1;const im=new Image();im.className='fg';im.src=big(U(it));im.alt='';m.replaceWith(im);L.m=im;L.v=false;if(L.cur)segDur=DUR};
    m.addEventListener('error',fail);m.addEventListener('loadedmetadata',()=>{if(L.cur&&isFinite(m.duration))segDur=Math.max(1000,m.duration*1000)});
-   m.addEventListener('ended',()=>{if(L.cur&&L.v&&d.open&&grid.hidden&&!ended)vidEnd()});
+   onEnd(m,()=>{if(L.cur&&L.v&&d.open&&grid.hidden&&!ended)vidEnd()});
    setTimeout(()=>{if(m.readyState<2)fail()},6000);m.play().catch(()=>{});
   }else{m=new Image();m.decoding='async';m.alt=`${x.n} 照片 ${k+1}`;m.src=big(it)}
   m.classList.add('fg');node.appendChild(m);
@@ -959,7 +962,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
    const on=()=>{vload.hidden=false},off=()=>{vload.hidden=true};
    on();v.addEventListener('waiting',on);v.addEventListener('stalled',on);v.addEventListener('playing',off);v.addEventListener('canplay',off);v.addEventListener('pause',off);
    v.addEventListener('volumechange',()=>{muted=v.muted});
-   v.addEventListener('ended',()=>{if(!grid.hidden){gStop();el('tcont').hidden=true;end.hidden=false;track('listing_video_end',{listing_code:x.code,mode:m,where:'gallery'})}});
+   onEnd(v,()=>{if(!grid.hidden&&vw.contains(v)){gStop();el('tcont').hidden=true;end.hidden=false;track('listing_video_end',{listing_code:x.code,mode:m,where:'gallery'})}});
    v.addEventListener('error',()=>{off();vw.innerHTML=`<img src="${esc(big(U(it)))}" alt="${esc(x.n)} 影片封面"><span class="tvmsg">影片暫時無法播放，可傳 LINE 向小靖索取</span>`})}
   else{vw.innerHTML=`<img src="${esc(big(it))}" alt="${esc(x.n)} 照片 ${gi+1}">`;const im=vw.firstChild,k=gi;
    if(!im.complete){const t=setTimeout(()=>{if(!im.complete&&gi===k)vload.hidden=false},250);const done=()=>{clearTimeout(t);if(gi===k)vload.hidden=true};im.onload=done;im.onerror=done}}
