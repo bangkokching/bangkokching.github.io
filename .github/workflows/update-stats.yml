@@ -21,11 +21,19 @@ jobs:
         continue-on-error: true
       - run: node --max-http-header-size=131072 scripts/fetch-listing-photos.mjs
         continue-on-error: true
+      - uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: clip-vit-base-patch32
+      - name: Pick cover photos
+        run: npm install --no-save --no-package-lock @huggingface/transformers@3 && node scripts/pick-listing-covers.mjs
+        continue-on-error: true
+        timeout-minutes: 25
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json data/listing-photos.json
+          git add data/stats.json data/listing-photos.json data/listing-covers.json
           # commit the link report only when the list of broken links changed, not just its timestamp
           if git diff --quiet -- data/listing-links.json || ! git diff -- data/listing-links.json | grep -E '^[+-] ' | grep -vq '"checked"'; then
             git checkout -- data/listing-links.json
