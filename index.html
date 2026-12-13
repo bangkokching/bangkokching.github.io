@@ -315,6 +315,13 @@ textarea{min-height:110px;resize:vertical}
 .tgrid .tgh .tgline{display:inline-flex;align-items:center;height:40px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;font-size:14px;padding:0 16px;text-decoration:none;white-space:nowrap}
 .tgrid .tgh button[data-t="x"]{width:40px;padding:0;font-size:24px}
 .tvw{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:pan-y}
+.tinfo{position:absolute;top:12px;left:12px;z-index:4;width:min(280px,calc(100% - 24px));background:#f6eedb;color:#0c1a33;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;line-height:1.5}
+.tinfo .tk{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#1f9d55;border-radius:999px;padding:1px 9px;margin-bottom:6px}.tinfo .tk.p{background:#b7791f}
+.tinfo h4{margin:0;font-size:16px;line-height:1.35}
+.tinfo .tp{margin:2px 0 8px;font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;color:#8a6420}
+.tinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.tinfo dt{color:#6b6250}.tinfo dd{margin:0;font-weight:600}
+@media(max-width:600px){.tinfo{top:8px;left:8px;width:auto;max-width:calc(100% - 16px);padding:10px 12px;font-size:12px}.tinfo h4{font-size:14px}.tinfo .tp{font-size:16px;margin:0 0 4px}.tinfo dl{display:flex;flex-wrap:wrap;gap:2px 10px}.tinfo dt{display:none}.tinfo dd+dd::before{content:""}}
 #tvm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #tvm>img,#tvm>video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:tfade .35s ease both}
 @media(max-width:600px){.tgrid .tgh b{display:none}.tgrid .tgh .tgn{font-size:15px;font-weight:700;opacity:1}}
@@ -638,7 +645,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="btn b-ghost" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入小靖 LINE 好友</a>
     <div class="tsm"><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
   </div></div>
-  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
+  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tinfo" id="tinfo"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
 </div></dialog>
 
 <section class="band" id="blog"><div class="wrap">
@@ -881,6 +888,7 @@ const opts=(sel,vals,lab)=>{const cur=sel.value;sel.innerHTML=`<option value="">
 const draw=()=>{const L=data[mode]||[];const q=el('ls-q').value.trim().toLowerCase(),a=el('ls-area').value,t=el('ls-type').value,so=el('ls-sort').value;
  let r=L.filter(x=>(!q||(x.n+' '+x.code).toLowerCase().includes(q))&&(!a||x.area.split(/\s*,\s*/).includes(a))&&(!t||x.type===t));
  if(so==='lo')r.sort((x,y)=>x.price-y.price);else if(so==='hi')r.sort((x,y)=>y.price-x.price);else if(so==='big')r.sort((x,y)=>y.size-x.size);
+ r=[...r.filter(x=>photos(x)),...r.filter(x=>!photos(x))]; // listings without photos go last
  el('ls-count').textContent=`共 ${r.length} 間${mode==='sale'?'出售':'出租'}物件`;
  cur=r;el('ls-grid').innerHTML=r.slice(0,shown).map((x,i)=>{const ph=photos(x);return `<article class="ls">${ph?`<button type="button" class="lscover" data-tour="${i}" aria-label="播放 ${esc(x.n)} 看房影片"><img src="${esc(cover(ph))}=w720-h450-c" alt="${esc(x.n)}" loading="lazy" onerror="this.parentNode.remove()"><span class="lsplay"><i>▶</i>看房影片・${cnt(ph)}</span></button>`:''}${x.pend?`<span class="flag p">洽談中</span>`:`<span class="flag">可${mode==='sale'?'購買':'承租'}</span>`}<span class="code">物件編號 ${esc(x.code)}</span><h3>${esc(x.n)}</h3><p class="price" style="margin:0">${mode==='sale'?`${wan(x.price)}泰銖<small>฿${x.price.toLocaleString()}</small>`:`฿${x.price.toLocaleString()}<small>／月</small>`}</p><ul class="facts">${x.area?`<li>${esc(x.area)}</li>`:''}${x.type?`<li>${esc(x.type)}</li>`:''}${x.size?`<li>${x.size} ㎡（約 ${(x.size*.3025).toFixed(1)} 坪）</li>`:''}${x.fl?`<li>${esc(x.fl)} 樓</li>`:''}${x.pend&&x.date?`<li>${esc(x.date)} 後可入住</li>`:''}</ul><div class="acts">${ph?`<button class="btn b-gold" type="button" data-tour="${i}">▶ 看房影片</button>`:x.pic&&!BADPIC.has(x.pic)?`<a class="btn b-ghost" href="${esc(x.pic)}" target="_blank" rel="noopener">看照片</a>`:`<a class="btn b-ghost" href="${LINEMSG('索取物件照片：'+x.code)}" target="_blank" rel="noopener">LINE 索取照片</a>`}</div></article>`}).join('');
  el('ls-more').hidden=r.length<=shown;if(window.realign)realign()};
@@ -939,8 +947,8 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  let gi=0;const vw=el('tvm'),vload=el('tvload');
  let gT=0;const gStop=()=>{clearTimeout(gT);gT=0};
  const showG=j=>{gi=Math.max(0,Math.min(ph.length-1,j));const it=ph[gi];vload.hidden=true;gStop();
-  /* reached the last photo: after 10 s, invite them to LINE */
-  if(gi===ph.length-1&&ph.length>1)gT=setTimeout(()=>{if(d.open&&!grid.hidden&&gi===ph.length-1){vw.querySelectorAll('video').forEach(v=>v.pause());end.hidden=false;track('listing_gallery_end',{listing_code:x.code,mode:m})}},10000);
+  /* reached the last photo: after 5 s, invite them to LINE */
+  if(gi===ph.length-1&&ph.length>1)gT=setTimeout(()=>{if(d.open&&!grid.hidden&&gi===ph.length-1){vw.querySelectorAll('video').forEach(v=>v.pause());end.hidden=false;track('listing_gallery_end',{listing_code:x.code,mode:m})}},5000);
   vw.querySelectorAll('video').forEach(v=>v.pause());
   el('tvload-t').textContent=isV(it)?'影片緩衝中':'照片載入中';
   if(isV(it)){vw.innerHTML=`<video controls playsinline autoplay preload="auto" poster="${esc(big(U(it)))}" src="${esc(U(it))}=dv"></video>`;const v=vw.firstChild;v.muted=muted;
@@ -954,7 +962,9 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   grid.querySelector('.tarr.l').disabled=gi===0;grid.querySelector('.tarr.r').disabled=gi===ph.length-1;
   el('tgl').querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===gi);if(k===gi)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
   const nx=ph[gi+1];if(nx&&!isV(nx)){const pre=new Image();pre.src=big(nx)}};
- const openGrid=()=>{if(!grid.hidden&&!end.hidden){end.hidden=true;return}grid.hidden=false;el('tload').hidden=true;layers.forEach(L=>{if(L.v)L.m.pause()});
+ const info=()=>{const f=[['格局',x.type],['面積',x.size?`${x.size} ㎡（約 ${(x.size*.3025).toFixed(1)} 坪）`:''],['樓層',x.fl?`${x.fl} 樓`:''],['區域',x.area],['入住',x.pend&&x.date?`${x.date} 後`:''],['編號',x.code]].filter(r=>r[1]);
+  el('tinfo').innerHTML=`<span class="tk${x.pend?' p':''}">${x.pend?'洽談中':m==='sale'?'出售中':'出租中'}</span><h4>${esc(x.n)}</h4><p class="tp">${esc(price())}</p><dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`};
+ const openGrid=()=>{if(!grid.hidden&&!end.hidden){end.hidden=true;return}info();grid.hidden=false;el('tload').hidden=true;layers.forEach(L=>{if(L.v)L.m.pause()});
   el('tgl').innerHTML=ph.map((it,j)=>`<button type="button" data-j="${j}" aria-label="${isV(it)?'影片':'照片'} ${j+1}"><img src="${esc(U(it))}=w200-h140-c" alt="" loading="lazy">${isV(it)?'<span class="vb">▶</span>':''}</button>`).join('');
   showG(ended?0:i)};
  let sx=null;el('tvw').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
