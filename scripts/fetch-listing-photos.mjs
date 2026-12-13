@@ -1,5 +1,6 @@
 // Reads every "Link Pic" Google Photos album in the listings sheet (sale + rent tabs)
-// and writes data/listing-photos.json: { albums: { "<album link>": ["<photo url>", ...] } }.
+// and writes data/listing-photos.json: { albums: { "<album link>": ["<photo url>", {v:"<video url>"}, ...] } }.
+// A video plays from its url + "=dv"; its url alone (with a size) is its poster frame.
 // The homepage uses it to play each listing's photos as a "看房影片" tour.
 // An album that fails to load keeps the photos from the last good run.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -31,11 +32,15 @@ const grab = async url => {
       if (r.status === 404 || r.status === 410) return [];
       if (r.ok) {
         const html = await r.text(), seen = new Set(), out = [];
-        for (const m of html.matchAll(/\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[^"\\]+)",(\d+),(\d+)/g)) {
+        const ms = [...html.matchAll(/\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[^"\\]+)",(\d+),(\d+)/g)];
+        ms.forEach((m, k) => {
           const u = m[1].replace(/=[^/]*$/, '');
-          if (+m[2] < 300 || seen.has(u)) continue; // skip avatars / tiny images
-          seen.add(u); out.push(u);
-        }
+          if (+m[2] < 300 || seen.has(u)) return; // skip avatars / tiny images
+          seen.add(u);
+          // a video item carries its video metadata (key 76647426) before the next item starts
+          const seg = html.slice(m.index, ms[k + 1] ? ms[k + 1].index : m.index + 4000);
+          out.push(/"76647426"/.test(seg) ? { v: u } : u);
+        });
         // the album cover is also listed as a normal item; `seen` keeps it once
         return out.slice(0, MAX);
       }
@@ -45,15 +50,15 @@ const grab = async url => {
   return null; // network trouble: keep the old photos
 };
 
-const albums = {}; let ok = 0, kept = 0;
+const albums = {}; let ok = 0, kept = 0, vids = 0;
 const list = [...urls];
 for (let i = 0; i < list.length; i += 4) {
   const part = list.slice(i, i + 4); const res = await Promise.all(part.map(grab));
   part.forEach((u, j) => {
     const p = res[j];
-    if (p && p.length) { albums[u] = p; ok++; }
+    if (p && p.length) { albums[u] = p; ok++; vids += p.filter(x => typeof x === 'object').length; }
     else if (p === null && old[u]) { albums[u] = old[u]; kept++; }
   });
 }
 await writeFile(FILE, JSON.stringify({ albums }, null, 1) + '\n');
-console.log(`albums: ${list.length}, with photos: ${ok}, kept from last run: ${kept}`);
+console.log(`albums: ${list.length}, with photos: ${ok}, videos: ${vids}, kept from last run: ${kept}`);

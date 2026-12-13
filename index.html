@@ -265,22 +265,21 @@ textarea{min-height:110px;resize:vertical}
 #tour{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#000;color:#fff;margin:0;overflow:hidden}
 #tour::backdrop{background:#000}
 .tv{position:relative;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
-.tstage{position:absolute;inset:0}
-.tstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;will-change:transform,opacity}
-.tstage img.on{opacity:1}
-.tstage img.k0{animation:kb0 4.4s ease-out forwards}.tstage img.k1{animation:kb1 4.4s ease-out forwards}.tstage img.k2{animation:kb2 4.4s ease-out forwards}.tstage img.k3{animation:kb3 4.4s ease-out forwards}
-@keyframes kb0{from{transform:scale(1)}to{transform:scale(1.12)}}
-@keyframes kb1{from{transform:scale(1.14) translateX(3%)}to{transform:scale(1.04) translateX(-3%)}}
-@keyframes kb2{from{transform:scale(1.12) translateY(3%)}to{transform:scale(1.02) translateY(-2%)}}
-@keyframes kb3{from{transform:scale(1.04) translateX(-3%)}to{transform:scale(1.14) translateX(3%)}}
-.tv.paused .tstage img{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.tstage img{animation:none!important}}
+.tstage{position:absolute;inset:0;background:#000}
+.tstage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
 .tv::before,.tv::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
 .tv::before{top:0;height:140px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
 .tv::after{bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.78))}
-.tbars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
-.tbars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
-.tbars span i{display:block;height:100%;width:0;background:#fff}
+.tbars{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;z-index:3}
+.tbars i{display:block;height:100%;width:0;background:#fff}
+.tcap .pr{margin:6px 0 0;font-size:clamp(17px,2.8vw,24px);font-weight:800;color:#f3e3bf}
+.tcap .dt{margin:8px 0 0;font-size:clamp(14px,2.2vw,18px);font-weight:600;color:#fff;opacity:.92;transition:opacity .5s,transform .5s}
+.tcap .dt.out{opacity:0;transform:translateY(8px)}
+.ttop button[hidden]{display:none}
+.tend{animation:tfade 1.2s ease both}
+@keyframes tfade{from{opacity:0}to{opacity:1}}
+.tgrid .tgl button{position:relative}
+.tgrid .tgl .vb{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
 .ttop{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:4}
 .ttop .tcode{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.9}
 .ttop button{min-width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 12px;backdrop-filter:blur(6px)}
@@ -601,8 +600,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div></section>
 <dialog id="tour" aria-label="物件看房影片"><div class="tv" id="tv">
   <div class="tstage" id="tstage"></div>
-  <div class="tbars" id="tbars"></div>
-  <div class="ttop"><span class="tcode" id="tcode"></span><button type="button" data-t="grid">全部照片</button><button type="button" data-t="pause" id="tpause" aria-label="暫停">❚❚</button><button type="button" data-t="x" aria-label="關閉">×</button></div>
+  <div class="tbars"><i id="tbar"></i></div>
+  <div class="ttop"><span class="tcode" id="tcode"></span><button type="button" data-t="grid">全部照片</button><button type="button" data-t="snd" id="tsnd" aria-label="開啟聲音" hidden>🔇</button><button type="button" data-t="pause" id="tpause" aria-label="暫停">❚❚</button><button type="button" data-t="x" aria-label="關閉">×</button></div>
   <button type="button" class="tzone l" data-t="prev" aria-label="上一張"></button><button type="button" class="tzone r" data-t="next" aria-label="下一張"></button>
   <div class="tcap" id="tcap" aria-live="polite"></div>
   <div class="tcta"><a class="btn b-line" id="tline" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這間</a></div>
@@ -860,50 +859,72 @@ const draw=()=>{const L=data[mode]||[];const q=el('ls-q').value.trim().toLowerCa
  let r=L.filter(x=>(!q||(x.n+' '+x.code).toLowerCase().includes(q))&&(!a||x.area.split(/\s*,\s*/).includes(a))&&(!t||x.type===t));
  if(so==='lo')r.sort((x,y)=>x.price-y.price);else if(so==='hi')r.sort((x,y)=>y.price-x.price);else if(so==='big')r.sort((x,y)=>y.size-x.size);
  el('ls-count').textContent=`共 ${r.length} 間${mode==='sale'?'出售':'出租'}物件`;
- cur=r;el('ls-grid').innerHTML=r.slice(0,shown).map((x,i)=>{const ph=photos(x);return `<article class="ls">${ph?`<button type="button" class="lscover" data-tour="${i}" aria-label="播放 ${esc(x.n)} 看房影片"><img src="${esc(ph[0])}=w720-h450-c" alt="${esc(x.n)}" loading="lazy" onerror="this.parentNode.remove()"><span class="lsplay"><i>▶</i>看房影片・${ph.length} 張照片</span></button>`:''}${x.pend?`<span class="flag p">洽談中</span>`:`<span class="flag">可${mode==='sale'?'購買':'承租'}</span>`}<span class="code">物件編號 ${esc(x.code)}</span><h3>${esc(x.n)}</h3><p class="price" style="margin:0">${mode==='sale'?`${wan(x.price)}泰銖<small>฿${x.price.toLocaleString()}</small>`:`฿${x.price.toLocaleString()}<small>／月</small>`}</p><ul class="facts">${x.area?`<li>${esc(x.area)}</li>`:''}${x.type?`<li>${esc(x.type)}</li>`:''}${x.size?`<li>${x.size} ㎡（約 ${(x.size*.3025).toFixed(1)} 坪）</li>`:''}${x.fl?`<li>${esc(x.fl)} 樓</li>`:''}${x.pend&&x.date?`<li>${esc(x.date)} 後可入住</li>`:''}</ul><div class="acts">${ph?`<button class="btn b-gold" type="button" data-tour="${i}">▶ 看房影片</button>`:x.pic&&!BADPIC.has(x.pic)?`<a class="btn b-ghost" href="${esc(x.pic)}" target="_blank" rel="noopener">看照片</a>`:`<a class="btn b-ghost" href="${LINEMSG('索取物件照片：'+x.code)}" target="_blank" rel="noopener">LINE 索取照片</a>`}<a class="btn b-line" href="${LINEMSG('詢問物件：'+x.code)}" target="_blank" rel="noopener">LINE 詢問</a></div></article>`}).join('');
+ cur=r;el('ls-grid').innerHTML=r.slice(0,shown).map((x,i)=>{const ph=photos(x);return `<article class="ls">${ph?`<button type="button" class="lscover" data-tour="${i}" aria-label="播放 ${esc(x.n)} 看房影片"><img src="${esc(cover(ph))}=w720-h450-c" alt="${esc(x.n)}" loading="lazy" onerror="this.parentNode.remove()"><span class="lsplay"><i>▶</i>看房影片・${cnt(ph)}</span></button>`:''}${x.pend?`<span class="flag p">洽談中</span>`:`<span class="flag">可${mode==='sale'?'購買':'承租'}</span>`}<span class="code">物件編號 ${esc(x.code)}</span><h3>${esc(x.n)}</h3><p class="price" style="margin:0">${mode==='sale'?`${wan(x.price)}泰銖<small>฿${x.price.toLocaleString()}</small>`:`฿${x.price.toLocaleString()}<small>／月</small>`}</p><ul class="facts">${x.area?`<li>${esc(x.area)}</li>`:''}${x.type?`<li>${esc(x.type)}</li>`:''}${x.size?`<li>${x.size} ㎡（約 ${(x.size*.3025).toFixed(1)} 坪）</li>`:''}${x.fl?`<li>${esc(x.fl)} 樓</li>`:''}${x.pend&&x.date?`<li>${esc(x.date)} 後可入住</li>`:''}</ul><div class="acts">${ph?`<button class="btn b-gold" type="button" data-tour="${i}">▶ 看房影片</button>`:x.pic&&!BADPIC.has(x.pic)?`<a class="btn b-ghost" href="${esc(x.pic)}" target="_blank" rel="noopener">看照片</a>`:`<a class="btn b-ghost" href="${LINEMSG('索取物件照片：'+x.code)}" target="_blank" rel="noopener">LINE 索取照片</a>`}<a class="btn b-line" href="${LINEMSG('詢問物件：'+x.code)}" target="_blank" rel="noopener">LINE 詢問</a></div></article>`}).join('');
  el('ls-more').hidden=r.length<=shown;if(window.realign)realign()};
 let BADPIC=new Set();const badp=fetch('data/listing-links.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{BADPIC=new Set(d.bad||[])}).catch(()=>{});
 /* album photos, filled hourly by scripts/fetch-listing-photos.mjs */
 let ALB={},cur=[];const albp=fetch('data/listing-photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{ALB=d.albums||{}}).catch(()=>{});
 const photos=x=>{const p=x.pic&&!BADPIC.has(x.pic)&&ALB[x.pic];return p&&p.length?p:null};
-/* tour: plays a listing's photos like a short listing video, then shows the LINE end card */
-const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bars=el('tbars'),cap=el('tcap'),end=el('tend'),grid=el('tgrid'),DUR=3600,LEN=12;
- let x=null,m='sale',ph=[],n=0,i=0,el0=0,last=0,raf=0,paused=false,ended=false;
+/* tour: one continuous take through a listing's photos and album videos, then the LINE end card */
+const isV=it=>typeof it==='object',U=it=>isV(it)?it.v:it;
+const cover=ph=>U(ph.find(it=>!isV(it))||ph[0]);
+const cnt=ph=>{const v=ph.filter(isV).length;return `${ph.length-v} 張照片${v?`・${v} 段影片`:''}`};
+const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),cap=el('tcap'),end=el('tend'),grid=el('tgrid'),snd=el('tsnd'),
+ DUR=4300,FADE=1600,VMAX=20000,LEN=14,STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let x=null,m='sale',ph=[],i=0,stop=0,clock=0,segStart=0,segDur=DUR,last=0,raf=0,paused=false,ended=false,muted=true,layers=[],dts=[],dk=0;
  const big=u=>u+(innerWidth>innerHeight?'=w1920-h1200':'=w1080-h1920');
  const price=()=>m==='sale'?`${wan(x.price)}泰銖`:`฿${x.price.toLocaleString()}／月`;
- const caps=()=>[
-  [m==='sale'?'出售物件':'出租物件',x.n,price()],
-  ['格局',[x.type,x.size?`${x.size} ㎡・約 ${(x.size*.3025).toFixed(1)} 坪`:''].filter(Boolean).join('｜'),x.fl?`${x.fl} 樓`:''],
-  ['地段',x.area||x.n,x.pend?(x.date?`${x.date} 後可${m==='sale'?'交屋':'入住'}`:'洽談中'):`現在可${m==='sale'?'購買':'承租'}`],
-  ['物件編號',x.code,'想看屋？按下方 LINE 傳編號給小靖']];
  const ask=()=>LINEMSG(`想詢問這間：${x.n}（物件編號 ${x.code}）`);
- const setCap=()=>{const c=caps()[i];cap.classList.remove('in');cap.innerHTML=c&&c[1]?`<span class="k">${esc(c[0])}</span><h3>${esc(c[1])}</h3>${c[2]?`<p>${esc(c[2])}</p>`:''}`:'';void cap.offsetWidth;cap.classList.add('in')};
- const show=k=>{i=k;el0=0;
-  bars.querySelectorAll('i').forEach((b,j)=>b.style.width=j<i?'100%':'0');
-  const im=new Image();im.alt=`${x.n} 照片 ${i+1}`;im.className='k'+(i%4);im.decoding='async';
-  const on=()=>{requestAnimationFrame(()=>im.classList.add('on'));[...st.children].slice(0,-1).forEach(o=>setTimeout(()=>o.remove(),800))};
-  im.onload=on;im.onerror=on;im.src=big(ph[i]);st.appendChild(im);
-  if(ph[i+1]){const pre=new Image();pre.src=big(ph[i+1])}
-  setCap()};
- const tick=t=>{if(!last)last=t;if(!paused&&!ended&&grid.hidden){el0+=t-last;const b=bars.querySelectorAll('i')[i];if(b)b.style.width=Math.min(100,el0/DUR*100)+'%';if(el0>=DUR)next()}last=t;raf=requestAnimationFrame(tick)};
- const finish=()=>{ended=true;bars.querySelectorAll('i').forEach(b=>b.style.width='100%');end.hidden=false;track('listing_tour_end',{listing_code:x.code,mode:m})};
- const next=()=>{if(ended)return;if(i<n-1)show(i+1);else finish()};
- const prev=()=>{if(ended){end.hidden=true;ended=false}show(Math.max(0,i-1))};
- const pause=v=>{paused=v;tv.classList.toggle('paused',v);el('tpause').textContent=v?'▶':'❚❚';el('tpause').setAttribute('aria-label',v?'播放':'暫停')};
- const play=k=>{grid.hidden=true;end.hidden=true;ended=false;pause(false);show(k||0)};
- const openGrid=()=>{grid.hidden=false;el('tgl').innerHTML=ph.map((u,j)=>`<button type="button" data-j="${j}" aria-label="照片 ${j+1}"><img src="${esc(u)}=w800-h600-c" alt="${esc(x.n)} 照片 ${j+1}" loading="lazy"></button>`).join('')};
- const close=()=>{cancelAnimationFrame(raf);raf=0;st.innerHTML='';if(d.open)d.close()};
+ const details=()=>[[x.type,x.size?`${x.size} ㎡・約 ${(x.size*.3025).toFixed(1)} 坪`:'',x.fl?`${x.fl} 樓`:''].filter(Boolean).join('｜'),
+  [x.area,x.pend?(x.date?`${x.date} 後可${m==='sale'?'交屋':'入住'}`:'洽談中'):`現在可${m==='sale'?'購買':'承租'}`].filter(Boolean).join('｜'),
+  `物件編號 ${x.code}｜想看屋？按下方 LINE 傳編號給小靖`].filter(Boolean);
+ const setDt=()=>{const dt=cap.querySelector('.dt');if(!dt)return;const t=dts[dk++%dts.length];dt.classList.add('out');setTimeout(()=>{dt.textContent=t;dt.classList.remove('out')},450)};
+ /* camera: every shot keeps drifting forward while the next one dissolves in over it, so there is never a hard cut */
+ const DIRS=[[1,0],[0,-1],[-1,0],[0,1]];
+ const add=(k)=>{const it=ph[k],dir=DIRS[k%4];let node;
+  if(isV(it)){node=document.createElement('video');node.muted=muted;node.playsInline=true;node.setAttribute('playsinline','');node.preload='auto';node.poster=big(U(it));node.src=U(it)+'=dv';
+   const fail=()=>{if(node.dataset.f)return;node.dataset.f=1;const im=new Image();im.src=big(U(it));im.alt='';im.style.cssText=node.style.cssText;node.replaceWith(im);L.node=im;L.v=false;if(L.cur)segDur=DUR};
+   node.addEventListener('error',fail);node.addEventListener('loadedmetadata',()=>{if(L.cur&&isFinite(node.duration))segDur=Math.max(3000,Math.min(VMAX,node.duration*1000)-FADE*.6)});
+   setTimeout(()=>{if(node.readyState<2)fail()},6000);node.play().catch(()=>{});
+  }else{node=new Image();node.decoding='async';node.alt=`${x.n} 照片 ${k+1}`;node.src=big(it)}
+  const L={node,t0:clock,dir,v:isV(it),cur:true};st.appendChild(node);layers.forEach(o=>o.cur=false);layers.push(L);
+  const nx=ph[k+1];if(nx&&!isV(nx)){const pre=new Image();pre.src=big(nx)}
+  return L};
+ const go=k=>{i=k;segStart=clock;segDur=isV(ph[k])?8000:DUR;const L=add(k);snd.hidden=!L.v;if(k>start0)setDt()};
+ const paint=()=>{layers=layers.filter((L,j)=>{const age=clock-L.t0,top=j===layers.length-1;
+   const op=Math.min(1,age/FADE);L.node.style.opacity=op;
+   if(!STILL){const pr=age/(DUR+FADE*2);const sc=L.v?1.02+.04*Math.min(1,pr*.5):1.04+.16*pr;L.node.style.transform=`scale(${sc}) translate(${L.dir[0]*pr*2.2}%,${L.dir[1]*pr*1.6}%)`}
+   const nxt=layers[j+1];if(!top&&nxt&&clock-nxt.t0>FADE+200){if(L.v)L.node.pause();L.node.remove();return false}return true})};
+ const waiting=()=>{const L=layers[layers.length-1];return L&&L.v&&L.node.readyState<3&&!L.node.ended&&clock-L.t0<6000};
+ const tick=t=>{const dt=last?Math.min(100,t-last):0;last=t;
+  if(!paused&&grid.hidden&&!waiting())clock+=dt;
+  paint();
+  if(!ended){bar.style.width=Math.min(100,((i-start0)+Math.min(1,(clock-segStart)/segDur))/(stop-start0)*100)+'%';
+   if(!paused&&grid.hidden&&clock-segStart>=segDur){if(i<stop-1)go(i+1);else finish()}}
+  raf=requestAnimationFrame(tick)};
+ let start0=0;
+ const finish=()=>{ended=true;bar.style.width='100%';end.hidden=false;track('listing_tour_end',{listing_code:x.code,mode:m})};
+ const pause=v=>{paused=v;layers.forEach(L=>{if(L.v)v?L.node.pause():L.node.play().catch(()=>{})});el('tpause').textContent=v?'▶':'❚❚';el('tpause').setAttribute('aria-label',v?'播放':'暫停')};
+ const play=k=>{grid.hidden=true;end.hidden=true;ended=false;start0=k||0;stop=Math.min(ph.length,start0+LEN);dk=0;
+  cap.innerHTML=`<span class="k">${m==='sale'?'出售物件':'出租物件'}</span><h3>${esc(x.n)}</h3><p class="pr">${esc(price())}</p><p class="dt">${esc(dts[0]||'')}</p>`;dk=1;
+  cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in');pause(false);go(start0)};
+ const openGrid=()=>{grid.hidden=false;layers.forEach(L=>{if(L.v)L.node.pause()});el('tgl').innerHTML=ph.map((it,j)=>`<button type="button" data-j="${j}" aria-label="${isV(it)?'影片':'照片'} ${j+1}"><img src="${esc(U(it))}=w800-h600-c" alt="${esc(x.n)} ${isV(it)?'影片':'照片'} ${j+1}" loading="lazy">${isV(it)?'<span class="vb">▶ 影片</span>':''}</button>`).join('')};
+ const clear=()=>{cancelAnimationFrame(raf);raf=0;layers.forEach(L=>{if(L.v)L.node.pause()});layers=[];st.innerHTML=''};
+ const close=()=>{clear();if(d.open)d.close()};
  d.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-j]');if(!b)return;
-  if(b.dataset.j!=null){const j=+b.dataset.j;if(j>=n){n=j+1;bars.innerHTML=ph.slice(0,n).map(()=>'<span><i></i></span>').join('')}play(j);return}
-  const t=b.dataset.t;if(t==='x')close();else if(t==='next')next();else if(t==='prev')prev();else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'||t==='replay')play(0)});
- d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();else if(e.key===' '&&e.target===d){e.preventDefault();pause(!paused)}});
- d.addEventListener('close',()=>{cancelAnimationFrame(raf);raf=0;st.innerHTML=''});
+  if(b.dataset.j!=null){play(+b.dataset.j);return}
+  const t=b.dataset.t;
+  if(t==='x')close();else if(t==='next'){if(!ended){if(i<stop-1)go(i+1);else finish()}}
+  else if(t==='prev'){if(ended){end.hidden=true;ended=false}go(Math.max(start0,i-1))}
+  else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'||t==='replay')play(0);
+  else if(t==='snd'){muted=!muted;layers.forEach(L=>{if(L.v)L.node.muted=muted});snd.textContent=muted?'🔇':'🔊';snd.setAttribute('aria-label',muted?'開啟聲音':'關閉聲音')}});
+ d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
+ d.addEventListener('close',clear);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)pause(true)});
- return {open(item,mode){x=item;m=mode;ph=photos(item)||[];if(!ph.length)return;n=Math.min(LEN,ph.length);
-  bars.innerHTML=ph.slice(0,n).map(()=>'<span><i></i></span>').join('');
-  el('tcode').textContent=`物件編號 ${x.code}`;el('tg-t').textContent=`${x.n}・${ph.length} 張照片`;
+ return {open(item,mode){x=item;m=mode;ph=photos(item)||[];if(!ph.length)return;dts=details();
+  el('tcode').textContent=`物件編號 ${x.code}`;el('tg-t').textContent=`${x.n}・${cnt(ph)}`;
   el('tline').href=ask();el('tend-ask').href=ask();el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
-  st.innerHTML='';if(!d.open)d.showModal();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);play(0);
+  clear();clock=0;last=0;if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);
   track('listing_tour_open',{listing_code:x.code,mode:m,photos:ph.length})}};
 })();
 el('ls-grid').addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b&&cur[+b.dataset.tour])TOUR.open(cur[+b.dataset.tour],mode)});
