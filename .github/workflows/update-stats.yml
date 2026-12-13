@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -45,4 +47,8 @@ jobs:
           else
             git add data/listing-links.json
           fi
-          git diff --cached --quiet || (git commit -m "Update YouTube stats / listing links" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update YouTube stats / listing links"
+            # another run may have pushed meanwhile: replay this run's data on top (its fresh data wins) and retry
+            for i in 1 2 3; do git push && break; git pull --rebase -X theirs origin main; done
+          fi
