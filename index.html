@@ -11,6 +11,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
 </script>
 <meta charset="utf-8">
+<script src="/js/i18n.js?v=f078fd74"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷地產小靖 Sean｜曼谷房地產顧問</title>
@@ -836,7 +837,7 @@ window.addEventListener('hashchange',fromHash);fromHash();
 dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'','#projects')});
 document.getElementById('pd-x').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('keydown',e=>{const g=document.getElementById('gal');if(!g)return;if(e.key==='ArrowRight')g.scrollBy({left:g.clientWidth,behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-g.clientWidth,behavior:'smooth'})});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const tm=e.target.closest('[data-tomap]');if(tm){e.preventDefault();document.getElementById('pd-map').scrollIntoView({behavior:'smooth',block:'start'});return}const gb=e.target.closest('[data-g]');if(gb){const g=document.getElementById('gal'),d=+gb.dataset.g,max=g.scrollWidth-g.clientWidth-2;if(d>0&&g.scrollLeft>=max)g.scrollTo({left:0,behavior:'smooth'});else if(d<0&&g.scrollLeft<=2)g.scrollTo({left:g.scrollWidth,behavior:'smooth'});else g.scrollBy({left:g.clientWidth*d,behavior:'smooth'});return}const a=e.target.closest('[data-proj]');if(a){const n=document.getElementById('f-note');if(!n.value)n.value='想預約看屋：'+a.dataset.proj;dlg.close()}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const tm=e.target.closest('[data-tomap]');if(tm){e.preventDefault();document.getElementById('pd-map').scrollIntoView({behavior:'smooth',block:'start'});return}const gb=e.target.closest('[data-g]');if(gb){const g=document.getElementById('gal'),d=+gb.dataset.g,max=g.scrollWidth-g.clientWidth-2;if(d>0&&g.scrollLeft>=max)g.scrollTo({left:0,behavior:'smooth'});else if(d<0&&g.scrollLeft<=2)g.scrollTo({left:g.scrollWidth,behavior:'smooth'});else g.scrollBy({left:g.clientWidth*d,behavior:'smooth'});return}const a=e.target.closest('[data-proj]');if(a){const n=document.getElementById('f-note');if(!n.value)n.value=(window.I18N&&I18N.lang==='en'?'I would like to book a viewing: ':'想預約看屋：')+a.dataset.proj;dlg.close()}});
 
 const truth=[
  ['外國人別當盤子','建案與仲介的加價手法很常見。先學會查底價的方法，再談價格。','iKbf0sXuaiI'],

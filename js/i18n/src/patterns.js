@@ -1,0 +1,55 @@
+/* English for text the pages build from data (prices, counts, listing details). Hand-written; copied into en-core.js by scripts/i18n-build.mjs. */
+(function (P, T) {
+  var num = function (s) { return +String(s).replace(/,/g, ''); };
+  /* n 萬 (×10,000) THB → "THB 3.59M" / "THB 128,000" */
+  var thb = function (n) { var v = n * 1e4; return 'THB ' + (v >= 1e6 ? (+(v / 1e6).toFixed(2)).toString() + 'M' : v.toLocaleString('en-US')); };
+  var views = function (n) { return n >= 1e3 ? (+(n / 1e3).toFixed(1)).toString() + 'K' : String(n); };
+  var part = function (s) { var v = T(s); return v != null ? v : /[\u3400-\u9fff]/.test(s) ? s : s.replace(/／/g, ' / '); };
+
+  P(/^(約\s*)?(\d[\d,]*(?:\.\d+)?)\s*(多)?\s*萬\s*泰銖(起)?$/, function (_, approx, n, more, from) {
+    return (from ? 'From ' : '') + (approx ? 'approx. ' : '') + thb(num(n)) + (more ? '+' : '');
+  });
+  P(/^(\d[\d,]*(?:\.\d+)?)\s*萬$/, function (_, n) { return views(num(n) * 1e4); });
+  P(/^(\d[\d,]*(?:\.\d+)?)\s*萬\s*次觀看$/, function (_, n) { return views(num(n) * 1e4) + ' views'; });
+  P(/^(\d[\d,]*)\s*次觀看$/, function (_, n) { return n + ' views'; });
+  P(/^฿([\d,]+)／月$/, function (_, n) { return '฿' + n + '/mo'; });
+  P(/^(.+) 圖 (\d+)$/, function (_, n, i) { return part(n) + ' – image ' + i; });
+  P(/^(.+) 照片 (\d+)$/, function (_, n, i) { return part(n) + ' – photo ' + i; });
+  P(/^(.+) 影片封面$/, function (_, n) { return part(n) + ' – video cover'; });
+  P(/^播放 (.+) 看房影片$/, function (_, n) { return 'Play the ' + part(n) + ' video tour'; });
+  P(/^(影片|照片) (\d+)$/, function (_, k, i) { return (k === '影片' ? 'Video ' : 'Photo ') + i; });
+  P(/^共 (\d+) 間(出售|出租)物件$/, function (_, n, k) { return n + (+n === 1 ? ' property' : ' properties') + (k === '出售' ? ' for sale' : ' for rent'); });
+  P(/^(?:(.*?)・)?(\d+) 張照片(?:・(\d+) 段影片)?$/, function (_, name, p, v) {
+    return (name ? part(name) + ' · ' : '') + p + (+p === 1 ? ' photo' : ' photos') + (v ? ' · ' + v + (+v === 1 ? ' video' : ' videos') : '');
+  });
+  P(/^(\d) 房 (\d) 衛(（合併戶）)?$/, function (_, b, w, c) { return b + ' bed · ' + w + ' bath' + (c ? ' (combined unit)' : ''); });
+  P(/^([\d.]+) ㎡(?:・約 [\d.]+ 坪|（約 [\d.]+ 坪）)$/, function (_, n) { return n + ' m²'; });
+  P(/^(\S+) 樓$/, function (_, f) { return 'Floor ' + f; });
+  P(/^(\S+) 後可(交屋|入住)$/, function (_, d, k) { return (k === '交屋' ? 'Handover from ' : 'Move-in from ') + d; });
+  P(/^(\S+) 後$/, function (_, d) { return 'From ' + d; });
+  P(/^物件編號 (\S+)$/, function (_, c) { return 'Listing ID ' + c; });
+  P(/^想詢問這間：(.+)（物件編號 (.+)）$/, function (_, n, c) { return "Hi Sean, I'd like to know more about this listing: " + n + ' (Listing ID ' + c + ')'; });
+  P(/^加小靖 LINE，傳物件編號 (\S+)，幫你安排看屋、問最新價格。$/, function (_, c) { return 'Add Sean on LINE and send listing ID ' + c + ". He'll arrange a viewing and confirm the latest price."; });
+  P(/^索取建案資料：(.+)$/, function (_, n) { return 'Hi Sean, please send me the project details for ' + part(n) + '.'; });
+  P(/^還有 (\d+) 個必填(欄位|題目)沒有填寫喔。$/, function (_, n, k) { return +n === 1 ? 'One required ' + (k === '欄位' ? 'field' : 'question') + ' still needs an answer.' : n + ' required ' + (k === '欄位' ? 'fields' : 'questions') + ' still need an answer.'; });
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  P(/^((?:⟦\d+\/⟧)?)曼谷地產小靖 Sean・(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, a, y, m, d) { return a + 'Sean · ' + d + ' ' + MON[m - 1] + ' ' + y; });
+  P(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return d + ' ' + MON[m - 1] + ' ' + y; });
+  P(/^對 (.+) 有興趣？$/, function (_, n) { return 'Interested in ' + part(n) + '?'; });
+  P(/^([\d,]+) 泰銖$/, function (_, n) { return 'THB ' + n; });
+  P(/^฿([\d,]+)⟦0⟧／月⟦\/0⟧$/, function (_, n) { return '฿' + n + '⟦0⟧/mo⟦/0⟧'; });
+  P(/^⟦0⟧物件編號 ⟦\/0⟧(.+)$/, function (_, c) { return '⟦0⟧Listing ID\u00a0⟦/0⟧' + c; });
+  P(/^開啟 (.+) 完整介紹頁 →$/, function (_, n) { return 'View the full ' + part(n) + ' page →'; });
+  P(/^索取物件照片：(.+)$/, function (_, c) { return 'Hi Sean, could you send me photos of listing ' + c + '?'; });
+  P(/^(.+) 開箱影片$/, function (_, n) { return part(n) + ' video tour'; });
+  P(/^(.+) 地圖$/, function (_, n) { return part(n) + ' map'; });
+  P(/^我用網站試算：總價 ([\d.]+) 萬泰銖、([\d.]+) 平方米、月租 ([\d.]+) 泰銖，淨投報約 (.+)。想請小靖幫我看看這間\/類似物件。$/, function (_, p, s, r, y) {
+    return 'I ran the numbers on your website: price ' + thb(+p) + ', ' + s + ' m², rent THB ' + (+r).toLocaleString('en-US') + '/month, net yield about ' + y + '. Could you take a look at this unit or similar ones for me?';
+  });
+  /* a translated core with untouched (non-Chinese) elements before or after it */
+  P(/^((?:⟦\d+\/⟧)+)([^⟦]+)$/, function (_, a, s) { var v = T(s); return v == null ? null : a + v; });
+  P(/^([^⟦]+?)((?:⟦\d+\/⟧)+)$/, function (_, s, a) { var v = T(s); return v == null ? null : v + a; });
+  P(/^([1-5]) ([^\d｜・]+)$/, function (_, n, s) { var v = T(s); return v == null ? null : n + ' ' + v; });
+  P(/^(.+)｜(.+)$/, function (s) { var a = s.split('｜'); return a.map(function (x) { return part(x.trim()); }).join(' | '); });
+  P(/^(.+)・(.+)$/, function (s) { var a = s.split('・'), t = a.map(function (x) { return T(x.trim()); }); if (t.every(function (x, i) { return x != null || !/[㐀-鿿]/.test(a[i]); })) return a.map(function (x, i) { return t[i] == null ? x.trim() : t[i]; }).join(' · '); return null; });
+})(I18N.pattern, I18N.t);
