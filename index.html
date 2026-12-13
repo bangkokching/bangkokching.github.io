@@ -268,7 +268,8 @@ textarea{min-height:110px;resize:vertical}
 .tstage{position:absolute;inset:0;background:#000}
 .tstage>.shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 50%;overflow:hidden}
 .shot .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
-.shot .fg{position:absolute;left:0;right:0;top:var(--ft,0px);bottom:var(--fb,0px);width:100%;height:calc(100% - var(--ft,0px) - var(--fb,0px));object-fit:contain}
+.shot .fg{position:absolute;left:var(--fl,0px);right:0;top:var(--ft,0px);bottom:var(--fb,0px);width:calc(100% - var(--fl,0px));height:calc(100% - var(--ft,0px) - var(--fb,0px));object-fit:contain}
+.tv.side .tcap{max-width:min(380px,30vw)}.tv.side .tcap h3{font-size:clamp(26px,2.6vw,40px)}
 .tv::before,.tv::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
 .tv::before{top:0;height:140px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
 .tv::after{bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.78))}
@@ -938,7 +939,11 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  const details=()=>[[x.type,x.size?`${x.size} ㎡・約 ${(x.size*.3025).toFixed(1)} 坪`:'',x.fl?`${x.fl} 樓`:''].filter(Boolean).join('｜'),
   [x.area,x.pend?(x.date?`${x.date} 後可${m==='sale'?'交屋':'入住'}`:'洽談中'):`現在可${m==='sale'?'購買':'承租'}`].filter(Boolean).join('｜'),
   `物件編號 ${x.code}｜想看屋？按下方 LINE 傳編號給小靖`].filter(Boolean);
- const fit=()=>{const r=tv.getBoundingClientRect(),c=cap.getBoundingClientRect();if(!c.height)return;tv.style.setProperty('--ft','64px');tv.style.setProperty('--fb',Math.max(0,Math.round(r.bottom-c.top+12))+'px')};
+ /* wide screens: captions in a left column and the photo/video uses the full height beside it; phones: photo above the captions */
+ const fit=()=>{const r=tv.getBoundingClientRect(),side=r.width>r.height&&r.width>=700;tv.classList.toggle('side',side);const c=cap.getBoundingClientRect();if(!c.height)return;
+  tv.style.setProperty('--ft','64px');
+  if(side){tv.style.setProperty('--fl',Math.round(Math.max(c.right,el('tline').getBoundingClientRect().right)-r.left+24)+'px');tv.style.setProperty('--fb','16px')}
+  else{tv.style.setProperty('--fl','0px');tv.style.setProperty('--fb',Math.max(0,Math.round(r.bottom-c.top+12))+'px')}};
  addEventListener('resize',()=>{if(d.open)fit()});
  const setDt=()=>{const dt=cap.querySelector('.dt');if(!dt)return;const t=dts[dk++%dts.length];dt.classList.add('out');setTimeout(()=>{dt.textContent=t;dt.classList.remove('out')},450)};
  /* camera: every shot keeps drifting forward while the next one dissolves in over it, so there is never a hard cut */
