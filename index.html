@@ -643,7 +643,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <p class="tid">手機 LINE 掃描加好友｜LINE ID：@bkkhouse</p>
     <a class="btn b-line" id="tend-ask" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這間</a>
     <a class="btn b-ghost" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入小靖 LINE 好友</a>
-    <div class="tsm"><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
+    <div class="tsm"><button type="button" data-t="cont" id="tcont" hidden>▶ 繼續看房</button><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
   </div></div>
   <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tinfo" id="tinfo"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
 </div></dialog>
@@ -917,7 +917,8 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   const bg=new Image();bg.className='bg';bg.alt='';bg.src=U(it)+'=w400-h400';node.appendChild(bg);let m;
   if(isV(it)){m=document.createElement('video');m.muted=muted;m.playsInline=true;m.setAttribute('playsinline','');m.preload='auto';m.poster=big(U(it));m.src=U(it)+'=dv';
    const fail=()=>{if(m.dataset.f)return;m.dataset.f=1;const im=new Image();im.className='fg';im.src=big(U(it));im.alt='';m.replaceWith(im);L.m=im;L.v=false;if(L.cur)segDur=DUR};
-   m.addEventListener('error',fail);m.addEventListener('loadedmetadata',()=>{if(L.cur&&isFinite(m.duration))segDur=Math.max(3000,Math.min(VMAX,m.duration*1000)-FADE*.6)});
+   m.addEventListener('error',fail);m.addEventListener('loadedmetadata',()=>{if(L.cur&&isFinite(m.duration))segDur=Math.max(1000,m.duration*1000)});
+   m.addEventListener('ended',()=>{if(L.cur&&L.v&&d.open&&grid.hidden&&!ended)vidEnd()});
    setTimeout(()=>{if(m.readyState<2)fail()},6000);m.play().catch(()=>{});
   }else{m=new Image();m.decoding='async';m.alt=`${x.n} 照片 ${k+1}`;m.src=big(it)}
   m.classList.add('fg');node.appendChild(m);
@@ -936,11 +937,14 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   {const L=layers[layers.length-1],busy=L&&!ended&&grid.hidden&&(L.v?L.m.readyState<3&&!L.m.ended&&!L.m.dataset.f:!L.m.complete);
    if(busy){if(!busySince)busySince=t;if(t-busySince>300&&tl.hidden){tl.hidden=false;el('tload-t').textContent=L.v?'影片緩衝中':'照片載入中'}}else{busySince=0;tl.hidden=true}}
   if(!ended){bar.style.width=Math.min(100,((i-start0)+Math.min(1,(clock-segStart)/segDur))/(stop-start0)*100)+'%';
-   if(!paused&&grid.hidden&&clock-segStart>=segDur){if(i<stop-1)go(i+1);else finish()}}
+   if(!paused&&grid.hidden&&clock-segStart>=segDur&&!(layers.length&&layers[layers.length-1].v)){if(i<stop-1)go(i+1);else finish()}}
   raf=requestAnimationFrame(tick)};
  let start0=0;
- const finish=()=>{ended=true;bar.style.width='100%';end.hidden=false;track('listing_tour_end',{listing_code:x.code,mode:m})};
- const pause=v=>{paused=v;layers.forEach(L=>{if(L.v)v?L.m.pause():L.m.play().catch(()=>{})});el('tpause').textContent=v?'▶':'❚❚';el('tpause').setAttribute('aria-label',v?'播放':'暫停')};
+ const popEnd=cont=>{el('tcont').hidden=!cont;end.hidden=false};
+ /* a listing video just finished: ask them to LINE right away; 繼續看房 resumes the tour */
+ const vidEnd=()=>{if(i>=stop-1){finish();return}pause(true);popEnd(true);track('listing_video_end',{listing_code:x.code,mode:m,where:'tour'})};
+ const finish=()=>{el('tcont').hidden=true;ended=true;bar.style.width='100%';end.hidden=false;track('listing_tour_end',{listing_code:x.code,mode:m})};
+ const pause=v=>{paused=v;layers.forEach(L=>{if(L.v&&!L.m.ended)v?L.m.pause():L.m.play().catch(()=>{})});el('tpause').textContent=v?'▶':'❚❚';el('tpause').setAttribute('aria-label',v?'播放':'暫停')};
  const play=k=>{gStop();grid.hidden=true;end.hidden=true;ended=false;start0=k||0;stop=Math.min(ph.length,start0+LEN);dk=0;
   cap.innerHTML=`<span class="k">${m==='sale'?'出售物件':'出租物件'}</span><h3>${esc(x.n)}</h3><p class="pr">${esc(price())}</p><p class="dt">${esc(dts[0]||'')}</p>`;dk=1;
   cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in');pause(false);go(start0)};
@@ -948,13 +952,14 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  let gT=0;const gStop=()=>{clearTimeout(gT);gT=0};
  const showG=j=>{gi=Math.max(0,Math.min(ph.length-1,j));const it=ph[gi];vload.hidden=true;gStop();
   /* reached the last photo: after 5 s, invite them to LINE */
-  if(gi===ph.length-1&&ph.length>1)gT=setTimeout(()=>{if(d.open&&!grid.hidden&&gi===ph.length-1){vw.querySelectorAll('video').forEach(v=>v.pause());end.hidden=false;track('listing_gallery_end',{listing_code:x.code,mode:m})}},5000);
+  if(gi===ph.length-1&&ph.length>1)gT=setTimeout(()=>{if(d.open&&!grid.hidden&&gi===ph.length-1){vw.querySelectorAll('video').forEach(v=>v.pause());el('tcont').hidden=true;end.hidden=false;track('listing_gallery_end',{listing_code:x.code,mode:m})}},5000);
   vw.querySelectorAll('video').forEach(v=>v.pause());
   el('tvload-t').textContent=isV(it)?'影片緩衝中':'照片載入中';
   if(isV(it)){vw.innerHTML=`<video controls playsinline autoplay preload="auto" poster="${esc(big(U(it)))}" src="${esc(U(it))}=dv"></video>`;const v=vw.firstChild;v.muted=muted;
    const on=()=>{vload.hidden=false},off=()=>{vload.hidden=true};
    on();v.addEventListener('waiting',on);v.addEventListener('stalled',on);v.addEventListener('playing',off);v.addEventListener('canplay',off);v.addEventListener('pause',off);
    v.addEventListener('volumechange',()=>{muted=v.muted});
+   v.addEventListener('ended',()=>{if(!grid.hidden){gStop();el('tcont').hidden=true;end.hidden=false;track('listing_video_end',{listing_code:x.code,mode:m,where:'gallery'})}});
    v.addEventListener('error',()=>{off();vw.innerHTML=`<img src="${esc(big(U(it)))}" alt="${esc(x.n)} 影片封面"><span class="tvmsg">影片暫時無法播放，可傳 LINE 向小靖索取</span>`})}
   else{vw.innerHTML=`<img src="${esc(big(it))}" alt="${esc(x.n)} 照片 ${gi+1}">`;const im=vw.firstChild,k=gi;
    if(!im.complete){const t=setTimeout(()=>{if(!im.complete&&gi===k)vload.hidden=false},250);const done=()=>{clearTimeout(t);if(gi===k)vload.hidden=true};im.onload=done;im.onerror=done}}
@@ -976,7 +981,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   const t=b.dataset.t;
   if(t==='x')close();else if(t==='next'){if(!ended){if(i<stop-1)go(i+1);else finish()}}
   else if(t==='prev'){if(ended){end.hidden=true;ended=false}go(Math.max(start0,i-1))}
-  else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'){vw.querySelectorAll('video').forEach(v=>v.pause());play(grid.hidden?0:gi)}else if(t==='replay')play(0);else if(t==='gnext')showG(gi+1);else if(t==='gprev')showG(gi-1);
+  else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'){vw.querySelectorAll('video').forEach(v=>v.pause());play(grid.hidden?0:gi)}else if(t==='replay')play(0);else if(t==='cont'){end.hidden=true;pause(false);if(i<stop-1)go(i+1);else finish()}else if(t==='gnext')showG(gi+1);else if(t==='gprev')showG(gi-1);
   else if(t==='snd'){muted=!muted;layers.forEach(L=>{if(L.v)L.m.muted=muted});snd.textContent=muted?'🔇':'🔊';snd.setAttribute('aria-label',muted?'開啟聲音':'關閉聲音')}});
  d.addEventListener('keydown',e=>{if(!grid.hidden){if(e.key==='ArrowRight')showG(gi+1);else if(e.key==='ArrowLeft')showG(gi-1);return}if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
  d.addEventListener('close',clear);
