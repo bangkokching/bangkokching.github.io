@@ -278,7 +278,7 @@ textarea{min-height:110px;resize:vertical}
 .tcap .dt{margin:8px 0 0;font-size:clamp(14px,2.2vw,18px);font-weight:600;color:#fff;opacity:.92;transition:opacity .5s,transform .5s}
 .tcap .dt.out{opacity:0;transform:translateY(8px)}
 .ttop button[hidden]{display:none}
-.tend{animation:tfade 1.2s ease both}
+#tend{animation:tfade 1.2s ease both;z-index:7}
 @keyframes tfade{from{opacity:0}to{opacity:1}}
 .ttop{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:4}
 .ttop .tcode{margin-right:auto;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.9}
@@ -638,7 +638,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="btn b-ghost" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入小靖 LINE 好友</a>
     <div class="tsm"><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
   </div></div>
-  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b>影片緩衝中<span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
+  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b><span id="tvload-t">影片緩衝中</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
 </div></dialog>
 
 <section class="band" id="blog"><div class="wrap">
@@ -933,28 +933,33 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  let start0=0;
  const finish=()=>{ended=true;bar.style.width='100%';end.hidden=false;track('listing_tour_end',{listing_code:x.code,mode:m})};
  const pause=v=>{paused=v;layers.forEach(L=>{if(L.v)v?L.m.pause():L.m.play().catch(()=>{})});el('tpause').textContent=v?'▶':'❚❚';el('tpause').setAttribute('aria-label',v?'播放':'暫停')};
- const play=k=>{grid.hidden=true;end.hidden=true;ended=false;start0=k||0;stop=Math.min(ph.length,start0+LEN);dk=0;
+ const play=k=>{gStop();grid.hidden=true;end.hidden=true;ended=false;start0=k||0;stop=Math.min(ph.length,start0+LEN);dk=0;
   cap.innerHTML=`<span class="k">${m==='sale'?'出售物件':'出租物件'}</span><h3>${esc(x.n)}</h3><p class="pr">${esc(price())}</p><p class="dt">${esc(dts[0]||'')}</p>`;dk=1;
   cap.classList.remove('in');void cap.offsetWidth;cap.classList.add('in');pause(false);go(start0)};
  let gi=0;const vw=el('tvm'),vload=el('tvload');
- const showG=j=>{gi=Math.max(0,Math.min(ph.length-1,j));const it=ph[gi];vload.hidden=true;
+ let gT=0;const gStop=()=>{clearTimeout(gT);gT=0};
+ const showG=j=>{gi=Math.max(0,Math.min(ph.length-1,j));const it=ph[gi];vload.hidden=true;gStop();
+  /* reached the last photo: after 10 s, invite them to LINE */
+  if(gi===ph.length-1&&ph.length>1)gT=setTimeout(()=>{if(d.open&&!grid.hidden&&gi===ph.length-1){vw.querySelectorAll('video').forEach(v=>v.pause());end.hidden=false;track('listing_gallery_end',{listing_code:x.code,mode:m})}},10000);
   vw.querySelectorAll('video').forEach(v=>v.pause());
+  el('tvload-t').textContent=isV(it)?'影片緩衝中':'照片載入中';
   if(isV(it)){vw.innerHTML=`<video controls playsinline autoplay preload="auto" poster="${esc(big(U(it)))}" src="${esc(U(it))}=dv"></video>`;const v=vw.firstChild;v.muted=muted;
    const on=()=>{vload.hidden=false},off=()=>{vload.hidden=true};
    on();v.addEventListener('waiting',on);v.addEventListener('stalled',on);v.addEventListener('playing',off);v.addEventListener('canplay',off);v.addEventListener('pause',off);
    v.addEventListener('volumechange',()=>{muted=v.muted});
    v.addEventListener('error',()=>{off();vw.innerHTML=`<img src="${esc(big(U(it)))}" alt="${esc(x.n)} 影片封面"><span class="tvmsg">影片暫時無法播放，可傳 LINE 向小靖索取</span>`})}
-  else vw.innerHTML=`<img src="${esc(big(it))}" alt="${esc(x.n)} 照片 ${gi+1}">`;
+  else{vw.innerHTML=`<img src="${esc(big(it))}" alt="${esc(x.n)} 照片 ${gi+1}">`;const im=vw.firstChild,k=gi;
+   if(!im.complete){const t=setTimeout(()=>{if(!im.complete&&gi===k)vload.hidden=false},250);const done=()=>{clearTimeout(t);if(gi===k)vload.hidden=true};im.onload=done;im.onerror=done}}
   el('tg-n').textContent=`${gi+1} / ${ph.length}`;
   grid.querySelector('.tarr.l').disabled=gi===0;grid.querySelector('.tarr.r').disabled=gi===ph.length-1;
   el('tgl').querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===gi);if(k===gi)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
   const nx=ph[gi+1];if(nx&&!isV(nx)){const pre=new Image();pre.src=big(nx)}};
- const openGrid=()=>{grid.hidden=false;el('tload').hidden=true;layers.forEach(L=>{if(L.v)L.m.pause()});
+ const openGrid=()=>{if(!grid.hidden&&!end.hidden){end.hidden=true;return}grid.hidden=false;el('tload').hidden=true;layers.forEach(L=>{if(L.v)L.m.pause()});
   el('tgl').innerHTML=ph.map((it,j)=>`<button type="button" data-j="${j}" aria-label="${isV(it)?'影片':'照片'} ${j+1}"><img src="${esc(U(it))}=w200-h140-c" alt="" loading="lazy">${isV(it)?'<span class="vb">▶</span>':''}</button>`).join('');
   showG(ended?0:i)};
  let sx=null;el('tvw').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
  el('tvw').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)showG(gi+(dx<0?1:-1))});
- const clear=()=>{cancelAnimationFrame(raf);raf=0;tl.hidden=true;vw.innerHTML='';layers.forEach(L=>{if(L.v)L.m.pause()});layers=[];st.innerHTML=''};
+ const clear=()=>{gStop();cancelAnimationFrame(raf);raf=0;tl.hidden=true;vw.innerHTML='';layers.forEach(L=>{if(L.v)L.m.pause()});layers=[];st.innerHTML=''};
  const close=()=>{clear();if(d.open)d.close()};
  d.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-j]');if(!b)return;
   if(b.dataset.j!=null){showG(+b.dataset.j);return}
