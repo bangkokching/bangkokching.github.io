@@ -931,17 +931,16 @@ const cnt=ph=>{const v=ph.filter(isV).length;return `${ph.length-v} 張照片${v
 const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),cap=el('tcap'),end=el('tend'),grid=el('tgrid'),snd=el('tsnd'),
  DUR=4300,FADE=1600,VMAX=20000,LEN=14,STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let busySince=0,tp=[];
- /* background music through Web Audio: iOS suspends it with the page, and we also stop it ourselves on every "page left" signal */
- let AC=null,GN=null,BUF=null,SRC=null,want=false,loading=null;
- const stopNow=()=>{want=false;if(AC){try{GN.gain.cancelScheduledValues(0);GN.gain.value=0}catch(e){}AC.suspend().catch(()=>{})}};
- const music=on=>{want=on;
-  if(!on){if(!AC)return;const t=AC.currentTime;GN.gain.cancelScheduledValues(t);GN.gain.setValueAtTime(GN.gain.value,t);GN.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!want)AC.suspend().catch(()=>{})},700);return}
-  if(document.hidden)return;
-  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();GN=AC.createGain();GN.gain.value=0;GN.connect(AC.destination)}
-  AC.resume().catch(()=>{}); // called inside the tap, which iOS requires
-  loading=loading||fetch('audio/lounge-rnb.mp3').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>{BUF=b}).catch(()=>{});
-  loading.then(()=>{if(!BUF||!want||document.hidden)return;if(!SRC){SRC=AC.createBufferSource();SRC.buffer=BUF;SRC.loop=true;SRC.connect(GN);SRC.start()}
-   AC.resume().catch(()=>{});const t=AC.currentTime;GN.gain.cancelScheduledValues(t);GN.gain.setValueAtTime(GN.gain.value,t);GN.gain.linearRampToValueAtTime(.45,t+1.2)})};const tl=el('tload');let x=null,m='sale',ph=[],i=0,stop=0,clock=0,segStart=0,segDur=DUR,last=0,raf=0,paused=false,ended=false,muted=false,layers=[],dts=[],dk=0;
+ /* background music: a plain <audio> element, so it plays even with the iPhone silent switch on (Web Audio is muted by it).
+    Every "page left" signal pauses it at once, and while it plays it keeps checking that the page is still on screen. */
+ const BGM=new Audio('audio/lounge-rnb.mp3');BGM.loop=true;BGM.preload='none';BGM.setAttribute('playsinline','');let want=false,fadeT=0;
+ const hiddenNow=()=>document.hidden||document.visibilityState!=='visible';
+ const stopNow=()=>{want=false;clearInterval(fadeT);BGM.pause()};
+ BGM.addEventListener('timeupdate',()=>{if(hiddenNow()||!want)stopNow()});
+ const music=on=>{want=on;clearInterval(fadeT);
+  if(on){if(hiddenNow())return;BGM.volume=Math.min(BGM.volume,.05);BGM.play().catch(()=>{})} // play() runs inside the tap
+  let n=0;const to=on?.45:0;
+  fadeT=setInterval(()=>{const v=BGM.volume+(to>BGM.volume?.03:-.05);if(++n>30||(on&&v>=to)||(!on&&v<=0)){clearInterval(fadeT);if(on)BGM.volume=to;else BGM.pause()}else BGM.volume=Math.max(0,Math.min(1,v))},60)};const tl=el('tload');let x=null,m='sale',ph=[],i=0,stop=0,clock=0,segStart=0,segDur=DUR,last=0,raf=0,paused=false,ended=false,muted=false,layers=[],dts=[],dk=0;
  const big=u=>u+(innerWidth>innerHeight?'=w1920-h1200':'=w1080-h1920');
  const price=()=>m==='sale'?`${wan(x.price)}泰銖`:`฿${x.price.toLocaleString()}／月`;
  const ask=()=>LINEMSG(`想詢問這間：${x.n}（物件編號 ${x.code}）`);
