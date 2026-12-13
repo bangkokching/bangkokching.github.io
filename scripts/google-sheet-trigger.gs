@@ -5,8 +5,9 @@
  *   - every hour, as a safety net (GitHub's own hourly schedule can be hours late).
  *
  * Setup (once): Extensions > Apps Script, paste this file, then
- *   Project Settings > Script properties > add GITHUB_TOKEN = a fine-grained token for
- *   bangkokching/bangkokching.github.io with "Contents: Read and write" permission;
+ *   Project Settings > Script properties > add GITHUB_TOKEN = a classic token with the
+ *   "public_repo" scope, made by any GitHub account that can write to this repository
+ *   (https://github.com/settings/tokens/new?scopes=public_repo&description=listing-sync);
  *   then run setup() once and allow the permissions it asks for.
  */
 const REPO = 'bangkokching/bangkokching.github.io';
