@@ -322,6 +322,21 @@ textarea{min-height:110px;resize:vertical}
 .tinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
 .tinfo dt{color:#6b6250}.tinfo dd{margin:0;font-weight:600}
 @media(max-width:600px){.tinfo{top:8px;left:8px;width:auto;max-width:calc(100% - 16px);padding:10px 12px;font-size:12px}.tinfo h4{font-size:14px}.tinfo .tp{font-size:16px;margin:0 0 4px}.tinfo dl{display:flex;flex-wrap:wrap;gap:2px 10px}.tinfo dt{display:none}.tinfo dd+dd::before{content:""}}
+.ttop .tcode{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttop button,.tgrid .tgh button,.tgrid .tgh a{white-space:nowrap;flex:none}
+#tour :focus:not(:focus-visible){outline:none}#tour :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tinfo .tmore{display:none}
+@media(max-width:600px){
+ .ttop{gap:6px}.ttop .tcode{font-size:12px}.ttop .tcode .pre{display:none}
+ .ttop button{font-size:13px;padding:0 10px;height:36px;min-width:36px}.ttop button[data-t="x"],.ttop button[data-t="pause"]{width:36px;padding:0}
+ .tgrid .tgh{gap:6px;padding:12px}.tgrid .tgh button,.tgrid .tgh .tgline{font-size:13px;padding:0 12px;height:36px}.tgrid .tgh button[data-t="x"]{width:36px;padding:0}
+ .tinfo{cursor:pointer;background:rgba(246,238,219,.94)}
+ .tinfo .tmore{display:inline;border:0;background:none;padding:0;margin-left:auto;font:inherit;font-size:12px;font-weight:700;color:#8a6420;white-space:nowrap}
+ .tinfo.mini{display:flex;align-items:baseline;gap:8px;padding:8px 12px;max-width:calc(100% - 16px)}
+ .tinfo.mini .tk,.tinfo.mini dl{display:none}
+ .tinfo.mini h4{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .tinfo.mini .tp{font-size:14px;margin:0;white-space:nowrap}
+}
 #tour [data-t=snd].on{background:var(--gold);color:#1a1206}
 #tvm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #tvm>img,#tvm>video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:tfade .35s ease both}
@@ -980,7 +995,9 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   el('tgl').querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===gi);if(k===gi)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
   const nx=ph[gi+1];if(nx&&!isV(nx)){const pre=new Image();pre.src=big(nx)}};
  const info=()=>{const f=[['格局',x.type],['面積',x.size?`${x.size} ㎡（約 ${(x.size*.3025).toFixed(1)} 坪）`:''],['樓層',x.fl?`${x.fl} 樓`:''],['區域',x.area],['入住',x.pend&&x.date?`${x.date} 後`:''],['編號',x.code]].filter(r=>r[1]);
-  el('tinfo').innerHTML=`<span class="tk${x.pend?' p':''}">${x.pend?'洽談中':m==='sale'?'出售中':'出租中'}</span><h4>${esc(x.n)}</h4><p class="tp">${esc(price())}</p><dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`};
+  el('tinfo').innerHTML=`<span class="tk${x.pend?' p':''}">${x.pend?'洽談中':m==='sale'?'出售中':'出租中'}</span><h4>${esc(x.n)}</h4><p class="tp">${esc(price())}</p><dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><button type="button" class="tmore">詳情 ▾</button>`;
+  const ti=el('tinfo');ti.classList.add('mini')};
+ el('tinfo').addEventListener('click',()=>{const ti=el('tinfo'),mini=ti.classList.toggle('mini');ti.querySelector('.tmore').textContent=mini?'詳情 ▾':'收合 ▴'});
  const openGrid=()=>{if(!grid.hidden&&!end.hidden){end.hidden=true;return}info();grid.hidden=false;el('tload').hidden=true;layers.forEach(L=>{if(L.v)L.m.pause()});
   el('tgl').innerHTML=ph.map((it,j)=>`<button type="button" data-j="${j}" aria-label="${isV(it)?'影片':'照片'} ${j+1}"><img src="${esc(U(it))}=w200-h140-c" alt="" loading="lazy">${isV(it)?'<span class="vb">▶</span>':''}</button>`).join('');
   showG(ended?0:i)};
@@ -1001,7 +1018,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  return {open(item,mode){x=item;m=mode;ph=photos(item)||[];if(!ph.length)return;
   /* the tour keeps every video in the album, wherever it sits, and fills the rest with the first photos */
   {const nv=ph.filter(isV).length;let room=Math.max(8,LEN-nv);tp=ph.filter(it=>isV(it)||room-->0)}dts=details();
-  el('tcode').textContent=`物件編號 ${x.code}`;el('tg-t').textContent=`${x.n}・${cnt(ph)}`;
+  el('tcode').innerHTML=`<span class="pre">物件編號 </span>${esc(x.code)}`;el('tg-t').textContent=`${x.n}・${cnt(ph)}`;
   el('tline').href=ask();el('tg-line').href=ask();el('tend-ask').href=ask();el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
   clear();clock=0;last=0;if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);if(!muted)music(true);
   track('listing_tour_open',{listing_code:x.code,mode:m,photos:ph.length})}};
