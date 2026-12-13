@@ -931,9 +931,17 @@ const cnt=ph=>{const v=ph.filter(isV).length;return `${ph.length-v} 張照片${v
 const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),cap=el('tcap'),end=el('tend'),grid=el('tgrid'),snd=el('tsnd'),
  DUR=4300,FADE=1600,VMAX=20000,LEN=14,STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let busySince=0,tp=[];
- const BGM=new Audio('audio/lounge-rnb.mp3');BGM.loop=true;BGM.preload='none';let fadeT=0;
- const music=on=>{clearInterval(fadeT);const to=on?.45:0;if(on){if(BGM.paused){BGM.volume=0;BGM.play().catch(()=>{})}}
-  let n=0;fadeT=setInterval(()=>{const v=BGM.volume+(to>BGM.volume?.03:-.04);if(++n>40||(to>BGM.volume&&v>=to)||(to<=BGM.volume&&v<=to)){BGM.volume=to;clearInterval(fadeT);if(!on)BGM.pause()}else BGM.volume=Math.max(0,Math.min(1,v))},60)};const tl=el('tload');let x=null,m='sale',ph=[],i=0,stop=0,clock=0,segStart=0,segDur=DUR,last=0,raf=0,paused=false,ended=false,muted=false,layers=[],dts=[],dk=0;
+ /* background music through Web Audio: iOS suspends it with the page, and we also stop it ourselves on every "page left" signal */
+ let AC=null,GN=null,BUF=null,SRC=null,want=false,loading=null;
+ const stopNow=()=>{want=false;if(AC){try{GN.gain.cancelScheduledValues(0);GN.gain.value=0}catch(e){}AC.suspend().catch(()=>{})}};
+ const music=on=>{want=on;
+  if(!on){if(!AC)return;const t=AC.currentTime;GN.gain.cancelScheduledValues(t);GN.gain.setValueAtTime(GN.gain.value,t);GN.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!want)AC.suspend().catch(()=>{})},700);return}
+  if(document.hidden)return;
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();GN=AC.createGain();GN.gain.value=0;GN.connect(AC.destination)}
+  AC.resume().catch(()=>{}); // called inside the tap, which iOS requires
+  loading=loading||fetch('audio/lounge-rnb.mp3').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))).then(b=>{BUF=b}).catch(()=>{});
+  loading.then(()=>{if(!BUF||!want||document.hidden)return;if(!SRC){SRC=AC.createBufferSource();SRC.buffer=BUF;SRC.loop=true;SRC.connect(GN);SRC.start()}
+   AC.resume().catch(()=>{});const t=AC.currentTime;GN.gain.cancelScheduledValues(t);GN.gain.setValueAtTime(GN.gain.value,t);GN.gain.linearRampToValueAtTime(.45,t+1.2)})};const tl=el('tload');let x=null,m='sale',ph=[],i=0,stop=0,clock=0,segStart=0,segDur=DUR,last=0,raf=0,paused=false,ended=false,muted=false,layers=[],dts=[],dk=0;
  const big=u=>u+(innerWidth>innerHeight?'=w1920-h1200':'=w1080-h1920');
  const price=()=>m==='sale'?`${wan(x.price)}泰銖`:`฿${x.price.toLocaleString()}／月`;
  const ask=()=>LINEMSG(`想詢問這間：${x.n}（物件編號 ${x.code}）`);
@@ -1029,8 +1037,11 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   else if(t==='snd'){muted=!muted;music(!muted);d.querySelectorAll('[data-t=snd]').forEach(b=>{b.textContent=muted?'♫ 靜音':'♫ 音樂';b.classList.toggle('on',!muted);b.setAttribute('aria-label',muted?'開啟背景音樂':'關閉背景音樂')})}});
  d.addEventListener('keydown',e=>{if(!grid.hidden){if(e.key==='ArrowRight')showG(gi+1);else if(e.key==='ArrowLeft')showG(gi-1);return}if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
  d.addEventListener('close',()=>{clear();music(false)});
- addEventListener('pagehide',()=>{clearInterval(fadeT);BGM.pause()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(fadeT);BGM.pause();if(d.open)pause(true)}});
+ // screen off, app switch, tab switch, page frozen or left: stop at once
+ const away=()=>{stopNow();if(d.open&&!paused)pause(true)};
+ addEventListener('pagehide',away);document.addEventListener('freeze',away);
+ if(matchMedia('(pointer:coarse)').matches)addEventListener('blur',away);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)away()});
  return {open(item,mode){x=item;m=mode;ph=photos(item)||[];if(!ph.length)return;
   /* the tour keeps every video in the album, wherever it sits, and fills the rest with the first photos */
   {const nv=ph.filter(isV).length;let room=Math.max(8,LEN-nv);tp=ph.filter(it=>isV(it)||room-->0)}dts=details();
