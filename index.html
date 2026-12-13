@@ -312,6 +312,7 @@ textarea{min-height:110px;resize:vertical}
 .tgrid .tgh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tgrid .tgh .tgn{margin-right:auto;font-size:14px;opacity:.75;white-space:nowrap}
 .tgrid .tgh button{height:40px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;padding:0 14px;cursor:pointer;white-space:nowrap}
+.tgrid .tgh .tgline{display:inline-flex;align-items:center;height:40px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;font-size:14px;padding:0 16px;text-decoration:none;white-space:nowrap}
 .tgrid .tgh button[data-t="x"]{width:40px;padding:0;font-size:24px}
 .tvw{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:pan-y}
 #tvm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
@@ -637,7 +638,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="btn b-ghost" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入小靖 LINE 好友</a>
     <div class="tsm"><button type="button" data-t="replay">↻ 重新播放</button><button type="button" data-t="grid">看全部照片</button></div>
   </div></div>
-  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><button type="button" data-t="play">▶ 從這張播放</button><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b>影片緩衝中<span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
+  <div class="tgrid" id="tgrid" hidden><div class="tgh"><b id="tg-t"></b><span class="tgn" id="tg-n"></span><a class="tgline" id="tg-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 詢問這套單位</a><button type="button" data-t="x" aria-label="關閉">×</button></div><div class="tvw" id="tvw"><div id="tvm"></div><div class="tload" id="tvload" hidden><span class="sp"></span><b>影片緩衝中<span class="dots"><i>.</i><i>.</i><i>.</i></span></b></div><button type="button" class="tarr l" data-t="gprev" aria-label="上一張">‹</button><button type="button" class="tarr r" data-t="gnext" aria-label="下一張">›</button></div><div class="tthumbs" id="tgl"></div></div>
 </div></dialog>
 
 <section class="band" id="blog"><div class="wrap">
@@ -967,7 +968,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)pause(true)});
  return {open(item,mode){x=item;m=mode;ph=photos(item)||[];if(!ph.length)return;dts=details();
   el('tcode').textContent=`物件編號 ${x.code}`;el('tg-t').textContent=`${x.n}・${cnt(ph)}`;
-  el('tline').href=ask();el('tend-ask').href=ask();el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
+  el('tline').href=ask();el('tg-line').href=ask();el('tend-ask').href=ask();el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
   clear();clock=0;last=0;if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);
   track('listing_tour_open',{listing_code:x.code,mode:m,photos:ph.length})}};
 })();
