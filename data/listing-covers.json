@@ -230,11 +230,6 @@
    "label": "a bright condo room interior with furniture",
    "score": 0.993
   },
-  "https://photos.app.goo.gl/2rS6Dnvxmy4xrSjq9": {
-   "photo": "https://lh3.googleusercontent.com/pw/AP1GczNv38XZBRa24IxEHpp2GeNQkYk51qFiVyVbsVEi0sZJWiwKitjLH5ePihibvTozKIyUmzhQJREC5ukxRV3KIgrsYuYy-OHdNVDo64mawK8MCAKu1TF-",
-   "label": "a bright condo room interior with furniture",
-   "score": 0.997
-  },
   "https://photos.app.goo.gl/j2UsLmA669KcghFz8": {
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczP4nMlC1RXd0KEREVyRYTsoKryxwWGfmMd21J1MbddUlCcEdLrrb6CdTPoyWN-8WYxEWRUQzQZWS7ykX7BuyOD6rAInNIyMpRYAbL2jmbb4bUkKYUeN",
    "label": "a bright condo room interior with furniture",
@@ -474,6 +469,11 @@
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczN8NHg-JKzDyjjW9ZhXOrBV-CFXdhCZOL7iMmDb-QVXsp1XcpBm5Iw-TKKBtmjE2r5d7WJoulwyBd0x8FljznpUSXftSCgvqVA_jaK3eci91PX1b3eI",
    "label": "a bright condo room interior with furniture",
    "score": 0.994
+  },
+  "https://photos.app.goo.gl/pVm3kvA8KDXvDQ8a9": {
+   "photo": "https://lh3.googleusercontent.com/pw/AP1GczPHoIj9QZF0bHz99-50mSH_0_gGN2MA9H-oxmoxx68JkPeb5MkaLi-ycJTa_HCxsL610oMZ-nP0oa1WdLsXPmtGWZhG2SZ2Lhtkah8dvEC3YCoMOjna",
+   "label": "a bright condo room interior with furniture",
+   "score": 0.997
   }
  }
 }
