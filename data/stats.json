@@ -1,13 +1,13 @@
 {
  "subscribers": 1150,
- "topViews": 169178,
+ "topViews": 169201,
  "videos": {
-  "wuvKdzgojvU": 169178,
+  "wuvKdzgojvU": 169201,
   "2JOYVX5RaFo": 1877,
   "4QRHYleGJB4": 297,
   "iKbf0sXuaiI": 2270,
   "qd2qvVDUSOk": 8718,
-  "NTY4T1nPfa8": 939,
+  "NTY4T1nPfa8": 938,
   "VQpBtzhq61Y": 17868,
   "9zLfw2O8n-w": 2165,
   "KQdOBMSPKss": 538,
@@ -17,12 +17,18 @@
   "6K35NFHsE44": 15425,
   "dckP_yH8ajE": 4226,
   "mZ5LcNOex_Q": 1570,
-  "kDL4-QHUpBs": 1527,
-  "YNTq6pCB_uY": 55
+  "kDL4-QHUpBs": 1528,
+  "YNTq6pCB_uY": 57,
+  "hNHX1QfxRBo": 4
  },
  "source": "rss",
- "updated": "2026-12-15T11:22:24.178Z",
+ "updated": "2026-12-15T12:22:32.399Z",
  "latest": [
+  {
+   "id": "hNHX1QfxRBo",
+   "t": "【泰國房市分析】曼谷買房看這 5 區就夠了！TOP 10 熱門公寓與最新房價趨勢一次看",
+   "d": "2026-12-15"
+  },
   {
    "id": "kDL4-QHUpBs",
    "t": "【曼谷房市分析】台灣人在泰國買房少一半！錢都跑去哪了？",
@@ -47,11 +53,6 @@
    "id": "qd2qvVDUSOk",
    "t": "【曼谷旅居買房真相】新手移居泰國！長居簽證與買房必避的 5 大雷區",
    "d": "2026-11-04"
-  },
-  {
-   "id": "NTY4T1nPfa8",
-   "t": "【曼谷買房真相】曼谷買房收租真的能躺賺？扣掉所有成本，你還剩多少？",
-   "d": "2026-10-27"
   }
  ]
 }
