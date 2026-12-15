@@ -1046,6 +1046,13 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   else if(t==='snd'){muted=!muted;music(!muted);d.querySelectorAll('[data-t=snd]').forEach(b=>{b.textContent=muted?'♫ 靜音':'♫ 音樂';b.classList.toggle('on',!muted);b.setAttribute('aria-label',muted?'開啟背景音樂':'關閉背景音樂')})}});
  d.addEventListener('keydown',e=>{if(!grid.hidden){if(e.key==='ArrowRight')showG(gi+1);else if(e.key==='ArrowLeft')showG(gi-1);return}if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
  d.addEventListener('close',()=>{clear();music(false);if(/[?&]listing=/.test(location.search))history.replaceState(null,'',location.pathname+'#listings')});
+ /* browsing photos (or a paused tour) with no action for 3 minutes: invite them to LINE */
+ const IDLE=180000;let act=Date.now();const poke=()=>{act=Date.now()};
+ ['pointerdown','keydown','wheel','touchstart'].forEach(k=>d.addEventListener(k,poke,{passive:true}));
+ setInterval(()=>{if(!d.open||!end.hidden||document.hidden){poke();return}
+  if(grid.hidden&&!paused){poke();return}
+  const v=vw.querySelector('video');if(!grid.hidden&&v&&!v.paused&&!v.ended){poke();return}
+  if(Date.now()-act>=IDLE){poke();gStop();vw.querySelectorAll('video').forEach(v=>v.pause());el('tcont').hidden=grid.hidden?false:true;if(grid.hidden)pause(true);end.hidden=false;track('listing_idle_line',{listing_code:x.code,mode:m,where:grid.hidden?'tour':'gallery'})}},2000);
  // screen off, app switch, tab switch, page frozen or left: stop at once
  const away=()=>{stopNow();if(d.open&&!paused)pause(true)};
  addEventListener('pagehide',away);document.addEventListener('freeze',away);
@@ -1056,7 +1063,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   {const nv=ph.filter(isV).length;let room=Math.max(8,LEN-nv);tp=ph.filter(it=>isV(it)||room-->0)}dts=details();
   el('tcode').innerHTML=`<span class="pre">物件編號 </span>${esc(x.code)}`;el('tg-t').textContent=`${x.n}・${cnt(ph)}`;
   el('tline').href=ask();el('tg-line').href=ask();el('tend-ask').href=ask();el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
-  clear();clock=0;last=0;if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);if(!muted)music(true);
+  clear();clock=0;last=0;act=Date.now();if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);if(!muted)music(true);
   track('listing_tour_open',{listing_code:x.code,mode:m,photos:ph.length});
   history.replaceState(null,'','?listing='+encodeURIComponent(x.code)+'#listings')}};
 })();
