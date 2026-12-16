@@ -739,7 +739,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div id="qs1" style="display:grid;gap:22px"></div>
     <p class="err" id="err1" role="alert"></p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn b-gold" type="button" id="next">下一步：多告訴小靖一些</button><button class="btn b-ghost" type="button" id="skip" style="color:var(--navy)">略過，直接送出</button></div>
-    <p class="privacy" style="margin:0">下一步 5 題皆為選填，約 30 秒；也可以直接送出，小靖會主動聯繫你。</p>
+    <p class="privacy" style="margin:0">下一步的補充問題皆為選填，約 30 秒；也可以直接送出，小靖會主動聯繫你。</p>
     </div>
     <div id="st2" style="display:none;gap:22px">
     <p class="step-note">步驟 2／2・讓小靖更了解你（皆為選填）<button type="button" id="back" style="background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-weight:400;margin-left:8px">← 上一步</button></p>
@@ -865,7 +865,7 @@ const play='<span class="play"><svg width="20" height="20" viewBox="0 0 24 24" a
 document.getElementById('vids').innerHTML=vids.map(([id,t,v])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${play}</div><h3>${t}</h3><small data-vv="${id}">${v}</small></a>`).join('');
 
 const qs=[
- {e:2114316762,t:'請問您出於什麼原因想要投資泰國房產？',o:['自住使用','投資','投資與自住都考慮']},
+ {e:2114316762,t:'你想尋找哪一種服務？',o:['投資置產','自住購房']},
  {e:168644629,t:'請問您對於泰國房產了解程度？',s:['完全不了解','已經有投資經驗']},
  {e:226240836,t:'您的預算範圍',o:['300萬泰銖以內','300~600萬泰銖','600~1000萬泰銖','1000~2000萬泰銖','2000萬~5000萬泰銖','5000萬泰銖以上']},
  {e:1178381067,t:'請問您對於在泰國置產的興趣程度',s:['還在考慮','我已經確定要買了']},
@@ -875,8 +875,8 @@ const qs=[
 const qhtml=q=>{
  const ty=q.m?'checkbox':'radio',opts=q.s?['1','2','3','4','5']:q.o;
  const box=opts.map(o=>`<label class="opt"><input type="${ty}" name="entry.${q.e}" value="${o}"><span>${o}</span></label>`).join('');
- return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} ${[226240836,697714336].includes(q.e)?'<span class="req">*</span>':'<span class="hint">選填</span>'}${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`};
-const S1=[226240836,697714336];
+ return `<fieldset class="${q.s?'scale':''}" data-e="${q.e}"><legend>${q.t} ${[2114316762,226240836,697714336].includes(q.e)?'<span class="req">*</span>':'<span class="hint">選填</span>'}${q.h?` <span class="hint">${q.h}</span>`:''}</legend><div class="opts">${box}</div>${q.s?`<div class="ends"><span>1 ${q.s[0]}</span><span>5 ${q.s[1]}</span></div>`:''}</fieldset>`};
+const S1=[2114316762,226240836,697714336];
 document.getElementById('qs1').innerHTML=qs.filter(q=>S1.includes(q.e)).map(qhtml).join('');
 document.getElementById('qs').innerHTML=qs.filter(q=>!S1.includes(q.e)).map(qhtml).join('');
 
