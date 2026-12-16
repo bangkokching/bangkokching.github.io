@@ -4,21 +4,22 @@
 
 ## 啟用前提
 
-- 使用目前網站正在使用的 Google Form。
+- Google Form ID 已設定在程式 `CONFIG.GOOGLE_FORM_ID`。
+- CRM 主表已設定為使用者指定的試算表 ID：`1VTA84euv1LcA3FDDH_LcNNOyEgRcs7TxP7luAq291DI`。
+- Apps Script 應建立在這份 CRM 主表的 Apps Script 專案內；程式會從 Google Form 讀取提交，再寫入 CRM 主表，不要求 Form 回覆表必須與 CRM 主表是同一份試算表。
 - 在 Google Form 的「回覆」頁，點綠色 Google Sheets 圖示，建立或選擇回覆試算表。
 - Apps Script 程式位於 `scripts/google-forms-crm.gs`。它必須貼入綁定回覆試算表的 Apps Script 專案，不會在 GitHub Pages 前端執行。
 
 ## 一次性設定
 
-1. 開啟 Google Form →「回覆」→ 點綠色試算表圖示 → 建立回覆試算表。
-2. 在試算表切換到原始表單回覆分頁。
-3. 點「擴充功能」→「Apps Script」。
-4. 將編輯器內預設程式替換為 `scripts/google-forms-crm.gs` 的完整內容，儲存。
-5. 回到試算表並重新整理，選單會出現「曼谷小靖 CRM」。
-6. 保持原始回覆分頁為目前分頁，選「曼谷小靖 CRM」→「初始化 CRM／安裝通知」。
-7. Google 首次要求授權時，使用表單／試算表擁有者帳號完成授權。
-8. 再選「匯入既有表單回覆」，把既有回覆匯入 CRM。此功能可重複執行，會略過已匯入資料，不會為舊名單寄通知。
-9. 用測試資料提交網站表單，並在 Google Forms 完成最後的「提交」；確認原始回覆分頁新增資料、CRM 名單新增資料、通知信抵達。
+1. 開啟指定的 CRM 主表 Google 試算表。
+2. 點「擴充功能」→「Apps Script」。
+3. 將編輯器內預設程式替換為 `scripts/google-forms-crm.gs` 的完整內容，儲存。
+4. 回到試算表並重新整理，選單會出現「曼谷小靖 CRM」。
+5. 選「曼谷小靖 CRM」→「初始化 CRM／安裝通知」。程式會連接已設定的 Google Form，並在這份主表建立 CRM 名單與總覽。
+6. Google 首次要求授權時，使用同時具有該 Google Form 編輯權限及 CRM 主表編輯權限的帳號完成授權。
+7. 再選「匯入既有表單回覆」，把 Google Form 既有回覆匯入 CRM。此功能可重複執行，會略過已匯入資料，不會為舊名單寄通知。
+8. 用測試資料提交網站表單，並在 Google Forms 完成最後的「提交」；確認 CRM 主表新增資料、欄位正確、通知信抵達。
 
 ## CRM 欄位
 
@@ -44,7 +45,7 @@
 
 ## 注意
 
-這個程式需貼到與 Google Forms 回覆試算表綁定的 Apps Script 專案，並由擁有者執行一次初始化授權。正式啟用前，請先用測試資料完成端到端驗證。
+這個程式需貼到指定 CRM 主表的 Apps Script 專案，並由同時具有 Google Form 與 CRM 主表編輯權限的帳號執行一次初始化授權。若既有「CRM 名單」欄位與新版不一致，程式會先將舊分頁改名封存，再建立新版欄位，不會直接覆蓋舊名單。正式啟用前，請先用測試資料完成端到端驗證。
 
 
 ## 新版問卷欄位（網站與 Google Form 必須完全一致）
