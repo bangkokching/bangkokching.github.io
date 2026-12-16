@@ -2,6 +2,7 @@
  "_note": "Official developer pages per project (key: project name in lower case). scripts/fetch-official-photos.mjs takes the photos these pages publish, keeps only building and facility shots, and saves them in img/projects/official/. Try each URL in order.",
  "projects": {
   "rhythm sukhumvit 36-38": [
+   "https://www.apthai.com/en/condominium/rhythm-sukhumvit-36-38",
    "https://apthai.com/en/condo/rhythm/rhythm-sukhumvit-36-38"
   ],
   "rhythm ekkamai estate": [
@@ -16,12 +17,14 @@
    "https://www.apthai.com/en/condo/life/life-asoke-hype/"
   ],
   "life asoke": [
+   "https://www.apthai.com/en/condominium/life-asoke",
    "https://apthai.com/en/condo/life/life-asoke"
   ],
   "aspire onnut station": [
    "https://www.apthai.com/en/condominium/aspire-onnut-station"
   ],
   "life sukhumvit 48": [
+   "https://www.apthai.com/en/condominium/life-sukhumvit-48",
    "https://apthai.com/en/condo/life/life-sukhumvit-48"
   ],
   "life charoennakhon-sathorn": [
@@ -37,6 +40,7 @@
    "https://www.apthai.com/en/condominium/life-rama-4-asoke"
   ],
   "rhythm asoke 2": [
+   "https://www.apthai.com/en/condominium/rhythm-asoke-2",
    "http://www.apthai.com/en/condo/rhythm/rhythm-asoke-2/"
   ],
   "ashton asoke rama 9": [
@@ -99,7 +103,9 @@
    "https://www.pruksa.com/thereserve/sukhumvit-61"
   ],
   "the privacy rama 9": [
-   "https://theprivacy.pruksa.com/18659/the-privacy-rama-9"
+   "https://theprivacy.pruksa.com/18659/the-privacy-rama-9",
+   "https://www.pruksa.com/theprivacy/rama9",
+   "https://www.pruksa.com/theprivacy/the-privacy-rama-9"
   ],
   "supalai icon sathorn": [
    "https://www.supalai.com/en/project/condo/supalai-icon-sathorn"
