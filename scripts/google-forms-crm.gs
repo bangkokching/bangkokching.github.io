@@ -55,6 +55,81 @@ function setupLeadCRM() {
 }
 
 /** Google Form installable trigger handler. */
+
+/**
+ * Public website endpoint. Deploy this project as a Web App:
+ * Execute as: Me; Who has access: Anyone.
+ * The browser posts a URL-encoded payload into a hidden iframe, avoiding CORS
+ * response restrictions while still receiving a postMessage acknowledgement.
+ */
+function doPost(e) {
+  let requestId = '';
+  try {
+    const raw = e && e.parameter && e.parameter.payload;
+    if (!raw || raw.length > 20000) throw new Error('Invalid payload');
+    const p = JSON.parse(raw);
+    requestId = String(p.requestId || '').slice(0, 100);
+
+    // Honeypot: silently accept bot submissions without saving them.
+    if (String(p.website || '').trim()) {
+      return websitePostResponse_({ source: 'bkk-crm', ok: true, requestId: requestId });
+    }
+
+    const required = ['name', 'phone', 'line', 'service', 'budget'];
+    if (required.some(k => !String(p[k] || '').trim())) {
+      throw new Error('Missing required fields');
+    }
+
+    const notes = [String(p.notes || '').trim(),
+      p.attribution ? '[網站來源]\\n' + String(p.attribution).slice(0, 3000) : ''
+    ].filter(Boolean).join('\\n\\n');
+
+    const nv = {
+      '時間戳記': [Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')],
+      '您的姓名': [String(p.name).slice(0, 200)],
+      '手機號碼': [String(p.phone).slice(0, 100)],
+      'Email': [String(p.email || '').slice(0, 200)],
+      'LINE / WeChat ID': [String(p.line).slice(0, 200)],
+      '你想尋找哪一種服務？': [String(p.service).slice(0, 200)],
+      '你的購屋預算是多少？': [String(p.budget).slice(0, 200)],
+      '你預計什麼時候購買？': [String(p.timeline || '').slice(0, 200)],
+      '你的購屋目的？': [String(p.purpose || '').slice(0, 200)],
+      '你偏好的曼谷區域？': [String(p.area || '').slice(0, 500)],
+      '目前你的購屋進度？': [String(p.progress || '').slice(0, 200)],
+      '希望我們如何協助你？': [String(p.assistance || '').slice(0, 300)],
+      '其它想讓我知道的資訊或特別需求': [notes]
+    };
+
+    const result = saveLead_(nv, true);
+    return websitePostResponse_({
+      source: 'bkk-crm',
+      ok: true,
+      requestId: requestId,
+      leadId: result.leadId || '',
+      duplicate: !result.inserted
+    });
+  } catch (err) {
+    console.error('Website lead submission failed: ' + String(err));
+    return websitePostResponse_({
+      source: 'bkk-crm',
+      ok: false,
+      requestId: requestId,
+      message: '目前無法送出，請稍後再試，或改用 LINE 聯繫我們。'
+    });
+  }
+}
+
+/** Return a tiny iframe document that acknowledges the result to the website. */
+function websitePostResponse_(result) {
+  const json = JSON.stringify(result).replace(/</g, '\\u003c');
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' +
+    '<script>(function(){var result=' + json +
+    ';if(window.parent){window.parent.postMessage(result, "*");}})();<\\/script>' +
+    '</body></html>';
+  return HtmlService.createHtmlOutput(html)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
 function handleFormSubmit(e) {
   if (!e || !e.response) {
     throw new Error('此函式需由 Google Form 提交觸發器執行，請勿直接按執行。');
