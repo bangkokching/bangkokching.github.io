@@ -184,11 +184,10 @@ function valueOf(x, en, fl) {
 
 /* building and facility photos from the developer's own page (scripts/fetch-official-photos.mjs) */
 const OFFICIAL = json('data/condo-official-photos.json', {}).projects || {};
-const LABEL = { building: ['建築外觀', 'The building'], pool: ['泳池', 'Pool'], gym: ['健身房', 'Gym'], lobby: ['大廳', 'Lobby'], garden: ['花園', 'Garden'], lounge: ['交誼廳', 'Lounge'] };
 function officialGallery(x, en) {
   const o = OFFICIAL[x.n.toLowerCase()]; if (!o || !o.photos || !o.photos.length) return '';
   const dev = x.pro ? (en ? x.pro.dev_en : x.pro.dev) : '';
-  return `<div class="ogal">${o.photos.map(ph => `<a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(x.n)} ${esc(LABEL[ph.label] ? LABEL[ph.label][en ? 1 : 0] : '')}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"><span>${esc(LABEL[ph.label] ? LABEL[ph.label][en ? 1 : 0] : '')}</span></a>`).join('')}</div>
+  return `<div class="ogal">${o.photos.map(ph => `<a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(x.n)} ${en ? 'official image' : '官方圖片'}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"></a>`).join('')}</div>
 <p style="font-size:13px;color:var(--mute);margin-top:-4px">${en ? `Images: <a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(dev)} official website</a>. Renderings and photos may differ from the finished building.` : `圖片來源：<a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(dev)} 官網</a>。透視圖與實景可能有差異。`}</p>`;
 }
 

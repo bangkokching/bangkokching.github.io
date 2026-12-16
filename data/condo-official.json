@@ -141,5 +141,13 @@
    "https://www.sansiri.com/en/condominium/the-line-phahonpradipat/",
    "https://www.sansiri.com/en/condominium/the-line-phahon-pradipat/"
   ]
+ },
+ "hide": {
+  "_note": "pictures checked by eye and left off the site: sale banners, adverts, unit interiors, a near-duplicate. Key: picture hash (fetch-official-photos.mjs dhash), value: why",
+  "be78734786165c8d": "Life Ladprao Valley: SOLD OUT banner",
+  "191b3b1b1b8acbdb": "Ideo Rama 9 - Asoke: advert with large text",
+  "0d49496b29881f19": "Nue Noble Srinakarin Lasalle: unit interior, not the building",
+  "7133383a5a3c784d": "Noble BE33: same shot as the next one with a logo",
+  "7838303099391e3a": "Aspire Sukhumvit-Rama 4: unit interior collage"
  }
 }

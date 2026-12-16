@@ -26,7 +26,9 @@ const LABELS = [...Object.keys(GOOD), ...BAD];
 const slug = k => k.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const json = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
-const pages = json(SRC, {}).projects || {};
+const conf = json(SRC, {}), pages = conf.projects || {};
+// pictures checked by eye and kept off the site, by picture hash (see "hide" in data/condo-official.json)
+const HIDE = Object.keys(conf.hide || {}).filter(h => /^[0-9a-f]{16}$/.test(h)).map(h => BigInt('0x' + h));
 const done = json(OUT, {}).projects || {};
 for (const k of Object.keys(done)) if (!pages[k]) { fs.rmSync(path.join(root, DIR, slug(k)), { recursive: true, force: true }); delete done[k]; }
 
@@ -102,15 +104,15 @@ for (const [k, urls] of Object.entries(pages)) {
   done[k] = { v: V, source: page.src, photos }; changed++;
   console.log(`${k}: ${cands.length} pictures on the page, kept ${photos.length} (${photos.map(p => p.label).join(', ')})`);
 }
-// pictures shared between projects: drop them everywhere
+// pictures shared between projects, or hidden by hand: drop them everywhere
 const all = [];
 for (const [k, d] of Object.entries(done)) for (const p of d.photos) {
   try { all.push({ k, p, h: await dhash(path.join(root, p.src.slice(1))) }); } catch { }
 }
-for (const a of all) if (all.some(b => b.k !== a.k && same(a.h, b.h))) {
+for (const a of all) if (HIDE.some(h => same(h, a.h)) || all.some(b => b.k !== a.k && same(a.h, b.h))) {
   done[a.k].photos = done[a.k].photos.filter(p => p !== a.p);
   fs.rmSync(path.join(root, a.p.src.slice(1)), { force: true });
-  console.log(`${a.k}: dropped ${a.p.src}, the same picture is on another project's page`);
+  console.log(`${a.k}: dropped ${a.p.src}, ${HIDE.some(h => same(h, a.h)) ? 'on the hide list' : "the same picture is on another project's page"}`);
 }
 fs.writeFileSync(OUT, JSON.stringify({ projects: done }, null, 1) + '\n');
 console.log(`official photos: ${changed} projects read, ${Object.values(done).filter(d => d.photos.length).length} with photos`);
