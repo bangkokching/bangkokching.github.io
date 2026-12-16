@@ -16,8 +16,8 @@ const CONFIG = Object.freeze({
 
 const CRM_HEADERS = [
   'Lead ID', '收件時間', '姓名', '手機', 'Email', 'LINE / WeChat',
-  '預算範圍', '購屋目的', '房產了解程度', '置產興趣', '預計購買時間',
-  '希望協助方式', '方便聯繫時段', '其他需求／備註',
+  '服務需求', '預算範圍', '預計購買時間', '購屋目的', '偏好區域',
+  '購屋進度', '希望協助方式', '其他需求／備註',
   'UTM Source', 'UTM Medium', 'UTM Campaign', 'UTM Content', 'UTM Term',
   '進站頁面', '前一頁來源', '意向分數', '優先級', '跟進狀態',
   '負責人', '下次跟進日', '最後聯繫日', '內部備註', '去重鍵', '通知狀態'
@@ -143,8 +143,8 @@ function saveLead_(namedValues, sendNotification) {
     const leadId = Utilities.getUuid().slice(0, 8).toUpperCase();
     const row = [
       leadId, lead.receivedAt, lead.name, lead.phone, lead.email, lead.line,
-      lead.budget, lead.purpose, lead.experience, lead.interest, lead.timeline,
-      lead.assistance, lead.contactTime, lead.notes,
+      lead.service, lead.budget, lead.timeline, lead.purpose, lead.area,
+      lead.progress, lead.assistance, lead.notes,
       lead.utmSource, lead.utmMedium, lead.utmCampaign, lead.utmContent, lead.utmTerm,
       lead.landingPage, lead.referrer, score, priority, '新名單（待聯繫）',
       CONFIG.OWNER, '', '', '', dedupeKey, '尚未通知'
@@ -185,14 +185,14 @@ function parseLead_(nv) {
     name: pick([/您的姓名|姓名|Name/]),
     phone: pick([/手機號碼|電話|Phone/]),
     email: pick([/^Email$/i, /電子郵件/]),
-    line: pick([/LINE\s*\/\s*WeChat|LINE|WeChat/]),
-    budget: pick([/預算範圍|預算/]),
-    purpose: pick([/出於什麼原因|購屋目的|投資.*自住/]),
-    experience: pick([/了解程度/]),
-    interest: pick([/興趣程度/]),
-    timeline: pick([/多快|購買時間|置產時間/]),
-    assistance: pick([/該如何協助|協助你|協助方式/]),
-    contactTime: pick([/方便聯繫時段/]),
+    line: pick([/LINE\\s*\\/\\s*WeChat|LINE|WeChat/]),
+    service: pick([/你想尋找哪一種服務|服務需求/]),
+    budget: pick([/購屋預算|預算範圍|預算/]),
+    timeline: pick([/預計什麼時候購買|預計購買時間|多快/]),
+    purpose: pick([/購屋目的|購屋用途/]),
+    area: pick([/偏好的曼谷區域|偏好區域/]),
+    progress: pick([/購屋進度|購買進度/]),
+    assistance: pick([/希望我們如何協助|協助方式/]),
     notes: notes,
     utmSource: source.source,
     utmMedium: source.medium,
@@ -228,25 +228,28 @@ function scoreLead_(lead) {
   if (lead.phone || lead.line) score += 10;
 
   const budget = lead.budget;
-  if (/5000萬以上|5000萬泰銖以上/.test(budget)) score += 30;
-  else if (/2000萬/.test(budget)) score += 25;
-  else if (/1000~2000|1000.*2000/.test(budget)) score += 22;
-  else if (/600~1000|600.*1000/.test(budget)) score += 18;
-  else if (/300~600|300.*600/.test(budget)) score += 14;
-  else if (/300萬以內|300.*以內/.test(budget)) score += 10;
+  if (/2,000萬|2000萬以上/.test(budget)) score += 25;
+  else if (/1,200–2,000|1200.*2000/.test(budget)) score += 22;
+  else if (/800–1,200|800.*1200/.test(budget)) score += 20;
+  else if (/500–800|500.*800/.test(budget)) score += 17;
+  else if (/300–500|300.*500/.test(budget)) score += 14;
+  else if (/300萬泰銖以下/.test(budget)) score += 10;
 
-  if (/投資與自住|投資.*自住/.test(lead.purpose)) score += 10;
-  else if (/投資/.test(lead.purpose)) score += 8;
-  else if (/自住/.test(lead.purpose)) score += 6;
+  if (/投資置產/.test(lead.service)) score += 8;
+  else if (/自住購房/.test(lead.service)) score += 6;
+  if (/出租收租投資|資產配置/.test(lead.purpose)) score += 8;
+  else if (/自己居住|長期居留|退休/.test(lead.purpose)) score += 6;
 
-  if (/已經確定要買/.test(lead.interest)) score += 25;
-  else if (/還在考慮/.test(lead.interest)) score += 8;
+  if (/1 個月內|1–3 個月/.test(lead.timeline)) score += 25;
+  else if (/3–6 個月/.test(lead.timeline)) score += 18;
+  else if (/6–12 個月/.test(lead.timeline)) score += 10;
 
-  if (/現在就可以購買/.test(lead.timeline)) score += 25;
-  else if (/還沒有確定/.test(lead.timeline)) score += 5;
+  if (/已準備好購買/.test(lead.progress)) score += 25;
+  else if (/正在比較物件|心儀選項/.test(lead.progress)) score += 18;
+  else if (/已看過/.test(lead.progress)) score += 10;
 
-  if (/碰面諮詢|視訊會議|泰國考察/.test(lead.assistance)) score += 10;
-  if (/已經有投資經驗/.test(lead.experience)) score += 5;
+  if (/視訊諮詢|現場碰面|看房行程/.test(lead.assistance)) score += 10;
+  if (/代租代管/.test(lead.assistance)) score += 8;
 
   return Math.min(score, 100);
 }
@@ -262,8 +265,8 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     '手機：' + lead.phone,
     'Email：' + lead.email,
     'LINE / WeChat：' + lead.line,
-    '預算：' + lead.budget,
-    '購屋目的：' + lead.purpose,
+    '服務需求：' + lead.service,\n    '預算：' + lead.budget,
+    '預計購買時間：' + lead.timeline,\n    '購屋目的：' + lead.purpose,\n    '偏好區域：' + lead.area,\n    '購屋進度：' + lead.progress,
     '興趣程度：' + lead.interest,
     '預計購買時間：' + lead.timeline,
     '希望協助：' + lead.assistance,
