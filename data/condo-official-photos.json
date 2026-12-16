@@ -2,34 +2,10 @@
  "projects": {
   "rhythm sukhumvit 36-38": {
    "source": "https://apthai.com/en/condo/rhythm/rhythm-sukhumvit-36-38",
-   "photos": [
-    {
-     "src": "/img/projects/official/rhythm-sukhumvit-36-38/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-sukhumvit-36-38/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-sukhumvit-36-38/3.webp",
-     "label": "lounge",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-sukhumvit-36-38/4.webp",
-     "label": "lounge",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "rhythm ekkamai estate": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/rhythm-ekkamai-estate",
    "photos": [
     {
@@ -46,31 +22,26 @@
     },
     {
      "src": "/img/projects/official/rhythm-ekkamai-estate/3.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-ekkamai-estate/4.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-ekkamai-estate/5.webp",
      "label": "pool",
      "w": 1280,
      "h": 720
     },
     {
-     "src": "/img/projects/official/rhythm-ekkamai-estate/6.webp",
+     "src": "/img/projects/official/rhythm-ekkamai-estate/4.webp",
      "label": "lounge",
      "w": 1200,
      "h": 800
+    },
+    {
+     "src": "/img/projects/official/rhythm-ekkamai-estate/5.webp",
+     "label": "lounge",
+     "w": 1280,
+     "h": 720
     }
    ]
   },
   "life one wireless": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-1-wireless",
    "photos": [
     {
@@ -78,26 +49,15 @@
      "label": "pool",
      "w": 1280,
      "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-one-wireless/2.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
     }
    ]
   },
   "life asoke hype": {
+   "v": 2,
    "source": "https://apthai.com/en/condominium/life-asoke-hype",
    "photos": [
     {
      "src": "/img/projects/official/life-asoke-hype/1.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke-hype/2.webp",
      "label": "lobby",
      "w": 1280,
      "h": 720
@@ -106,56 +66,14 @@
   },
   "life asoke": {
    "source": "https://apthai.com/en/condo/life/life-asoke",
-   "photos": [
-    {
-     "src": "/img/projects/official/life-asoke/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke/3.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke/4.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke/5.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-asoke/6.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "aspire onnut station": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/aspire-onnut-station",
    "photos": [
     {
      "src": "/img/projects/official/aspire-onnut-station/1.webp",
-     "label": "lobby",
-     "w": 1200,
-     "h": 800
-    },
-    {
-     "src": "/img/projects/official/aspire-onnut-station/2.webp",
      "label": "lobby",
      "w": 1200,
      "h": 800
@@ -164,50 +82,15 @@
   },
   "life sukhumvit 48": {
    "source": "https://apthai.com/en/condo/life/life-sukhumvit-48",
-   "photos": [
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/3.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/4.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/5.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-sukhumvit-48/6.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "life charoennakhon-sathorn": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-charoennakhon-sathorn",
    "photos": []
   },
   "life ladprao valley": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-ladprao-valley",
    "photos": [
     {
@@ -215,16 +98,11 @@
      "label": "pool",
      "w": 1280,
      "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-ladprao-valley/2.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
     }
    ]
   },
   "aspire sukhumvit rama4": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/aspire-sukhumvit-rama4",
    "photos": [
     {
@@ -235,18 +113,6 @@
     },
     {
      "src": "/img/projects/official/aspire-sukhumvit-rama4/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/aspire-sukhumvit-rama4/3.webp",
-     "label": "garden",
-     "w": 1200,
-     "h": 800
-    },
-    {
-     "src": "/img/projects/official/aspire-sukhumvit-rama4/4.webp",
      "label": "garden",
      "w": 1200,
      "h": 800
@@ -254,52 +120,16 @@
    ]
   },
   "life rama 4 - asoke": {
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-rama-4-asoke",
-   "photos": [
-    {
-     "src": "/img/projects/official/life-rama-4-asoke/1.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/life-rama-4-asoke/2.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "rhythm asoke 2": {
    "source": "http://www.apthai.com/en/condo/rhythm/rhythm-asoke-2/",
-   "photos": [
-    {
-     "src": "/img/projects/official/rhythm-asoke-2/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-asoke-2/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-asoke-2/3.webp",
-     "label": "lounge",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/rhythm-asoke-2/4.webp",
-     "label": "lounge",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "ashton asoke rama 9": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ashton-asoke-rama-9",
    "photos": [
     {
@@ -316,31 +146,26 @@
     },
     {
      "src": "/img/projects/official/ashton-asoke-rama-9/3.webp",
-     "label": "building",
+     "label": "lobby",
      "w": 1280,
      "h": 649
     },
     {
      "src": "/img/projects/official/ashton-asoke-rama-9/4.webp",
-     "label": "building",
+     "label": "lounge",
      "w": 1280,
      "h": 649
     },
     {
      "src": "/img/projects/official/ashton-asoke-rama-9/5.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 649
-    },
-    {
-     "src": "/img/projects/official/ashton-asoke-rama-9/6.webp",
-     "label": "lounge",
+     "label": "lobby",
      "w": 1280,
      "h": 649
     }
    ]
   },
   "ideo ramkhamhaeng lamsali station": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ideo-ramkhamhaeng-lamsali-station",
    "photos": [
     {
@@ -352,6 +177,7 @@
    ]
   },
   "ideo sukhumvit rama 4": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ideo-sukhumvit-rama4",
    "photos": [
     {
@@ -362,19 +188,19 @@
     },
     {
      "src": "/img/projects/official/ideo-sukhumvit-rama-4/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 649
-    },
-    {
-     "src": "/img/projects/official/ideo-sukhumvit-rama-4/3.webp",
      "label": "lobby",
      "w": 1280,
      "h": 649
     },
     {
-     "src": "/img/projects/official/ideo-sukhumvit-rama-4/4.webp",
+     "src": "/img/projects/official/ideo-sukhumvit-rama-4/3.webp",
      "label": "garden",
+     "w": 1280,
+     "h": 649
+    },
+    {
+     "src": "/img/projects/official/ideo-sukhumvit-rama-4/4.webp",
+     "label": "lobby",
      "w": 1280,
      "h": 649
     },
@@ -383,16 +209,11 @@
      "label": "lobby",
      "w": 1280,
      "h": 649
-    },
-    {
-     "src": "/img/projects/official/ideo-sukhumvit-rama-4/6.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 649
     }
    ]
   },
   "ashton asoke": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ashton-asoke",
    "photos": [
     {
@@ -422,6 +243,7 @@
    ]
   },
   "ideo rama 9 - asoke": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ideo-rama9-asoke",
    "photos": [
     {
@@ -438,31 +260,26 @@
     },
     {
      "src": "/img/projects/official/ideo-rama-9-asoke/3.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 649
-    },
-    {
-     "src": "/img/projects/official/ideo-rama-9-asoke/4.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 649
-    },
-    {
-     "src": "/img/projects/official/ideo-rama-9-asoke/5.webp",
      "label": "gym",
      "w": 1280,
      "h": 649
     },
     {
-     "src": "/img/projects/official/ideo-rama-9-asoke/6.webp",
+     "src": "/img/projects/official/ideo-rama-9-asoke/4.webp",
      "label": "pool",
+     "w": 1280,
+     "h": 649
+    },
+    {
+     "src": "/img/projects/official/ideo-rama-9-asoke/5.webp",
+     "label": "lounge",
      "w": 1280,
      "h": 649
     }
    ]
   },
   "ashton silom": {
+   "v": 2,
    "source": "https://www.ananda.co.th/en/condominium/ashton-silom",
    "photos": [
     {
@@ -485,36 +302,25 @@
     },
     {
      "src": "/img/projects/official/ashton-silom/4.webp",
-     "label": "building",
+     "label": "lobby",
      "w": 1280,
      "h": 649
     },
     {
      "src": "/img/projects/official/ashton-silom/5.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 649
-    },
-    {
-     "src": "/img/projects/official/ashton-silom/6.webp",
-     "label": "building",
+     "label": "lobby",
      "w": 1280,
      "h": 649
     }
    ]
   },
   "nue district r9": {
+   "v": 2,
    "source": "https://www.noblehome.com/en/condominium/nue-district-r9",
-   "photos": [
-    {
-     "src": "/img/projects/official/nue-district-r9/1.webp",
-     "label": "lounge",
-     "w": 900,
-     "h": 570
-    }
-   ]
+   "photos": []
   },
   "noble be33": {
+   "v": 2,
    "source": "https://www.noblehome.com/en/condominium/be33",
    "photos": [
     {
@@ -532,6 +338,7 @@
    ]
   },
   "noble be19": {
+   "v": 2,
    "source": "https://www.noblehome.com/en/condominium/be19",
    "photos": [
     {
@@ -543,6 +350,7 @@
    ]
   },
   "nue noble srinakarin lasalle": {
+   "v": 2,
    "source": "https://www.noblehome.com/en/condominium/nue-srinakarin-lasalle",
    "photos": [
     {
@@ -550,28 +358,11 @@
      "label": "lounge",
      "w": 1263,
      "h": 800
-    },
-    {
-     "src": "/img/projects/official/nue-noble-srinakarin-lasalle/2.webp",
-     "label": "lounge",
-     "w": 1263,
-     "h": 800
-    },
-    {
-     "src": "/img/projects/official/nue-noble-srinakarin-lasalle/3.webp",
-     "label": "lounge",
-     "w": 1263,
-     "h": 800
-    },
-    {
-     "src": "/img/projects/official/nue-noble-srinakarin-lasalle/4.webp",
-     "label": "lounge",
-     "w": 1263,
-     "h": 800
     }
    ]
   },
   "the esse asoke": {
+   "v": 2,
    "source": "https://residential.singhaestate.co.th/en/condominium/the-esse/asoke",
    "photos": []
   },
@@ -581,37 +372,11 @@
   },
   "the reserve sathorn": {
    "source": "https://www.pruksa.com/thereserve/sathorn",
-   "photos": [
-    {
-     "src": "/img/projects/official/the-reserve-sathorn/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 718
-    },
-    {
-     "src": "/img/projects/official/the-reserve-sathorn/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "the reserve sukhumvit 61": {
    "source": "https://www.pruksa.com/thereserve/sukhumvit61",
-   "photos": [
-    {
-     "src": "/img/projects/official/the-reserve-sukhumvit-61/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 718
-    },
-    {
-     "src": "/img/projects/official/the-reserve-sukhumvit-61/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "the privacy rama 9": {
    "source": "https://theprivacy.pruksa.com/18659/the-privacy-rama-9",
@@ -653,6 +418,7 @@
    "photos": []
   },
   "cobe ratchada-rama 9": {
+   "v": 2,
    "source": "https://www.scasset.com/en/condominium/cobe-ratchada-rama9/",
    "photos": [
     {
@@ -670,6 +436,7 @@
    ]
   },
   "the residences at mandarin oriental bangkok": {
+   "v": 2,
    "source": "https://www.mandarinoriental.com/en/residences/current/bangkok",
    "photos": []
   },
