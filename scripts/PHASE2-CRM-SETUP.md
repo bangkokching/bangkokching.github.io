@@ -12,6 +12,8 @@
 
 ## 一次性設定
 
+先將此檔的 Apps Script 程式部署為 Web App，部署網址必須填入網站的 CRM_ENDPOINT；未設定網址前，網站不應合併或發布。
+
 1. 開啟指定的 CRM 主表 Google 試算表。
 2. 點「擴充功能」→「Apps Script」。
 3. 將編輯器內預設程式替換為 `scripts/google-forms-crm.gs` 的完整內容，儲存。
@@ -19,7 +21,7 @@
 5. 選「曼谷小靖 CRM」→「初始化 CRM／安裝通知」。程式會連接已設定的 Google Form，並在這份主表建立 CRM 名單與總覽。
 6. Google 首次要求授權時，使用同時具有該 Google Form 編輯權限及 CRM 主表編輯權限的帳號完成授權。
 7. 再選「匯入既有表單回覆」，把 Google Form 既有回覆匯入 CRM。此功能可重複執行，會略過已匯入資料，不會為舊名單寄通知。
-8. 用測試資料提交網站表單，並在 Google Forms 完成最後的「提交」；確認 CRM 主表新增資料、欄位正確、通知信抵達。
+8. 部署 Apps Script Web App 並將 /exec URL 填入網站 CRM_ENDPOINT 後，以測試資料直接從網站送出；確認 CRM 主表新增資料、欄位正確、通知信抵達。客戶不需要開啟 Google Forms。
 
 ## CRM 欄位
 
