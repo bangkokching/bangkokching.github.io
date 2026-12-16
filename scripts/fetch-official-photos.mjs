@@ -63,7 +63,11 @@ for (const [k, urls] of Object.entries(pages)) {
   if (done[k] && done[k].v === V && urls.includes(done[k].source)) continue;
   let page = null;
   for (const u of urls) { try { page = await get(u, true); page.src = u; break; } catch (e) { console.log(k, u, e.message); } }
-  if (!page) continue;
+  if (!page) {
+    // a page that is gone or now redirects: its old pictures can't be trusted any more
+    if (done[k] && done[k].photos.length) { fs.rmSync(path.join(root, DIR, slug(k)), { recursive: true, force: true }); done[k].photos = []; changed++; }
+    continue;
+  }
   const cands = imagesOf(page.text, page.url).slice(0, 80);
   clf ||= await pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
   const picked = [], seen = [];
