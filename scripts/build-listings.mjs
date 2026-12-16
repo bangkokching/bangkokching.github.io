@@ -107,8 +107,16 @@ const style = tplPage.match(/<style>[\s\S]*?<\/style>/)[0];
 const navHtml = tplPage.match(/<nav>[\s\S]*?<\/nav>/)[0];
 const footHtml = tplPage.match(/<footer>[\s\S]*$/)[0].replace(/<\/body>\s*<\/html>\s*$/, '');
 const extra = `<style>
-.lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 24px}.lgal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft)}
-.lgal img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 24px}
+.lgal .ph{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}.lgal .ph:first-child{grid-column:1/-1}
+.lgal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--soft);transition:transform .3s}.lgal .ph:first-child img{aspect-ratio:16/9}.lgal .ph:hover img{transform:scale(1.03)}
+.lgal .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,26,51,.55);color:#fff;font-size:22px;font-weight:700}
+.lgal .all{position:absolute;right:12px;bottom:12px;background:rgba(12,26,51,.8);color:#fff;font-size:14px;border-radius:999px;padding:4px 14px}
+dialog.lbx{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,10,20,.96);color:#fff}dialog.lbx::backdrop{background:rgba(5,10,20,.96)}
+.lbx img{position:absolute;inset:56px 64px;width:calc(100% - 128px);height:calc(100% - 112px);object-fit:contain}
+.lbx button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}.lbx button:hover{background:rgba(255,255,255,.25)}
+.lbx .x{top:10px;right:12px}.lbx .pv{left:10px;top:50%;margin-top:-24px}.lbx .nx{right:10px;top:50%;margin-top:-24px}.lbx .ct{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:15px;color:#c4cbd8}
+@media(max-width:640px){.lbx img{inset:56px 0;width:100%}.lbx .pv,.lbx .nx{top:auto;bottom:12px;margin:0}}
 .facts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none}.facts li{background:rgba(255,255,255,.08);border:1px solid rgba(201,155,70,.45);border-radius:999px;padding:2px 12px;font-size:14px}
 .lprice{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,4vw,34px);color:var(--gold2);margin:6px 0 0}
 dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:0 0 16px}dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:700}
@@ -299,7 +307,10 @@ const main = async () => {
         [en ? 'Status' : '狀態', x.pend ? (en ? 'Under negotiation' : '洽談中') : (en ? (sale ? 'Available to buy' : 'Available to rent') : (sale ? '可購買' : '可承租'))],
         [en ? 'Available from' : '可入住日', x.pend && x.date ? x.date : '']
       ].filter(r => r[1]);
-      const imgs = x.photos.slice(0, 9).map((p, i) => `<img src="${esc(img(x, i, i ? 640 : 1280, i ? 480 : 720))}" alt="${esc(x.n)} ${en ? 'photo' : '照片'} ${i + 1}" width="${i ? 640 : 1280}" height="${i ? 480 : 720}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`).join('');
+      const nPh = x.photos.length, alt = i => `${esc(x.n)} ${en ? 'photo' : '照片'} ${i + 1}`;
+      const imgs = x.photos.slice(0, 9).map((p, i) => `<button type="button" class="ph" data-i="${i}" aria-label="${en ? `View photo ${i + 1} of ${nPh}` : `看第 ${i + 1} 張照片（共 ${nPh} 張）`}"><img src="${esc(img(x, i, i ? 640 : 1280, i ? 480 : 720))}" alt="${alt(i)}" width="${i ? 640 : 1280}" height="${i ? 480 : 720}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">${!i && nPh > 1 ? `<span class="all">${en ? `View all ${nPh} photos` : `看全部 ${nPh} 張照片`}</span>` : ''}${i === 8 && nPh > 9 ? `<span class="more">+${nPh - 9}</span>` : ''}</button>`).join('');
+      // full-size photos for the viewer: Google's uncropped image (a listing whose album is gone is taken off the site)
+      const full = x.photos.map(p => p + '=w1600-h1200');
       const crumbs = [[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/'], [x.n, x.zhPath]];
       const ld = { '@context': 'https://schema.org', '@graph': [
         { '@type': 'RealEstateListing', '@id': ORIGIN + x.zhPath + '#listing', name: `${x.n} ${ty}`, url: ORIGIN + x.zhPath, description: desc, inLanguage: 'zh-Hant',
@@ -313,7 +324,15 @@ const main = async () => {
 <h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><p class="lprice">${esc(pr)}</p>
 <ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></header>
 <main><article class="w2">
-${imgs ? `<div class="lgal">${imgs}</div>` : ''}
+${imgs ? `<div class="lgal" id="lgal">${imgs}</div>
+<dialog class="lbx" id="lbx" aria-label="${en ? 'Photos' : '照片'}"><p class="ct" id="lbx-ct"></p><img id="lbx-img" alt=""><button type="button" class="pv" aria-label="${en ? 'Previous photo' : '上一張'}">‹</button><button type="button" class="nx" aria-label="${en ? 'Next photo' : '下一張'}">›</button><button type="button" class="x" aria-label="${en ? 'Close' : '關閉'}">×</button></dialog>
+<script>(()=>{const P=${JSON.stringify(full).replace(/</g, '\\u003c')},A=${JSON.stringify(x.n + (en ? ' photo ' : ' 照片 ')).replace(/</g, '\\u003c')},d=document.getElementById('lbx'),im=document.getElementById('lbx-img'),ct=document.getElementById('lbx-ct');let k=0,sx=null;
+const show=i=>{k=(i+P.length)%P.length;im.src=P[k];im.alt=A+(k+1);ct.textContent=(k+1)+' / '+P.length;new Image().src=P[(k+1)%P.length]};
+document.getElementById('lgal').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;show(+b.dataset.i);d.showModal()});
+d.querySelector('.pv').onclick=()=>show(k-1);d.querySelector('.nx').onclick=()=>show(k+1);d.querySelector('.x').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+d.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(k+(dx<0?1:-1));sx=null});
+d.addEventListener('close',()=>{im.removeAttribute('src')})})()</script>` : ''}
 <dl class="spec">${spec.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <p>${en
   ? `${esc(x.n)} is in ${esc(x.area || 'Bangkok')}. This ${esc(ty.toLowerCase())} unit is ${x.size} sq m${x.fl ? ` on floor ${esc(x.fl)}` : ''}, ${sale ? 'offered for sale at' : 'offered for rent at'} ${esc(pr)}. Listings change quickly: message Sean on LINE with listing no. ${esc(x.code)} to check availability, ask for the floor plan or book a viewing.`
