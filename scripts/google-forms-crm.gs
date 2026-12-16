@@ -281,6 +281,15 @@ function ensureSubmitTrigger_() {
 }
 function ensureCrmSheet_(ss) {
   let sheet = ss.getSheetByName(CONFIG.CRM_SHEET_NAME);
+  if (sheet && sheet.getLastRow() > 0) {
+    const existingHeaders = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getDisplayValues()[0];
+    const matches = CRM_HEADERS.every((header, i) => existingHeaders[i] === header);
+    if (!matches) {
+      const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd_HHmm');
+      sheet.setName('CRM舊版_' + stamp);
+      sheet = null;
+    }
+  }
   if (!sheet) sheet = ss.insertSheet(CONFIG.CRM_SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, CRM_HEADERS.length).setValues([CRM_HEADERS]);
@@ -298,7 +307,6 @@ function ensureCrmSheet_(ss) {
   sheet.getRange(2, 24, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(statusRule);
   return sheet;
 }
-
 function ensureDashboardSheet_(ss) {
   let sheet = ss.getSheetByName(CONFIG.DASHBOARD_SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(CONFIG.DASHBOARD_SHEET_NAME, 0);
