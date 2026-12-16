@@ -1,8 +1,8 @@
 /**
  * Bangkok Ching — Google Forms → Sheets lead CRM
  *
- * Install this script in the spreadsheet linked to the existing Google Form.
- * Run setupLeadCRM() once while the form response tab is selected.
+ * Install this script in the designated CRM master spreadsheet.
+ * Run setupLeadCRM() once to create CRM tabs and install the Google Form trigger.
  * Then run backfillExistingResponses() once to import historical submissions.
  */
 
