@@ -1,6 +1,6 @@
 # 第二階段：Google Forms → Google Sheets 客戶名單 CRM
 
-這個版本保留既有 Google Form。客戶完成 Google Forms 提交後，Google Sheets 會自動建立 CRM 名單、計算意向分數、標示 A/B/C 優先級，並寄送新名單通知。網站新版問卷採用「投資置產／自住購房」二選一，第一步另收預算；第二步收集購買時程、目的、區域、購屋進度與希望協助方式。
+新版網站直接將客戶提交資料送到 Apps Script Web App，再寫入 Google Sheets CRM、計算意向分數、標示 A/B/C 優先級並寄送通知；Google Forms 僅保留作為既有回覆匯入及舊流程相容用途。網站新版問卷採用「投資置產／自住購房」二選一，第一步另收預算；第二步收集購買時程、目的、區域、購屋進度與希望協助方式。
 
 ## 啟用前提
 
@@ -63,3 +63,12 @@
 
 ### Google Form 後台同步提醒
 網站使用既有表單欄位代碼作為暫時映射。由於新版將部分舊題目（量表、聯繫時段）改成不同題型與內容，Google Forms 後台必須同步重建／修改相應題目；若 Google Forms 產生新的 entry ID，請以新 ID 更新網站 `index.html` 的 `qs` 欄位設定後再正式上線。不要在未核對 entry ID 前合併部署。
+
+
+## 網站直接提交（新版）
+- Apps Script 新增 `doPost(e)`，接收網站送來的 URL-encoded JSON payload，呼叫既有 `saveLead_()` 寫入 CRM 並寄送 Email。
+- 在 Apps Script 編輯器選「部署」→「新增部署」→「網頁應用程式」；執行身分選「我」，存取權選「任何人」，完成 Google 授權並部署。
+- 複製部署後的 `/exec` 網址，替換網站 `index.html` 最上方的 `CRM_ENDPOINT='__GAS_WEB_APP_URL__'`。
+- 網站使用隱藏 iframe POST 並透過 postMessage 接收成功／失敗回覆；客戶只需在網站按一次送出，不會跳到 Google Forms。
+- 每次修改 Apps Script 後，需在「部署」→「管理部署」編輯既有部署並建立新版本。
+- 上線前必須使用真實測試資料完成網站→Apps Script→CRM 試算表→Email 的端到端驗收。未填入實際 /exec URL 前不得合併或發布。
