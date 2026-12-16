@@ -8,9 +8,10 @@
 
 const CONFIG = Object.freeze({
   NOTIFY_EMAIL: 'sean31sean31@gmail.com',
+  MASTER_SPREADSHEET_ID: '1VTA84euv1LcA3FDDH_LcNNOyEgRcs7TxP7luAq291DI',
+  GOOGLE_FORM_ID: '1FAIpQLSf8bija4fnbJPjBPIvlH5aWuPuheylW0EvW58Q8P-Fr0xXzHA',
   CRM_SHEET_NAME: 'CRM 名單',
   DASHBOARD_SHEET_NAME: '名單總覽',
-  RESPONSE_SHEET_ID_PROPERTY: 'BC_RESPONSE_SHEET_ID',
   OWNER: 'Sean'
 });
 
@@ -41,79 +42,39 @@ function onOpen() {
  * Installs an authorized spreadsheet form-submit trigger.
  */
 function setupLeadCRM() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const responseSheet = ss.getActiveSheet();
-  if ([CONFIG.CRM_SHEET_NAME, CONFIG.DASHBOARD_SHEET_NAME].includes(responseSheet.getName())) {
-    throw new Error('請先切換到 Google Forms 原始回覆分頁，再執行初始化。');
-  }
-  if (responseSheet.getLastRow() < 1 || responseSheet.getLastColumn() < 1) {
-    throw new Error('目前分頁沒有表單欄位，請確認你選的是 Google Forms 回覆分頁。');
-  }
-
-  PropertiesService.getScriptProperties()
-    .setProperty(CONFIG.RESPONSE_SHEET_ID_PROPERTY, String(responseSheet.getSheetId()));
-
+  const ss = SpreadsheetApp.openById(CONFIG.MASTER_SPREADSHEET_ID);
   ensureCrmSheet_(ss);
   ensureDashboardSheet_(ss);
-  ensureSubmitTrigger_(ss);
+  ensureSubmitTrigger_();
 
   SpreadsheetApp.getUi().alert(
     '初始化完成',
-    '已建立 CRM 名單與總覽，並安裝新回覆通知。接著請執行「匯入既有表單回覆」，再用測試資料送出一次表單。',
+    '已在指定的 CRM 主表建立名單與總覽，並安裝 Google Form 新回覆觸發器。接著請匯入既有回覆，再用測試資料完成端到端測試。',
     SpreadsheetApp.getUi().ButtonSet.OK
   );
 }
 
-/** Spreadsheet installable trigger handler. */
+/** Google Form installable trigger handler. */
 function handleFormSubmit(e) {
-  if (!e || !e.namedValues || !e.range) {
-    throw new Error('此函式需由 Google 試算表的表單提交觸發器執行，請勿直接按執行。');
+  if (!e || !e.response) {
+    throw new Error('此函式需由 Google Form 提交觸發器執行，請勿直接按執行。');
   }
-  const expectedId = PropertiesService.getScriptProperties()
-    .getProperty(CONFIG.RESPONSE_SHEET_ID_PROPERTY);
-  if (expectedId && String(e.range.getSheet().getSheetId()) !== expectedId) return;
-
-  const result = saveLead_(e.namedValues, true);
+  const result = saveLead_(namedValuesFromFormResponse_(e.response), true);
   console.log(JSON.stringify(result));
 }
 
-/**
- * Import existing Google Forms responses once. Safe to run again:
- * each submission is checked against a stable timestamp/contact dedupe key.
- * Historical imports do not send notification emails.
- */
+/** Import existing Google Form responses into the configured CRM master. */
 function backfillExistingResponses() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const responseId = PropertiesService.getScriptProperties()
-    .getProperty(CONFIG.RESPONSE_SHEET_ID_PROPERTY);
-  if (!responseId) throw new Error('請先執行 setupLeadCRM()。');
-
-  const responseSheet = ss.getSheets().find(s => String(s.getSheetId()) === responseId);
-  if (!responseSheet) throw new Error('找不到原始表單回覆分頁，請重新執行初始化。');
-
-  const values = responseSheet.getDataRange().getValues();
-  if (values.length < 2) {
-    SpreadsheetApp.getUi().alert('目前沒有既有回覆需要匯入。');
-    return;
-  }
-
-  const headers = values[0].map(v => String(v));
+  const form = FormApp.openById(CONFIG.GOOGLE_FORM_ID);
+  const responses = form.getResponses();
   let imported = 0;
   let skipped = 0;
-  for (let r = 1; r < values.length; r++) {
-    const row = values[r];
-    if (row.every(v => v === '' || v === null)) continue;
-    const namedValues = {};
-    headers.forEach((h, i) => {
-      const v = row[i];
-      namedValues[h] = [v instanceof Date
-        ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')
-        : String(v == null ? '' : v)];
-    });
-    const result = saveLead_(namedValues, false);
+
+  responses.forEach(response => {
+    const result = saveLead_(namedValuesFromFormResponse_(response), false);
     if (result.inserted) imported++;
     else skipped++;
-  }
+  });
 
   SpreadsheetApp.getUi().alert(
     '既有名單匯入完成',
@@ -122,11 +83,24 @@ function backfillExistingResponses() {
   );
 }
 
+/** Convert a Google Form response to the same title/value structure used by the CRM parser. */
+function namedValuesFromFormResponse_(response) {
+  const namedValues = {
+    '時間戳記': [Utilities.formatDate(response.getTimestamp(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')]
+  };
+  response.getItemResponses().forEach(itemResponse => {
+    const title = itemResponse.getItem().getTitle();
+    const value = itemResponse.getResponse();
+    namedValues[title] = [Array.isArray(value) ? value.join('、') : String(value == null ? '' : value)];
+  });
+  return namedValues;
+}
+
 function saveLead_(namedValues, sendNotification) {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(CONFIG.MASTER_SPREADSHEET_ID);
     const crm = ensureCrmSheet_(ss);
     const lead = parseLead_(namedValues);
     if (!lead.name && !lead.phone && !lead.line) return { inserted: false, reason: 'empty' };
@@ -291,17 +265,20 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     name: '曼谷小靖網站名單通知'
   });
 }
-function ensureSubmitTrigger_(ss) {
-  const exists = ScriptApp.getProjectTriggers()
-    .some(t => t.getHandlerFunction() === 'handleFormSubmit');
+function ensureSubmitTrigger_() {
+  const form = FormApp.openById(CONFIG.GOOGLE_FORM_ID);
+  const formId = form.getId();
+  const exists = ScriptApp.getProjectTriggers().some(t =>
+    t.getHandlerFunction() === 'handleFormSubmit' &&
+    t.getTriggerSourceId && t.getTriggerSourceId() === formId
+  );
   if (!exists) {
     ScriptApp.newTrigger('handleFormSubmit')
-      .forSpreadsheet(ss)
+      .forForm(form)
       .onFormSubmit()
       .create();
   }
 }
-
 function ensureCrmSheet_(ss) {
   let sheet = ss.getSheetByName(CONFIG.CRM_SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(CONFIG.CRM_SHEET_NAME);
