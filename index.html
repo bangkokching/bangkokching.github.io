@@ -755,9 +755,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="cta"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入 LINE 好友</a></div>
     </div>
     <div class="done" id="manual">
-      <h3>最後一步：確認送出</h3>
-      <p>這個預覽環境無法直接傳送資料。你填好的內容已經帶入 Google 表單，點下方按鈕後按「提交」即可完成。</p>
-      <div class="cta"><a class="btn b-gold" id="prefill" href="#" target="_blank" rel="noopener">開啟並確認送出</a></div>
+      <h3>資料已準備好，還差最後一步</h3>
+      <p>網站已將你填寫的資料帶入 Google 表單，但目前尚未完成提交。請開啟下方表單，核對資料後按「提交」，才算正式送出諮詢。</p>
+      <div class="cta"><a class="btn b-gold" id="prefill" href="#" target="_blank" rel="noopener">開啟 Google 表單並提交</a></div>
+      <p class="privacy" style="margin-top:14px">若沒有自動開啟，請點上方按鈕；提交完成後即可關閉 Google 表單頁面。</p>
     </div>
   </form>
 </div></section>
@@ -1152,17 +1153,24 @@ form.addEventListener('submit',async ev=>{
  for(const q of qs.filter(q=>S1.includes(q.e))){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
  if(miss.length){if(miss[0].closest('#st1'))goStep(1);err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
  const data=new URLSearchParams(new FormData(form));
- const send=document.getElementById('send');send.disabled=true;send.textContent='傳送中…';
+ const send=document.getElementById('send');send.disabled=true;send.textContent='準備 Google 表單…';
  const show=id=>{for(const el of form.children)el.style.display='none';document.getElementById(id).style.display='block'};
- try{
-  await fetch(`https://docs.google.com/forms/d/e/${FORM}/formResponse`,{method:'POST',mode:'no-cors',body:data});
-  track('generate_lead',{form:'consult'});
-  show('done');
- }catch(e){
-  data.set('usp','pp_url');
-  document.getElementById('prefill').href=`https://docs.google.com/forms/d/e/${FORM}/viewform?${data}`;
-  show('manual');
- }
+ /* Google Forms' cross-origin no-cors response is opaque: a resolved fetch cannot prove that a response was saved.
+    Hand off a prefilled form instead, so the visitor explicitly reviews and submits it on Google. */
+ const params=new URLSearchParams(location.search);
+ const attribution=[
+  ['來源',params.get('utm_source')],['媒介',params.get('utm_medium')],
+  ['活動',params.get('utm_campaign')],['內容',params.get('utm_content')],
+  ['關鍵字',params.get('utm_term')]
+ ].filter(([,v])=>v).map(([k,v])=>`${k}：${v}`);
+ attribution.push(`進站頁面：${location.origin}${location.pathname}`);
+ if(document.referrer){try{attribution.push(`前一頁：${new URL(document.referrer).origin}`)}catch(e){}}
+ const note=data.get('entry.1789652782')||'';
+ data.set('entry.1789652782',[note,attribution.length?'[網站來源]\n'+attribution.join('\n'):''].filter(Boolean).join('\n\n'));
+ data.set('usp','pp_url');
+ document.getElementById('prefill').href=`https://docs.google.com/forms/d/e/${FORM}/viewform?${data.toString()}`;
+ track('form_handoff',{form:'consult',has_utm:!!(params.get('utm_source')||params.get('utm_campaign'))});
+ show('manual');
 });
 }
 </script>
