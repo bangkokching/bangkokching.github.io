@@ -5,7 +5,8 @@
 // Also writes data/listing-pages.json (code → page), which the home page uses to link each card to its page.
 // Shows only what the home page already shows: project, area, type, size, floor, price, photos. Never unit or house numbers.
 // On top of that, each page works out from the sheet itself: price per sq m, the median for the same area and project,
-// an estimated gross yield (sale) from rents of similar units, and the nearest station (data/condo-stations.json).
+// an estimated gross yield (sale) from rents of similar units, and, from data/condo-profiles.json, the development's
+// developer, year, size, design idea, facilities and nearest station.
 // Photos the pages show are saved in img/listings/ as WebP (needs sharp), so the pages don't hang on Google's links;
 // a photo that can't be saved yet falls back to its Google link, and saved photos no page uses any more are deleted.
 // Needs jsdom (for the English menu and footer) and sharp. Run: node scripts/build-listings.mjs
@@ -64,6 +65,9 @@ const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
 const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
 const perSqm = x => x.size > 0 ? x.price / x.size : 0;
 const pct = r => Math.round(Math.abs(r) * 100);
+// walking distance: metres under 1 km, else km
+const dist = (m, en) => m >= 1000 ? (en ? `${(m / 1000).toFixed(1)} km` : `${(m / 1000).toFixed(1)} 公里`) : (en ? `${m} m` : `${m} 公尺`);
+const near = sta => sta && sta.s && !(sta.m > 800);
 
 /* ---------- photos saved on the site ---------- */
 const IMG = 'img/listings';
@@ -162,9 +166,9 @@ function valueOf(x, en, fl) {
   if (fl >= 20) v.push(en
     ? `On floor ${fl}: a high floor gets a better view, more light and more privacy. High floors carry a premium in every building, and rent and resell more easily.`
     : `位在 ${fl} 樓高樓層，景觀、採光與隱私都更好；同一棟高樓層本來就有溢價，出租與轉手也更有競爭力。`);
-  if (x.sta) v.push(en
-    ? `Close to ${esc(x.sta.s)}${x.sta.m ? ` (about ${x.sta.m} m)` : ''}: units on the rail lines rent out faster, and the easy commute matters to people who live in them too.`
-    : `鄰近 ${esc(x.sta.s)}${x.sta.m ? `（約 ${x.sta.m} 公尺）` : ''}，捷運沿線物件出租空檔短，自住通勤也方便。`);
+  if (near(x.sta)) v.push(en
+    ? `Close to ${esc(x.sta.s)}${x.sta.m ? ` (about ${dist(x.sta.m, true)})` : ''}: units on the rail lines rent out faster, and the easy commute matters to people who live in them too.`
+    : `鄰近 ${esc(x.sta.s)}${x.sta.m ? `（約 ${dist(x.sta.m)}）` : ''}，捷運沿線物件出租空檔短，自住通勤也方便。`);
   if (x.size >= 60) v.push(en
     ? `${x.size} sq m is a size new projects in central Bangkok rarely build any more; families and senior expats have few choices, and that scarcity supports the price.`
     : `${x.size} 平方米的大坪數在市中心新案越來越少見，家庭與高階外派的選擇有限，稀缺性支撐了價格。`);
@@ -175,6 +179,19 @@ function valueOf(x, en, fl) {
     ? `To judge the price properly, ask Sean's team for recent ${sale ? 'sale prices' : 'rents'} in the same building and how this unit's condition and fit-out compare, before you ${sale ? 'make an offer' : 'agree on the rent'}.`
     : `想更準確判斷值不值得，可以請小靖團隊整理同棟近期${sale ? '成交價' : '租金'}，以及屋況、裝修與家具的比較，再決定${sale ? '出價' : '是否承租或議價'}。`);
   return v;
+}
+
+/* about the development: developer, year, size, design idea, facilities (data/condo-profiles.json) */
+function profile(x, en) {
+  const p = x.pro; if (!p) return '';
+  const n = esc(x.n), house = /house/i.test(p.scale_en);
+  const intro = en
+    ? `${n} was developed by ${esc(p.dev_en)}${p.year ? ` and completed in ${p.year}` : ''}: ${esc(p.scale_en)}.`
+    : `${n} 由 ${esc(p.dev)} 開發${p.year ? `，${p.year} 年完工` : ''}，${house ? '是' : '規模為 '}${esc(p.scale)}。`;
+  return `<h2>${en ? `About ${n}` : `${n} 社區介紹`}</h2>
+<p>${intro}</p>
+<p><b>${en ? 'Design' : '設計理念'}</b>　${esc(en ? p.concept_en : p.concept)}</p>
+<p><b>${en ? 'Facilities' : '社區公設'}</b>　${esc(en ? p.fac_en : p.fac)}</p>`;
 }
 
 /* price check and key points, all worked out from the listing sheet */
@@ -217,7 +234,7 @@ function market(x, en) {
   if (!hi && sale && x.size && x.size < 35) pts.push(en ? 'Units under 35 sq m have the lowest entry price and are the size most renters in Bangkok look for.' : '35 平方米以下的小坪數總價門檻低，也是曼谷租屋市場最多人找的坪數。');
   if (!hi && sale && x.size >= 60) pts.push(en ? 'At 60 sq m or more, this suits living in yourself or a family; tenants at this size are mostly families and expats on company packages.' : '60 平方米以上的大坪數適合自住或家庭，出租客群以家庭與外派人士為主。');
   if (!hi && fl >= 20) pts.push(en ? `On floor ${fl}: high floors usually get more light, better airflow and a wider view.` : `位在 ${fl} 樓，高樓層的採光、通風與視野通常較好。`);
-  if (!hi && x.sta) pts.push(en ? `The nearest station is ${esc(x.sta.s)}${x.sta.m ? `, about ${x.sta.m} m away` : ''}.` : `最近的捷運站是 ${esc(x.sta.s)}${x.sta.m ? `，約 ${x.sta.m} 公尺` : ''}。`);
+  if (!hi && x.sta && x.sta.s) pts.push(en ? `The nearest station is ${esc(x.sta.s)}${x.sta.m ? `, about ${dist(x.sta.m, true)} away` : ''}.` : `最近的捷運站是 ${esc(x.sta.s)}${x.sta.m ? `，約 ${dist(x.sta.m)}` : ''}。`);
   if (x.pend) pts.push(en ? 'This unit is under negotiation: if you are interested, check on LINE soon.' : '這間目前洽談中，有興趣建議盡快用 LINE 確認。');
   const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.n + ' Bangkok');
   const proj = PROJECT_PAGES[x.n.toLowerCase()];
@@ -232,7 +249,7 @@ ${reads.length ? `<h2>${en ? 'Before you ' + (sale ? 'buy' : 'rent') : (sale ? '
 const main = async () => {
   const ALB = json('data/listing-photos.json', {}).albums || {}, COV = json('data/listing-covers.json', {}).covers || {};
   const BAD = new Set(json('data/listing-links.json', {}).bad || []);
-  const STA = json('data/condo-stations.json', {}).stations || {};
+  const PRO = json('data/condo-profiles.json', {}).projects || {};
   const sheetRows = [...rows(await sheet('sale'), 'sale'), ...rows(await sheet('rent'), 'rent')];
   if (sheetRows.length < 5) throw new Error('only ' + sheetRows.length + ' listings: not touching the pages');
   // a listing whose photo album no longer opens is taken off the site
@@ -247,7 +264,7 @@ const main = async () => {
     const c = COV[x.pic] && COV[x.pic].photo, cov = c && ph.includes(c) ? c : ph[0];
     x.photos = cov ? [cov, ...ph.filter(p => p !== cov)] : [];
     x.videos = al.filter(it => typeof it === 'object').length;
-    x.sta = STA[x.n.toLowerCase()] || null;
+    x.pro = PRO[x.n.toLowerCase()] || null; x.sta = x.pro && x.pro.s ? { s: x.pro.s, m: x.pro.m } : null;
   }
 
   // save the photos the pages show (the first 9 of each listing) as WebP, a few at a time
@@ -303,7 +320,7 @@ const main = async () => {
         [en ? 'Size' : '室內坪數', x.size ? (en ? `${x.size} sq m` : `${x.size} 平方米（約 ${ping(x.size)} 坪）`) : ''],
         [en ? (sale ? 'Price per sq m' : 'Rent per sq m') : (sale ? '每平方米單價' : '每平方米月租'), x.size ? (en ? `${baht(perSqm(x))}${sale ? '' : '/month'}` : `${baht(perSqm(x))}${sale ? `（每坪約 ${wan(Math.round(perSqm(x) / .3025))}泰銖）` : ''}`) : ''],
         [en ? 'Floor' : '樓層', x.fl],
-        [en ? 'Nearest station' : '最近捷運站', x.sta ? x.sta.s + (x.sta.m ? (en ? ` (about ${x.sta.m} m)` : `（約 ${x.sta.m} 公尺）`) : '') : ''],
+        [en ? 'Nearest station' : '最近捷運站', x.sta ? x.sta.s + (x.sta.m ? (en ? ` (about ${dist(x.sta.m, true)})` : `（約 ${dist(x.sta.m)}）`) : '') : ''],
         [en ? 'Status' : '狀態', x.pend ? (en ? 'Under negotiation' : '洽談中') : (en ? (sale ? 'Available to buy' : 'Available to rent') : (sale ? '可購買' : '可承租'))],
         [en ? 'Available from' : '可入住日', x.pend && x.date ? x.date : '']
       ].filter(r => r[1]);
@@ -337,6 +354,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src')})})()</script>` : ''}
 <p>${en
   ? `${esc(x.n)} is in ${esc(x.area || 'Bangkok')}. This ${esc(ty.toLowerCase())} unit is ${x.size} sq m${x.fl ? ` on floor ${esc(x.fl)}` : ''}, ${sale ? 'offered for sale at' : 'offered for rent at'} ${esc(pr)}. Listings change quickly: message Sean on LINE with listing no. ${esc(x.code)} to check availability, ask for the floor plan or book a viewing.`
   : `${esc(x.n)} 位於曼谷 ${esc(x.area)}，這間${esc(ty)}室內 ${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? `，位在 ${esc(x.fl)} 樓` : ''}，${sale ? '售價' : '月租'} ${esc(pr)}。物件狀態變動很快，用 LINE 傳物件編號 ${esc(x.code)} 給小靖，就能確認是否還在、索取格局圖或預約看房。`}</p>
+${profile(x, en)}
 ${market(x, en)}
 <div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row"><a class="btn b-line" href="${LINEMSG(ask)}" target="_blank" rel="noopener">${en ? 'Book a viewing on LINE' : 'LINE 預約看房'}</a>${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
