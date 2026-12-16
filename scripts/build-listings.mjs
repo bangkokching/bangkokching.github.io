@@ -1,12 +1,18 @@
 // Writes a page for every listing on the company listing sheet, in Chinese (listings/) and English (en/listings/),
 // plus an index of all listings, so search engines can find and show each unit. Runs hourly in the workflow,
-// after fetch-listing-photos.mjs and pick-listing-covers.mjs. Pages of listings that left the sheet are removed.
+// after fetch-listing-photos.mjs and pick-listing-covers.mjs. Pages of listings that left the sheet are removed,
+// and so are listings whose Google Photos album no longer opens (data/listing-links.json, check-listing-links.mjs).
 // Also writes data/listing-pages.json (code → page), which the home page uses to link each card to its page.
 // Shows only what the home page already shows: project, area, type, size, floor, price, photos. Never unit or house numbers.
-// Needs jsdom (for the English menu and footer). Run: node scripts/build-listings.mjs
+// On top of that, each page works out from the sheet itself: price per sq m, the median for the same area and project,
+// an estimated gross yield (sale) from rents of similar units, and the nearest station (data/condo-stations.json).
+// Photos the pages show are saved in img/listings/ as WebP (needs sharp), so the pages don't hang on Google's links;
+// a photo that can't be saved yet falls back to its Google link, and saved photos no page uses any more are deleted.
+// Needs jsdom (for the English menu and footer) and sharp. Run: node scripts/build-listings.mjs
 // For a test without the network: LISTINGS_CSV_DIR=dir with sale.csv and rent.csv.
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { translatePage, hreflang } from './build-en.mjs';
 
 const ORIGIN = 'https://bangkokching.github.io';
@@ -52,6 +58,46 @@ const ping = s => (s * .3025).toFixed(1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const LINEMSG = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
+const baht = n => '฿' + Math.round(n).toLocaleString('en-US');
+const toks = a => (a || '').split(/\s*,\s*/).map(s => s.trim().toLowerCase()).filter(Boolean);
+const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+const perSqm = x => x.size > 0 ? x.price / x.size : 0;
+const pct = r => Math.round(Math.abs(r) * 100);
+
+/* ---------- photos saved on the site ---------- */
+const IMG = 'img/listings';
+const imgFile = (u, w, h) => `${IMG}/${crypto.createHash('sha1').update(u).digest('hex').slice(0, 16)}-${w}x${h}.webp`;
+let sharp = null;
+try { sharp = (await import('sharp')).default; } catch { console.log('sharp not installed: pages keep Google photo links'); }
+const keepImg = new Set(), imgStat = { saved: 0, had: 0, failed: 0 };
+const t0 = Date.now(), BUDGET = +process.env.PHOTO_BUDGET_MS || 8 * 60 * 1000; // the rest waits for the next hourly run
+async function saveImg(u, w, h) {
+  const f = imgFile(u, w, h), p = path.join(root, f); keepImg.add(f);
+  if (fs.existsSync(p)) { imgStat.had++; return '/' + f; }
+  if (!sharp || Date.now() - t0 > BUDGET) return null;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(`${u}=w${w}-h${h}-c`, { signal: AbortSignal.timeout(20000) });
+      if (!r.ok) { if (r.status === 404 || r.status === 403) break; throw new Error('HTTP ' + r.status); }
+      const out = await sharp(Buffer.from(await r.arrayBuffer())).resize(w, h, { fit: 'cover' }).webp({ quality: 74 }).toBuffer();
+      fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, out); imgStat.saved++; return '/' + f;
+    } catch { }
+  }
+  imgStat.failed++; return null;
+}
+// the Google link stays as the fallback, so a photo that isn't saved yet still shows
+const img = (x, i, w, h) => (x.local[`${i}:${w}x${h}`]) || `${x.photos[i]}=w${w}-h${h}-c`;
+const SIZES = i => i ? [[640, 480]] : [[1280, 720], [480, 300]];
+
+/* ---------- related reading, by listing type ---------- */
+const PROJECT_PAGES = { 'aspire sukhumvit rama4': '/projects/aspire.html', 'life rama 4 - asoke': '/projects/life-rama4-asoke.html' };
+const READ = {
+  sale: ['check-bangkok-condo-real-price', 'bangkok-rental-yield-real-cost', 'bangkok-resale-exit'],
+  rent: ['thailand-relocation-5-pitfalls', 'bangkok-cost-of-living-40k', 'buy-thailand-property-5-things']
+};
+const h1Of = f => { try { return read(f).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').trim(); } catch { return ''; } };
+const posts = Object.fromEntries(Object.entries(READ).map(([m, slugs]) => [m, slugs.map(s => ({ s, zh: h1Of(`blog/${s}.html`), en: h1Of(`en/blog/${s}.html`) })).filter(p => p.zh)]));
 
 /* ---------- shared parts, taken from the project pages so the look stays the same ---------- */
 const tplPage = read('projects/index.html');
@@ -90,11 +136,62 @@ ${footHtml}</body></html>`;
 }
 
 /* ---------- pages ---------- */
+/* price check and key points, all worked out from the listing sheet */
+function market(x, en) {
+  const sale = x.mode === 'sale', A = x.mk || {}, pts = [], area = esc(x.area || (en ? 'this area' : '這一區'));
+  const kind = en ? (sale ? 'units for sale' : 'rentals') : (sale ? '出售' : '出租');
+  if (A.area) {
+    const r = A.area.r, d = pct(r);
+    pts.push(en
+      ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(perSqm(x))}${sale ? '' : ' a month'}. The median of the other ${A.area.n} ${kind} we list in ${area} is ${baht(A.area.med)}, so this unit is ${d < 5 ? 'in line with the area' : `about ${d}% ${r < 0 ? 'below' : 'above'} it`}.`
+      : `每平方米${sale ? '單價' : '月租'} ${baht(perSqm(x))}，小靖團隊在 ${area} 的其他 ${A.area.n} 間${kind}物件中位數是 ${baht(A.area.med)}，這間${d < 5 ? '與同區行情相當' : `比同區${r < 0 ? '低' : '高'}約 ${d}%`}。`);
+    if (d >= 5) pts.push(r < 0
+      ? (en ? 'A lower price per sq m can be a good deal, or reflect an older building, a lower floor or less of a view: worth checking at the viewing.' : '單價較低可能是好價格，也可能反映屋齡、樓層或景觀，看房時值得一起確認。')
+      : (en ? 'A higher price per sq m usually comes with a newer building, a higher floor, a better view or more furniture: ask what is included.' : '單價較高通常反映較新的屋齡、較高樓層、景觀或家具配備，看房時可以問清楚包含哪些。'));
+  }
+  else if (A.all) pts.push(en
+    ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(perSqm(x))}${sale ? '' : ' a month'}. We don't list enough ${kind} in ${area} to compare yet; across all ${A.all.n} ${kind} on this site the median is ${baht(A.all.med)}.`
+    : `每平方米${sale ? '單價' : '月租'} ${baht(perSqm(x))}。小靖團隊在 ${area} 的${kind}物件還不夠多，暫時無法比較；網站上全部 ${A.all.n} 間${kind}物件的中位數是 ${baht(A.all.med)}。`);
+  if (A.proj) {
+    const d = pct(A.proj.r);
+    pts.push(en
+      ? `${A.proj.n === 1 ? 'The other unit' : `The other ${A.proj.n} units`} ${sale ? 'for sale' : 'for rent'} in ${esc(x.n)} ${A.proj.n === 1 ? 'is' : 'average'} ${baht(A.proj.avg)} per sq m; this one is ${d < 5 ? 'about the same' : `about ${d}% ${A.proj.r < 0 ? 'lower' : 'higher'}`}.`
+      : `同建案其他 ${A.proj.n} 間${kind}物件平均每平方米 ${baht(A.proj.avg)}，這間${d < 5 ? '差不多' : `${A.proj.r < 0 ? '低' : '高'}約 ${d}%`}。`);
+  }
+  if (A.yield) {
+    const Y = A.yield, yy = (Y.y * 100).toFixed(1);
+    pts.push(en
+      ? `Rental estimate: ${Y.proj ? `units for rent in ${esc(x.n)}` : `${Y.n} rentals in ${area}`} ask about ${baht(Y.v)} per sq m a month, so this unit could rent for about ${baht(Y.rent)} a month, a gross yield of about ${yy}% a year before common fees, tax, furnishing and empty months.`
+      : `收租試算：${Y.proj ? '同建案出租物件' : `${area} 的 ${Y.n} 間出租物件`}每平方米月租約 ${baht(Y.v)}，這間估計月租約 ${baht(Y.rent)}，毛投報約 ${yy}%（還沒扣管理費、稅費、家具與空租期）。`);
+  }
+  if (A.buy) pts.push(en
+    ? `Thinking of buying instead? The ${A.buy.n} units for sale we list in ${area} have a median of ${baht(A.buy.med)} per sq m: about ${priceOf({ mode: 'sale', price: A.buy.price }, true)} for the same ${x.size} sq m.`
+    : `想買不想租？小靖團隊在 ${area} 的 ${A.buy.n} 間出售物件每平方米中位數約 ${baht(A.buy.med)}，同樣 ${x.size} 平方米大約 ${wan(Math.round(A.buy.price))}泰銖。`);
+  if (sale && x.size && x.size < 35) pts.push(en ? 'Units under 35 sq m have the lowest entry price and are the size most renters in Bangkok look for.' : '35 平方米以下的小坪數總價門檻低，也是曼谷租屋市場最多人找的坪數。');
+  if (sale && x.size >= 60) pts.push(en ? 'At 60 sq m or more, this suits living in yourself or a family; tenants at this size are mostly families and expats on company packages.' : '60 平方米以上的大坪數適合自住或家庭，出租客群以家庭與外派人士為主。');
+  const fl = parseInt(x.fl, 10);
+  if (fl >= 20) pts.push(en ? `On floor ${fl}: high floors usually get more light, better airflow and a wider view.` : `位在 ${fl} 樓，高樓層的採光、通風與視野通常較好。`);
+  if (x.sta) pts.push(en ? `The nearest station is ${esc(x.sta.s)}${x.sta.m ? `, about ${x.sta.m} m away` : ''}.` : `最近的捷運站是 ${esc(x.sta.s)}${x.sta.m ? `，約 ${x.sta.m} 公尺` : ''}。`);
+  if (x.pend) pts.push(en ? 'This unit is under negotiation: if you are interested, check on LINE soon.' : '這間目前洽談中，有興趣建議盡快用 LINE 確認。');
+  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.n + ' Bangkok');
+  const proj = PROJECT_PAGES[x.n.toLowerCase()];
+  const reads = posts[x.mode] || [];
+  return `<h2>${en ? 'Price check and key points' : '行情與重點整理'}</h2>
+${pts.length ? `<ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+<p>📍 <a href="${maps}" target="_blank" rel="noopener">${en ? `See where ${esc(x.n)} is on Google Maps, with the stations and shops around it` : `在 Google 地圖看 ${esc(x.n)} 的位置、捷運站與周邊生活機能`}</a>${proj ? `<br>🏢 <a href="${proj}">${en ? `Read Sean's guide to ${esc(x.n)}` : `看小靖的 ${esc(x.n)} 建案介紹`}</a>` : ''}</p>
+${pts.length ? `<p style="font-size:14px;color:var(--mute)">${en ? `Figures are worked out from the listings Sean's team has on this site, updated hourly, and are for reference only.` : '以上數字依小靖團隊目前在網站上的物件計算，每小時更新，僅供參考。'}</p>` : ''}
+${reads.length ? `<h2>${en ? 'Before you ' + (sale ? 'buy' : 'rent') : (sale ? '買房前先看' : '租屋前先看')}</h2><ul>${reads.map(p => `<li><a href="/blog/${p.s}.html">${esc(en ? p.en || p.zh : p.zh)}</a></li>`).join('')}</ul>` : ''}`;
+}
+
 const main = async () => {
   const ALB = json('data/listing-photos.json', {}).albums || {}, COV = json('data/listing-covers.json', {}).covers || {};
   const BAD = new Set(json('data/listing-links.json', {}).bad || []);
-  const all = [...rows(await sheet('sale'), 'sale'), ...rows(await sheet('rent'), 'rent')];
-  if (all.length < 5) throw new Error('only ' + all.length + ' listings: not touching the pages');
+  const STA = json('data/condo-stations.json', {}).stations || {};
+  const sheetRows = [...rows(await sheet('sale'), 'sale'), ...rows(await sheet('rent'), 'rent')];
+  if (sheetRows.length < 5) throw new Error('only ' + sheetRows.length + ' listings: not touching the pages');
+  // a listing whose photo album no longer opens is taken off the site
+  const all = sheetRows.filter(x => !(x.pic && BAD.has(x.pic)));
+  sheetRows.filter(x => !all.includes(x)).forEach(x => console.log('album gone, listing removed:', x.mode, x.code, x.n));
 
   const seen = new Set();
   for (const x of all) {
@@ -104,11 +201,40 @@ const main = async () => {
     const c = COV[x.pic] && COV[x.pic].photo, cov = c && ph.includes(c) ? c : ph[0];
     x.photos = cov ? [cov, ...ph.filter(p => p !== cov)] : [];
     x.videos = al.filter(it => typeof it === 'object').length;
+    x.sta = STA[x.n.toLowerCase()] || null;
+  }
+
+  // save the photos the pages show (the first 9 of each listing) as WebP, a few at a time
+  const jobs = all.flatMap(x => { x.local = {}; return x.photos.slice(0, 9).flatMap((u, i) => SIZES(i).map(([w, h]) => ({ x, u, i, w, h }))); });
+  for (let k = 0; k < jobs.length; k += 6) await Promise.all(jobs.slice(k, k + 6).map(async j => { const s = await saveImg(j.u, j.w, j.h); if (s) j.x.local[`${j.i}:${j.w}x${j.h}`] = s; }));
+  console.log(`photos: ${imgStat.had} already saved, ${imgStat.saved} saved now, ${imgStat.failed} failed, ${jobs.length - imgStat.had - imgStat.saved - imgStat.failed} left for the next run`);
+
+  // what the sheet says about the market around each listing
+  const sameArea = (x, y) => y !== x && y.size > 0 && toks(y.area).some(t => toks(x.area).includes(t));
+  const sameProj = (x, y) => y !== x && y.size > 0 && y.n.toLowerCase() === x.n.toLowerCase();
+  for (const x of all) {
+    const ps = perSqm(x), A = {};
+    const area = all.filter(y => y.mode === x.mode && sameArea(x, y)).map(perSqm);
+    const proj = all.filter(y => y.mode === x.mode && sameProj(x, y)).map(perSqm);
+    if (ps && area.length >= 3) A.area = { med: median(area), n: area.length, r: ps / median(area) - 1 };
+    else if (ps) { const ev = all.filter(y => y !== x && y.mode === x.mode && y.size > 0).map(perSqm); if (ev.length >= 3) A.all = { med: median(ev), n: ev.length }; }
+    if (ps && proj.length) A.proj = { avg: avg(proj), n: proj.length, r: ps / avg(proj) - 1 };
+    if (x.mode === 'sale' && ps) {
+      // rent per sq m: same project first, else the same area when there are enough rentals to go by
+      const rp = all.filter(y => y.mode === 'rent' && sameProj(x, y)).map(perSqm), ra = all.filter(y => y.mode === 'rent' && sameArea(x, y)).map(perSqm);
+      const base = rp.length ? { v: avg(rp), n: rp.length, proj: true } : ra.length >= 3 ? { v: median(ra), n: ra.length, proj: false } : null;
+      if (base) { const rent = base.v * x.size, y = rent * 12 / x.price; if (y > .01 && y < .15) A.yield = { ...base, rent, y }; }
+    }
+    if (x.mode === 'rent' && x.size) {
+      const sa = all.filter(y => y.mode === 'sale' && sameArea(x, y)).map(perSqm);
+      if (sa.length >= 3) A.buy = { med: median(sa), n: sa.length, price: median(sa) * x.size };
+    }
+    x.mk = A;
   }
 
   const out = new Map(); // file → html
   const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
-  const card = (x, en) => `<a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(x.photos[0])}=w480-h300-c" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>`;
+  const card = (x, en) => `<a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(img(x, 0, 480, 300))}" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>`;
 
   for (const en of [false, true]) {
     const L = en ? 'en' : 'zh';
@@ -129,15 +255,17 @@ const main = async () => {
         [en ? 'Area' : '區域', x.area],
         [en ? 'Unit type' : '房型', ty],
         [en ? 'Size' : '室內坪數', x.size ? (en ? `${x.size} sq m` : `${x.size} 平方米（約 ${ping(x.size)} 坪）`) : ''],
+        [en ? (sale ? 'Price per sq m' : 'Rent per sq m') : (sale ? '每平方米單價' : '每平方米月租'), x.size ? (en ? `${baht(perSqm(x))}${sale ? '' : '/month'}` : `${baht(perSqm(x))}${sale ? `（每坪約 ${wan(Math.round(perSqm(x) / .3025))}泰銖）` : ''}`) : ''],
         [en ? 'Floor' : '樓層', x.fl],
+        [en ? 'Nearest station' : '最近捷運站', x.sta ? x.sta.s + (x.sta.m ? (en ? ` (about ${x.sta.m} m)` : `（約 ${x.sta.m} 公尺）`) : '') : ''],
         [en ? 'Status' : '狀態', x.pend ? (en ? 'Under negotiation' : '洽談中') : (en ? (sale ? 'Available to buy' : 'Available to rent') : (sale ? '可購買' : '可承租'))],
         [en ? 'Available from' : '可入住日', x.pend && x.date ? x.date : '']
       ].filter(r => r[1]);
-      const imgs = x.photos.slice(0, 9).map((p, i) => `<img src="${esc(p)}=w${i ? 640 : 1280}-h${i ? 480 : 720}-c" alt="${esc(x.n)} ${en ? 'photo' : '照片'} ${i + 1}" width="${i ? 640 : 1280}" height="${i ? 480 : 720}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`).join('');
+      const imgs = x.photos.slice(0, 9).map((p, i) => `<img src="${esc(img(x, i, i ? 640 : 1280, i ? 480 : 720))}" alt="${esc(x.n)} ${en ? 'photo' : '照片'} ${i + 1}" width="${i ? 640 : 1280}" height="${i ? 480 : 720}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`).join('');
       const crumbs = [[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/'], [x.n, x.zhPath]];
       const ld = { '@context': 'https://schema.org', '@graph': [
         { '@type': 'RealEstateListing', '@id': ORIGIN + x.zhPath + '#listing', name: `${x.n} ${ty}`, url: ORIGIN + x.zhPath, description: desc, inLanguage: 'zh-Hant',
-          image: x.photos.slice(0, 5).map(p => p + '=w1280-h720-c'),
+          image: x.photos.slice(0, 5).map((p, i) => i ? img(x, i, 640, 480) : img(x, 0, 1280, 720)).map(u => u.startsWith('/') ? ORIGIN + u : u),
           offers: { '@type': 'Offer', price: x.price, priceCurrency: 'THB', businessFunction: sale ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut',
             availability: x.pend ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: { '@id': ORIGIN + '/#business' } },
           about: { '@type': 'Apartment', name: x.n, floorSize: x.size ? { '@type': 'QuantitativeValue', value: x.size, unitCode: 'MTK' } : undefined,
@@ -152,6 +280,7 @@ ${imgs ? `<div class="lgal">${imgs}</div>` : ''}
 <p>${en
   ? `${esc(x.n)} is in ${esc(x.area || 'Bangkok')}. This ${esc(ty.toLowerCase())} unit is ${x.size} sq m${x.fl ? ` on floor ${esc(x.fl)}` : ''}, ${sale ? 'offered for sale at' : 'offered for rent at'} ${esc(pr)}. Listings change quickly: message Sean on LINE with listing no. ${esc(x.code)} to check availability, ask for the floor plan or book a viewing.`
   : `${esc(x.n)} 位於曼谷 ${esc(x.area)}，這間${esc(ty)}室內 ${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? `，位在 ${esc(x.fl)} 樓` : ''}，${sale ? '售價' : '月租'} ${esc(pr)}。物件狀態變動很快，用 LINE 傳物件編號 ${esc(x.code)} 給小靖，就能確認是否還在、索取格局圖或預約看房。`}</p>
+${market(x, en)}
 <div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row"><a class="btn b-line" href="${LINEMSG(ask)}" target="_blank" rel="noopener">${en ? 'Book a viewing on LINE' : 'LINE 預約看房'}</a>${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
 ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
@@ -189,6 +318,10 @@ ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.
     const dir = path.join(root, d); if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) if (!out.has(path.join(d, f))) { fs.unlinkSync(path.join(dir, f)); removed++; }
   }
+  // saved photos that no page uses any more (listing gone, album changed)
+  const imgDir = path.join(root, IMG); let imgGone = 0;
+  if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) if (!keepImg.has(IMG + '/' + f)) { fs.unlinkSync(path.join(imgDir, f)); imgGone++; }
+  if (imgGone) console.log(`photos: ${imgGone} no longer used, deleted`);
   const map = Object.fromEntries(all.map(x => [x.code, x.zhPath]));
   fs.writeFileSync(path.join(root, 'data/listing-pages.json'), JSON.stringify({ pages: map }, null, 1) + '\n');
   console.log(`listings: ${all.length} (${changed} pages written, ${removed} removed)`);
