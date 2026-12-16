@@ -185,7 +185,7 @@ function parseLead_(nv) {
     name: pick([/您的姓名|姓名|Name/]),
     phone: pick([/手機號碼|電話|Phone/]),
     email: pick([/^Email$/i, /電子郵件/]),
-    line: pick([/LINE\\s*\\/\\s*WeChat|LINE|WeChat/]),
+    line: pick([/LINE\s*\/\s*WeChat|LINE|WeChat/]),
     budget: pick([/預算範圍|預算/]),
     purpose: pick([/出於什麼原因|購屋目的|投資.*自住/]),
     experience: pick([/了解程度/]),
@@ -207,7 +207,7 @@ function parseLead_(nv) {
 function parseAttribution_(notes) {
   const out = { source: '', medium: '', campaign: '', content: '', term: '', landingPage: '', referrer: '' };
   const section = String(notes || '').split('[網站來源]')[1] || '';
-  section.split(/\\r?\\n/).forEach(line => {
+  section.split(/\r?\n/).forEach(line => {
     const m = line.match(/^\\s*([^：:]+)[：:](.*)$/);
     if (!m) return;
     const key = m[1].trim();
@@ -278,7 +278,7 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     lead.notes,
     '',
     '請至 Google 試算表「' + CONFIG.CRM_SHEET_NAME + '」更新跟進狀態。'
-  ].join('\\n');
+  ].join('\n');
 
   MailApp.sendEmail({
     to: CONFIG.NOTIFY_EMAIL,
@@ -326,11 +326,11 @@ function ensureDashboardSheet_(ss) {
   sheet.getRange('A1:B1').merge().setValue('曼谷小靖｜客戶名單總覽').setFontSize(16).setFontWeight('bold');
   sheet.getRange('A3:B8').setValues([
     ['指標', '數量'],
-    ['總名單', '=COUNTA(\\'CRM 名單\\'!A2:A)'],
-    ['A 級｜優先聯繫', '=COUNTIF(\\'CRM 名單\\'!W2:W,"A｜優先聯繫")'],
-    ['B 級｜一般跟進', '=COUNTIF(\\'CRM 名單\\'!W2:W,"B｜一般跟進")'],
-    ['C 級｜長期培養', '=COUNTIF(\\'CRM 名單\\'!W2:W,"C｜長期培養")'],
-    ['尚未聯繫', '=COUNTIF(\\'CRM 名單\\'!X2:X,"新名單（待聯繫）")']
+    ['總名單', "=COUNTA('CRM 名單'!A2:A)"],
+    ['A 級｜優先聯繫', "=COUNTIF('CRM 名單'!W2:W,\"A｜優先聯繫\")"],
+    ['B 級｜一般跟進', "=COUNTIF('CRM 名單'!W2:W,\"B｜一般跟進\")"],
+    ['C 級｜長期培養', "=COUNTIF('CRM 名單'!W2:W,\"C｜長期培養\")"],
+    ['尚未聯繫', "=COUNTIF('CRM 名單'!X2:X,\"新名單（待聯繫）\")"]
   ]);
   sheet.getRange('A3:B3').setFontWeight('bold');
   sheet.setColumnWidth(1, 220);
