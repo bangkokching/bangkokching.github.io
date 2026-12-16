@@ -754,9 +754,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <p>小靖會在你方便的時段主動聯繫。也可以先加 LINE @bkkhouse，傳「123」領取入門書。</p>
       <div class="cta"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">加入 LINE 好友</a></div>
     </div>
-    
-      <p class="privacy" style="margin-top:14px">若沒有自動開啟，請點上方按鈕；提交完成後即可關閉 Google 表單頁面。</p>
-    </div>
   </form>
 </div></section>
 
@@ -1147,7 +1144,7 @@ form.addEventListener('submit',ev=>{
  const miss=[];
  for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
  const em=document.getElementById('f-email');
- if(em.value.trim()&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
+ if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
  for(const q of qs.filter(q=>S1.includes(q.e))){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
  if(miss.length){if(miss[0].closest('#st1'))goStep(1);err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
  if(!CRM_ENDPOINT||CRM_ENDPOINT.includes('__GAS_WEB_APP_URL__')){
@@ -1178,7 +1175,7 @@ form.addEventListener('submit',ev=>{
   area:selected(697714336).join('、'),progress:one(853987994),
   assistance:one(1789652782),
   notes:document.getElementById('f-note').value.trim(),
-  attribution:attribution.join('\\n'),website:''
+  attribution:attribution.join('\n'),website:''
  };
  const frame=document.createElement('iframe');
  frame.name='crm-submit-'+requestId;frame.style.display='none';frame.setAttribute('aria-hidden','true');
