@@ -208,7 +208,7 @@ function parseAttribution_(notes) {
   const out = { source: '', medium: '', campaign: '', content: '', term: '', landingPage: '', referrer: '' };
   const section = String(notes || '').split('[網站來源]')[1] || '';
   section.split(/\r?\n/).forEach(line => {
-    const m = line.match(/^\\s*([^：:]+)[：:](.*)$/);
+    const m = line.match(/^\s*([^：:]+)[：:](.*)$/);
     if (!m) return;
     const key = m[1].trim();
     const value = m[2].trim();
