@@ -185,7 +185,7 @@ function parseLead_(nv) {
     name: pick([/您的姓名|姓名|Name/]),
     phone: pick([/手機號碼|電話|Phone/]),
     email: pick([/^Email$/i, /電子郵件/]),
-    line: pick([/LINE\\s*\\/\\s*WeChat|LINE|WeChat/]),
+    line: pick([/LINE\s*\/\s*WeChat|LINE|WeChat/]),
     service: pick([/你想尋找哪一種服務|服務需求/]),
     budget: pick([/購屋預算|預算範圍|預算/]),
     timeline: pick([/預計什麼時候購買|預計購買時間|多快/]),
@@ -265,12 +265,13 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     '手機：' + lead.phone,
     'Email：' + lead.email,
     'LINE / WeChat：' + lead.line,
-    '服務需求：' + lead.service,\n    '預算：' + lead.budget,
-    '預計購買時間：' + lead.timeline,\n    '購屋目的：' + lead.purpose,\n    '偏好區域：' + lead.area,\n    '購屋進度：' + lead.progress,
-    '興趣程度：' + lead.interest,
+    '服務需求：' + lead.service,
+    '預算：' + lead.budget,
     '預計購買時間：' + lead.timeline,
+    '購屋目的：' + lead.purpose,
+    '偏好區域：' + lead.area,
+    '購屋進度：' + lead.progress,
     '希望協助：' + lead.assistance,
-    '方便聯繫：' + lead.contactTime,
     '',
     '來源：' + lead.utmSource,
     '媒介：' + lead.utmMedium,
@@ -290,7 +291,6 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     name: '曼谷小靖網站名單通知'
   });
 }
-
 function ensureSubmitTrigger_(ss) {
   const exists = ScriptApp.getProjectTriggers()
     .some(t => t.getHandlerFunction() === 'handleFormSubmit');
