@@ -1,0 +1,139 @@
+{
+ "_note": "Official developer pages per project (key: project name in lower case). scripts/fetch-official-photos.mjs takes the photos these pages publish, keeps only building and facility shots, and saves them in img/projects/official/. Try each URL in order.",
+ "projects": {
+  "rhythm sukhumvit 36-38": [
+   "https://apthai.com/en/condo/rhythm/rhythm-sukhumvit-36-38"
+  ],
+  "rhythm ekkamai estate": [
+   "https://www.apthai.com/en/condominium/rhythm-ekkamai-estate"
+  ],
+  "life one wireless": [
+   "https://www.apthai.com/en/condominium/life-1-wireless",
+   "https://www.apthai.com/en/condo/life/life-1-wireless/"
+  ],
+  "life asoke hype": [
+   "https://apthai.com/en/condominium/life-asoke-hype",
+   "https://www.apthai.com/en/condo/life/life-asoke-hype/"
+  ],
+  "life asoke": [
+   "https://apthai.com/en/condo/life/life-asoke"
+  ],
+  "aspire onnut station": [
+   "https://www.apthai.com/en/condominium/aspire-onnut-station"
+  ],
+  "life sukhumvit 48": [
+   "https://apthai.com/en/condo/life/life-sukhumvit-48"
+  ],
+  "life charoennakhon-sathorn": [
+   "https://www.apthai.com/en/condominium/life-charoennakhon-sathorn"
+  ],
+  "life ladprao valley": [
+   "https://www.apthai.com/en/condominium/life-ladprao-valley"
+  ],
+  "aspire sukhumvit rama4": [
+   "https://www.apthai.com/en/condominium/aspire-sukhumvit-rama4"
+  ],
+  "life rama 4 - asoke": [
+   "https://www.apthai.com/en/condominium/life-rama-4-asoke"
+  ],
+  "rhythm asoke 2": [
+   "http://www.apthai.com/en/condo/rhythm/rhythm-asoke-2/"
+  ],
+  "ashton asoke rama 9": [
+   "https://www.ananda.co.th/en/condominium/ashton-asoke-rama-9"
+  ],
+  "ideo ramkhamhaeng lamsali station": [
+   "https://www.ananda.co.th/en/condominium/ideo-ramkhamhaeng-lamsali-station"
+  ],
+  "ideo sukhumvit rama 4": [
+   "https://www.ananda.co.th/en/condominium/ideo-sukhumvit-rama4"
+  ],
+  "ashton asoke": [
+   "https://www.ananda.co.th/en/condominium/ashton-asoke"
+  ],
+  "ideo rama 9 - asoke": [
+   "https://www.ananda.co.th/en/condominium/ideo-rama9-asoke"
+  ],
+  "ashton silom": [
+   "https://www.ananda.co.th/en/condominium/ashton-silom"
+  ],
+  "nue district r9": [
+   "https://www.noblehome.com/en/condominium/nue-district-r9"
+  ],
+  "noble be33": [
+   "https://www.noblehome.com/en/condominium/be33"
+  ],
+  "noble recole": [
+   "https://www.noblehome.com/condominium/recole/en/home"
+  ],
+  "noble be19": [
+   "https://www.noblehome.com/en/condominium/be19"
+  ],
+  "nue noble srinakarin lasalle": [
+   "https://www.noblehome.com/en/condominium/nue-srinakarin-lasalle"
+  ],
+  "nue noble ratchada ladprao": [
+   "https://www.noblehome.com/en/condominium/nue-noble-ratchada-ladprao",
+   "https://www.noblehome.com/en/condominium/nue-ratchada-ladprao"
+  ],
+  "noble remix": [
+   "https://www.noblehome.com/en/condominium/remix"
+  ],
+  "park origin thonglor": [
+   "https://origin.co.th/condominium/park-origin-thonglor-en/"
+  ],
+  "park 24": [
+   "https://origin.co.th/condominium/park-origin-phromphong-en/"
+  ],
+  "the esse asoke": [
+   "https://residential.singhaestate.co.th/en/condominium/the-esse/asoke"
+  ],
+  "the esse sukhumvit 36": [
+   "https://residential.singhaestate.co.th/en/condominium/the-esse/sukhumvit-36"
+  ],
+  "the reserve sathorn": [
+   "https://www.pruksa.com/thereserve/sathorn"
+  ],
+  "the reserve sukhumvit 61": [
+   "https://www.pruksa.com/thereserve/sukhumvit61",
+   "https://www.pruksa.com/thereserve/sukhumvit-61"
+  ],
+  "the privacy rama 9": [
+   "https://theprivacy.pruksa.com/18659/the-privacy-rama-9"
+  ],
+  "supalai icon sathorn": [
+   "https://www.supalai.com/en/project/condo/supalai-icon-sathorn"
+  ],
+  "cobe ratchada-rama 9": [
+   "https://www.scasset.com/en/condominium/cobe-ratchada-rama9/"
+  ],
+  "the residences at mandarin oriental bangkok": [
+   "https://www.mandarinoriental.com/en/residences/current/bangkok"
+  ],
+  "khun by yoo": [
+   "https://www.sansiri.com/cnt/condominium/khun-by-yoo-inspired-by-starck",
+   "https://www.sansiri.com/en/condominium/khun-by-yoo-inspired-by-starck/"
+  ],
+  "oka haus sukhumvit 36": [
+   "https://www.sansiri.com/cnt/condominium/oka-haus",
+   "https://www.sansiri.com/en/condominium/oka-haus/"
+  ],
+  "the line sukhumvit 101": [
+   "https://www.sansiri.com/en/condominium/the-line-sukhumvit101/",
+   "https://www.sansiri.com/cnt/condominium/the-line-sukhumvit101"
+  ],
+  "xt huaikhwang": [
+   "https://www.sansiri.com/en/condominium/xt-huaikhwang/"
+  ],
+  "xt ekkamai": [
+   "https://www.sansiri.com/en/condominium/xt-ekkamai/"
+  ],
+  "the line ratchathewi": [
+   "https://www.sansiri.com/en/condominium/the-line-ratchathewi/"
+  ],
+  "the line phahon-pradipat": [
+   "https://www.sansiri.com/en/condominium/the-line-phahonpradipat/",
+   "https://www.sansiri.com/en/condominium/the-line-phahon-pradipat/"
+  ]
+ }
+}

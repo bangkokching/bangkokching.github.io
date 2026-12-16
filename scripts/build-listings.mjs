@@ -129,6 +129,7 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .lc{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;line-height:1.55}.lc:hover{border-color:var(--gold)}
 .lc img,.lc .noimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}.lc .noimg{display:grid;place-items:center;color:var(--mute);font-size:14px}
 .lc div{padding:10px 12px 12px}.lc b{display:block;font-size:16px}.lc .pr{color:#8a5a00;font-weight:700}.lc small{display:block;color:var(--mute);font-size:13px}
+.ogal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 10px}.ogal a{position:relative;display:block;border-radius:12px;overflow:hidden}.ogal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--soft)}.ogal span{position:absolute;left:8px;bottom:8px;background:rgba(12,26,51,.8);color:#fff;font-size:13px;border-radius:999px;padding:1px 10px}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
 </style>`;
 
@@ -181,6 +182,16 @@ function valueOf(x, en, fl) {
   return v;
 }
 
+/* building and facility photos from the developer's own page (scripts/fetch-official-photos.mjs) */
+const OFFICIAL = json('data/condo-official-photos.json', {}).projects || {};
+const LABEL = { building: ['建築外觀', 'The building'], pool: ['泳池', 'Pool'], gym: ['健身房', 'Gym'], lobby: ['大廳', 'Lobby'], garden: ['花園', 'Garden'], lounge: ['交誼廳', 'Lounge'] };
+function officialGallery(x, en) {
+  const o = OFFICIAL[x.n.toLowerCase()]; if (!o || !o.photos || !o.photos.length) return '';
+  const dev = x.pro ? (en ? x.pro.dev_en : x.pro.dev) : '';
+  return `<div class="ogal">${o.photos.map(ph => `<a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(x.n)} ${esc(LABEL[ph.label] ? LABEL[ph.label][en ? 1 : 0] : '')}" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"><span>${esc(LABEL[ph.label] ? LABEL[ph.label][en ? 1 : 0] : '')}</span></a>`).join('')}</div>
+<p style="font-size:13px;color:var(--mute);margin-top:-4px">${en ? `Images: <a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(dev)} official website</a>. Renderings and photos may differ from the finished building.` : `圖片來源：<a href="${esc(o.source)}" target="_blank" rel="noopener">${esc(dev)} 官網</a>。透視圖與實景可能有差異。`}</p>`;
+}
+
 /* about the development: developer, year, size, design idea, facilities (data/condo-profiles.json) */
 function profile(x, en) {
   const p = x.pro; if (!p) return '';
@@ -191,7 +202,7 @@ function profile(x, en) {
   return `<h2>${en ? `About ${n}` : `${n} 社區介紹`}</h2>
 <p>${intro}</p>
 <p><b>${en ? 'Design' : '設計理念'}</b>　${esc(en ? p.concept_en : p.concept)}</p>
-<p><b>${en ? 'Facilities' : '社區公設'}</b>　${esc(en ? p.fac_en : p.fac)}</p>`;
+<p><b>${en ? 'Facilities' : '社區公設'}</b>　${esc(en ? p.fac_en : p.fac)}</p>${officialGallery(x, en)}`;
 }
 
 /* price check and key points, all worked out from the listing sheet */

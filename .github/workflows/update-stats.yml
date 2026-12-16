@@ -33,9 +33,13 @@ jobs:
           path: .hf-cache
           key: clip-vit-base-patch32
       - name: Pick cover photos
-        run: npm install --no-save --no-package-lock @huggingface/transformers@3 && node scripts/pick-listing-covers.mjs
+        run: npm install --no-save --no-package-lock @huggingface/transformers@3 sharp@0.33 && node scripts/pick-listing-covers.mjs
         continue-on-error: true
         timeout-minutes: 25
+      - name: Building and facility photos from developers' own pages
+        run: node scripts/fetch-official-photos.mjs
+        continue-on-error: true
+        timeout-minutes: 20
       - name: Build listing pages (and save their photos as WebP), English pages and sitemap
         run: |
           npm install --no-save --no-package-lock jsdom@26 sharp@0.33
@@ -49,7 +53,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json data/listing-photos.json data/listing-covers.json
+          git add data/stats.json data/listing-photos.json data/listing-covers.json data/condo-official-photos.json
+          git add -A img/projects/official
           git add -A listings en js/i18n img/listings data/listing-pages.json data/page-dates.json sitemap.xml
           git add -u -- '*.html'
           # commit the link report only when the list of broken links changed, not just its timestamp
