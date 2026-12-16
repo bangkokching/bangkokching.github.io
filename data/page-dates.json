@@ -1,0 +1,282 @@
+{
+ "index.html": {
+  "h": "abf7988be85f",
+  "d": "2026-12-16"
+ },
+ "en/index.html": {
+  "h": "0496d3245400",
+  "d": "2026-12-16"
+ },
+ "blog/index.html": {
+  "h": "ef56e3629ec6",
+  "d": "2026-12-16"
+ },
+ "en/blog/index.html": {
+  "h": "e411c7d3c3b1",
+  "d": "2026-12-16"
+ },
+ "faq.html": {
+  "h": "a6df15b6c2b5",
+  "d": "2026-12-16"
+ },
+ "en/faq.html": {
+  "h": "2ec5212938ca",
+  "d": "2026-12-16"
+ },
+ "listings/index.html": {
+  "h": "a086483016fa",
+  "d": "2026-12-16"
+ },
+ "en/listings/index.html": {
+  "h": "a5034b9beee8",
+  "d": "2026-12-16"
+ },
+ "projects/index.html": {
+  "h": "b1a0840821cb",
+  "d": "2026-12-16"
+ },
+ "en/projects/index.html": {
+  "h": "d9aa91db0006",
+  "d": "2026-12-16"
+ },
+ "blog/aspire-sukhumvit-rama4-review.html": {
+  "h": "775f05c38d45",
+  "d": "2026-12-16"
+ },
+ "en/blog/aspire-sukhumvit-rama4-review.html": {
+  "h": "19bded0eb330",
+  "d": "2026-12-16"
+ },
+ "blog/bangkok-cost-of-living-40k.html": {
+  "h": "70fb72891da6",
+  "d": "2026-12-16"
+ },
+ "en/blog/bangkok-cost-of-living-40k.html": {
+  "h": "26f52c0f7388",
+  "d": "2026-12-16"
+ },
+ "blog/bangkok-new-condo-price-78-percent.html": {
+  "h": "624f18852b03",
+  "d": "2026-12-16"
+ },
+ "en/blog/bangkok-new-condo-price-78-percent.html": {
+  "h": "e80517c1dc15",
+  "d": "2026-12-16"
+ },
+ "blog/bangkok-rental-yield-real-cost.html": {
+  "h": "629230d17bbd",
+  "d": "2026-12-16"
+ },
+ "en/blog/bangkok-rental-yield-real-cost.html": {
+  "h": "d40046f00572",
+  "d": "2026-12-16"
+ },
+ "blog/bangkok-resale-exit.html": {
+  "h": "db67cca66119",
+  "d": "2026-12-16"
+ },
+ "en/blog/bangkok-resale-exit.html": {
+  "h": "5490fbbd5f17",
+  "d": "2026-12-16"
+ },
+ "blog/buy-thailand-property-5-things.html": {
+  "h": "8f7af60ff1da",
+  "d": "2026-12-16"
+ },
+ "en/blog/buy-thailand-property-5-things.html": {
+  "h": "0bfc8c0c5150",
+  "d": "2026-12-16"
+ },
+ "blog/central-grand-rama9.html": {
+  "h": "bce01a80ca9f",
+  "d": "2026-12-16"
+ },
+ "en/blog/central-grand-rama9.html": {
+  "h": "7233306e0533",
+  "d": "2026-12-16"
+ },
+ "blog/check-bangkok-condo-real-price.html": {
+  "h": "b07a035fd07e",
+  "d": "2026-12-16"
+ },
+ "en/blog/check-bangkok-condo-real-price.html": {
+  "h": "c8787489b77e",
+  "d": "2026-12-16"
+ },
+ "blog/goodday-101-review.html": {
+  "h": "f504429ce0c2",
+  "d": "2026-12-16"
+ },
+ "en/blog/goodday-101-review.html": {
+  "h": "614e66a6a4c8",
+  "d": "2026-12-16"
+ },
+ "blog/thailand-relocation-5-pitfalls.html": {
+  "h": "063ed6b6ad3a",
+  "d": "2026-12-16"
+ },
+ "en/blog/thailand-relocation-5-pitfalls.html": {
+  "h": "fd0bc652f79c",
+  "d": "2026-12-16"
+ },
+ "projects/aspire.html": {
+  "h": "d32dd1965da2",
+  "d": "2026-12-16"
+ },
+ "en/projects/aspire.html": {
+  "h": "ae95d1ba4e9e",
+  "d": "2026-12-16"
+ },
+ "projects/goodday-101.html": {
+  "h": "f0af7f832999",
+  "d": "2026-12-16"
+ },
+ "en/projects/goodday-101.html": {
+  "h": "8c3962022582",
+  "d": "2026-12-16"
+ },
+ "projects/klos-ratchada7.html": {
+  "h": "afe0c9451194",
+  "d": "2026-12-16"
+ },
+ "en/projects/klos-ratchada7.html": {
+  "h": "b684d2c807cb",
+  "d": "2026-12-16"
+ },
+ "projects/life-rama4-asoke.html": {
+  "h": "ca4350255e5b",
+  "d": "2026-12-16"
+ },
+ "en/projects/life-rama4-asoke.html": {
+  "h": "f6ce14968c18",
+  "d": "2026-12-16"
+ },
+ "projects/life-ratchada-rama9.html": {
+  "h": "26d5eaafd73d",
+  "d": "2026-12-16"
+ },
+ "en/projects/life-ratchada-rama9.html": {
+  "h": "c533fd0d91d4",
+  "d": "2026-12-16"
+ },
+ "projects/life-udomsuk-station.html": {
+  "h": "a951e40c20df",
+  "d": "2026-12-16"
+ },
+ "en/projects/life-udomsuk-station.html": {
+  "h": "ed0115f97fd4",
+  "d": "2026-12-16"
+ },
+ "projects/love-charoen-nakhon.html": {
+  "h": "ec99f0e45472",
+  "d": "2026-12-16"
+ },
+ "en/projects/love-charoen-nakhon.html": {
+  "h": "44a3bad66307",
+  "d": "2026-12-16"
+ },
+ "projects/nue-rama9.html": {
+  "h": "369648adba6d",
+  "d": "2026-12-16"
+ },
+ "en/projects/nue-rama9.html": {
+  "h": "0fda1d5b328b",
+  "d": "2026-12-16"
+ },
+ "projects/valles-haus.html": {
+  "h": "178c52ebe71f",
+  "d": "2026-12-16"
+ },
+ "en/projects/valles-haus.html": {
+  "h": "36d0da7df03d",
+  "d": "2026-12-16"
+ },
+ "projects/xelf.html": {
+  "h": "7e9e5f155b9f",
+  "d": "2026-12-16"
+ },
+ "en/projects/xelf.html": {
+  "h": "745dd24a3e60",
+  "d": "2026-12-16"
+ },
+ "projects/xt10-ekkamai.html": {
+  "h": "41416f51c809",
+  "d": "2026-12-16"
+ },
+ "en/projects/xt10-ekkamai.html": {
+  "h": "d4275e29128b",
+  "d": "2026-12-16"
+ },
+ "listings/rent/aa946913.html": {
+  "h": "a1b81965e3b7",
+  "d": "2026-12-16"
+ },
+ "en/listings/rent/aa946913.html": {
+  "h": "2c51b721971d",
+  "d": "2026-12-16"
+ },
+ "listings/rent/as4445419.html": {
+  "h": "df0a906e956a",
+  "d": "2026-12-16"
+ },
+ "en/listings/rent/as4445419.html": {
+  "h": "e55ce2b3cc5d",
+  "d": "2026-12-16"
+ },
+ "listings/rent/id4418907.html": {
+  "h": "8d3bfcc074a0",
+  "d": "2026-12-16"
+ },
+ "en/listings/rent/id4418907.html": {
+  "h": "850d363cd229",
+  "d": "2026-12-16"
+ },
+ "listings/sale/98wl-001-02.html": {
+  "h": "bab06d5c620a",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/98wl-001-02.html": {
+  "h": "ab6afde75fe7",
+  "d": "2026-12-16"
+ },
+ "listings/sale/aar9-001-02.html": {
+  "h": "8cec3d674508",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/aar9-001-02.html": {
+  "h": "c9350fabe467",
+  "d": "2026-12-16"
+ },
+ "listings/sale/aar9-003-02.html": {
+  "h": "342336ec6932",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/aar9-003-02.html": {
+  "h": "74186b850255",
+  "d": "2026-12-16"
+ },
+ "listings/sale/l4a259928-02.html": {
+  "h": "5b85f4cadf7c",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/l4a259928-02.html": {
+  "h": "a4ec905b4718",
+  "d": "2026-12-16"
+ },
+ "listings/sale/tpr140001-02.html": {
+  "h": "84735bdfff5b",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/tpr140001-02.html": {
+  "h": "cd160f123060",
+  "d": "2026-12-16"
+ },
+ "listings/sale/trs204-02.html": {
+  "h": "06fb8fee02fe",
+  "d": "2026-12-16"
+ },
+ "en/listings/sale/trs204-02.html": {
+  "h": "ccacbb0ad174",
+  "d": "2026-12-16"
+ }
+}

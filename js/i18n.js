@@ -8,9 +8,13 @@
    run [...I18N.missing] in the browser console: each line is a key to add. */
 (function () {
   var D = document, H = D.documentElement, LS = 'bc-lang';
-  var qp = (location.search.match(/[?&]lang=(en|zh)\b/) || [])[1], lang = null;
-  try { if (qp) localStorage.setItem(LS, qp); lang = localStorage.getItem(LS); } catch (e) { lang = qp; }
-  lang = lang === 'en' ? 'en' : 'zh';
+  /* English pages live under /en/ (built by scripts/build-en.mjs). The URL decides the language; a visitor who chose
+     English before, or an old ?lang=en link, is sent to the /en/ twin of the page. */
+  var path = location.pathname, isEn = /^\/en(\/|$)/.test(path), zhPath = isEn ? path.replace(/^\/en/, '') || '/' : path;
+  var enURL = function () { return '/en' + zhPath + location.search.replace(/[?&]lang=\w+/, '').replace(/^&/, '?') + location.hash; };
+  var qp = (location.search.match(/[?&]lang=(en|zh)\b/) || [])[1], lang = isEn ? 'en' : 'zh', stored = null;
+  try { if (qp) localStorage.setItem(LS, qp); else if (isEn) localStorage.setItem(LS, 'en'); stored = localStorage.getItem(LS); } catch (e) { stored = qp; }
+  if (!isEn && stored === 'en' && qp !== 'zh' && !window.I18N_BUILD) { H.style.visibility = 'hidden'; location.replace(enURL()); return; }
 
   var CJK = /[㐀-鿿豈-﫿]/;
   var scope = '', quiet = 0, dict = Object.create(null), outs = new Set(), pats = [], missing = new Set();
@@ -21,8 +25,8 @@
     t: function (s) { quiet++; try { return tr(s); } finally { quiet--; } },
     set: function (l) {
       try { localStorage.setItem(LS, l); } catch (e) {}
-      var u = new URL(location.href);
-      if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); location.replace(u.href); } else location.reload();
+      if (l === lang) return;
+      location.href = l === 'en' ? enURL() : zhPath + location.search.replace(/[?&]lang=\w+/, '').replace(/^&/, '?') + location.hash;
     }
   };
 
@@ -35,23 +39,18 @@
     '@media(max-width:420px){nav .wrap{gap:8px}nav .wrap>.btn{padding:0 10px}nav .langsw-top button{padding:6px 6px}nav .brand{gap:7px}nav .brand img{height:28px}nav .brand b{font-size:16px;white-space:nowrap}nav .brand small{letter-spacing:.04em;white-space:nowrap}}' +
     'footer .wrap>.langsw-foot{grid-column:1/-1;justify-content:flex-start;margin:0}.langsw-foot{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px auto 0;font-size:13px;color:#9aa4b5}' +
     'html.i18n-wait body{opacity:0}body{transition:opacity .15s}';
-  D.write('<style>' + css + '</style>');
+  if (!window.I18N_BUILD) D.write('<style>' + css + '</style>');
   if (lang === 'en') {
     H.lang = 'en'; H.classList.add('i18n-wait');
-    var p = location.pathname.replace(/\/index\.html$/, '/'), page;
+    var p = zhPath.replace(/\/index\.html$/, '/'), page;
     if (p === '/') page = 'home';
     else if (/^\/faq(\.html)?$/.test(p)) page = 'faq';
     else if (/^\/blog\/$/.test(p)) page = 'blog-index';
     else if (/^\/projects\/$/.test(p)) page = 'projects-index';
     else { var m = p.match(/^\/(blog|projects)\/([\w-]+)(\.html)?$/); page = m ? m[1] + '-' + m[2] : ''; }
     var v = '?v=' + ((D.currentScript && D.currentScript.src.split('?v=')[1]) || '1');
-    D.write('<script src="/js/i18n/en-core.js' + v + '"><\/script>' + (page ? '<script src="/js/i18n/en-' + page + '.js' + v + '" onerror="0"><\/script>' : ''));
+    if (!window.I18N_BUILD) D.write('<script src="/js/i18n/en-core.js' + v + '"><\/script>' + (page ? '<script src="/js/i18n/en-' + page + '.js' + v + '" onerror="0"><\/script>' : ''));
     setTimeout(function () { H.classList.remove('i18n-wait'); }, 2500);
-    /* ?lang=en is the English URL that the sitemap lists: point its canonical at itself, not at the Chinese page */
-    if (qp === 'en') D.addEventListener('DOMContentLoaded', function () {
-      var c = D.querySelector('link[rel=canonical]');
-      if (c) c.href = location.origin + p + '?lang=en';
-    });
   }
 
   function switcher(cls) {
@@ -159,6 +158,7 @@
     }
     if (el.tagName === 'A') {
       var h = el.getAttribute('href');
+      if (lang === 'en' && h) { var e = enHref(h); if (e !== h) { el.setAttribute('href', e); h = e; } }
       if (h && h.indexOf('oaMessage/') > -1) {
         var q = h.split('/?'), msg; try { msg = decodeURIComponent(q[1] || ''); } catch (e) { msg = ''; }
         if (hasCJK(msg)) { var t = tr(norm(msg)); if (t != null) el.setAttribute('href', q[0] + '/?' + encodeURIComponent(t)); }
@@ -167,6 +167,17 @@
     if (el.tagName === 'OPTION' && !el.hasAttribute('value') && hasCJK(el.textContent)) el.setAttribute('value', el.textContent);
     if (el.tagName === 'INPUT' && /^(button|submit|reset)$/.test(el.type) && hasCJK(el.value)) { var w = tr(norm(el.value)); if (w != null) el.value = w; }
   }
+  /* a link to a page of this site (not a file) → its English twin under /en/ */
+  function enHref(h) {
+    var u; try { u = new URL(h, location.href); } catch (e) { return h; }
+    if (u.origin !== location.origin || /^\/en(\/|$)/.test(u.pathname) || /^\/(img|js|data|audio|scripts)\//.test(u.pathname) ||
+        !/(\/|\.html)$/.test(u.pathname)) return h;
+    if (u.pathname === location.pathname && u.hash && h.charAt(0) === '#') return h;
+    return '/en' + u.pathname + u.search.replace(/[?&]lang=\w+/, '').replace(/^&/, '?') + u.hash;
+  }
+  I.enHref = enHref;
+  I.head = function () { head(); };
+
   /* text in the top bar can have a shorter English version, stored under "nav:" + key */
   function walk(el) {
     var prev = scope, p = el.nodeType === 1 ? el : el.parentNode;

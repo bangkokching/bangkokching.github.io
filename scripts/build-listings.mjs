@@ -1,0 +1,196 @@
+// Writes a page for every listing on the company listing sheet, in Chinese (listings/) and English (en/listings/),
+// plus an index of all listings, so search engines can find and show each unit. Runs hourly in the workflow,
+// after fetch-listing-photos.mjs and pick-listing-covers.mjs. Pages of listings that left the sheet are removed.
+// Also writes data/listing-pages.json (code → page), which the home page uses to link each card to its page.
+// Shows only what the home page already shows: project, area, type, size, floor, price, photos. Never unit or house numbers.
+// Needs jsdom (for the English menu and footer). Run: node scripts/build-listings.mjs
+// For a test without the network: LISTINGS_CSV_DIR=dir with sale.csv and rent.csv.
+import fs from 'fs';
+import path from 'path';
+import { translatePage, hreflang } from './build-en.mjs';
+
+const ORIGIN = 'https://bangkokching.github.io';
+const root = path.resolve(new URL('..', import.meta.url).pathname);
+const SHEET = '1Ge0EZTBJZLOGC6FzoX4pUQcmpNg7Dze3bkppj3FldO4', GID = { sale: '1250657676', rent: '0' };
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const json = (f, d) => { try { return JSON.parse(read(f)); } catch { return d; } };
+
+/* ---------- data ---------- */
+const csv = t => { const out = []; let r = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c } else if (c === '"') q = true; else if (c === ',') { r.push(f); f = '' } else if (c === '\n') { r.push(f); out.push(r); r = []; f = '' } else if (c !== '\r') f += c } if (f || r.length) { r.push(f); out.push(r) } return out };
+async function sheet(m) {
+  if (process.env.LISTINGS_CSV_DIR) return fs.readFileSync(path.join(process.env.LISTINGS_CSV_DIR, m + '.csv'), 'utf8');
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${GID[m]}`);
+  if (!r.ok) throw new Error('sheet ' + m + ': HTTP ' + r.status);
+  return r.text();
+}
+const num = p => +String(p).replace(/[^\d.]/g, '') || 0;
+function rows(t, mode) {
+  const [h, ...rs] = csv(t); const ix = k => h.findIndex(x => x.trim().toLowerCase() === k.toLowerCase());
+  const I = { s: ix('Management'), c: ix('SIC CODE'), n: ix('Condo Project'), f: ix('Fl'), z: ix('Size'), p: ix('Price'), t: ix('Type'), a: ix('Area'), l: ix('Link Pic'), d: ix('Check-Out_Date') };
+  if ([I.s, I.c, I.n, I.p].some(i => i < 0)) throw new Error('sheet ' + mode + ': columns changed');
+  return rs.filter(r => r[I.n] && r[I.p] && r[I.c] && /^(available|pending)$/i.test((r[I.s] || '').trim())).map(r => ({
+    mode, code: r[I.c].trim(), n: r[I.n].trim().replace(/\s+/g, ' '), fl: (r[I.f] || '').trim(), size: +r[I.z] || 0, price: num(r[I.p]),
+    type: (r[I.t] || '').trim(), area: (r[I.a] || '').trim().replace(/\s+/g, ' '), pic: /^https:\/\//.test(r[I.l] || '') ? r[I.l].trim() : '',
+    pend: /pending/i.test(r[I.s]), date: I.d >= 0 ? (r[I.d] || '').trim() : ''
+  })).filter(x => x.price > 0);
+}
+
+/* ---------- wording ---------- */
+const typeOf = (t, en) => {
+  const dup = /duplex/i.test(t), comb = /combined/i.test(t), m = t.match(/(\d)\s*B\s*(\d)\s*B/i);
+  if (/^studio$/i.test(t)) return en ? 'Studio' : '套房';
+  if (m) return en ? `${dup ? 'Duplex, ' : ''}${m[1]} bed ${m[2]} bath${comb ? ' (combined unit)' : ''}` : `${dup ? '樓中樓 ' : ''}${m[1]} 房 ${m[2]} 衛${comb ? '（合併戶）' : ''}`;
+  if (dup) return en ? 'Duplex' : '樓中樓';
+  return t;
+};
+const beds = t => { if (/^studio$/i.test(t)) return 0; const m = t.match(/(\d)\s*B\s*(\d)\s*B/i); return m ? +m[1] : null; };
+const wan = n => n >= 1e4 ? (n / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) + ' 萬' : n.toLocaleString('en-US');
+const priceOf = (x, en) => x.mode === 'sale'
+  ? (en ? 'THB ' + (x.price >= 1e6 ? +(x.price / 1e6).toFixed(2) + 'M' : x.price.toLocaleString('en-US')) : wan(x.price) + '泰銖')
+  : (en ? '฿' + x.price.toLocaleString('en-US') + '/month' : '฿' + x.price.toLocaleString('en-US') + '／月');
+const ping = s => (s * .3025).toFixed(1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const LINEMSG = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
+
+/* ---------- shared parts, taken from the project pages so the look stays the same ---------- */
+const tplPage = read('projects/index.html');
+const headTop = tplPage.match(/^[\s\S]*?<script src="\/js\/i18n\.js[^"]*"><\/script>/)[0].replace(/^<!DOCTYPE html><html[^>]*><head>/i, '');
+const fonts = tplPage.match(/<link rel="preconnect"[\s\S]*?<\/noscript>/)[0];
+const style = tplPage.match(/<style>[\s\S]*?<\/style>/)[0];
+const navHtml = tplPage.match(/<nav>[\s\S]*?<\/nav>/)[0];
+const footHtml = tplPage.match(/<footer>[\s\S]*$/)[0].replace(/<\/body>\s*<\/html>\s*$/, '');
+const extra = `<style>
+.lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 24px}.lgal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft)}
+.lgal img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none}.facts li{background:rgba(255,255,255,.08);border:1px solid rgba(201,155,70,.45);border-radius:999px;padding:2px 12px;font-size:14px}
+.lprice{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,4vw,34px);color:var(--gold2);margin:6px 0 0}
+dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:0 0 16px}dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:700}
+.flag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 12px;margin-left:8px;background:#e8f7ee;color:#0a7a3e}.flag.p{background:#fff4dc;color:#8a5a00}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 24px}
+.lc{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;line-height:1.55}.lc:hover{border-color:var(--gold)}
+.lc img,.lc .noimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}.lc .noimg{display:grid;place-items:center;color:var(--mute);font-size:14px}
+.lc div{padding:10px 12px 12px}.lc b{display:block;font-size:16px}.lc .pr{color:#8a5a00;font-weight:700}.lc small{display:block;color:var(--mute);font-size:13px}
+.w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
+</style>`;
+
+function page({ zhPath, lang, title, desc, image, ld, body }) {
+  const en = lang === 'en', url = ORIGIN + zhPath;
+  const html = `<!DOCTYPE html><html lang="zh-Hant"><head>${headTop}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}<meta property="og:site_name" content="曼谷地產小靖 Sean">
+<link rel="canonical" href="${url}">
+${fonts}${style}${extra}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>
+${navHtml}
+${body}
+${footHtml}</body></html>`;
+  const zh = hreflang(html, url, ORIGIN + '/en' + zhPath);
+  return en ? translatePage(zh, zhPath).html : zh;
+}
+
+/* ---------- pages ---------- */
+const main = async () => {
+  const ALB = json('data/listing-photos.json', {}).albums || {}, COV = json('data/listing-covers.json', {}).covers || {};
+  const BAD = new Set(json('data/listing-links.json', {}).bad || []);
+  const all = [...rows(await sheet('sale'), 'sale'), ...rows(await sheet('rent'), 'rent')];
+  if (all.length < 5) throw new Error('only ' + all.length + ' listings: not touching the pages');
+
+  const seen = new Set();
+  for (const x of all) {
+    let s = slug(x.code); while (seen.has(x.mode + '/' + s)) s += '-2';
+    seen.add(x.mode + '/' + s); x.slug = s; x.zhPath = `/listings/${x.mode}/${s}.html`;
+    const al = x.pic && !BAD.has(x.pic) && ALB[x.pic] || [], ph = al.filter(it => typeof it === 'string');
+    const c = COV[x.pic] && COV[x.pic].photo, cov = c && ph.includes(c) ? c : ph[0];
+    x.photos = cov ? [cov, ...ph.filter(p => p !== cov)] : [];
+    x.videos = al.filter(it => typeof it === 'object').length;
+  }
+
+  const out = new Map(); // file → html
+  const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
+  const card = (x, en) => `<a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(x.photos[0])}=w480-h300-c" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>`;
+
+  for (const en of [false, true]) {
+    const L = en ? 'en' : 'zh';
+    for (const x of all) {
+      const sale = x.mode === 'sale', ty = typeOf(x.type, en), pr = priceOf(x, en);
+      const title = en
+        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Sean · Bangkok Property`
+        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷地產小靖`;
+      const desc = en
+        ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
+        : `曼谷 ${x.area} ${x.n}${sale ? '出售' : '出租'}：${ty}、${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? '、' + x.fl + ' 樓' : ''}，${pr}。物件編號 ${x.code}，附實拍照片${x.videos ? '與影片' : ''}，LINE 傳編號給小靖即可預約看房。`;
+      const ask = en ? `I'd like to view ${x.n} (listing ${x.code})` : `想預約看屋：${x.n}（物件編號 ${x.code}）`;
+      const same = all.filter(y => y !== x && y.n === x.n).slice(0, 6);
+      const near = all.filter(y => y !== x && y.n !== x.n && y.mode === x.mode && x.area && y.area.split(/\s*,\s*/).some(a => x.area.split(/\s*,\s*/).includes(a))).slice(0, 6);
+      const spec = [
+        [en ? 'Listing no.' : '物件編號', x.code],
+        [en ? (sale ? 'Price' : 'Rent') : (sale ? '售價' : '租金'), pr + (sale ? (en ? ` (฿${x.price.toLocaleString('en-US')})` : `（฿${x.price.toLocaleString('en-US')}）`) : '')],
+        [en ? 'Area' : '區域', x.area],
+        [en ? 'Unit type' : '房型', ty],
+        [en ? 'Size' : '室內坪數', x.size ? (en ? `${x.size} sq m` : `${x.size} 平方米（約 ${ping(x.size)} 坪）`) : ''],
+        [en ? 'Floor' : '樓層', x.fl],
+        [en ? 'Status' : '狀態', x.pend ? (en ? 'Under negotiation' : '洽談中') : (en ? (sale ? 'Available to buy' : 'Available to rent') : (sale ? '可購買' : '可承租'))],
+        [en ? 'Available from' : '可入住日', x.pend && x.date ? x.date : '']
+      ].filter(r => r[1]);
+      const imgs = x.photos.slice(0, 9).map((p, i) => `<img src="${esc(p)}=w${i ? 640 : 1280}-h${i ? 480 : 720}-c" alt="${esc(x.n)} ${en ? 'photo' : '照片'} ${i + 1}" width="${i ? 640 : 1280}" height="${i ? 480 : 720}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`).join('');
+      const crumbs = [[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/'], [x.n, x.zhPath]];
+      const ld = { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'RealEstateListing', '@id': ORIGIN + x.zhPath + '#listing', name: `${x.n} ${ty}`, url: ORIGIN + x.zhPath, description: desc, inLanguage: 'zh-Hant',
+          image: x.photos.slice(0, 5).map(p => p + '=w1280-h720-c'),
+          offers: { '@type': 'Offer', price: x.price, priceCurrency: 'THB', businessFunction: sale ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut',
+            availability: x.pend ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', seller: { '@id': ORIGIN + '/#business' } },
+          about: { '@type': 'Apartment', name: x.n, floorSize: x.size ? { '@type': 'QuantitativeValue', value: x.size, unitCode: 'MTK' } : undefined,
+            numberOfBedrooms: beds(x.type) ?? undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bangkok', addressRegion: x.area || undefined, addressCountry: 'TH' } } },
+        crumbLd(crumbs)] };
+      const body = `<header class="hd"><div class="w2"><p class="crumb"><a href="/listings/">${en ? 'All listings' : '全部物件'}</a> › ${esc(x.area)}</p><span class="cat">${en ? (sale ? 'For sale' : 'For rent') : (sale ? '出售物件' : '出租物件')}</span>${x.pend ? `<span class="flag p">${en ? 'Under negotiation' : '洽談中'}</span>` : ''}
+<h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><p class="lprice">${esc(pr)}</p>
+<ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></header>
+<main><article class="w2">
+${imgs ? `<div class="lgal">${imgs}</div>` : ''}
+<dl class="spec">${spec.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<p>${en
+  ? `${esc(x.n)} is in ${esc(x.area || 'Bangkok')}. This ${esc(ty.toLowerCase())} unit is ${x.size} sq m${x.fl ? ` on floor ${esc(x.fl)}` : ''}, ${sale ? 'offered for sale at' : 'offered for rent at'} ${esc(pr)}. Listings change quickly: message Sean on LINE with listing no. ${esc(x.code)} to check availability, ask for the floor plan or book a viewing.`
+  : `${esc(x.n)} 位於曼谷 ${esc(x.area)}，這間${esc(ty)}室內 ${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? `，位在 ${esc(x.fl)} 樓` : ''}，${sale ? '售價' : '月租'} ${esc(pr)}。物件狀態變動很快，用 LINE 傳物件編號 ${esc(x.code)} 給小靖，就能確認是否還在、索取格局圖或預約看房。`}</p>
+<div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row"><a class="btn b-line" href="${LINEMSG(ask)}" target="_blank" rel="noopener">${en ? 'Book a viewing on LINE' : 'LINE 預約看房'}</a>${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
+${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
+${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
+<p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
+</article></main>`;
+      out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body }));
+    }
+
+    // index of all listings, grouped by sale / rent, then area
+    const groups = ['sale', 'rent'].map(m => [m, all.filter(x => x.mode === m).sort((a, b) => (a.area || 'zzz').localeCompare(b.area || 'zzz') || a.price - b.price)]);
+    const nS = groups[0][1].length, nR = groups[1][1].length;
+    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Sean · Bangkok Property` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷地產小靖`;
+    const desc = en
+      ? `${nS} Bangkok condos for sale and ${nR} for rent, with real photos, prices, size and floor. Updated hourly from Sean's team listings. Message the listing number on LINE to book a viewing.`
+      : `曼谷二手公寓出售 ${nS} 間、出租 ${nR} 間，每間都有實拍照片、價格、坪數與樓層，每小時與小靖團隊的物件表同步。看中哪一間，用 LINE 傳物件編號就能預約看房。`;
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'CollectionPage', '@id': ORIGIN + '/listings/', url: ORIGIN + '/listings/', name: title, description: desc, inLanguage: 'zh-Hant',
+        mainEntity: { '@type': 'ItemList', numberOfItems: nS + nR, itemListElement: all.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGIN + x.zhPath, name: x.n })) } },
+      crumbLd([[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/']])] };
+    const body = `<header class="hd"><div class="w3"><span class="cat">${en ? 'Listings' : '物件列表'}</span><h1>${en ? 'Bangkok condos for sale and rent' : '曼谷公寓出售・出租物件'}</h1><p style="color:#c4cbd8;margin:0">${esc(desc)}</p></div></header>
+<main><div class="w3">
+${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.length})` : `For rent (${xs.length})`) : (m === 'sale' ? `出售物件（${xs.length} 間）` : `出租物件（${xs.length} 間）`)}</h2><div class="lgrid">${xs.map(x => card(x, en)).join('')}</div>`).join('\n')}
+<div class="cta"><b>${en ? `Didn't find the right one?` : '沒看到適合的？'}</b><p>${en ? 'Tell Sean your budget, area and unit type on LINE: the team also has units that are not listed here.' : '在 LINE 告訴小靖預算、區域和房型，團隊還有很多沒有放上網站的物件。'}</p><div class="row"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">${en ? 'Ask Sean on LINE' : 'LINE 請小靖幫我找'}</a></div></div>
+</div></main>`;
+    out.set(path.join(en ? 'en' : '', 'listings/index.html'), page({ zhPath: '/listings/', lang: L, title, desc, image: ORIGIN + '/img/sean-grey.jpg', ld, body }));
+  }
+
+  // write, and remove pages of listings that are gone
+  let changed = 0, removed = 0;
+  for (const [f, html] of out) {
+    const p = path.join(root, f); fs.mkdirSync(path.dirname(p), { recursive: true });
+    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== html) { fs.writeFileSync(p, html); changed++; }
+  }
+  for (const d of ['listings/sale', 'listings/rent', 'en/listings/sale', 'en/listings/rent']) {
+    const dir = path.join(root, d); if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) if (!out.has(path.join(d, f))) { fs.unlinkSync(path.join(dir, f)); removed++; }
+  }
+  const map = Object.fromEntries(all.map(x => [x.code, x.zhPath]));
+  fs.writeFileSync(path.join(root, 'data/listing-pages.json'), JSON.stringify({ pages: map }, null, 1) + '\n');
+  console.log(`listings: ${all.length} (${changed} pages written, ${removed} removed)`);
+};
+main().catch(e => { console.error(e.message); process.exit(1); });

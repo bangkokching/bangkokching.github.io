@@ -1,0 +1,128 @@
+// Builds the English site under /en/ from the Chinese pages, so search engines get real English pages at their own URLs.
+// Each page is translated with the same dictionaries and code the language switch uses in the browser (js/i18n.js,
+// js/i18n/en-*.js), so a fix in js/i18n/src/*.json shows up here on the next build. Also adds hreflang links to both versions.
+// Listing pages (listings/) are written in both languages by scripts/build-listings.mjs and are skipped here.
+// Needs jsdom: npm install --no-save jsdom. Run: node scripts/build-en.mjs (after node scripts/i18n-build.mjs)
+import fs from 'fs';
+import path from 'path';
+import { JSDOM } from 'jsdom';
+
+const ORIGIN = 'https://bangkokching.github.io';
+const root = path.resolve(new URL('..', import.meta.url).pathname);
+const SKIP_DIRS = /^(\.|node_modules$|en$|listings$|js$|img$|data$|audio$|scripts$|build$)/;
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? (SKIP_DIRS.test(e.name) ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+
+const urlPath = rel => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
+const i18nSrc = fs.readFileSync(path.join(root, 'js/i18n.js'), 'utf8');
+const dictFor = p => {
+  p = p.replace(/\/index\.html$/, '/');
+  if (p === '/') return 'home';
+  if (p === '/faq.html') return 'faq';
+  if (p === '/blog/') return 'blog-index';
+  if (p === '/projects/') return 'projects-index';
+  const m = p.match(/^\/(blog|projects)\/([\w-]+)\.html$/);
+  return m ? m[1] + '-' + m[2] : '';
+};
+
+/* <link rel=alternate hreflang> for both language versions, replacing any old ones */
+export function hreflang(html, zhURL, enURL) {
+  html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '');
+  const tags = `<link rel="alternate" hreflang="zh-Hant" href="${zhURL}"><link rel="alternate" hreflang="en" href="${enURL}"><link rel="alternate" hreflang="x-default" href="${zhURL}">`;
+  return html.replace(/(<link rel="canonical" href="[^"]*">)/, '$1' + tags);
+}
+
+const isPage = u => !/^\/(img|js|data|audio|scripts)\//.test(u.pathname) && /(\/|\.html)$/.test(u.pathname);
+
+/* the English version of one Chinese page: html is the page (Chinese, or a page whose own text is already English but
+   whose shared parts such as the menu and footer are Chinese), zhPath its URL path */
+export function translatePage(withAlt, zhPath) {
+  const zhURL = ORIGIN + zhPath, enURL = ORIGIN + '/en' + zhPath;
+  const dom = new JSDOM(withAlt, { url: enURL, runScripts: 'outside-only', pretendToBeVisual: false });
+  const W = dom.window, D = W.document;
+  W.I18N_BUILD = true;
+  W.eval(i18nSrc);
+  const I = W.I18N;
+  const page = dictFor(zhPath);
+  for (const f of ['core', page].filter(Boolean)) {
+    const p = path.join(root, 'js/i18n/en-' + f + '.js');
+    if (fs.existsSync(p)) W.eval(fs.readFileSync(p, 'utf8'));
+  }
+  I.missing.clear();
+  I.head();
+  I.walk(D.body);
+  const missing = I.missing.size;
+
+  // remove what the runtime adds by itself (it adds working switchers on load)
+  D.querySelectorAll('.langsw, .langsw-foot').forEach(e => e.remove());
+  D.documentElement.classList.remove('i18n-wait');
+  if (!D.documentElement.className) D.documentElement.removeAttribute('class');
+  D.documentElement.removeAttribute('style');
+  D.documentElement.lang = 'en';
+
+  // URLs: files by absolute path, pages of this site by their /en/ twin
+  const base = new W.URL(zhURL);
+  for (const el of D.querySelectorAll('[href],[src],[srcset],[poster],[data-src]')) {
+    for (const a of ['href', 'src', 'poster', 'data-src']) {
+      const v = el.getAttribute(a);
+      if (!v || /^(#|mailto:|tel:|javascript:|data:|https?:\/\/(?!bangkokching\.github\.io))/i.test(v) || v.includes('${')) continue;
+      if (el.tagName === 'LINK' && /canonical|alternate/.test(el.rel)) continue;
+      let u; try { u = new W.URL(v, base); } catch { continue; }
+      if (u.origin !== ORIGIN) continue;
+      const out = (a === 'href' && el.tagName === 'A' && isPage(u) && !u.pathname.startsWith('/en/'))
+        ? '/en' + u.pathname + u.search + u.hash : u.pathname + u.search + u.hash;
+      el.setAttribute(a, out);
+    }
+    const ss = el.getAttribute('srcset');
+    if (ss) el.setAttribute('srcset', ss.split(',').map(s => { const [u, d] = s.trim().split(/\s+/); try { return new W.URL(u, base).pathname + (d ? ' ' + d : ''); } catch { return s; } }).join(', '));
+  }
+
+  // head: canonical, og, locale
+  const set = (sel, attr, val) => { const e = D.querySelector(sel); if (e) e.setAttribute(attr, val); };
+  set('link[rel=canonical]', 'href', enURL);
+  set('meta[property="og:url"]', 'content', enURL);
+  set('meta[property="og:locale"]', 'content', 'en_US');
+
+  // structured data: English text where the dictionary has it, English page URLs
+  for (const s of D.querySelectorAll('script[type="application/ld+json"]')) {
+    let j; try { j = JSON.parse(s.textContent); } catch { continue; }
+    const fix = (o, k) => {
+      if (Array.isArray(o)) return o.map(x => fix(x, k));
+      if (o && typeof o === 'object') { for (const key in o) o[key] = fix(o[key], key); return o; }
+      if (typeof o !== 'string') return o;
+      if (k === 'inLanguage') return 'en';
+      if ((k === 'url' || k === 'item' || k === '@id') && o.startsWith(ORIGIN + '/') && !o.includes('#')) {
+        const u = new W.URL(o); if (isPage(u) && !u.pathname.startsWith('/en/')) return ORIGIN + '/en' + u.pathname;
+        return o;
+      }
+      if (/[㐀-鿿]/.test(o)) { const t = I.t(o.replace(/\s+/g, ' ').trim()); if (t != null) return t; }
+      return o;
+    };
+    s.textContent = JSON.stringify(fix(j));
+  }
+
+  const html = '<!DOCTYPE html>' + D.documentElement.outerHTML;
+  W.close();
+  return { html, missing };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+let total = 0, missingAll = 0;
+for (const file of walk(root)) {
+  const rel = path.relative(root, file).split(path.sep).join('/');
+  const zhPath = urlPath(rel), zhURL = ORIGIN + zhPath, enURL = ORIGIN + '/en' + zhPath;
+
+  // hreflang on the Chinese page itself
+  const zhHtml = fs.readFileSync(file, 'utf8'), withAlt = hreflang(zhHtml, zhURL, enURL);
+  if (withAlt !== zhHtml) fs.writeFileSync(file, withAlt);
+
+  const { html, missing } = translatePage(withAlt, zhPath);
+  missingAll += missing;
+  const out = path.join(root, 'en', rel);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== html) fs.writeFileSync(out, html);
+  total++;
+  if (missing) console.log(`${rel}: ${missing} text(s) without English`);
+}
+console.log(`built ${total} English pages under /en/ (${missingAll} texts without English in all)`);
+}

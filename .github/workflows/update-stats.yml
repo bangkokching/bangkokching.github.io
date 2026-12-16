@@ -36,11 +36,22 @@ jobs:
         run: npm install --no-save --no-package-lock @huggingface/transformers@3 && node scripts/pick-listing-covers.mjs
         continue-on-error: true
         timeout-minutes: 25
+      - name: Build listing pages, English pages and sitemap
+        run: |
+          npm install --no-save --no-package-lock jsdom@26
+          node scripts/i18n-build.mjs
+          node scripts/build-listings.mjs || echo "listing pages not rebuilt"
+          node scripts/build-en.mjs
+          node scripts/build-sitemap.mjs
+        continue-on-error: true
+        timeout-minutes: 10
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/stats.json data/listing-photos.json data/listing-covers.json
+          git add -A listings en js/i18n data/listing-pages.json data/page-dates.json sitemap.xml
+          git add -u -- '*.html'
           # commit the link report only when the list of broken links changed, not just its timestamp
           if git diff --quiet -- data/listing-links.json || ! git diff -- data/listing-links.json | grep -E '^[+-] ' | grep -vq '"checked"'; then
             git checkout -- data/listing-links.json
@@ -48,7 +59,7 @@ jobs:
             git add data/listing-links.json
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "Update YouTube stats / listing links"
+            git commit -m "Update YouTube stats / listings / English pages"
             # another run may have pushed meanwhile: replay this run's data on top (its fresh data wins) and retry
             for i in 1 2 3; do git push && break; git pull --rebase -X theirs origin main; done
           fi
