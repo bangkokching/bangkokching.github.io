@@ -9,7 +9,7 @@
 const CONFIG = Object.freeze({
   NOTIFY_EMAIL: 'sean31sean31@gmail.com',
   MASTER_SPREADSHEET_ID: '1VTA84euv1LcA3FDDH_LcNNOyEgRcs7TxP7luAq291DI',
-  GOOGLE_FORM_ID: '1FAIpQLSf8bija4fnbJPjBPIvlH5aWuPuheylW0EvW58Q8P-Fr0xXzHA',
+  GOOGLE_FORM_ID: '1lwPL9RImgo7utZk3QV4XBNa2VNxbcdzT_6rEtxAFtBs',
   CRM_SHEET_NAME: 'CRM 名單',
   DASHBOARD_SHEET_NAME: '名單總覽',
   OWNER: 'Sean'
