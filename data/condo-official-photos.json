@@ -92,25 +92,12 @@
   "life ladprao valley": {
    "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-ladprao-valley",
-   "photos": [
-    {
-     "src": "/img/projects/official/life-ladprao-valley/1.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 720
-    }
-   ]
+   "photos": []
   },
   "aspire sukhumvit rama4": {
    "v": 2,
    "source": "https://www.apthai.com/en/condominium/aspire-sukhumvit-rama4",
    "photos": [
-    {
-     "src": "/img/projects/official/aspire-sukhumvit-rama4/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
     {
      "src": "/img/projects/official/aspire-sukhumvit-rama4/2.webp",
      "label": "garden",
@@ -266,12 +253,6 @@
      "h": 649
     },
     {
-     "src": "/img/projects/official/ideo-rama-9-asoke/3.webp",
-     "label": "gym",
-     "w": 1280,
-     "h": 649
-    },
-    {
      "src": "/img/projects/official/ideo-rama-9-asoke/4.webp",
      "label": "pool",
      "w": 1280,
@@ -331,12 +312,6 @@
    "source": "https://www.noblehome.com/en/condominium/be33",
    "photos": [
     {
-     "src": "/img/projects/official/noble-be33/1.webp",
-     "label": "lobby",
-     "w": 1200,
-     "h": 627
-    },
-    {
      "src": "/img/projects/official/noble-be33/2.webp",
      "label": "lobby",
      "w": 1280,
@@ -359,14 +334,7 @@
   "nue noble srinakarin lasalle": {
    "v": 2,
    "source": "https://www.noblehome.com/en/condominium/nue-srinakarin-lasalle",
-   "photos": [
-    {
-     "src": "/img/projects/official/nue-noble-srinakarin-lasalle/1.webp",
-     "label": "lounge",
-     "w": 1263,
-     "h": 800
-    }
-   ]
+   "photos": []
   },
   "the esse asoke": {
    "v": 2,
