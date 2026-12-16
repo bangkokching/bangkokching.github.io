@@ -136,27 +136,66 @@ ${footHtml}</body></html>`;
 }
 
 /* ---------- pages ---------- */
+/* what makes a unit worth more, in an agent's words: brand, location, floor, station, size */
+const PREMIUM = /^(noble|ashton|the esse|park origin|park 24|khun by yoo|the residences at mandarin oriental|the reserve|quattro|hq by sansiri|98 wireless|supalai icon|oka haus|the fine|mayfair place|belle grand|rhythm)\b/i;
+const PRIME = ['thonglor', 'ekkamai', 'phrom phong', 'asoke', 'chidlom', 'ploenchit', 'lumpini', 'sathorn', 'silom', 'saphan taksin', 'punnawithi'];
+function valueOf(x, en, fl) {
+  const sale = x.mode === 'sale', v = [], a = toks(x.area), n = esc(x.n);
+  if (PREMIUM.test(x.n)) v.push(en
+    ? `${n} is from its developer's premium line: better materials, facilities and building management than a standard project, and a name that buyers and tenants recognise on the resale and rental market.`
+    : `${n} 屬於開發商的高端產品線，建材用料、公設規劃與物業管理都比一般建案高一個等級，在二手與租賃市場的品牌認可度高。`);
+  const prime = a.find(t => PRIME.includes(t.replace(/\s+/g, ' ')));
+  if (prime) v.push(en
+    ? `It is in ${esc(x.area)}, one of Bangkok's prime areas: demand from expats and Japanese and Korean tenants is steady, and units here tend to hold their value and sell faster.`
+    : `位在 ${esc(x.area)} 精華生活圈，外派人士與日韓租客需求穩定，好地段的物件抗跌、轉手也比較快。`);
+  else if (a.includes('rama 9')) v.push(en
+    ? 'Rama 9 is Bangkok\'s new central business district: new malls, offices and the Orange Line keep adding to the area, so its value is still growing.'
+    : 'Rama 9 是曼谷的新商業中心（New CBD），大型商場、辦公大樓與橘線地鐵陸續到位，區域價值仍在成長。');
+  if (fl >= 20) v.push(en
+    ? `On floor ${fl}: a high floor gets a better view, more light and more privacy. High floors carry a premium in every building, and rent and resell more easily.`
+    : `位在 ${fl} 樓高樓層，景觀、採光與隱私都更好；同一棟高樓層本來就有溢價，出租與轉手也更有競爭力。`);
+  if (x.sta) v.push(en
+    ? `Close to ${esc(x.sta.s)}${x.sta.m ? ` (about ${x.sta.m} m)` : ''}: units on the rail lines rent out faster, and the easy commute matters to people who live in them too.`
+    : `鄰近 ${esc(x.sta.s)}${x.sta.m ? `（約 ${x.sta.m} 公尺）` : ''}，捷運沿線物件出租空檔短，自住通勤也方便。`);
+  if (x.size >= 60) v.push(en
+    ? `${x.size} sq m is a size new projects in central Bangkok rarely build any more; families and senior expats have few choices, and that scarcity supports the price.`
+    : `${x.size} 平方米的大坪數在市中心新案越來越少見，家庭與高階外派的選擇有限，稀缺性支撐了價格。`);
+  else if (sale && x.size && x.size < 35) v.push(en
+    ? 'A compact size keeps the total price low, and it is the size most renters in Bangkok look for, so it lets quickly.'
+    : '小坪數總價門檻低，也是曼谷租屋市場最搶手的坪數，出租去化快。');
+  v.push(en
+    ? `To judge the price properly, ask Sean's team for recent ${sale ? 'sale prices' : 'rents'} in the same building and how this unit's condition and fit-out compare, before you ${sale ? 'make an offer' : 'agree on the rent'}.`
+    : `想更準確判斷值不值得，可以請小靖團隊整理同棟近期${sale ? '成交價' : '租金'}，以及屋況、裝修與家具的比較，再決定${sale ? '出價' : '是否承租或議價'}。`);
+  return v;
+}
+
 /* price check and key points, all worked out from the listing sheet */
 function market(x, en) {
   const sale = x.mode === 'sale', A = x.mk || {}, pts = [], area = esc(x.area || (en ? 'this area' : '這一區'));
   const kind = en ? (sale ? 'units for sale' : 'rentals') : (sale ? '出售' : '出租');
-  if (A.area) {
-    const r = A.area.r, d = pct(r);
-    pts.push(en
-      ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(perSqm(x))}${sale ? '' : ' a month'}. The median of the other ${A.area.n} ${kind} we list in ${area} is ${baht(A.area.med)}, so this unit is ${d < 5 ? 'in line with the area' : `about ${d}% ${r < 0 ? 'below' : 'above'} it`}.`
-      : `每平方米${sale ? '單價' : '月租'} ${baht(perSqm(x))}，小靖團隊在 ${area} 的其他 ${A.area.n} 間${kind}物件中位數是 ${baht(A.area.med)}，這間${d < 5 ? '與同區行情相當' : `比同區${r < 0 ? '低' : '高'}約 ${d}%`}。`);
-    if (d >= 5) pts.push(r < 0
-      ? (en ? 'A lower price per sq m can be a good deal, or reflect an older building, a lower floor or less of a view: worth checking at the viewing.' : '單價較低可能是好價格，也可能反映屋齡、樓層或景觀，看房時值得一起確認。')
-      : (en ? 'A higher price per sq m usually comes with a newer building, a higher floor, a better view or more furniture: ask what is included.' : '單價較高通常反映較新的屋齡、較高樓層、景觀或家具配備，看房時可以問清楚包含哪些。'));
-  }
-  else if (A.all) pts.push(en
-    ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(perSqm(x))}${sale ? '' : ' a month'}. We don't list enough ${kind} in ${area} to compare yet; across all ${A.all.n} ${kind} on this site the median is ${baht(A.all.med)}.`
-    : `每平方米${sale ? '單價' : '月租'} ${baht(perSqm(x))}。小靖團隊在 ${area} 的${kind}物件還不夠多，暫時無法比較；網站上全部 ${A.all.n} 間${kind}物件的中位數是 ${baht(A.all.med)}。`);
-  if (A.proj) {
-    const d = pct(A.proj.r);
-    pts.push(en
-      ? `${A.proj.n === 1 ? 'The other unit' : `The other ${A.proj.n} units`} ${sale ? 'for sale' : 'for rent'} in ${esc(x.n)} ${A.proj.n === 1 ? 'is' : 'average'} ${baht(A.proj.avg)} per sq m; this one is ${d < 5 ? 'about the same' : `about ${d}% ${A.proj.r < 0 ? 'lower' : 'higher'}`}.`
-      : `同建案其他 ${A.proj.n} 間${kind}物件平均每平方米 ${baht(A.proj.avg)}，這間${d < 5 ? '差不多' : `${A.proj.r < 0 ? '低' : '高'}約 ${d}%`}。`);
+  const ps = perSqm(x), fl = parseInt(x.fl, 10);
+  // above the market: say what the unit offers, never that it costs more than the area
+  const hi = !!((A.area && A.area.r >= .05) || (A.proj && A.proj.r >= .05) || (!A.area && A.all && ps > A.all.med * 1.05));
+  if (hi) {
+    pts.push(en ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(ps)}${sale ? '' : ' a month'}. Here is where this unit's value comes from:` : `每平方米${sale ? '單價' : '月租'} ${baht(ps)}。從曼谷房地產的角度，這間的價值在於：`);
+    pts.push(...valueOf(x, en, fl));
+  } else {
+    if (A.area) {
+      const r = A.area.r, d = pct(r);
+      pts.push(en
+        ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(ps)}${sale ? '' : ' a month'}. The median of the other ${A.area.n} ${kind} we list in ${area} is ${baht(A.area.med)}, so this unit is ${d < 5 ? 'in line with the area' : `about ${d}% below it`}.`
+        : `每平方米${sale ? '單價' : '月租'} ${baht(ps)}，小靖團隊在 ${area} 的其他 ${A.area.n} 間${kind}物件中位數是 ${baht(A.area.med)}，這間${d < 5 ? '與同區行情相當' : `比同區低約 ${d}%`}。`);
+      if (d >= 5) pts.push(en ? 'A lower price per sq m can be a good deal, or reflect an older building, a lower floor or less of a view: worth checking at the viewing.' : '單價較低可能是好價格，也可能反映屋齡、樓層或景觀，看房時值得一起確認。');
+    }
+    else if (A.all) pts.push(en
+      ? `${sale ? 'Price' : 'Rent'} per sq m is ${baht(ps)}${sale ? '' : ' a month'}. We don't list enough ${kind} in ${area} to compare yet; across all ${A.all.n} ${kind} on this site the median is ${baht(A.all.med)}.`
+      : `每平方米${sale ? '單價' : '月租'} ${baht(ps)}。小靖團隊在 ${area} 的${kind}物件還不夠多，暫時無法比較；網站上全部 ${A.all.n} 間${kind}物件的中位數是 ${baht(A.all.med)}。`);
+    if (A.proj) {
+      const d = pct(A.proj.r);
+      pts.push(en
+        ? `${A.proj.n === 1 ? 'The other unit' : `The other ${A.proj.n} units`} ${sale ? 'for sale' : 'for rent'} in ${esc(x.n)} ${A.proj.n === 1 ? 'is' : 'average'} ${baht(A.proj.avg)} per sq m; this one is ${d < 5 ? 'about the same' : `about ${d}% lower`}.`
+        : `同建案其他 ${A.proj.n} 間${kind}物件平均每平方米 ${baht(A.proj.avg)}，這間${d < 5 ? '差不多' : `低約 ${d}%`}。`);
+    }
   }
   if (A.yield) {
     const Y = A.yield, yy = (Y.y * 100).toFixed(1);
@@ -167,11 +206,10 @@ function market(x, en) {
   if (A.buy) pts.push(en
     ? `Thinking of buying instead? The ${A.buy.n} units for sale we list in ${area} have a median of ${baht(A.buy.med)} per sq m: about ${priceOf({ mode: 'sale', price: A.buy.price }, true)} for the same ${x.size} sq m.`
     : `想買不想租？小靖團隊在 ${area} 的 ${A.buy.n} 間出售物件每平方米中位數約 ${baht(A.buy.med)}，同樣 ${x.size} 平方米大約 ${wan(Math.round(A.buy.price))}泰銖。`);
-  if (sale && x.size && x.size < 35) pts.push(en ? 'Units under 35 sq m have the lowest entry price and are the size most renters in Bangkok look for.' : '35 平方米以下的小坪數總價門檻低，也是曼谷租屋市場最多人找的坪數。');
-  if (sale && x.size >= 60) pts.push(en ? 'At 60 sq m or more, this suits living in yourself or a family; tenants at this size are mostly families and expats on company packages.' : '60 平方米以上的大坪數適合自住或家庭，出租客群以家庭與外派人士為主。');
-  const fl = parseInt(x.fl, 10);
-  if (fl >= 20) pts.push(en ? `On floor ${fl}: high floors usually get more light, better airflow and a wider view.` : `位在 ${fl} 樓，高樓層的採光、通風與視野通常較好。`);
-  if (x.sta) pts.push(en ? `The nearest station is ${esc(x.sta.s)}${x.sta.m ? `, about ${x.sta.m} m away` : ''}.` : `最近的捷運站是 ${esc(x.sta.s)}${x.sta.m ? `，約 ${x.sta.m} 公尺` : ''}。`);
+  if (!hi && sale && x.size && x.size < 35) pts.push(en ? 'Units under 35 sq m have the lowest entry price and are the size most renters in Bangkok look for.' : '35 平方米以下的小坪數總價門檻低，也是曼谷租屋市場最多人找的坪數。');
+  if (!hi && sale && x.size >= 60) pts.push(en ? 'At 60 sq m or more, this suits living in yourself or a family; tenants at this size are mostly families and expats on company packages.' : '60 平方米以上的大坪數適合自住或家庭，出租客群以家庭與外派人士為主。');
+  if (!hi && fl >= 20) pts.push(en ? `On floor ${fl}: high floors usually get more light, better airflow and a wider view.` : `位在 ${fl} 樓，高樓層的採光、通風與視野通常較好。`);
+  if (!hi && x.sta) pts.push(en ? `The nearest station is ${esc(x.sta.s)}${x.sta.m ? `, about ${x.sta.m} m away` : ''}.` : `最近的捷運站是 ${esc(x.sta.s)}${x.sta.m ? `，約 ${x.sta.m} 公尺` : ''}。`);
   if (x.pend) pts.push(en ? 'This unit is under negotiation: if you are interested, check on LINE soon.' : '這間目前洽談中，有興趣建議盡快用 LINE 確認。');
   const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.n + ' Bangkok');
   const proj = PROJECT_PAGES[x.n.toLowerCase()];
