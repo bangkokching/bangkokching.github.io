@@ -282,11 +282,11 @@ function scoreLead_(lead) {
   else if (/800–1,200|800.*1200/.test(budget)) score += 20;
   else if (/500–800|500.*800/.test(budget)) score += 17;
   else if (/300–500|300.*500/.test(budget)) score += 14;
-  else if (/300萬泰銖以下/.test(budget)) score += 10;
+  else if (/300萬泰銖以內/.test(budget)) score += 10;
 
   if (/投資置產/.test(lead.service)) score += 8;
   else if (/自住購房/.test(lead.service)) score += 6;
-  if (/出租收租投資|資產配置/.test(lead.purpose)) score += 8;
+  if (/投資收租|資產配置/.test(lead.purpose)) score += 8;
   else if (/自己居住|長期居留|退休/.test(lead.purpose)) score += 6;
 
   if (/1 個月內|1–3 個月/.test(lead.timeline)) score += 25;
