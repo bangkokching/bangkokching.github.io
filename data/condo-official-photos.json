@@ -120,9 +120,16 @@
    ]
   },
   "life rama 4 - asoke": {
-   "v": 1,
+   "v": 2,
    "source": "https://www.apthai.com/en/condominium/life-rama-4-asoke",
-   "photos": []
+   "photos": [
+    {
+     "src": "/img/projects/official/life-rama-4-asoke/1.webp",
+     "label": "lobby",
+     "w": 1280,
+     "h": 720
+    }
+   ]
   },
   "rhythm asoke 2": {
    "source": "http://www.apthai.com/en/condo/rhythm/rhythm-asoke-2/",
@@ -380,38 +387,7 @@
   },
   "the privacy rama 9": {
    "source": "https://theprivacy.pruksa.com/18659/the-privacy-rama-9",
-   "photos": [
-    {
-     "src": "/img/projects/official/the-privacy-rama-9/1.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "src": "/img/projects/official/the-privacy-rama-9/2.webp",
-     "label": "building",
-     "w": 1280,
-     "h": 560
-    },
-    {
-     "src": "/img/projects/official/the-privacy-rama-9/3.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 560
-    },
-    {
-     "src": "/img/projects/official/the-privacy-rama-9/4.webp",
-     "label": "pool",
-     "w": 1280,
-     "h": 566
-    },
-    {
-     "src": "/img/projects/official/the-privacy-rama-9/5.webp",
-     "label": "lobby",
-     "w": 1280,
-     "h": 561
-    }
-   ]
+   "photos": []
   },
   "supalai icon sathorn": {
    "source": "https://www.supalai.com/en/project/condo/supalai-icon-sathorn",
