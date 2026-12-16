@@ -800,7 +800,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <script>
 {
-const FORM='1FAIpQLSf8bija4fnbJPjBPIvlH5aWuPuheylW0EvW58Q8P-Fr0xXzHA';
+const CRM_ENDPOINT='__GAS_WEB_APP_URL__'; // Replace with the deployed Apps Script /exec URL before publishing.
 const svg=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const svc=[
  [svg('<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>'),'購買房產','預售屋、新成屋與二手屋選購，比較地段與開發商。'],
@@ -1145,19 +1145,20 @@ document.getElementById('next').addEventListener('click',()=>{err1.textContent='
  track('form_step1',{});if(window.__skip){window.__skip=false;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));return}goStep(2);setTimeout(()=>{const f=st2.querySelector('input');f&&f.focus({preventScroll:true})},400)});
 document.getElementById('back').addEventListener('click',()=>goStep(1));
 document.getElementById('skip').addEventListener('click',()=>{const n=document.getElementById('next');window.__skip=true;n.click();});
-form.addEventListener('submit',async ev=>{
+form.addEventListener('submit',ev=>{
  ev.preventDefault();err.textContent='';
  const miss=[];
  for(const id of ['f-name','f-phone','f-line']){const el=document.getElementById(id);if(!el.value.trim())miss.push(el)}
  const em=document.getElementById('f-email');
- if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
+ if(em.value.trim()&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em.value.trim())){err.textContent='Email 格式好像不太對，請再確認一次。';em.focus();return}
  for(const q of qs.filter(q=>S1.includes(q.e))){if(!form.querySelector(`input[name="entry.${q.e}"]:checked`))miss.push(form.querySelector(`fieldset[data-e="${q.e}"] input`))}
  if(miss.length){if(miss[0].closest('#st1'))goStep(1);err.textContent=`還有 ${miss.length} 個必填題目沒有填寫喔。`;miss[0].focus();return}
- const data=new URLSearchParams(new FormData(form));
- const send=document.getElementById('send');send.disabled=true;send.textContent='準備 Google 表單…';
- const show=id=>{for(const el of form.children)el.style.display='none';document.getElementById(id).style.display='block'};
- /* Google Forms' cross-origin no-cors response is opaque: a resolved fetch cannot prove that a response was saved.
-    Hand off a prefilled form instead, so the visitor explicitly reviews and submits it on Google. */
+ if(!CRM_ENDPOINT||CRM_ENDPOINT.includes('__GAS_WEB_APP_URL__')){
+  err.textContent='網站表單正在更新中，請稍後再試，或直接加入 LINE 聯繫小靖。';
+  return;
+ }
+ const send=document.getElementById('send');
+ send.disabled=true;send.textContent='送出中…';
  const params=new URLSearchParams(location.search);
  const attribution=[
   ['來源',params.get('utm_source')],['媒介',params.get('utm_medium')],
@@ -1166,12 +1167,43 @@ form.addEventListener('submit',async ev=>{
  ].filter(([,v])=>v).map(([k,v])=>`${k}：${v}`);
  attribution.push(`進站頁面：${location.origin}${location.pathname}`);
  if(document.referrer){try{attribution.push(`前一頁：${new URL(document.referrer).origin}`)}catch(e){}}
- const note=data.get('entry.1767390453')||'';
- data.set('entry.1767390453',[note,attribution.length?'[網站來源]\n'+attribution.join('\n'):''].filter(Boolean).join('\n\n'));
- data.set('usp','pp_url');
- document.getElementById('prefill').href=`https://docs.google.com/forms/d/e/${FORM}/viewform?${data.toString()}`;
- track('form_handoff',{form:'consult',has_utm:!!(params.get('utm_source')||params.get('utm_campaign'))});
- show('manual');
+ const selected=id=>[...form.querySelectorAll(`input[name="entry.${id}"]:checked`)].map(x=>x.value);
+ const one=id=>selected(id)[0]||'';
+ const requestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
+ const payload={
+  requestId,
+  name:document.getElementById('f-name').value.trim(),
+  phone:document.getElementById('f-phone').value.trim(),
+  email:em.value.trim(),
+  line:document.getElementById('f-line').value.trim(),
+  service:one(2114316762),budget:one(226240836),
+  timeline:one(1178381067),purpose:one(1975209428),
+  area:selected(697714336).join('、'),progress:one(853987994),
+  assistance:one(1789652782),
+  notes:document.getElementById('f-note').value.trim(),
+  attribution:attribution.join('\\n'),website:''
+ };
+ const frame=document.createElement('iframe');
+ frame.name='crm-submit-'+requestId;frame.style.display='none';frame.setAttribute('aria-hidden','true');
+ const post=document.createElement('form');
+ post.method='POST';post.action=CRM_ENDPOINT;post.target=frame.name;post.style.display='none';
+ const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);post.appendChild(input);
+ document.body.append(frame,post);
+ let settled=false;
+ const cleanup=()=>{window.removeEventListener('message',onMessage);clearTimeout(timeout);post.remove();frame.remove()};
+ const fail=message=>{if(settled)return;settled=true;cleanup();err.textContent=message||'送出失敗，請稍後再試。';send.disabled=false;send.textContent='重新送出諮詢'};
+ const onMessage=event=>{
+  const d=event.data;
+  if(!d||d.source!=='bkk-crm'||d.requestId!==requestId)return;
+  if(!d.ok){fail(d.message);return}
+  if(settled)return;settled=true;cleanup();
+  track('generate_lead',{form:'consult'});
+  for(const el of form.children)el.style.display='none';
+  document.getElementById('done').style.display='block';
+ };
+ window.addEventListener('message',onMessage);
+ const timeout=setTimeout(()=>fail('送出逾時，請確認網路後重試，或直接加入 LINE 聯繫小靖。'),30000);
+ post.submit();
 });
 }
 </script>
