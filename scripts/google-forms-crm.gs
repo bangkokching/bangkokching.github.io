@@ -81,8 +81,8 @@ function doPost(e) {
     }
 
     const notes = [String(p.notes || '').trim(),
-      p.attribution ? '[網站來源]\\n' + String(p.attribution).slice(0, 3000) : ''
-    ].filter(Boolean).join('\\n\\n');
+      p.attribution ? '[網站來源]\n' + String(p.attribution).slice(0, 3000) : ''
+    ].filter(Boolean).join('\n\n');
 
     const nv = {
       '時間戳記': [Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')],
@@ -124,7 +124,7 @@ function websitePostResponse_(result) {
   const json = JSON.stringify(result).replace(/</g, '\\u003c');
   const html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' +
     '<script>(function(){var result=' + json +
-    ';if(window.parent){window.parent.postMessage(result, "*");}})();<\\/script>' +
+    ';if(window.parent){window.parent.postMessage(result, "*");}})();</script>' +
     '</body></html>';
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
