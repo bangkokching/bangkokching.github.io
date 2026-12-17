@@ -8,6 +8,8 @@ I18N.add({"曼谷地產小靖":"Sean · Bangkok Property","推薦建案":"Featur
   var views = function (n) { return n >= 1e3 ? (+(n / 1e3).toFixed(1)).toString() + 'K' : String(n); };
   var part = function (s) { var v = T(s); return v != null ? v : /[\u3400-\u9fff]/.test(s) ? s : s.replace(/／/g, ' / '); };
 
+  /* share button label on each listing: 分享 <name> 的連結 */
+  P(/^分享 (.+) 的連結$/, function (_, n) { return 'Share the link to ' + part(n); });
   P(/^(約\s*)?(\d[\d,]*(?:\.\d+)?)\s*(多)?\s*萬\s*泰銖(起)?$/, function (_, approx, n, more, from) {
     return (from ? 'From ' : '') + (approx ? 'approx. ' : '') + thb(num(n)) + (more ? '+' : '');
   });
