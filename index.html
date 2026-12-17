@@ -454,8 +454,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  .mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}}
 .magnet{background:linear-gradient(135deg,#13274a,var(--navy));color:#f3efe6;border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid rgba(201,155,70,.5)}
 .magnet h2{color:#f3efe6;margin:0 0 8px}.magnet p{color:#c4cbd8;margin:0}
-.magnet .gifts{display:grid;gap:10px}.magnet .gift{display:flex;gap:12px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px solid rgba(201,155,70,.35);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
-.magnet .gift b{color:var(--gold2);display:block;font-size:17px}.magnet .gift small{color:#c4cbd8}
+.magnet .gifts{display:grid;gap:10px}.magnet .gift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(201,155,70,.35);border-radius:14px;padding:12px 14px}.gift .btn{padding:0 18px}
+.magnet .gift b{color:var(--gold2);display:block;font-size:17px}.magnet .gift small{color:#c4cbd8;text-wrap:pretty}
 @media(max-width:820px){.magnet{grid-template-columns:1fr}}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
 .calc .in{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
