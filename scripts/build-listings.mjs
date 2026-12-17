@@ -133,7 +133,8 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .lcw{position:relative}.lcw .lc{height:100%}
 .shr{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,155,70,.6);background:rgba(12,26,51,.78);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.shr:hover{background:rgba(12,26,51,.95)}
 .lcw .shr{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;font-size:13px}
-.hd .shr{margin:14px 0 4px}
+.hd .pr2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 0}.hd .pr2 .lprice{margin:0}
+.mbar{transition:transform .25s}.mbar.hide{transform:translateY(110%)}
 .shtoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1a33;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:15px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .lgal .all{top:12px;bottom:auto}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
@@ -148,6 +149,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var clip=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(en?'Link copied':'已複製連結')},copy);else copy()};
  if(navigator.share)navigator.share({title:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')clip()});else clip();
 },true);
+/* the phone's bottom bar waits until the visitor scrolls, so it never covers the first photo */
+(function(){var f=function(){var b=document.querySelector('.mbar');if(b)b.classList.toggle('hide',scrollY<140)};addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();
 </script>`;
 
 function page({ zhPath, lang, title, desc, image, ld, body }) {
@@ -366,7 +369,7 @@ const main = async () => {
             numberOfBedrooms: beds(x.type) ?? undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bangkok', addressRegion: x.area || undefined, addressCountry: 'TH' } } },
         crumbLd(crumbs)] };
       const body = `<header class="hd"><div class="w2"><p class="crumb"><a href="/listings/">${en ? 'All listings' : '全部物件'}</a> › ${esc(x.area)}</p><span class="cat">${en ? (sale ? 'For sale' : 'For rent') : (sale ? '出售物件' : '出租物件')}</span>${x.pend ? `<span class="flag p">${en ? 'Under negotiation' : '洽談中'}</span>` : ''}
-<h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><p class="lprice">${esc(pr)}</p>${shareBtn(x, en).replace(`aria-label=`, `data-page aria-label=`).replace(/🔗 (分享|Share)</, en ? '🔗 Share this unit<' : '🔗 分享這間物件<')}
+<h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><div class="pr2"><p class="lprice">${esc(pr)}</p>${shareBtn(x, en).replace(`aria-label=`, `data-page aria-label=`).replace(/🔗 (分享|Share)</, en ? '🔗 Share this unit<' : '🔗 分享這間物件<')}</div>
 <ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></header>
 <main><article class="w2">
 ${imgs ? `<div class="lgal" id="lgal">${imgs}</div>
