@@ -130,8 +130,28 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .lc img,.lc .noimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}.lc .noimg{display:grid;place-items:center;color:var(--mute);font-size:14px}
 .lc div{padding:10px 12px 12px}.lc b{display:block;font-size:16px}.lc .pr{color:#8a5a00;font-weight:700}.lc small{display:block;color:var(--mute);font-size:13px}
 .ogal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 10px}.ogal a{position:relative;display:block;border-radius:12px;overflow:hidden}.ogal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--soft)}.ogal span{position:absolute;left:8px;bottom:8px;background:rgba(12,26,51,.8);color:#fff;font-size:13px;border-radius:999px;padding:1px 10px}
+.lcw{position:relative}.lcw .lc{height:100%}
+.shr{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,155,70,.6);background:rgba(12,26,51,.78);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.shr:hover{background:rgba(12,26,51,.95)}
+.lcw .shr{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;font-size:13px}
+.hd .pr2{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 0}.hd .pr2 .shr{margin-left:auto;gap:4px;min-height:30px;padding:0 10px;font-size:10.5px}.hd .pr2 .lprice{margin:0}
+.mbar{transition:transform .25s}.mbar.hide{transform:translateY(110%)}
+.shtoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1a33;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:15px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.lgal .all{top:12px;bottom:auto}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
-</style>`;
+</style>
+<script>
+/* share a listing: the phone's share sheet where there is one, else copy the link */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.shr');if(!b)return;e.preventDefault();e.stopPropagation();
+ var en=location.pathname.indexOf('/en/')===0,u=location.origin+(en?'/en':'')+b.getAttribute('data-u'),t=b.getAttribute('data-t');
+ var done=function(m){var o=document.createElement('div');o.className='shtoast';o.setAttribute('role','status');o.textContent=m;document.body.appendChild(o);setTimeout(function(){o.remove()},2200)};
+ if(window.track)track('listing_share',{listing_code:b.getAttribute('data-c'),where:b.closest('.lcw')?'card':'page'});
+ var copy=function(){var i=document.createElement('textarea');i.value=u;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy');done(en?'Link copied':'已複製連結')}catch(x){prompt(en?'Copy this link:':'複製這個連結：',u)}i.remove()};
+ var clip=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(en?'Link copied':'已複製連結')},copy);else copy()};
+ if(navigator.share)navigator.share({title:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')clip()});else clip();
+},true);
+/* the phone's bottom bar waits until the visitor scrolls, so it never covers the first photo */
+(function(){var f=function(){var b=document.querySelector('.mbar');if(b)b.classList.toggle('hide',scrollY<140)};addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();
+</script>`;
 
 function page({ zhPath, lang, title, desc, image, ld, body }) {
   const en = lang === 'en', url = ORIGIN + zhPath;
@@ -307,7 +327,8 @@ const main = async () => {
 
   const out = new Map(); // file → html
   const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
-  const card = (x, en) => `<a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(img(x, 0, 480, 300))}" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>`;
+  const shareBtn = (x, en) => `<button type="button" class="shr" data-u="${x.zhPath}" data-c="${esc(x.code)}" data-t="${esc(x.n + '｜' + priceOf(x, en))}" aria-label="${en ? `Share the link to ${esc(x.n)}` : `分享 ${esc(x.n)} 的連結`}">🔗 ${en ? 'Share' : '分享'}</button>`;
+  const card = (x, en) => `<div class="lcw"><a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(img(x, 0, 480, 300))}" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>${shareBtn(x, en)}</div>`;
 
   for (const en of [false, true]) {
     const L = en ? 'en' : 'zh';
@@ -348,7 +369,7 @@ const main = async () => {
             numberOfBedrooms: beds(x.type) ?? undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bangkok', addressRegion: x.area || undefined, addressCountry: 'TH' } } },
         crumbLd(crumbs)] };
       const body = `<header class="hd"><div class="w2"><p class="crumb"><a href="/listings/">${en ? 'All listings' : '全部物件'}</a> › ${esc(x.area)}</p><span class="cat">${en ? (sale ? 'For sale' : 'For rent') : (sale ? '出售物件' : '出租物件')}</span>${x.pend ? `<span class="flag p">${en ? 'Under negotiation' : '洽談中'}</span>` : ''}
-<h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><p class="lprice">${esc(pr)}</p>
+<h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><div class="pr2"><p class="lprice">${esc(pr)}</p>${shareBtn(x, en).replace(`aria-label=`, `data-page aria-label=`).replace(/🔗 (分享|Share)</, en ? '🔗 Share this unit<' : '🔗 分享這間物件<')}</div>
 <ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></header>
 <main><article class="w2">
 ${imgs ? `<div class="lgal" id="lgal">${imgs}</div>
