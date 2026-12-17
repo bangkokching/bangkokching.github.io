@@ -3,7 +3,12 @@
  *
  * Install this script in the designated CRM master spreadsheet.
  * Run setupLeadCRM() once to create CRM tabs and install the Google Form trigger.
- * Then run backfillExistingResponses() once to import historical submissions.
+ * NOTE: the CRM already holds every historical lead. Do NOT run
+ * backfillExistingResponses() again.
+ *
+ * Website submissions arrive through doPost(e). After changing this file, update the
+ * existing Web App deployment (Deploy → Manage deployments → Edit → New version) so the
+ * /exec URL stays the same.
  */
 
 const CONFIG = Object.freeze({
@@ -97,7 +102,8 @@ function doPost(e) {
       '你偏好的曼谷區域？': [String(p.area || '').slice(0, 500)],
       '目前你的購屋進度？': [String(p.progress || '').slice(0, 200)],
       '希望我們如何協助你？': [String(p.assistance || '').slice(0, 300)],
-      '其它想讓我知道的資訊或特別需求': [notes]
+      '其它想讓我知道的資訊或特別需求': [notes],
+      '__requestId': [requestId]
     };
 
     const result = saveLead_(nv, true);
@@ -124,7 +130,7 @@ function websitePostResponse_(result) {
   const json = JSON.stringify(result).replace(/</g, '\\u003c');
   const html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' +
     '<script>(function(){var result=' + json +
-    ';if(window.parent){window.parent.postMessage(result, "*");}})();</script>' +
+    ';var seen=[];[window.top,window.parent].forEach(function(w){try{if(w&&w!==window&&seen.indexOf(w)<0){seen.push(w);w.postMessage(result,"*");}}catch(e){}});})();</script>' +
     '</body></html>';
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
@@ -180,18 +186,30 @@ function saveLead_(namedValues, sendNotification) {
     const lead = parseLead_(namedValues);
     if (!lead.name && !lead.phone && !lead.line) return { inserted: false, reason: 'empty' };
 
-    const dedupeKey = [lead.receivedAt, lead.phone, lead.email, lead.line].join('|').toLowerCase();
+    const requestId = namedValues.__requestId ? String(namedValues.__requestId[0] || '') : '';
+    const dedupeKey = requestId
+      ? ('web|' + requestId).toLowerCase()
+      : [lead.receivedAt, lead.phone, lead.email, lead.line].join('|').toLowerCase();
     const lastRow = crm.getLastRow();
     if (lastRow >= 2) {
       const keys = crm.getRange(2, 29, lastRow - 1, 1).getDisplayValues().flat();
-      if (keys.includes(dedupeKey)) return { inserted: false, reason: 'duplicate' };
+      const existing = keys.indexOf(dedupeKey);
+      if (existing >= 0) {
+        return { inserted: false, reason: 'duplicate', leadId: crm.getRange(existing + 2, 1).getDisplayValue() };
+      }
+    }
+    const recentKey = requestId ? recentLeadKey_(lead) : '';
+    const cache = recentKey ? CacheService.getScriptCache() : null;
+    if (cache) {
+      const recentLeadId = cache.get(recentKey);
+      if (recentLeadId) return { inserted: false, reason: 'duplicate', leadId: recentLeadId };
     }
 
     const score = scoreLead_(lead);
     const priority = score >= 65 ? 'A｜優先聯繫' : score >= 40 ? 'B｜一般跟進' : 'C｜長期培養';
     const leadId = Utilities.getUuid().slice(0, 8).toUpperCase();
     const row = [
-      leadId, lead.receivedAt, lead.name, lead.phone, lead.email, lead.line,
+      leadId, lead.receivedAt, lead.name, asText_(lead.phone), lead.email, asText_(lead.line),
       lead.service, lead.budget, lead.timeline, lead.purpose, lead.area,
       lead.progress, lead.assistance, lead.notes,
       lead.utmSource, lead.utmMedium, lead.utmCampaign, lead.utmContent, lead.utmTerm,
@@ -199,6 +217,7 @@ function saveLead_(namedValues, sendNotification) {
       CONFIG.OWNER, '', '', '', dedupeKey, '尚未通知'
     ];
     crm.appendRow(row);
+    if (cache) cache.put(recentKey, leadId, 600);
     const newRow = crm.getLastRow();
     crm.getRange(newRow, 2).setNumberFormat('yyyy-mm-dd hh:mm');
     crm.getRange(newRow, 26, 1, 2).setNumberFormat('yyyy-mm-dd');
@@ -216,6 +235,19 @@ function saveLead_(namedValues, sendNotification) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Website leads with the same phone and LINE within 10 minutes are one customer pressing submit again. */
+function recentLeadKey_(lead) {
+  const phone = String(lead.phone || '').replace(/\D/g, '');
+  const line = String(lead.line || '').replace(/\s+/g, '').toLowerCase();
+  return phone || line ? 'recent-lead|' + phone + '|' + line : '';
+}
+
+/** Keep phone numbers and IDs as text so Sheets does not drop leading zeros or turn them into numbers. */
+function asText_(value) {
+  const v = String(value == null ? '' : value);
+  return v && /^[+\d\s()\-.]+$/.test(v) ? "'" + v : v;
 }
 
 function parseLead_(nv) {
@@ -277,16 +309,16 @@ function scoreLead_(lead) {
   if (lead.phone || lead.line) score += 10;
 
   const budget = lead.budget;
-  if (/2,000萬|2000萬以上/.test(budget)) score += 25;
+  if (/2,000萬泰銖以上|2000萬以上/.test(budget)) score += 25;
   else if (/1,200–2,000|1200.*2000/.test(budget)) score += 22;
   else if (/800–1,200|800.*1200/.test(budget)) score += 20;
   else if (/500–800|500.*800/.test(budget)) score += 17;
   else if (/300–500|300.*500/.test(budget)) score += 14;
-  else if (/300萬泰銖以內/.test(budget)) score += 10;
+  else if (/300萬泰銖以[內下]/.test(budget)) score += 10;
 
   if (/投資置產/.test(lead.service)) score += 8;
   else if (/自住購房/.test(lead.service)) score += 6;
-  if (/投資收租|資產配置/.test(lead.purpose)) score += 8;
+  if (/投資收租|出租收租投資|資產配置/.test(lead.purpose)) score += 8;
   else if (/自己居住|長期居留|退休/.test(lead.purpose)) score += 6;
 
   if (/1 個月內|1–3 個月/.test(lead.timeline)) score += 25;

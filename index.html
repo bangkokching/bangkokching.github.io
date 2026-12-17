@@ -1152,6 +1152,8 @@ form.addEventListener('submit',ev=>{
   return;
  }
  const send=document.getElementById('send');
+ if(form.dataset.sending==='1')return;
+ form.dataset.sending='1';
  send.disabled=true;send.textContent='送出中…';
  const params=new URLSearchParams(location.search);
  const attribution=[
@@ -1185,7 +1187,7 @@ form.addEventListener('submit',ev=>{
  document.body.append(frame,post);
  let settled=false;
  const cleanup=()=>{window.removeEventListener('message',onMessage);clearTimeout(timeout);post.remove();frame.remove()};
- const fail=message=>{if(settled)return;settled=true;cleanup();err.textContent=message||'送出失敗，請稍後再試。';send.disabled=false;send.textContent='重新送出諮詢'};
+ const fail=message=>{if(settled)return;settled=true;cleanup();err.textContent=message||'送出失敗，請稍後再試。';form.dataset.sending='';send.disabled=false;send.textContent='重新送出諮詢'};
  const onMessage=event=>{
   const d=event.data;
   if(!d||d.source!=='bkk-crm'||d.requestId!==requestId)return;
