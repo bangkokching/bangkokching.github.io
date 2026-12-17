@@ -144,9 +144,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var en=location.pathname.indexOf('/en/')===0,u=location.origin+(en?'/en':'')+b.getAttribute('data-u'),t=b.getAttribute('data-t');
  var done=function(m){var o=document.createElement('div');o.className='shtoast';o.setAttribute('role','status');o.textContent=m;document.body.appendChild(o);setTimeout(function(){o.remove()},2200)};
  if(window.track)track('listing_share',{listing_code:b.getAttribute('data-c'),where:b.closest('.lcw')?'card':'page'});
- if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}
  var copy=function(){var i=document.createElement('textarea');i.value=u;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy');done(en?'Link copied':'已複製連結')}catch(x){prompt(en?'Copy this link:':'複製這個連結：',u)}i.remove()};
- if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(en?'Link copied':'已複製連結')},copy);else copy();
+ var clip=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(en?'Link copied':'已複製連結')},copy);else copy()};
+ if(navigator.share)navigator.share({title:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')clip()});else clip();
 },true);
 </script>`;
 
