@@ -80,9 +80,14 @@ function doPost(e) {
       return websitePostResponse_({ source: 'bkk-crm', ok: true, requestId: requestId });
     }
 
-    const required = ['name', 'phone', 'line', 'service', 'budget'];
-    if (required.some(k => !String(p[k] || '').trim())) {
+    // Name, phone, LINE and service are required; budget is only asked of buyers
+    // (rental-management owners send '不適用（出租代管）').
+    const has = k => !!String(p[k] || '').trim();
+    if (['name', 'phone', 'line', 'service'].some(k => !has(k))) {
       throw new Error('Missing required fields');
+    }
+    if (!/出租代管/.test(String(p.service)) && !has('budget')) {
+      throw new Error('Missing budget');
     }
 
     const notes = [String(p.notes || '').trim(),
@@ -92,11 +97,11 @@ function doPost(e) {
     const nv = {
       '時間戳記': [Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')],
       '您的姓名': [String(p.name).slice(0, 200)],
-      '手機號碼': [String(p.phone).slice(0, 100)],
+      '手機號碼': [String(p.phone || '').slice(0, 100)],
       'Email': [String(p.email || '').slice(0, 200)],
-      'LINE / WeChat ID': [String(p.line).slice(0, 200)],
+      'LINE / WeChat ID': [String(p.line || '').slice(0, 200)],
       '你想尋找哪一種服務？': [String(p.service).slice(0, 200)],
-      '你的購屋預算是多少？': [String(p.budget).slice(0, 200)],
+      '你的購屋預算是多少？': [String(p.budget || '').slice(0, 200)],
       '你預計什麼時候購買？': [String(p.timeline || '').slice(0, 200)],
       '你的購屋目的？': [String(p.purpose || '').slice(0, 200)],
       '你偏好的曼谷區域？': [String(p.area || '').slice(0, 500)],
@@ -307,6 +312,9 @@ function parseAttribution_(notes) {
 function scoreLead_(lead) {
   let score = 0;
   if (lead.phone || lead.line) score += 10;
+  // Website form since Phase 3: 投資收租／自住購屋／出租代管 (Google Form still sends 投資置產／自住購房).
+  if (/出租代管/.test(lead.service)) return scoreRentalLead_(lead, score);
+  if (/\[感興趣建案\]/.test(lead.notes)) score += 5;
 
   const budget = lead.budget;
   if (/2,000萬泰銖以上|2000萬以上/.test(budget)) score += 25;
@@ -316,8 +324,8 @@ function scoreLead_(lead) {
   else if (/300–500|300.*500/.test(budget)) score += 14;
   else if (/300萬泰銖以[內下]/.test(budget)) score += 10;
 
-  if (/投資置產/.test(lead.service)) score += 8;
-  else if (/自住購房/.test(lead.service)) score += 6;
+  if (/投資置產|投資收租/.test(lead.service)) score += 8;
+  else if (/自住購房|自住購屋/.test(lead.service)) score += 6;
   if (/投資收租|出租收租投資|資產配置/.test(lead.purpose)) score += 8;
   else if (/自己居住|長期居留|退休/.test(lead.purpose)) score += 6;
 
@@ -332,6 +340,27 @@ function scoreLead_(lead) {
   if (/視訊諮詢|現場碰面|看房行程/.test(lead.assistance)) score += 10;
   if (/代租代管/.test(lead.assistance)) score += 8;
 
+  return Math.min(score, 100);
+}
+
+/**
+ * Rental-management owners (initial rule, adjust with real results): the website writes their answers into the
+ * notes as 「[出租代管] 建案：…｜格局：…｜租客：…｜希望開始出租：…」 and the property's area into 偏好區域.
+ */
+function scoreRentalLead_(lead, score) {
+  score += 20;
+  const m = String(lead.notes || '').match(/\[出租代管\]([^\n]*)/);
+  const info = m ? m[1] : '';
+  const field = name => ((info.match(new RegExp(name + '：([^｜]*)')) || [])[1] || '').trim();
+  const when = field('希望開始出租'), tenant = field('租客'), project = field('建案');
+  if (/越快越好/.test(when)) score += 25;
+  else if (/1–3 個月/.test(when)) score += 20;
+  else if (/3 個月以上/.test(when)) score += 8;
+  if (/目前空屋/.test(tenant)) score += 15;
+  else if (/租約快到期/.test(tenant)) score += 12;
+  else if (/尚未交屋/.test(tenant)) score += 8;
+  if (project && project !== '未填') score += 10;
+  if (lead.area) score += 5;
   return Math.min(score, 100);
 }
 
