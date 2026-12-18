@@ -240,11 +240,6 @@
    "label": "a bright condo room interior with furniture",
    "score": 0.995
   },
-  "https://photos.app.goo.gl/TJKTCKuT6ePkuDG66": {
-   "photo": "https://lh3.googleusercontent.com/pw/AP1GczMiNgyeIbpgurQdbzeYFe4K7GLWD_RjyCikZWxMAyBFRqWyjmh6kAzjO_w2lsHbZpOPYKKU-yGr3jkfiW33qMzWzl5UkgrL--h0EvACF3gowZmMdHb8",
-   "label": "a modern living room with a sofa",
-   "score": 0.989
-  },
   "https://photos.app.goo.gl/qvXTCxWT8M9aToMRA": {
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczPkFIa8IC6XVBGkUW_5vt0AgHBZ_Z-sTzPaXGPihKSIJlirvxnrq2xg8RYdnKetKB6idwuP4hs5vFQFNYo4XyFtnLRdKQQZ3bLFj9fHH3PesV4yCVNT",
    "label": "a bright condo room interior with furniture",
@@ -474,6 +469,11 @@
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczNd1VlyFxP2_h-BtJvCHl6WwdyWjeDCZ-i3pdWQpOwxfQo89AYzuV_jNVn2GKSHrFrcxue6rWz-u7x0itHvyZNz4Ah5TW46ItDGQybPQSPhVmeeX7os",
    "label": "a bright condo room interior with furniture",
    "score": 0.991
+  },
+  "https://photos.app.goo.gl/e8TGVyzHasA6Nikk8": {
+   "photo": "https://lh3.googleusercontent.com/pw/AP1GczO28SnvumbmBQ-7AyJtjmuyJGKUMFNWWYmo5vqMsRD2yZ5w89WxyQ-03bhoBkXmdnCa3Sj2l3XmZiznspiSXbLHIdvLfWMyXLxgNrcx492MaajdHVIW",
+   "label": "a bright condo room interior with furniture",
+   "score": 0.996
   }
  }
 }
