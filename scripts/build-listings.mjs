@@ -158,7 +158,7 @@ function page({ zhPath, lang, title, desc, image, ld, body }) {
   const html = `<!DOCTYPE html><html lang="zh-Hant"><head>${headTop}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}<meta property="og:site_name" content="曼谷地產小靖 Sean">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}<meta property="og:site_name" content="曼谷小靖 Sean">
 <link rel="canonical" href="${url}">
 ${fonts}${style}${extra}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>
 ${navHtml}
@@ -335,8 +335,8 @@ const main = async () => {
     for (const x of all) {
       const sale = x.mode === 'sale', ty = typeOf(x.type, en), pr = priceOf(x, en);
       const title = en
-        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Sean · Bangkok Property`
-        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷地產小靖`;
+        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Sean · Bangkok Ching`
+        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷小靖`;
       const desc = en
         ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
         : `曼谷 ${x.area} ${x.n}${sale ? '出售' : '出租'}：${ty}、${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? '、' + x.fl + ' 樓' : ''}，${pr}。物件編號 ${x.code}，附實拍照片${x.videos ? '與影片' : ''}，LINE 傳編號給小靖即可預約看房。`;
@@ -398,7 +398,7 @@ ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `�
     // index of all listings, grouped by sale / rent, then area
     const groups = ['sale', 'rent'].map(m => [m, all.filter(x => x.mode === m).sort((a, b) => (a.area || 'zzz').localeCompare(b.area || 'zzz') || a.price - b.price)]);
     const nS = groups[0][1].length, nR = groups[1][1].length;
-    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Sean · Bangkok Property` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷地產小靖`;
+    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Sean · Bangkok Ching` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷小靖`;
     const desc = en
       ? `${nS} Bangkok condos for sale and ${nR} for rent, with real photos, prices, size and floor. Updated hourly from Sean's team listings. Message the listing number on LINE to book a viewing.`
       : `曼谷二手公寓出售 ${nS} 間、出租 ${nR} 間，每間都有實拍照片、價格、坪數與樓層，每小時與小靖團隊的物件表同步。看中哪一間，用 LINE 傳物件編號就能預約看房。`;
