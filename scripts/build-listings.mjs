@@ -16,7 +16,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { translatePage, hreflang } from './build-en.mjs';
 
-const ORIGIN = 'https://bangkokching.github.io';
+const ORIGIN = 'https://bangkokching.com';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const SHEET = '1Ge0EZTBJZLOGC6FzoX4pUQcmpNg7Dze3bkppj3FldO4', GID = { sale: '1250657676', rent: '0' };
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

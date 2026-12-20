@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { JSDOM } from 'jsdom';
 
-const ORIGIN = 'https://bangkokching.github.io';
+const ORIGIN = 'https://bangkokching.com';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const SKIP_DIRS = /^(\.|node_modules$|en$|listings$|js$|img$|data$|audio$|scripts$|build$)/;
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
