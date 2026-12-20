@@ -47,7 +47,8 @@
     else if (/^\/faq(\.html)?$/.test(p)) page = 'faq';
     else if (/^\/blog\/$/.test(p)) page = 'blog-index';
     else if (/^\/projects\/$/.test(p)) page = 'projects-index';
-    else { var m = p.match(/^\/(blog|projects)\/([\w-]+)(\.html)?$/); page = m ? m[1] + '-' + m[2] : ''; }
+    else if (/^\/ebook\/$/.test(p)) page = 'ebook-index';
+    else { var m = p.match(/^\/(blog|projects|ebook)\/([\w-]+)(\.html)?$/); page = m ? m[1] + '-' + m[2] : ''; }
     var v = '?v=' + ((D.currentScript && D.currentScript.src.split('?v=')[1]) || '1');
     if (!window.I18N_BUILD) D.write('<script src="/js/i18n/en-core.js' + v + '"><\/script>' + (page ? '<script src="/js/i18n/en-' + page + '.js' + v + '" onerror="0"><\/script>' : ''));
     setTimeout(function () { H.classList.remove('i18n-wait'); }, 2500);
