@@ -1,30 +1,30 @@
 {
  "index.html": {
-  "h": "23ba16e238a1",
+  "h": "e746022ab20a",
   "d": "2026-12-20"
  },
  "en/index.html": {
-  "h": "b4ba62b8edc6",
+  "h": "9ffc2f72e873",
   "d": "2026-12-20"
  },
  "blog/index.html": {
-  "h": "b7fe7cf3e56e",
+  "h": "3d51b7ba1697",
   "d": "2026-12-20"
  },
  "en/blog/index.html": {
-  "h": "64d234b49aac",
+  "h": "a4bfb504086c",
   "d": "2026-12-20"
  },
  "faq.html": {
-  "h": "919b0a01f0fd",
+  "h": "cce8b7613d9f",
   "d": "2026-12-20"
  },
  "en/faq.html": {
-  "h": "27f5eeb0b92a",
+  "h": "6b60c0548c39",
   "d": "2026-12-20"
  },
  "listings/index.html": {
-  "h": "aaee4003888e",
+  "h": "bd2f89acae8a",
   "d": "2026-12-20"
  },
  "en/listings/index.html": {
@@ -64,11 +64,11 @@
   "d": "2026-12-20"
  },
  "blog/bangkok-new-condo-price-78-percent.html": {
-  "h": "f699ac5fbbbc",
+  "h": "d0719a43c839",
   "d": "2026-12-20"
  },
  "en/blog/bangkok-new-condo-price-78-percent.html": {
-  "h": "02d711e71126",
+  "h": "33f04c51ae92",
   "d": "2026-12-20"
  },
  "blog/bangkok-presale-avoid-markup.html": {
@@ -133,6 +133,14 @@
  },
  "en/blog/thailand-condo-buying-process-costs.html": {
   "h": "3f32244aa758",
+  "d": "2026-12-20"
+ },
+ "blog/thailand-property-pros-cons.html": {
+  "h": "807d52d34215",
+  "d": "2026-12-20"
+ },
+ "en/blog/thailand-property-pros-cons.html": {
+  "h": "3e4eee77a2a4",
   "d": "2026-12-20"
  },
  "blog/thailand-relocation-5-pitfalls.html": {
