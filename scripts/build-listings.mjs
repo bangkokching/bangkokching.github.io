@@ -398,15 +398,15 @@ ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `�
     // index of all listings, grouped by sale / rent, then area
     const groups = ['sale', 'rent'].map(m => [m, all.filter(x => x.mode === m).sort((a, b) => (a.area || 'zzz').localeCompare(b.area || 'zzz') || a.price - b.price)]);
     const nS = groups[0][1].length, nR = groups[1][1].length;
-    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Bangkok Ching` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷小靖`;
+    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Bangkok Ching` : `曼谷公寓出售・曼谷租屋（共 ${nS + nR} 間）｜二手屋與租屋物件｜曼谷小靖`;
     const desc = en
       ? `${nS} Bangkok condos for sale and ${nR} for rent, with real photos, prices, size and floor. Updated hourly from Sean's team listings. Message the listing number on LINE to book a viewing.`
-      : `曼谷二手公寓出售 ${nS} 間、出租 ${nR} 間，每間都有實拍照片、價格、坪數與樓層，每小時與小靖團隊的物件表同步。看中哪一間，用 LINE 傳物件編號就能預約看房。`;
+      : `曼谷二手公寓出售 ${nS} 間、曼谷租屋 ${nR} 間，每間都有實拍照片、價格、坪數與樓層，每小時與小靖團隊的物件表同步。看中哪一間，用 LINE 傳物件編號就能預約看房。`;
     const ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': ORIGIN + '/listings/', url: ORIGIN + '/listings/', name: title, description: desc, inLanguage: 'zh-Hant',
         mainEntity: { '@type': 'ItemList', numberOfItems: nS + nR, itemListElement: all.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: ORIGIN + x.zhPath, name: x.n })) } },
       crumbLd([[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/']])] };
-    const body = `<header class="hd"><div class="w3"><span class="cat">${en ? 'Listings' : '物件列表'}</span><h1>${en ? 'Bangkok condos for sale and rent' : '曼谷公寓出售・出租物件'}</h1><p style="color:#c4cbd8;margin:0">${esc(desc)}</p></div></header>
+    const body = `<header class="hd"><div class="w3"><span class="cat">${en ? 'Listings' : '物件列表'}</span><h1>${en ? 'Bangkok condos for sale and rent' : '曼谷公寓出售・曼谷租屋'}</h1><p style="color:#c4cbd8;margin:0">${esc(desc)}</p></div></header>
 <main><div class="w3">
 ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.length})` : `For rent (${xs.length})`) : (m === 'sale' ? `出售物件（${xs.length} 間）` : `出租物件（${xs.length} 間）`)}</h2><div class="lgrid">${xs.map(x => card(x, en)).join('')}</div>`).join('\n')}
 <div class="cta"><b>${en ? `Didn't find the right one?` : '沒看到適合的？'}</b><p>${en ? 'Tell Sean your budget, area and unit type on LINE: the team also has units that are not listed here.' : '在 LINE 告訴小靖預算、區域和房型，團隊還有很多沒有放上網站的物件。'}</p><div class="row"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">${en ? 'Ask Sean on LINE' : 'LINE 請小靖幫我找'}</a></div></div>
