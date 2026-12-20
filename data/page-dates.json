@@ -8,11 +8,11 @@
   "d": "2026-12-20"
  },
  "blog/index.html": {
-  "h": "3d51b7ba1697",
+  "h": "c459924083b9",
   "d": "2026-12-20"
  },
  "en/blog/index.html": {
-  "h": "a4bfb504086c",
+  "h": "ae7f9849d3ce",
   "d": "2026-12-20"
  },
  "faq.html": {
@@ -39,12 +39,28 @@
   "h": "5586950001fb",
   "d": "2026-12-20"
  },
+ "blog/aspire-rama4-location.html": {
+  "h": "97751bd5a3e7",
+  "d": "2026-12-20"
+ },
+ "en/blog/aspire-rama4-location.html": {
+  "h": "930695e5909c",
+  "d": "2026-12-20"
+ },
+ "blog/aspire-rama4-rent-yield.html": {
+  "h": "ae138698e2ab",
+  "d": "2026-12-20"
+ },
+ "en/blog/aspire-rama4-rent-yield.html": {
+  "h": "299425eda94b",
+  "d": "2026-12-20"
+ },
  "blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "845fdaa5c571",
+  "h": "df24d190eff8",
   "d": "2026-12-20"
  },
  "en/blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "696d866b217a",
+  "h": "e3134ffeb270",
   "d": "2026-12-20"
  },
  "blog/bangkok-chinese-property-agent.html": {
@@ -119,12 +135,28 @@
   "h": "596c688d304f",
   "d": "2026-12-20"
  },
+ "blog/goodday-101-location.html": {
+  "h": "e322ae22df9b",
+  "d": "2026-12-20"
+ },
+ "en/blog/goodday-101-location.html": {
+  "h": "9a626314064a",
+  "d": "2026-12-20"
+ },
+ "blog/goodday-101-rent-yield.html": {
+  "h": "651c094386bc",
+  "d": "2026-12-20"
+ },
+ "en/blog/goodday-101-rent-yield.html": {
+  "h": "cef5e30e49fe",
+  "d": "2026-12-20"
+ },
  "blog/goodday-101-review.html": {
-  "h": "ee1f436231c9",
+  "h": "386f93e64530",
   "d": "2026-12-20"
  },
  "en/blog/goodday-101-review.html": {
-  "h": "9924db118118",
+  "h": "89ebadd3846d",
   "d": "2026-12-20"
  },
  "blog/thailand-condo-buying-process-costs.html": {
@@ -149,6 +181,54 @@
  },
  "en/blog/thailand-relocation-5-pitfalls.html": {
   "h": "55e6e13d45e8",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-location.html": {
+  "h": "9498aefc184f",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-location.html": {
+  "h": "e0755c38c4d3",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-rent-yield.html": {
+  "h": "6ce8c35cfa93",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-rent-yield.html": {
+  "h": "84dcb621df13",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-review.html": {
+  "h": "9139c02a4ec9",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-review.html": {
+  "h": "04d142d3f610",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-location.html": {
+  "h": "fd625d1f88e7",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-location.html": {
+  "h": "900a37a084d6",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-rent-yield.html": {
+  "h": "955857889687",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-rent-yield.html": {
+  "h": "a0b9f2cbef42",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-review.html": {
+  "h": "813e065220f1",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-review.html": {
+  "h": "91c730b75d91",
   "d": "2026-12-20"
  },
  "projects/aspire.html": {
