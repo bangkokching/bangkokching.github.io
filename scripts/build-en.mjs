@@ -33,6 +33,13 @@ export function hreflang(html, zhURL, enURL) {
   return html.replace(/(<link rel="canonical" href="[^"]*">)/, '$1' + tags);
 }
 
+/* phone layout fixes for the English pages only (the Chinese pages are unchanged) */
+const EN_MOBILE_CSS = '@media(max-width:640px){'
+  + '.btn:not(nav .btn,.mbar .btn){white-space:normal;text-align:center;line-height:1.3;padding:10px 18px;font-size:15.5px;max-width:100%}'
+  + '.endbox b,.cta b{font-size:19px;line-height:1.35}'
+  + '.endbox,.cta,.endbox>*,.cta>*{min-width:0;overflow-wrap:break-word}}'
+  + '@media(max-width:820px){html .mbar .btn{font-size:14px;padding:0 8px;white-space:normal;text-align:center;line-height:1.2}}';
+
 const isPage = u => !/^\/(img|js|data|audio|scripts)\//.test(u.pathname) && /(\/|\.html)$/.test(u.pathname);
 
 /* the English version of one Chinese page: html is the page (Chinese, or a page whose own text is already English but
@@ -60,6 +67,12 @@ export function translatePage(withAlt, zhPath) {
   if (!D.documentElement.className) D.documentElement.removeAttribute('class');
   D.documentElement.removeAttribute('style');
   D.documentElement.lang = 'en';
+
+  // English labels run much longer than the Chinese ones, so on phones let buttons wrap and use slightly smaller type
+  const fit = D.createElement('style');
+  fit.id = 'en-mobile-fit';
+  fit.textContent = EN_MOBILE_CSS;
+  D.head.appendChild(fit);
 
   // URLs: files by absolute path, pages of this site by their /en/ twin
   const base = new W.URL(zhURL);
