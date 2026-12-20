@@ -1,0 +1,27 @@
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in sitemap.xml'
+        type: boolean
+        default: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # wait for GitHub Pages to publish the new version before asking search engines to crawl it
+      - run: sleep 90
+      - if: github.event_name == 'workflow_dispatch' && inputs.all
+        run: node scripts/indexnow.mjs --all
+      - if: github.event_name == 'push'
+        run: node scripts/indexnow.mjs ${{ github.event.before }} ${{ github.sha }} || node scripts/indexnow.mjs HEAD~1

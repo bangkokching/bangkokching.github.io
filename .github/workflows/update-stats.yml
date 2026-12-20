@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 20
+      - run: echo "START_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -68,3 +69,8 @@ jobs:
             # another run may have pushed meanwhile: replay this run's data on top (its fresh data wins) and retry
             for i in 1 2 3; do git push && break; git pull --rebase -X theirs origin main; done
           fi
+      # pushes made with this workflow's token don't start other workflows, so tell search engines about changed pages here
+      - name: Notify search engines (IndexNow)
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$START_SHA" ]; then sleep 90; node scripts/indexnow.mjs "$START_SHA" HEAD; fi
+        continue-on-error: true

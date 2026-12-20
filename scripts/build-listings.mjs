@@ -335,7 +335,7 @@ const main = async () => {
     for (const x of all) {
       const sale = x.mode === 'sale', ty = typeOf(x.type, en), pr = priceOf(x, en);
       const title = en
-        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Sean · Bangkok Ching`
+        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Bangkok Ching`
         : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷小靖`;
       const desc = en
         ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
@@ -398,7 +398,7 @@ ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `�
     // index of all listings, grouped by sale / rent, then area
     const groups = ['sale', 'rent'].map(m => [m, all.filter(x => x.mode === m).sort((a, b) => (a.area || 'zzz').localeCompare(b.area || 'zzz') || a.price - b.price)]);
     const nS = groups[0][1].length, nR = groups[1][1].length;
-    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Sean · Bangkok Ching` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷小靖`;
+    const title = en ? `Bangkok condos for sale and rent (${nS + nR} listings) | Bangkok Ching` : `曼谷公寓出售・出租物件（共 ${nS + nR} 間）｜二手屋與租屋｜曼谷小靖`;
     const desc = en
       ? `${nS} Bangkok condos for sale and ${nR} for rent, with real photos, prices, size and floor. Updated hourly from Sean's team listings. Message the listing number on LINE to book a viewing.`
       : `曼谷二手公寓出售 ${nS} 間、出租 ${nR} 間，每間都有實拍照片、價格、坪數與樓層，每小時與小靖團隊的物件表同步。看中哪一間，用 LINE 傳物件編號就能預約看房。`;
