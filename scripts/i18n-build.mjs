@@ -1,6 +1,6 @@
 // Builds the English dictionaries the language switch loads (js/i18n/en-*.js) from js/i18n/src/*.json.
 // src/core.json holds text shared by several pages (menus, footer, project cards); the others are one page each,
-// named like the page (home, faq, blog-index, blog-<file>, projects-index, projects-<file>).
+// named like the page (home, faq, blog-index, blog-<file>, projects-index, projects-<file>, ebook-index, ebook-<file>).
 // src/patterns.js (English for text built from data, such as prices and counts) is appended to en-core.js.
 // Run: node scripts/i18n-build.mjs
 import fs from 'fs';
