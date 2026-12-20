@@ -1,18 +1,18 @@
 {
  "index.html": {
-  "h": "5021f3f4fb2f",
+  "h": "fbdb9b3dba1b",
   "d": "2026-12-20"
  },
  "en/index.html": {
-  "h": "5ca55ec49d74",
+  "h": "93d68aef5107",
   "d": "2026-12-20"
  },
  "blog/index.html": {
-  "h": "3d51b7ba1697",
+  "h": "5cd0c8e206ae",
   "d": "2026-12-20"
  },
  "en/blog/index.html": {
-  "h": "a4bfb504086c",
+  "h": "50ca3dd87ece",
   "d": "2026-12-20"
  },
  "faq.html": {
@@ -39,12 +39,28 @@
   "h": "5586950001fb",
   "d": "2026-12-20"
  },
+ "blog/aspire-rama4-location.html": {
+  "h": "b3922adf2ff5",
+  "d": "2026-12-20"
+ },
+ "en/blog/aspire-rama4-location.html": {
+  "h": "fbe4549162a5",
+  "d": "2026-12-20"
+ },
+ "blog/aspire-rama4-rent-yield.html": {
+  "h": "ae138698e2ab",
+  "d": "2026-12-20"
+ },
+ "en/blog/aspire-rama4-rent-yield.html": {
+  "h": "299425eda94b",
+  "d": "2026-12-20"
+ },
  "blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "845fdaa5c571",
+  "h": "45ff04f630ff",
   "d": "2026-12-20"
  },
  "en/blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "696d866b217a",
+  "h": "2ee49072eb19",
   "d": "2026-12-20"
  },
  "blog/bangkok-chinese-property-agent.html": {
@@ -56,19 +72,19 @@
   "d": "2026-12-20"
  },
  "blog/bangkok-cost-of-living-40k.html": {
-  "h": "c32e5d464db4",
+  "h": "e53c53a7852b",
   "d": "2026-12-20"
  },
  "en/blog/bangkok-cost-of-living-40k.html": {
-  "h": "b81fda92f0ea",
+  "h": "688a84ce574a",
   "d": "2026-12-20"
  },
  "blog/bangkok-new-condo-price-78-percent.html": {
-  "h": "d0719a43c839",
+  "h": "6316629b97e6",
   "d": "2026-12-20"
  },
  "en/blog/bangkok-new-condo-price-78-percent.html": {
-  "h": "33f04c51ae92",
+  "h": "317897092f27",
   "d": "2026-12-20"
  },
  "blog/bangkok-presale-avoid-markup.html": {
@@ -80,51 +96,115 @@
   "d": "2026-12-20"
  },
  "blog/bangkok-rental-yield-real-cost.html": {
-  "h": "f57466910bbc",
+  "h": "d6714eab2390",
   "d": "2026-12-20"
  },
  "en/blog/bangkok-rental-yield-real-cost.html": {
-  "h": "84c2e41df47f",
+  "h": "75c206e0878b",
   "d": "2026-12-20"
  },
  "blog/bangkok-resale-exit.html": {
-  "h": "0e6b25ef60a3",
+  "h": "76c8b71f8e95",
   "d": "2026-12-20"
  },
  "en/blog/bangkok-resale-exit.html": {
-  "h": "61f04d2d3c7f",
+  "h": "f674d744f974",
   "d": "2026-12-20"
  },
  "blog/buy-thailand-property-5-things.html": {
-  "h": "b283c905c446",
+  "h": "9a76415251b2",
   "d": "2026-12-20"
  },
  "en/blog/buy-thailand-property-5-things.html": {
-  "h": "08b58667b934",
+  "h": "b1886e612581",
   "d": "2026-12-20"
  },
  "blog/central-grand-rama9.html": {
-  "h": "46fc631d1f96",
+  "h": "b6df3efd774a",
   "d": "2026-12-20"
  },
  "en/blog/central-grand-rama9.html": {
-  "h": "11da0efaefd6",
+  "h": "066ef0058185",
   "d": "2026-12-20"
  },
  "blog/check-bangkok-condo-real-price.html": {
-  "h": "e93fd6761cb1",
+  "h": "e0a49f0d8e5a",
   "d": "2026-12-20"
  },
  "en/blog/check-bangkok-condo-real-price.html": {
-  "h": "596c688d304f",
+  "h": "caab28248c3f",
+  "d": "2026-12-20"
+ },
+ "blog/goodday-101-location.html": {
+  "h": "fec9d649b89d",
+  "d": "2026-12-20"
+ },
+ "en/blog/goodday-101-location.html": {
+  "h": "518f94962198",
+  "d": "2026-12-20"
+ },
+ "blog/goodday-101-rent-yield.html": {
+  "h": "6ea5d7196b60",
+  "d": "2026-12-20"
+ },
+ "en/blog/goodday-101-rent-yield.html": {
+  "h": "0aa7d8c3541a",
   "d": "2026-12-20"
  },
  "blog/goodday-101-review.html": {
-  "h": "ee1f436231c9",
+  "h": "e35d37becb30",
   "d": "2026-12-20"
  },
  "en/blog/goodday-101-review.html": {
-  "h": "9924db118118",
+  "h": "c8b0a52f25d6",
+  "d": "2026-12-20"
+ },
+ "blog/klos-ratchada7-location.html": {
+  "h": "4b5898b9c918",
+  "d": "2026-12-20"
+ },
+ "en/blog/klos-ratchada7-location.html": {
+  "h": "61ebe0703397",
+  "d": "2026-12-20"
+ },
+ "blog/klos-ratchada7-rent-yield.html": {
+  "h": "7d25df8a0cae",
+  "d": "2026-12-20"
+ },
+ "en/blog/klos-ratchada7-rent-yield.html": {
+  "h": "0fb38ee6c87c",
+  "d": "2026-12-20"
+ },
+ "blog/klos-ratchada7-review.html": {
+  "h": "edb9ae6eb6fe",
+  "d": "2026-12-20"
+ },
+ "en/blog/klos-ratchada7-review.html": {
+  "h": "3e8a15413e63",
+  "d": "2026-12-20"
+ },
+ "blog/nue-epic-rama9-location.html": {
+  "h": "3141d2ff5e8d",
+  "d": "2026-12-20"
+ },
+ "en/blog/nue-epic-rama9-location.html": {
+  "h": "f895c39098ad",
+  "d": "2026-12-20"
+ },
+ "blog/nue-epic-rama9-rent-yield.html": {
+  "h": "8ff6f54fcae1",
+  "d": "2026-12-20"
+ },
+ "en/blog/nue-epic-rama9-rent-yield.html": {
+  "h": "d7e24f82f0d8",
+  "d": "2026-12-20"
+ },
+ "blog/nue-epic-rama9-review.html": {
+  "h": "82f7358e1721",
+  "d": "2026-12-20"
+ },
+ "en/blog/nue-epic-rama9-review.html": {
+  "h": "0c8795645e27",
   "d": "2026-12-20"
  },
  "blog/thailand-condo-buying-process-costs.html": {
@@ -144,27 +224,99 @@
   "d": "2026-12-20"
  },
  "blog/thailand-relocation-5-pitfalls.html": {
-  "h": "ba2b6e51c9a4",
+  "h": "174158e6066a",
   "d": "2026-12-20"
  },
  "en/blog/thailand-relocation-5-pitfalls.html": {
-  "h": "55e6e13d45e8",
+  "h": "ecdafe3592e8",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-location.html": {
+  "h": "9498aefc184f",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-location.html": {
+  "h": "e0755c38c4d3",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-rent-yield.html": {
+  "h": "9fde88504a27",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-rent-yield.html": {
+  "h": "c7a5628caeb4",
+  "d": "2026-12-20"
+ },
+ "blog/valles-haus-review.html": {
+  "h": "9139c02a4ec9",
+  "d": "2026-12-20"
+ },
+ "en/blog/valles-haus-review.html": {
+  "h": "04d142d3f610",
+  "d": "2026-12-20"
+ },
+ "blog/xelf-sansiri-location.html": {
+  "h": "fe8560b1e805",
+  "d": "2026-12-20"
+ },
+ "en/blog/xelf-sansiri-location.html": {
+  "h": "1b6390586cca",
+  "d": "2026-12-20"
+ },
+ "blog/xelf-sansiri-rent-yield.html": {
+  "h": "8c3f5d8d372c",
+  "d": "2026-12-20"
+ },
+ "en/blog/xelf-sansiri-rent-yield.html": {
+  "h": "cd7d471fb2c3",
+  "d": "2026-12-20"
+ },
+ "blog/xelf-sansiri-review.html": {
+  "h": "26c1496d8e0d",
+  "d": "2026-12-20"
+ },
+ "en/blog/xelf-sansiri-review.html": {
+  "h": "fb359d5143f7",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-location.html": {
+  "h": "fd625d1f88e7",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-location.html": {
+  "h": "900a37a084d6",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-rent-yield.html": {
+  "h": "0601a3e38192",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-rent-yield.html": {
+  "h": "3af4b73d770e",
+  "d": "2026-12-20"
+ },
+ "blog/xt10-ekkamai-review.html": {
+  "h": "ea4b1ebf01ae",
+  "d": "2026-12-20"
+ },
+ "en/blog/xt10-ekkamai-review.html": {
+  "h": "2e3ef76be6d6",
   "d": "2026-12-20"
  },
  "projects/aspire.html": {
-  "h": "d20b4eb50e0a",
+  "h": "c620a9b12681",
   "d": "2026-12-20"
  },
  "en/projects/aspire.html": {
-  "h": "ce5e6141ae0e",
+  "h": "45229572416a",
   "d": "2026-12-20"
  },
  "projects/goodday-101.html": {
-  "h": "4da861fefeaa",
+  "h": "22010af61ccc",
   "d": "2026-12-20"
  },
  "en/projects/goodday-101.html": {
-  "h": "6d3205b8b12f",
+  "h": "51809de2e008",
   "d": "2026-12-20"
  },
  "projects/klos-ratchada7.html": {
@@ -232,11 +384,11 @@
   "d": "2026-12-20"
  },
  "projects/xt10-ekkamai.html": {
-  "h": "a2524e7f927c",
+  "h": "ee8763b0ff2f",
   "d": "2026-12-20"
  },
  "en/projects/xt10-ekkamai.html": {
-  "h": "508882c5ed40",
+  "h": "7bec524f23f8",
   "d": "2026-12-20"
  },
  "ebook/index.html": {

@@ -10,7 +10,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=411e6de4"></script>
+<script src="/js/i18n.js?v=c313015b"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bangkok Condo Consultant for Taiwanese Buyers | Bangkok Ching</title>
@@ -1297,7 +1297,7 @@ const calc=()=>{const price=v('c-price')*1e4,size=v('c-size'),rent=v('c-rent');
 let used=false;$('cf').addEventListener('input',()=>{calc();if(!used){used=true;track('calc_use',{})}});calc();}
 /* intro video */
 {const d=document.getElementById('ivd'),vv=document.getElementById('ivv'),INTRO='6K35NFHsE44';
-document.getElementById('introv').addEventListener('click',()=>{vv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${INTRO}?autoplay=1&rel=0" title="小靖介紹影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;d.showModal();track('intro_video_open',{})});
+document.getElementById('introv').addEventListener('click',()=>{vv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${INTRO}?autoplay=1&rel=0" title="小靖介紹影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;d.showModal();track('intro_video_open',{})});
 const close=()=>{vv.innerHTML='';if(d.open)d.close()};document.getElementById('ivx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{vv.innerHTML=''});}
 </script>
 
