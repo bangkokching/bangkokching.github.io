@@ -22,7 +22,8 @@ const dictFor = p => {
   if (p === '/blog/') return 'blog-index';
   if (p === '/projects/') return 'projects-index';
   if (p === '/ebook/') return 'ebook-index';
-  const m = p.match(/^\/(blog|projects|ebook)\/([\w-]+)\.html$/);
+  if (p === '/areas/') return 'areas-index';
+  const m = p.match(/^\/(blog|projects|ebook|areas)\/([\w-]+)\.html$/);
   return m ? m[1] + '-' + m[2] : '';
 };
 

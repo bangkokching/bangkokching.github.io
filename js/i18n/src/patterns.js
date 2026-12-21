@@ -51,6 +51,13 @@
   P(/^我用網站試算：總價 ([\d.]+) 萬泰銖、([\d.]+) 平方米、月租 ([\d.]+) 泰銖，淨投報約 (.+)。想請小靖幫我看看這間\/類似物件。$/, function (_, p, s, r, y) {
     return 'I ran the numbers on your website: price ' + thb(+p) + ', ' + s + ' m², rent THB ' + (+r).toLocaleString('en-US') + '/month, net yield about ' + y + '. Could you take a look at this unit or similar ones for me?';
   });
+  /* area guides (scripts/build-areas.mjs) */
+  P(/^看 (.+) 區域指南與全部建案 →$/, function (_, n) { return 'See the ' + part(n) + ' area guide and all its projects →'; });
+  P(/^想在 (.+) 買房？$/, function (_, n) { return 'Thinking of buying in ' + part(n) + '?'; });
+  P(/^(.+) 的推薦建案$/, function (_, n) { var v = part(n); return /[\u3400-\u9fff]/.test(v) ? null : 'Featured projects in ' + v; });
+  P(/^我想了解 (.+) 的建案，預算和需求是：$/, function (_, n) { return "Hi Sean, I'd like to know more about projects in " + part(n) + '. My budget and needs are: '; });
+  /* a project card: name with its price under it */
+  P(/^([^⟦]+)⟦0⟧([^⟦]+)⟦\/0⟧$/, function (_, a, b) { var x = T(a.trim()), y = T(b.trim()); x = x != null ? x : /[\u3400-\u9fff]/.test(a) ? null : a; return x == null || y == null ? null : x + '⟦0⟧' + y + '⟦/0⟧'; });
   /* a translated core with untouched (non-Chinese) elements before or after it */
   P(/^((?:⟦\d+\/⟧)+)([^⟦]+)$/, function (_, a, s) { var v = T(s); return v == null ? null : a + v; });
   P(/^([^⟦]+?)((?:⟦\d+\/⟧)+)$/, function (_, s, a) { var v = T(s); return v == null ? null : v + a; });
