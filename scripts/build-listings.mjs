@@ -58,6 +58,14 @@ const priceOf = (x, en) => x.mode === 'sale'
 const ping = s => (s * .3025).toFixed(1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* Resale units on the site are the company's own stock; the company does not take outside owners' units to sell.
+   OWN_NOTE goes on the listing index (under "For sale") and OWN_LINE on each sale page. Keep both languages in step. */
+const OWN_NOTE = en => en
+  ? `<section class="own" aria-labelledby="own-h"><h2 id="own-h">About our resale listings</h2><p>The resale units for sale on this site are SIChomes' own current listings, offered to anyone looking to buy in Bangkok.</p><p>Our resale sales are limited to the company's own units. We do not currently take on units from outside owners to sell or market on their behalf.</p><p>If a unit interests you, message Sean on LINE for the latest price, condition and purchase details.</p></section>`
+  : `<section class="own" aria-labelledby="own-h"><h2 id="own-h">關於公司旗下二手屋物件</h2><p>本網站的二手屋出售物件，為新享物業旗下現有的銷售物件，提供有意在曼谷購屋的客戶查詢與諮詢。</p><p>目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p><p>對物件有興趣，歡迎用 LINE 聯絡小靖，了解最新價格、屋況與購買資訊。</p></section>`;
+const OWN_LINE = en => en
+  ? `<p class="own"><b>About this resale unit</b>This unit is one of SIChomes' own listings for sale. Our resale sales are limited to the company's own units; we do not currently take on units from outside owners to sell on their behalf.</p>`
+  : `<p class="own"><b>關於這間二手屋</b>這間為新享物業旗下現有的銷售物件。目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p>`;
 const LINEMSG = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
 const baht = n => '฿' + Math.round(n).toLocaleString('en-US');
 const toks = a => (a || '').split(/\s*,\s*/).map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -138,6 +146,7 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .shtoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1a33;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:15px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .lgal .all{top:12px;bottom:auto}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
+.own{background:var(--soft);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px;margin:0 0 24px;font-size:15px;line-height:1.75}.own h2,.own b{display:block;font-size:17px;margin:0 0 4px}.own p{margin:4px 0 0}
 </style>
 <script>
 /* share a listing: the phone's share sheet where there is one, else copy the link */
@@ -388,6 +397,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src')})})()</script>` : ''}
 ${profile(x, en)}
 ${market(x, en)}
 <div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row"><a class="btn b-line" href="${LINEMSG(ask)}" target="_blank" rel="noopener">${en ? 'Book a viewing on LINE' : 'LINE 預約看房'}</a>${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
+${sale ? OWN_LINE(en) : ''}
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
 ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
 <p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
@@ -408,7 +418,7 @@ ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `�
       crumbLd([[en ? 'Home' : '首頁', '/'], [en ? 'Listings' : '物件列表', '/listings/']])] };
     const body = `<header class="hd"><div class="w3"><span class="cat">${en ? 'Listings' : '物件列表'}</span><h1>${en ? 'Bangkok condos for sale and rent' : '曼谷公寓出售・曼谷租屋'}</h1><p style="color:#c4cbd8;margin:0">${esc(desc)}</p></div></header>
 <main><div class="w3">
-${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.length})` : `For rent (${xs.length})`) : (m === 'sale' ? `出售物件（${xs.length} 間）` : `出租物件（${xs.length} 間）`)}</h2><div class="lgrid">${xs.map(x => card(x, en)).join('')}</div>`).join('\n')}
+${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.length})` : `For rent (${xs.length})`) : (m === 'sale' ? `出售物件（${xs.length} 間）` : `出租物件（${xs.length} 間）`)}</h2>${m === 'sale' ? OWN_NOTE(en) : ''}<div class="lgrid">${xs.map(x => card(x, en)).join('')}</div>`).join('\n')}
 <div class="cta"><b>${en ? `Didn't find the right one?` : '沒看到適合的？'}</b><p>${en ? 'Tell Sean your budget, area and unit type on LINE: the team also has units that are not listed here.' : '在 LINE 告訴小靖預算、區域和房型，團隊還有很多沒有放上網站的物件。'}</p><div class="row"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">${en ? 'Ask Sean on LINE' : 'LINE 請小靖幫我找'}</a></div></div>
 </div></main>`;
     out.set(path.join(en ? 'en' : '', 'listings/index.html'), page({ zhPath: '/listings/', lang: L, title, desc, image: ORIGIN + '/img/sean-grey.jpg', ld, body }));
