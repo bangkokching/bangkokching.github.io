@@ -93,3 +93,10 @@
 - 新增 `scoreRentalLead_()`：出租代管名單依希望開始出租時間、是否空屋、是否填建案、是否填區域計分（初始規則，可依實際成交調整）。
 - 上線順序：先把新版 `google-forms-crm.gs` 貼到 Apps Script →「部署」→「管理部署」→ 編輯既有部署 → 新版本（/exec 網址不變），再合併網站。舊版網站送出的資料新版 Apps Script 也能正常接收。
 - 不要重新執行 `backfillExistingResponses()`；Google Form 觸發器不需要變動。
+
+## 2026-12 更新：讓客戶更容易聯繫上
+
+- 網站表單改成先選「LINE 或 WeChat」再填 ID，CRM 的「LINE / WeChat」欄位會寫成 `LINE：id` 或 `WeChat：id`。
+- 手機號碼改為選填，但手機與 Email 至少要填一項；新增選填的「方便聯絡時段」，寫在「其他需求／備註」最前面（`[方便聯絡時段] 晚上、週末`），通知信也會列出。CRM 欄位順序不變。
+- 客戶有填 Email 時，自動寄一封確認信（中文頁寄中文、英文頁寄英文），附 LINE @bkkhouse 加好友連結；結果記在「通知狀態」欄。要停用，把 `CONFIG.SEND_CUSTOMER_CONFIRMATION` 改成 `false`。
+- 更新方式：把 `scripts/google-forms-crm.gs` 整份貼回 Apps Script，存檔後「部署 → 管理部署作業 → 編輯 → 新版本 → 部署」，網址不變。**請先更新 Apps Script，再上線網站**，否則只填 Email 不填手機的客戶會送出失敗。
