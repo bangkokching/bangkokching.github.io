@@ -2,7 +2,8 @@
 // plus an index of all listings, so search engines can find and show each unit. Runs hourly in the workflow,
 // after fetch-listing-photos.mjs and pick-listing-covers.mjs. Pages of listings that left the sheet are removed,
 // and so are listings whose Google Photos album no longer opens (data/listing-links.json, check-listing-links.mjs).
-// Also writes data/listing-pages.json (code → page), which the home page uses to link each card to its page.
+// Also writes data/listing-pages.json (code → page, which the home page uses to link each card to its page, and a short
+// summary of each listing), and refreshes the company's units on each area guide (scripts/area-listings.mjs).
 // Shows only what the home page already shows: project, area, type, size, floor, price, photos. Never unit or house numbers.
 // On top of that, each page works out from the sheet itself: price per sq m, the median for the same area and project,
 // an estimated gross yield (sale) from rents of similar units, and, from data/condo-profiles.json, the development's
@@ -15,6 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { translatePage, hreflang } from './build-en.mjs';
+import { AREA_LISTINGS, areaOf, summary, injectAreaListings } from './area-listings.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
@@ -305,7 +307,7 @@ const main = async () => {
   const seen = new Set();
   for (const x of all) {
     let s = slug(x.code); while (seen.has(x.mode + '/' + s)) s += '-2';
-    seen.add(x.mode + '/' + s); x.slug = s; x.zhPath = `/listings/${x.mode}/${s}.html`;
+    seen.add(x.mode + '/' + s); x.slug = s; x.zhPath = `/listings/${x.mode}/${s}.html`; x.ag = areaOf(x);
     const al = x.pic && !BAD.has(x.pic) && ALB[x.pic] || [], ph = al.filter(it => typeof it === 'string');
     const c = COV[x.pic] && COV[x.pic].photo, cov = c && ph.includes(c) ? c : ph[0];
     x.photos = cov ? [cov, ...ph.filter(p => p !== cov)] : [];
@@ -417,6 +419,7 @@ ${market(x, en)}
 ${sale ? OWN_LINE(en) : ''}
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
 ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
+${x.ag ? `<p class="vcap"><a href="/areas/${x.ag}.html" style="color:var(--gold);font-weight:700">${en ? `See the ${esc(AREA_LISTINGS[x.ag].en)} area guide: transport, amenities, rents and projects →` : `看 ${esc(AREA_LISTINGS[x.ag].name)} 區域指南：交通、生活機能、租金與建案 →`}</a></p>` : ''}
 <p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
 </article></main>`;
       out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body, mbar,
@@ -457,7 +460,10 @@ ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.
   if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) if (!keepImg.has(IMG + '/' + f)) { fs.unlinkSync(path.join(imgDir, f)); imgGone++; }
   if (imgGone) console.log(`photos: ${imgGone} no longer used, deleted`);
   const map = Object.fromEntries(all.map(x => [x.code, x.zhPath]));
-  fs.writeFileSync(path.join(root, 'data/listing-pages.json'), JSON.stringify({ pages: map }, null, 1) + '\n');
+  const items = all.map(x => summary(x, priceOf(x, false), typeOf(x.type, false), x.photos[0] ? img(x, 0, 480, 300) : ''));
+  fs.writeFileSync(path.join(root, 'data/listing-pages.json'), JSON.stringify({ pages: map, items }, null, 1) + '\n');
+  const areaPages = injectAreaListings(root, items);
+  if (areaPages) console.log(`area guides: listings refreshed on ${areaPages} pages`);
   console.log(`listings: ${all.length} (${changed} pages written, ${removed} removed)`);
 };
 main().catch(e => { console.error(e.message); process.exit(1); });

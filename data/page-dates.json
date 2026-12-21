@@ -1,18 +1,18 @@
 {
  "index.html": {
-  "h": "d9e8faa78547",
+  "h": "9cf988dfb8fb",
   "d": "2026-12-21"
  },
  "en/index.html": {
-  "h": "48d03624f254",
+  "h": "f1cbeb86c415",
   "d": "2026-12-21"
  },
  "areas/index.html": {
-  "h": "dc9aa75af0c3",
+  "h": "d522060d5ef0",
   "d": "2026-12-21"
  },
  "en/areas/index.html": {
-  "h": "0f49141fe550",
+  "h": "71e3168f81a6",
   "d": "2026-12-21"
  },
  "blog/index.html": {
@@ -40,75 +40,83 @@
   "d": "2026-12-21"
  },
  "projects/index.html": {
-  "h": "b3de67014a45",
+  "h": "33896a293ca3",
   "d": "2026-12-21"
  },
  "en/projects/index.html": {
-  "h": "6186534e1520",
+  "h": "53d8c1388472",
+  "d": "2026-12-21"
+ },
+ "areas/asoke-phromphong.html": {
+  "h": "dad63258e826",
+  "d": "2026-12-21"
+ },
+ "en/areas/asoke-phromphong.html": {
+  "h": "361b0f88282e",
   "d": "2026-12-21"
  },
  "areas/charoen-nakhon.html": {
-  "h": "46a7787e178a",
+  "h": "1d4c0142f01e",
   "d": "2026-12-21"
  },
  "en/areas/charoen-nakhon.html": {
-  "h": "c4d2fd914942",
+  "h": "def01f8eb356",
   "d": "2026-12-21"
  },
  "areas/onnut-udomsuk.html": {
-  "h": "4ccba8db6e40",
+  "h": "4554c6ea9af5",
   "d": "2026-12-21"
  },
  "en/areas/onnut-udomsuk.html": {
-  "h": "7de7f9978d87",
+  "h": "30219cbc6e21",
   "d": "2026-12-21"
  },
  "areas/rama4.html": {
-  "h": "acf8ebc7d5d0",
+  "h": "fb577495e318",
   "d": "2026-12-21"
  },
  "en/areas/rama4.html": {
-  "h": "feb4bb3185ca",
+  "h": "c71caecc7353",
   "d": "2026-12-21"
  },
  "areas/rama9.html": {
-  "h": "6d1253aab15b",
+  "h": "2a2024cc39e8",
   "d": "2026-12-21"
  },
  "en/areas/rama9.html": {
-  "h": "877d446a8121",
+  "h": "c5083fe01abb",
   "d": "2026-12-21"
  },
  "areas/thonglor-ekkamai.html": {
-  "h": "00e60f27a3cd",
+  "h": "c27e9f4f0a68",
   "d": "2026-12-21"
  },
  "en/areas/thonglor-ekkamai.html": {
-  "h": "ea3485a48b8b",
+  "h": "e04c2f27b7ee",
   "d": "2026-12-21"
  },
  "blog/aspire-rama4-location.html": {
-  "h": "114edfec1260",
+  "h": "d63cb8765dc4",
   "d": "2026-12-21"
  },
  "en/blog/aspire-rama4-location.html": {
-  "h": "086b0431c7a5",
+  "h": "31fd9b800268",
   "d": "2026-12-21"
  },
  "blog/aspire-rama4-rent-yield.html": {
-  "h": "4a696deb325b",
+  "h": "8a86a159cb5a",
   "d": "2026-12-21"
  },
  "en/blog/aspire-rama4-rent-yield.html": {
-  "h": "3d2cabc27659",
+  "h": "b5ad2d7a99dc",
   "d": "2026-12-21"
  },
  "blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "ce0b8a47493d",
+  "h": "16d85900e978",
   "d": "2026-12-21"
  },
  "en/blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "9cd2b40be220",
+  "h": "4e3922937e9e",
   "d": "2026-12-21"
  },
  "blog/bangkok-chinese-property-agent.html": {
@@ -120,11 +128,11 @@
   "d": "2026-12-21"
  },
  "blog/bangkok-condos-under-5m-compare.html": {
-  "h": "9b2ccca2bb33",
+  "h": "de731287ea12",
   "d": "2026-12-21"
  },
  "en/blog/bangkok-condos-under-5m-compare.html": {
-  "h": "ad149ecd850d",
+  "h": "075587706142",
   "d": "2026-12-21"
  },
  "blog/bangkok-cost-of-living-40k.html": {
@@ -192,27 +200,27 @@
   "d": "2026-12-21"
  },
  "blog/goodday-101-location.html": {
-  "h": "fa34236a4882",
+  "h": "c55e00c00b7b",
   "d": "2026-12-21"
  },
  "en/blog/goodday-101-location.html": {
-  "h": "227ea415ec51",
+  "h": "528437c4ffb8",
   "d": "2026-12-21"
  },
  "blog/goodday-101-rent-yield.html": {
-  "h": "776aaa44c2dc",
+  "h": "9833b7afaf31",
   "d": "2026-12-21"
  },
  "en/blog/goodday-101-rent-yield.html": {
-  "h": "a4e5ea13be18",
+  "h": "c20735d68eaf",
   "d": "2026-12-21"
  },
  "blog/goodday-101-review.html": {
-  "h": "37fc5f06430b",
+  "h": "beacf449264b",
   "d": "2026-12-21"
  },
  "en/blog/goodday-101-review.html": {
-  "h": "b5685cb2ea88",
+  "h": "d641e5374f89",
   "d": "2026-12-21"
  },
  "blog/klos-ratchada7-location.html": {
@@ -296,51 +304,51 @@
   "d": "2026-12-21"
  },
  "blog/valles-haus-location.html": {
-  "h": "e3a27d24d62d",
+  "h": "b57bda483a0b",
   "d": "2026-12-21"
  },
  "en/blog/valles-haus-location.html": {
-  "h": "687363a66f64",
+  "h": "0ade3163d130",
   "d": "2026-12-21"
  },
  "blog/valles-haus-rent-yield.html": {
-  "h": "459359c39493",
+  "h": "6254fa9dc2bc",
   "d": "2026-12-21"
  },
  "en/blog/valles-haus-rent-yield.html": {
-  "h": "fee22af76046",
+  "h": "e6b03fd69aa6",
   "d": "2026-12-21"
  },
  "blog/valles-haus-review.html": {
-  "h": "42b0d27e2ef1",
+  "h": "29a325b87cad",
   "d": "2026-12-21"
  },
  "en/blog/valles-haus-review.html": {
-  "h": "fcff6847f2f7",
+  "h": "b2d1ed1eb9ae",
   "d": "2026-12-21"
  },
  "blog/xelf-sansiri-location.html": {
-  "h": "61db3bfca75a",
+  "h": "5aca10f49ae7",
   "d": "2026-12-21"
  },
  "en/blog/xelf-sansiri-location.html": {
-  "h": "ef5d6d43fba9",
+  "h": "b58c69353f90",
   "d": "2026-12-21"
  },
  "blog/xelf-sansiri-rent-yield.html": {
-  "h": "1f7acdff0558",
+  "h": "602f72f3f3d7",
   "d": "2026-12-21"
  },
  "en/blog/xelf-sansiri-rent-yield.html": {
-  "h": "82c030c2c313",
+  "h": "7afb4c73ae4c",
   "d": "2026-12-21"
  },
  "blog/xelf-sansiri-review.html": {
-  "h": "adf77da2b7c6",
+  "h": "d2e96a3a6fa1",
   "d": "2026-12-21"
  },
  "en/blog/xelf-sansiri-review.html": {
-  "h": "fe6f568ea907",
+  "h": "fc63ee79efd5",
   "d": "2026-12-21"
  },
  "blog/xt10-ekkamai-location.html": {
@@ -368,19 +376,19 @@
   "d": "2026-12-21"
  },
  "projects/aspire.html": {
-  "h": "bb1734e90aa8",
+  "h": "09f2ddc06657",
   "d": "2026-12-21"
  },
  "en/projects/aspire.html": {
-  "h": "72589a3f65cc",
+  "h": "8f3803ad3c7e",
   "d": "2026-12-21"
  },
  "projects/goodday-101.html": {
-  "h": "0c951a190347",
+  "h": "af2012239810",
   "d": "2026-12-21"
  },
  "en/projects/goodday-101.html": {
-  "h": "4ad521e51960",
+  "h": "e7eee8265714",
   "d": "2026-12-21"
  },
  "projects/klos-ratchada7.html": {
@@ -392,11 +400,11 @@
   "d": "2026-12-21"
  },
  "projects/life-rama4-asoke.html": {
-  "h": "c35f3a9ddd8d",
+  "h": "2debecfb5e13",
   "d": "2026-12-21"
  },
  "en/projects/life-rama4-asoke.html": {
-  "h": "146ed66f5b68",
+  "h": "d7dba763b043",
   "d": "2026-12-21"
  },
  "projects/life-ratchada-rama9.html": {
@@ -408,11 +416,11 @@
   "d": "2026-12-21"
  },
  "projects/life-udomsuk-station.html": {
-  "h": "9b5585d548e6",
+  "h": "d6b67588b3f2",
   "d": "2026-12-21"
  },
  "en/projects/life-udomsuk-station.html": {
-  "h": "951bf7faf418",
+  "h": "27fd013d5831",
   "d": "2026-12-21"
  },
  "projects/love-charoen-nakhon.html": {
@@ -432,19 +440,19 @@
   "d": "2026-12-21"
  },
  "projects/valles-haus.html": {
-  "h": "98c9e0965737",
+  "h": "0f31de5d72a4",
   "d": "2026-12-21"
  },
  "en/projects/valles-haus.html": {
-  "h": "a1ac2a453891",
+  "h": "8d16af536d6c",
   "d": "2026-12-21"
  },
  "projects/xelf.html": {
-  "h": "8b2f8a6236ef",
+  "h": "8c0351da016d",
   "d": "2026-12-21"
  },
  "en/projects/xelf.html": {
-  "h": "86234bf778db",
+  "h": "c80c74bb48fa",
   "d": "2026-12-21"
  },
  "projects/xt10-ekkamai.html": {

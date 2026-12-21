@@ -64,6 +64,16 @@
   P(/^我想了解 (.+) 的建案，預算和需求是：$/, function (_, n) { return "Hi Sean, I'd like to know more about projects in " + part(n) + '. My budget and needs are: '; });
   /* a project card: name with its price under it */
   P(/^([^⟦]+)⟦0⟧([^⟦]+)⟦\/0⟧$/, function (_, a, b) { var x = T(a.trim()), y = T(b.trim()); x = x != null ? x : /[\u3400-\u9fff]/.test(a) ? null : a; return x == null || y == null ? null : x + '⟦0⟧' + y + '⟦/0⟧'; });
+  /* one translated element between text with no Chinese in it, such as "Rama 9 · ⟦0⟧1 房 1 衛⟦/0⟧ · 30 ㎡" on a listing card */
+  P(/^([^⟦]*)⟦0⟧([^⟦]+)⟦\/0⟧([^⟦]*)$/, function (_, a, b, c) { if (/[\u3400-\u9fff]/.test(a + c)) return null; var v = T(b.trim()); return v == null ? null : a + '⟦0⟧' + v + '⟦/0⟧' + c; });
+  P(/^樓中樓 (\d) 房 (\d) 衛$/, function (_, b, w) { return 'Duplex, ' + b + ' bed · ' + w + ' bath'; });
+  /* the company's units on an area guide (scripts/area-listings.mjs) */
+  P(/^小靖手上的 (.+) 物件$/, function (_, n) { return "Sean's listings in " + part(n); });
+  P(/^目前有 (\d+) 間出售、(\d+) 間出租物件，都是新享物業旗下物件，每小時與物件表同步。$/, function (_, s, r) { return 'We currently have ' + s + (+s === 1 ? ' unit' : ' units') + ' for sale and ' + r + ' for rent here, all SIChomes\' own listings, synced with our listing sheet every hour.'; });
+  P(/^出售物件每平方米單價中位數約 ฿([\d,]+)。$/, function (_, n) { return 'Median asking price of the units for sale: about ฿' + n + ' per sq m.'; });
+  P(/^出租物件每平方米月租中位數約 ฿([\d,]+)。$/, function (_, n) { return 'Median asking rent of the units for rent: about ฿' + n + ' per sq m a month.'; });
+  P(/^看這一區全部 (\d+) 間(出售|出租)物件 →$/, function (_, n, k) { return 'See all ' + n + ' units ' + (k === '出售' ? 'for sale' : 'for rent') + ' →'; });
+  P(/^我想了解 (.+) 的建案和二手屋，預算和需求是：$/, function (_, n) { return "Hi Sean, I'd like to know more about new projects and resale units in " + part(n) + '. My budget and needs are: '; });
   /* a translated core with untouched (non-Chinese) elements before or after it */
   P(/^((?:⟦\d+\/⟧)+)([^⟦]+)$/, function (_, a, s) { var v = T(s); return v == null ? null : a + v; });
   P(/^([^⟦]+?)((?:⟦\d+\/⟧)+)$/, function (_, s, a) { var v = T(s); return v == null ? null : v + a; });
