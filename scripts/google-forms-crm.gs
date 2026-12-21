@@ -17,7 +17,11 @@ const CONFIG = Object.freeze({
   GOOGLE_FORM_ID: '1lwPL9RImgo7utZk3QV4XBNa2VNxbcdzT_6rEtxAFtBs',
   CRM_SHEET_NAME: 'CRM 名單',
   DASHBOARD_SHEET_NAME: '名單總覽',
-  OWNER: 'Sean'
+  OWNER: 'Sean',
+  LINE_ID: '@bkkhouse',
+  LINE_URL: 'https://line.me/R/ti/p/@bkkhouse',
+  // Website leads who leave an email get a confirmation email with the LINE link. Set false to stop it.
+  SEND_CUSTOMER_CONFIRMATION: true
 });
 
 const CRM_HEADERS = [
@@ -80,17 +84,20 @@ function doPost(e) {
       return websitePostResponse_({ source: 'bkk-crm', ok: true, requestId: requestId });
     }
 
-    // Name, phone, LINE and service are required; budget is only asked of buyers
-    // (rental-management owners send '不適用（出租代管）').
+    // Name, LINE / WeChat ID and service are required, plus a phone number or an email (at least one);
+    // budget is only asked of buyers (rental-management owners send '不適用（出租代管）').
+    // The website sends line as 'LINE：id' or 'WeChat：id', so the CRM column shows which app to use.
     const has = k => !!String(p[k] || '').trim();
-    if (['name', 'phone', 'line', 'service'].some(k => !has(k))) {
+    if (['name', 'line', 'service'].some(k => !has(k)) || (!has('phone') && !has('email'))) {
       throw new Error('Missing required fields');
     }
     if (!/出租代管/.test(String(p.service)) && !has('budget')) {
       throw new Error('Missing budget');
     }
 
-    const notes = [String(p.notes || '').trim(),
+    const contactTime = String(p.contactTime || '').trim().slice(0, 200);
+    const notes = [contactTime ? '[方便聯絡時段] ' + contactTime : '',
+      String(p.notes || '').trim(),
       p.attribution ? '[網站來源]\n' + String(p.attribution).slice(0, 3000) : ''
     ].filter(Boolean).join('\n\n');
 
@@ -112,12 +119,23 @@ function doPost(e) {
     };
 
     const result = saveLead_(nv, true);
+    let confirmation = false;
+    if (result.inserted && CONFIG.SEND_CUSTOMER_CONFIRMATION) {
+      confirmation = sendCustomerConfirmation_({
+        name: String(p.name).slice(0, 200),
+        email: String(p.email || '').trim().slice(0, 200),
+        line: String(p.line || '').slice(0, 200),
+        contactTime: contactTime,
+        lang: p.lang === 'en' ? 'en' : 'zh'
+      }, result.row);
+    }
     return websitePostResponse_({
       source: 'bkk-crm',
       ok: true,
       requestId: requestId,
       leadId: result.leadId || '',
-      duplicate: !result.inserted
+      duplicate: !result.inserted,
+      confirmation: confirmation
     });
   } catch (err) {
     console.error('Website lead submission failed: ' + String(err));
@@ -236,7 +254,7 @@ function saveLead_(namedValues, sendNotification) {
         console.error(err);
       }
     }
-    return { inserted: true, leadId: leadId, score: score, priority: priority };
+    return { inserted: true, leadId: leadId, score: score, priority: priority, row: newRow };
   } finally {
     lock.releaseLock();
   }
@@ -375,6 +393,7 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     '手機：' + lead.phone,
     'Email：' + lead.email,
     'LINE / WeChat：' + lead.line,
+    '方便聯絡時段：' + ((String(lead.notes || '').match(/\[方便聯絡時段\]\s*([^\n]*)/) || [])[1] || ''),
     '服務需求：' + lead.service,
     '預算：' + lead.budget,
     '預計購買時間：' + lead.timeline,
@@ -401,6 +420,83 @@ function sendLeadNotification_(lead, score, priority, leadId) {
     name: '曼谷小靖網站名單通知'
   });
 }
+/**
+ * Confirmation email to a website lead who left an email address: thanks them and gives the LINE link,
+ * so they can add Sean themselves (a friend request they send is never left unanswered).
+ * Returns true when sent, and notes the result in the CRM's 通知狀態 column.
+ */
+function sendCustomerConfirmation_(c, row) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return false;
+  const en = c.lang === 'en';
+  const esc = t => String(t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const name = c.name || (en ? 'there' : '您好');
+  const subject = en
+    ? 'Sean · Bangkok Ching: we received your enquiry'
+    : '曼谷小靖 Sean｜已收到您的諮詢';
+  const lines = en ? [
+    'Hi ' + name + ',',
+    '',
+    'Thank you for contacting Sean · Bangkok Ching. We have received your enquiry and will be in touch soon.',
+    '',
+    'The fastest way to reach Sean is LINE. Please add our official account and send a quick message saying you filled in the form:',
+    'LINE ID: ' + CONFIG.LINE_ID + ' (include the @)',
+    'Add on LINE: ' + CONFIG.LINE_URL,
+    '',
+    'Contact details you left: ' + c.line.replace('：', ': ') + (c.contactTime ? '\nBest time to contact you: ' + c.contactTime : ''),
+    /WeChat/i.test(c.line) ? '\nWe will send you a WeChat friend request. Please accept it so we can reach you.' : '',
+    '',
+    'You can also simply reply to this email.',
+    '',
+    'Sean · Bangkok Ching',
+    'https://bangkokching.com/en/'
+  ] : [
+    name + ' 您好：',
+    '',
+    '謝謝您在「曼谷小靖 Sean」網站留下諮詢，我們已經收到，小靖會盡快與您聯繫。',
+    '',
+    '最快的聯絡方式是 LINE。請加入小靖的 LINE 官方帳號，傳一句「我剛填了表單」，小靖會優先回覆您：',
+    'LINE ID：' + CONFIG.LINE_ID + '（要加上 @）',
+    '加入 LINE 好友：' + CONFIG.LINE_URL,
+    '',
+    '您留下的聯絡方式：' + c.line + (c.contactTime ? '\n方便聯絡時段：' + c.contactTime : ''),
+    /WeChat/i.test(c.line) ? '\n小靖會用 WeChat 加您好友，請記得按「同意」，以免聯繫不上。' : '',
+    '',
+    '也可以直接回覆這封信。',
+    '',
+    '曼谷小靖 Sean｜新享物業 SIChomes',
+    'https://bangkokching.com/'
+  ];
+  const body = lines.filter((l, i) => l !== '' || lines[i - 1] !== '').join('\n');
+  const button = en ? 'Add Sean on LINE' : '加入小靖的 LINE 好友';
+  const htmlBody = '<div style="font-family:sans-serif;font-size:15px;line-height:1.7;color:#222">' +
+    esc(body).replace(/\n/g, '<br>') +
+    '<p style="margin:20px 0"><a href="' + CONFIG.LINE_URL + '" style="background:#06c755;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">' + esc(button) + '</a></p></div>';
+  let status = '';
+  try {
+    MailApp.sendEmail({
+      to: c.email,
+      subject: subject,
+      body: body,
+      htmlBody: htmlBody,
+      name: en ? 'Sean · Bangkok Ching' : '曼谷小靖 Sean',
+      replyTo: CONFIG.NOTIFY_EMAIL
+    });
+    status = '已寄客戶確認信';
+  } catch (err) {
+    status = '客戶確認信失敗：' + String(err).slice(0, 120);
+    console.error(err);
+  }
+  if (row) {
+    try {
+      const cell = SpreadsheetApp.openById(CONFIG.MASTER_SPREADSHEET_ID).getSheetByName(CONFIG.CRM_SHEET_NAME).getRange(row, 30);
+      cell.setValue([cell.getDisplayValue(), status].filter(Boolean).join('；'));
+    } catch (err) {
+      console.error(err);
+    }
+  }
+  return status === '已寄客戶確認信';
+}
+
 function ensureSubmitTrigger_() {
   const form = FormApp.openById(CONFIG.GOOGLE_FORM_ID);
   const formId = form.getId();

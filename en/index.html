@@ -10,7 +10,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=9889d9ed"></script>
+<script src="/js/i18n.js?v=d1f1cc42"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bangkok Condo Consultant for Taiwanese Buyers | Bangkok Ching</title>
@@ -220,6 +220,9 @@ fieldset.bad .opt span{border-color:#c0392b}input[aria-invalid=true]{border-colo
 .privacy{font-size:13px;color:var(--mute);margin:0}
 .done{display:none;text-align:center;padding:20px 0}
 .done h3{font-size:24px;margin-bottom:8px}.done .cta{justify-content:center}
+.done .dqr{display:block;width:160px;height:160px;margin:14px auto 6px;border-radius:12px;background:#fff;padding:6px}.done .hint{display:block;margin:4px 0 14px}.done [hidden]{display:none!important}@media(max-width:600px){.done .dqr{display:none}}
+.appq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px}.appq .opt span{width:100%;justify-content:center;font-weight:700}
+.tip{font-size:14px;color:#8a6420;background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0 0}
 @media(max-width:820px){.formwrap{grid-template-columns:1fr}}
 /* company */
 .co{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -756,11 +759,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div id="qs1" style="display:grid;gap:22px"></div>
     <div>
       <label class="q" for="f-name">Your name <span class="req">*</span></label><input id="f-name" type="text" name="name" autocomplete="name" required="">
+      <fieldset data-k="app" class="appq" style="margin-top:22px"><legend>Which messaging app do you use? <span class="req">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="app" value="LINE"><span>LINE</span></label><label class="opt"><input type="radio" name="app" value="WeChat"><span>WeChat</span></label></div></fieldset>
+      <div style="margin-top:14px"><label class="q" for="f-line">Your LINE / WeChat ID <span class="req">*</span> <span class="hint">Please check the spelling: Sean will add you with this ID</span></label><input id="f-line" type="text" name="line" autocapitalize="off" autocorrect="off" required="">
+      <p class="tip" id="wx-tip" hidden="">On WeChat, you need to accept our friend request, so please watch for it after you submit. You can also add Sean on LINE at @bkkhouse for the fastest reply.</p></div>
       <div class="two" style="margin-top:22px">
-        <div><label class="q" for="f-phone">Mobile number <span class="req">*</span> <span class="hint">Include your country code, e.g. +886 912 345 678</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+886 912 345 678" required=""></div>
-        <div><label class="q" for="f-line">LINE / WeChat ID <span class="req">*</span> <span class="hint">In case we can't reach you by phone</span></label><input id="f-line" type="text" name="line" autocapitalize="off" autocorrect="off" required=""></div>
+        <div><label class="q" for="f-phone">Mobile number <span class="hint">Enter a mobile number or an email (at least one), with country code</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+886 912 345 678"></div>
+        <div><label class="q" for="f-email">Email <span class="hint">We'll send you a confirmation</span></label><input id="f-email" type="email" name="email" autocomplete="email"></div>
       </div>
-      <div style="margin-top:22px"><label class="q" for="f-email">Email <span class="hint">Optional</span></label><input id="f-email" type="email" name="email" autocomplete="email"></div>
+      <fieldset data-k="ctime" style="margin-top:22px"><legend>Best time to contact you <span class="hint">Optional, choose any; your local time</span></legend><div class="opts"><label class="opt"><input type="checkbox" name="ctime" value="上午"><span>Morning</span></label><label class="opt"><input type="checkbox" name="ctime" value="下午"><span>Afternoon</span></label><label class="opt"><input type="checkbox" name="ctime" value="晚上"><span>Evening</span></label><label class="opt"><input type="checkbox" name="ctime" value="週末"><span>Weekends</span></label><label class="opt"><input type="checkbox" name="ctime" value="都可以"><span>Any time</span></label></div></fieldset>
     </div>
     <p class="err" id="err1" role="alert"></p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn b-gold" type="button" id="next">Next: a few more details (optional)</button><button class="btn b-ghost" type="button" id="skip" style="color:var(--ink)">Skip and submit</button></div>
@@ -777,8 +783,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
     <div class="done" id="done">
       <h3>Received, thank you!</h3>
-      <p>Sean will contact you using the details you left. You can also add LINE @bkkhouse now and send “123” for the free buyer's guide.</p>
-      <div class="cta"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">Add us on LINE</a></div>
+      <p>One last step: <b>add Sean on LINE now</b> and send a quick “I just filled in the form”. Sean will reply to you first, so we can be sure to reach you.</p>
+      <img class="dqr" src="/img/line-qr.png" alt="Sean's official LINE account QR code" width="160" height="160" loading="lazy">
+      <span class="hint">LINE ID: @bkkhouse (include the @)</span>
+      <div class="cta"><a class="btn b-line" id="done-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">Add us on LINE</a></div>
+      <p class="hint" id="done-mail" hidden="">A confirmation email is on its way. If you don't see it, please check your spam folder.</p>
     </div>
   </form>
 </div></section>
@@ -1174,7 +1183,7 @@ const val=id=>$f(id).value.trim();
 const ctx={project:'',name:'',cta:''};
 const isRent=()=>one('service')===RENT;
 const syncSvc=()=>{const r=isRent();form.querySelector('fieldset[data-k="budget"]').style.display=r?'none':'grid';$f('qs').style.display=r?'none':'grid';$f('qr').style.display=r?'grid':'none'};
-form.addEventListener('change',e=>{if(e.target.name==='service')syncSvc();const f=e.target.closest('[data-k]');if(f)f.classList.remove('bad');if(e.target.id)e.target.removeAttribute('aria-invalid')});
+form.addEventListener('change',e=>{if(e.target.name==='service')syncSvc();if(e.target.name==='app')$f('wx-tip').hidden=e.target.value!=='WeChat';const f=e.target.closest('[data-k]');if(f)f.classList.remove('bad');if(e.target.id)e.target.removeAttribute('aria-invalid')});
 form.addEventListener('input',e=>{if(e.target.matches('input[type=text],input[type=tel],input[type=email]'))e.target.removeAttribute('aria-invalid')});
 const setSvc=v=>{const r=v&&form.querySelector(`input[name="service"][value="${v}"]`);if(r){r.checked=true;syncSvc()}};
 /* entry points: service cards, project buttons, project pages (/?project=<id>#contact) */
@@ -1205,8 +1214,9 @@ const check1=()=>{
  if(!one('service')){fs('service').classList.add('bad');probs.push(['請選擇你需要的服務。',fs('service').querySelector('input'),'missing_required'])}
  if(!isRent()&&!one('budget')){fs('budget').classList.add('bad');probs.push(['請選擇購屋預算，還不確定可以選「尚未確定」。',fs('budget').querySelector('input'),'missing_required'])}
  if(!val('f-name')){$f('f-name').setAttribute('aria-invalid','true');probs.push(['請填寫你的姓名。',$f('f-name'),'missing_required'])}
- if(!val('f-phone')){$f('f-phone').setAttribute('aria-invalid','true');probs.push(['請填寫手機號碼。',$f('f-phone'),'missing_required'])}
+ if(!one('app')){fs('app').classList.add('bad');probs.push(['請選擇你用 LINE 還是 WeChat。',fs('app').querySelector('input'),'missing_required'])}
  if(!val('f-line')){$f('f-line').setAttribute('aria-invalid','true');probs.push(['請填寫 LINE / WeChat ID。',$f('f-line'),'missing_required'])}
+ if(!val('f-phone')&&!val('f-email')){$f('f-phone').setAttribute('aria-invalid','true');$f('f-email').setAttribute('aria-invalid','true');probs.push(['手機號碼或 Email 請至少填一項，方便小靖聯繫你。',$f('f-phone'),'missing_required'])}
  const em=val('f-email');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$f('f-email').setAttribute('aria-invalid','true');probs.push(['Email 格式好像不太對，請再確認一次。',$f('f-email'),'email_format'])}
  return probs[0]||null};
 const fail1=(p,step)=>{const box=step===1?err1:err;box.textContent=p[0];track('form_error',{step,error_type:p[2],service:one('service')||'(none)'});p[1].focus()};
@@ -1251,7 +1261,8 @@ form.addEventListener('submit',ev=>{
  const requestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
  const payload={
   requestId,
-  name:val('f-name'),phone:val('f-phone'),email:val('f-email'),line:val('f-line'),
+  name:val('f-name'),phone:val('f-phone'),email:val('f-email'),line:`${one('app')}：${val('f-line')}`,
+  contactApp:one('app'),contactTime:selected('ctime').join('、'),lang:window.I18N&&I18N.lang==='en'?'en':'zh',
   service:one('service'),budget:rent?'不適用（出租代管）':one('budget'),
   timeline:rent?'':one('timeline'),purpose:rent?'':one('purpose'),
   area:rent?one('r_area'):selected('area').join('、'),progress:rent?'':one('progress'),
@@ -1275,7 +1286,7 @@ form.addEventListener('submit',ev=>{
   if(settled)return;settled=true;cleanup();
   track('generate_lead',Object.assign({form:'consult'},gp()));
   for(const el of form.children)el.style.display='none';
-  $f('done').style.display='block';
+  $f('done').style.display='block';if(d.confirmation)$f('done-mail').hidden=false;
  };
  window.addEventListener('message',onMessage);
  const timeout=setTimeout(()=>fail('送出逾時，請確認網路後重試，或直接加入 LINE 聯繫小靖。','timeout'),30000);
