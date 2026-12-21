@@ -45,6 +45,12 @@
   P(/^฿([\d,]+)⟦0⟧／月⟦\/0⟧$/, function (_, n) { return '฿' + n + '⟦0⟧/mo⟦/0⟧'; });
   P(/^⟦0⟧物件編號 ⟦\/0⟧(.+)$/, function (_, c) { return '⟦0⟧Listing ID\u00a0⟦/0⟧' + c; });
   P(/^開啟 (.+) 完整介紹頁 →$/, function (_, n) { return 'View the full ' + part(n) + ' page →'; });
+  /* inquiry buttons on project and listing pages (scripts/build-project-cta.mjs, scripts/build-listings.mjs) */
+  P(/^我想詢問建案：(.+)$/, function (_, n) { return "Hi Sean, I'd like to ask about " + part(n) + '.'; });
+  P(/^想了解這個建案的最新價格：(.+)$/, function (_, n) { return 'Hi Sean, could you send me the latest prices and available units for ' + part(n) + '?'; });
+  P(/^想了解這間的最新價格：(.+)（物件編號 (.+)）$/, function (_, n, c) { return "Hi Sean, I'd like the latest price for " + n + ' (listing ' + c + ').'; });
+  /* the property on the contact form: "name（listing no.）" */
+  P(/^([^（⟦]+)（([A-Za-z0-9.-]*\d[A-Za-z0-9.-]*)）$/, function (_, n, c) { return part(n.trim()) + ' (' + c + ')'; });
   P(/^索取物件照片：(.+)$/, function (_, c) { return 'Hi Sean, could you send me photos of listing ' + c + '?'; });
   P(/^(.+) 開箱影片$/, function (_, n) { return part(n) + ' video tour'; });
   P(/^(.+) 地圖$/, function (_, n) { return part(n) + ' map'; });
