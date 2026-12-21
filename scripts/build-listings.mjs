@@ -117,6 +117,8 @@ const headTop = tplPage.match(/^[\s\S]*?<script src="\/js\/i18n\.js[^"]*"><\/scr
 const fonts = tplPage.match(/<link rel="preconnect"[\s\S]*?<\/noscript>/)[0];
 const style = tplPage.match(/<style>[\s\S]*?<\/style>/)[0];
 const navHtml = tplPage.match(/<nav>[\s\S]*?<\/nav>/)[0];
+// GTM noscript, click events (line_click, consult_click…) and the desktop LINE QR code, as on every other page
+const bodyTop = tplPage.match(/<noscript>[\s\S]*?(?=<nav>)/)[0];
 const footHtml = tplPage.match(/<footer>[\s\S]*$/)[0].replace(/<\/body>\s*<\/html>\s*$/, '');
 const extra = `<style>
 .lgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 24px}
@@ -143,6 +145,8 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .lcw .shr{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;font-size:13px}
 .hd .pr2{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 0}.hd .pr2 .shr{margin-left:auto;gap:4px;min-height:30px;padding:0 10px;font-size:10.5px}.hd .pr2 .lprice{margin:0}
 .mbar{transition:transform .25s}.mbar.hide{transform:translateY(110%)}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}.hcta .btn{min-height:48px;padding:0 22px;font-size:16px}.hnote{margin:10px 0 0;font-size:14px;color:#c4cbd8}
+@media(max-width:720px){.hcta .btn{flex:1 1 auto}}
 .shtoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1a33;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:15px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .lgal .all{top:12px;bottom:auto}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
@@ -158,11 +162,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var clip=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(en?'Link copied':'已複製連結')},copy);else copy()};
  if(navigator.share)navigator.share({title:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')clip()});else clip();
 },true);
-/* the phone's bottom bar waits until the visitor scrolls, so it never covers the first photo */
-(function(){var f=function(){var b=document.querySelector('.mbar');if(b)b.classList.toggle('hide',scrollY<140)};addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();
+/* the phone's bottom bar waits until the visitor scrolls, so it never covers the first photo,
+   and while the header's own buttons (#hcta) are on screen, so the same buttons never show twice */
+(function(){var v=false,f=function(){var b=document.querySelector('.mbar');if(b)b.classList.toggle('hide',scrollY<140||v)};addEventListener('scroll',f,{passive:true});
+ addEventListener('DOMContentLoaded',function(){var h=document.getElementById('hcta');if(h&&'IntersectionObserver' in window)new IntersectionObserver(function(es){v=es[0].isIntersecting;f()}).observe(h);f()})})();
 </script>`;
 
-function page({ zhPath, lang, title, desc, image, ld, body }) {
+const PEV = read('scripts/property-events.js').replace(/^\/\/.*\n/gm, '').trim();
+function page({ zhPath, lang, title, desc, image, ld, body, mbar, item }) {
   const en = lang === 'en', url = ORIGIN + zhPath;
   const html = `<!DOCTYPE html><html lang="zh-Hant"><head>${headTop}
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -170,9 +177,9 @@ function page({ zhPath, lang, title, desc, image, ld, body }) {
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}<meta property="og:site_name" content="曼谷小靖 Sean">
 <link rel="canonical" href="${url}">
 ${fonts}${style}${extra}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>
-${navHtml}
+${bodyTop}${navHtml}
 ${body}
-${footHtml}</body></html>`;
+${mbar ? footHtml.replace(/<div class="mbar"[^>]*>[\s\S]*?<\/div>/, mbar) : footHtml}${item ? `<script>window.BC_ITEM=${JSON.stringify(item).replace(/</g, '\\u003c')};\n${PEV}</script>` : ''}</body></html>`;
   const zh = hreflang(html, url, ORIGIN + '/en' + zhPath);
   return en ? translatePage(zh, zhPath).html : zh;
 }
@@ -350,6 +357,16 @@ const main = async () => {
         ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
         : `曼谷 ${x.area} ${x.n}${sale ? '出售' : '出租'}：${ty}、${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? '、' + x.fl + ' 樓' : ''}，${pr}。物件編號 ${x.code}，附實拍照片${x.videos ? '與影片' : ''}，LINE 傳編號給小靖即可預約看房。`;
       const ask = en ? `I'd like to view ${x.n} (listing ${x.code})` : `想預約看屋：${x.n}（物件編號 ${x.code}）`;
+      const askPrice = en ? `Hi Sean, I'd like the latest price for ${x.n} (listing ${x.code}).` : `想了解這間的最新價格：${x.n}（物件編號 ${x.code}）`;
+      // the contact form on the home page fills in this unit (name, number, type, page) from these, so nobody types it again
+      const form = (cta, viewing) => esc(`/?lc=${encodeURIComponent(x.code)}&lm=${x.mode}&ln=${encodeURIComponent(x.n)}&lp=${encodeURIComponent(x.zhPath)}${viewing ? '&intent=viewing' : ''}&cta=${cta}#contact`);
+      const lineBtn = (href, label, cta, appt) => `<a class="btn b-line" href="${href}" target="_blank" rel="noopener"${appt ? ' data-appt' : ''} data-inq="line" data-cta="${cta}">${label}</a>`;
+      const hcta = sale
+        ? `<div class="hcta" id="hcta"><a class="btn b-gold" href="${form('listing_hero', true)}" data-appt data-inq="form" data-cta="listing_hero">${en ? 'Book a viewing' : '預約看房'}</a>${lineBtn(LINEMSG(askPrice), en ? 'Ask about this unit on LINE' : 'LINE 諮詢此物件', 'listing_hero')}</div><p class="hnote">${en ? 'Units change quickly: check the latest price, condition and availability, or arrange a viewing in person or by video.' : '物件變動快：可先確認最新價格、屋況與是否還在，也能安排實地或視訊看房。'}</p>`
+        : `<div class="hcta" id="hcta">${lineBtn(LINEMSG(ask), en ? 'Book a viewing on LINE' : 'LINE 預約看房', 'listing_hero', true)}</div><p class="hnote">${en ? 'Check availability and the move-in date, and arrange a viewing.' : '可先確認是否還在、可入住日，並安排看房。'}</p>`;
+      const mbar = sale
+        ? `<div class="mbar" aria-label="${en ? 'Quick contact' : '快速聯絡'}">${lineBtn(LINEMSG(askPrice), en ? 'LINE: this unit' : 'LINE 諮詢此物件', 'listing_mbar')}<a class="btn b-gold" href="${form('listing_mbar', true)}" data-appt data-inq="form" data-cta="listing_mbar">${en ? 'Book a viewing' : '預約看房'}</a></div>`
+        : `<div class="mbar" aria-label="${en ? 'Quick contact' : '快速聯絡'}">${lineBtn(LINEMSG(ask), en ? 'Book a viewing on LINE' : 'LINE 預約看房', 'listing_mbar', true)}<a class="btn b-gold" href="/listings/#rent">${en ? 'More rentals' : '看其他出租物件'}</a></div>`;
       const same = all.filter(y => y !== x && y.n === x.n).slice(0, 6);
       const near = all.filter(y => y !== x && y.n !== x.n && y.mode === x.mode && x.area && y.area.split(/\s*,\s*/).some(a => x.area.split(/\s*,\s*/).includes(a))).slice(0, 6);
       const spec = [
@@ -379,7 +396,7 @@ const main = async () => {
         crumbLd(crumbs)] };
       const body = `<header class="hd"><div class="w2"><p class="crumb"><a href="/listings/">${en ? 'All listings' : '全部物件'}</a> › ${esc(x.area)}</p><span class="cat">${en ? (sale ? 'For sale' : 'For rent') : (sale ? '出售物件' : '出租物件')}</span>${x.pend ? `<span class="flag p">${en ? 'Under negotiation' : '洽談中'}</span>` : ''}
 <h1>${esc(x.n)}｜${esc(ty)}${x.size ? ` ${x.size}${en ? ' sq m' : '㎡'}` : ''}</h1><div class="pr2"><p class="lprice">${esc(pr)}</p>${shareBtn(x, en).replace(`aria-label=`, `data-page aria-label=`).replace(/🔗 (分享|Share)</, en ? '🔗 Share this unit<' : '🔗 分享這間物件<')}</div>
-<ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></header>
+<ul class="facts">${[x.area, ty, x.size ? (en ? `${x.size} sq m` : `${x.size} ㎡（約 ${ping(x.size)} 坪）`) : '', x.fl ? (en ? `Floor ${x.fl}` : `${x.fl} 樓`) : ''].filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>${hcta}</div></header>
 <main><article class="w2">
 ${imgs ? `<div class="lgal" id="lgal">${imgs}</div>
 <dialog class="lbx" id="lbx" aria-label="${en ? 'Photos' : '照片'}"><p class="ct" id="lbx-ct"></p><img id="lbx-img" alt=""><button type="button" class="pv" aria-label="${en ? 'Previous photo' : '上一張'}">‹</button><button type="button" class="nx" aria-label="${en ? 'Next photo' : '下一張'}">›</button><button type="button" class="x" aria-label="${en ? 'Close' : '關閉'}">×</button></dialog>
@@ -396,13 +413,14 @@ d.addEventListener('close',()=>{im.removeAttribute('src')})})()</script>` : ''}
   : `${esc(x.n)} 位於曼谷 ${esc(x.area)}，這間${esc(ty)}室內 ${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? `，位在 ${esc(x.fl)} 樓` : ''}，${sale ? '售價' : '月租'} ${esc(pr)}。物件狀態變動很快，用 LINE 傳物件編號 ${esc(x.code)} 給小靖，就能確認是否還在、索取格局圖或預約看房。`}</p>
 ${profile(x, en)}
 ${market(x, en)}
-<div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row"><a class="btn b-line" href="${LINEMSG(ask)}" target="_blank" rel="noopener">${en ? 'Book a viewing on LINE' : 'LINE 預約看房'}</a>${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
+<div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row">${lineBtn(LINEMSG(ask), en ? 'Book a viewing on LINE' : 'LINE 預約看房', 'listing_box', true)}${sale ? `<a class="btn b-gold" href="${form('listing_box')}" data-inq="form" data-cta="listing_box">${en ? 'Ask about this unit' : '填表詢問這間'}</a>` : ''}${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/?listing=${encodeURIComponent(x.code)}#listings">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
 ${sale ? OWN_LINE(en) : ''}
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
 ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
 <p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
 </article></main>`;
-      out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body }));
+      out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body, mbar,
+        item: { id: x.code, type: sale ? 'resale' : 'rental', name: x.n } }));
     }
 
     // index of all listings, grouped by sale / rent, then area
