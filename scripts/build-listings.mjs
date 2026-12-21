@@ -146,7 +146,7 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;backgrou
 .shtoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1a33;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-size:15px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .lgal .all{top:12px;bottom:auto}
 .w3{max-width:1100px;margin:0 auto}.crumb{font-size:14px;color:#c4cbd8;margin:0 0 8px}.crumb a{color:var(--gold2)}
-.own{background:var(--soft);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px;margin:0 0 24px;font-size:15px;line-height:1.75}.own h2,.own b{display:block;font-size:17px;margin:0 0 4px}.own p{margin:4px 0 0}
+.own{background:var(--soft);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px;margin:0 0 24px;font-size:15px;line-height:1.75}.own h2,.own b{display:block;font-size:17px;margin:0 0 4px;padding:0;border:0;font-family:inherit;line-height:1.5}.own p{margin:4px 0 0}
 </style>
 <script>
 /* share a listing: the phone's share sheet where there is one, else copy the link */
