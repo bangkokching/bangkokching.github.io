@@ -38,6 +38,8 @@ I18N.add({"曼谷小靖":"Sean · Bangkok Ching","推薦建案":"Featured Projec
   P(/^還有 (\d+) 個必填(欄位|題目)沒有填寫喔。$/, function (_, n, k) { return +n === 1 ? 'One required ' + (k === '欄位' ? 'field' : 'question') + ' still needs an answer.' : n + ' required ' + (k === '欄位' ? 'fields' : 'questions') + ' still need an answer.'; });
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   P(/^((?:⟦\d+\/⟧)?)曼谷小靖 Sean・(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, a, y, m, d) { return a + 'Sean · ' + d + ' ' + MON[m - 1] + ' ' + y; });
+  P(/^((?:⟦\d+\/⟧)?)曼谷小靖 Sean・發布 (\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日・資料更新 (\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, a, y, m, d, y2, m2, d2) { return a + 'Sean · Published ' + d + ' ' + MON[m - 1] + ' ' + y + ' · Data updated ' + d2 + ' ' + MON[m2 - 1] + ' ' + y2; });
+  P(/^資料更新：(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return 'Data updated: ' + d + ' ' + MON[m - 1] + ' ' + y; });
   P(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return d + ' ' + MON[m - 1] + ' ' + y; });
   P(/^對 (.+) 有興趣？$/, function (_, n) { return 'Interested in ' + part(n) + '?'; });
   P(/^想知道 (.+) 適不適合投資？$/, function (_, n) { return 'Is ' + part(n) + ' a good investment for you?'; });
