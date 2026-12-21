@@ -21,7 +21,7 @@ export const ENUMS = {
 /* shown on the site, Chinese and English */
 export const LABELS = {
   sales_status: {
-    selling: ['銷售中', 'On sale'], presale: ['預售', 'Pre-sale'], completed_available: ['已完工・現房', 'Completed, units available'],
+    selling: ['銷售中', 'On sale'], presale: ['預售', 'Off-plan'], completed_available: ['已完工・現房', 'Completed, units available'],
     sold_out: ['已售完', 'Sold out'], suspended: ['暫停銷售', 'Sales suspended'], unknown: ['銷售狀態待確認', 'Sales status to be confirmed'],
   },
   sales_access: {

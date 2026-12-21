@@ -1,0 +1,198 @@
+// Builds the project pages written from the developers' own pages (projects/<id>.html) for the projects in
+// scripts/project-pages/*.mjs, and their English dictionaries (js/i18n/src/projects-<id>.json).
+// Page chrome (head scripts, styles, menu, footer, phone bar, photo viewer) is copied from projects/goodday-101.html,
+// so the new pages look and track like the others. Price, sales status, developer and photos come from
+// data/properties.json, so a price change there reaches the page on the next build. The text never states a rent,
+// yield, discount or number of units left: the developers do not publish them for these projects.
+// After this: node scripts/build-project-cta.mjs, node scripts/build-areas.mjs, node scripts/i18n-build.mjs,
+// node scripts/build-en.mjs, node scripts/build-sitemap.mjs
+import fs from 'fs';
+import path from 'path';
+import { loadProperties, priceText, LABELS } from './property-db.mjs';
+import { projectName, areaName, esc, ORIGIN, dict as genDict, saveDict } from './db-render.mjs';
+import A from './project-pages/rama4-thonglor.mjs';
+import B from './project-pages/onnut-river-phromphong.mjs';
+
+const CONTENT = { ...A, ...B };
+const root = path.resolve(new URL('..', import.meta.url).pathname);
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+const write = (rel, s) => { const f = path.join(root, rel); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== s) fs.writeFileSync(f, s); };
+const UPDATED = '2026-12-21', UPDATED_ZH = '2026 年 12 月 21 日', UPDATED_EN = '21 December 2026';
+
+const tpl = read('projects/goodday-101.html');
+const cut = (s, a, b) => s.slice(s.indexOf(a), b ? s.indexOf(b, s.indexOf(a)) : undefined);
+const headTop = tpl.slice(0, tpl.indexOf('<title>'));
+const headStyles = cut(tpl, '<link rel="icon"', '<script type="application/ld+json">').replace(/<style id="cta-css">[\s\S]*?<\/style>/, '');
+const bodyTop = cut(tpl, '<body>', '<header class="hd">');
+const footer = cut(tpl, '</article></main><footer>', '<div class="mbar"');
+const mbar = cut(tpl, '<div class="mbar"', '<script>track(');
+const lightbox = cut(tpl, '<script data-lb>', '<!--pev-->');
+
+/* the developer's background, shared by its projects ([Chinese, English]) */
+const DEV = {
+  ap: ['AP Thailand 是誰？建商背景介紹', 'Who is AP Thailand? About the developer', [
+    ['AP Thailand 成立於 1991 年，是泰國證券交易所的上市公司，也是泰國前三大的住宅建商。旗下公寓品牌依定位分成 Rhythm、Life、Aspire 等，Life 主打捷運沿線、坪數實用的都會公寓，Aspire 則是總價比較親民的入門品牌。', 'Founded in 1991 and listed on the Stock Exchange of Thailand, AP Thailand is one of the country\'s three largest residential developers. Its condo brands include Rhythm, Life and Aspire: Life focuses on practical city condos along the rail lines, while Aspire is the more affordable entry-level brand.'],
+    ['AP 從 2014 年起和日本三菱地所合作開發公寓，很多 Life 和 Aspire 建案都是雙方合資。日系夥伴對施工品質和細節的要求比較嚴格，這也是 AP 的建案在二手市場和租屋市場接受度都不錯的原因之一。', 'Since 2014 AP has developed condos in partnership with Japan\'s Mitsubishi Estate, and many Life and Aspire projects are joint ventures. The Japanese partner\'s strict standards on construction and detailing are one reason AP projects are well received on the resale and rental markets.'],
+  ]],
+  sansiri: ['Sansiri 是誰？建商背景介紹', 'Who is Sansiri? About the developer', [
+    ['Sansiri 成立於 1984 年，是泰國證券交易所的上市公司，也是泰國規模最大的住宅建商之一，開發過公寓、獨棟別墅和整個社區型的大型開發案。曼谷的 T77 社區就是 Sansiri 總部所在地，從學校、商場到公園都由它一手規劃。', 'Founded in 1984 and listed on the Stock Exchange of Thailand, Sansiri is one of the country\'s largest residential developers, building condos, detached houses and whole communities. Its head office is in Bangkok\'s T77 community, which it master-planned, from the school and mall to the park.'],
+  ]],
+  noble: ['Noble 是誰？建商背景介紹', 'Who is Noble? About the developer', [
+    ['Noble Development 成立於 1991 年，是泰國證券交易所的上市建商，以設計感強、地段集中在曼谷市中心和捷運沿線聞名。', 'Founded in 1991 and listed on the Stock Exchange of Thailand, Noble Development is known for strong design and for building in central Bangkok along the rail lines.'],
+  ]],
+  ananda: ['Ananda 是誰？建商背景介紹', 'Who is Ananda? About the developer', []],
+};
+const devKey = p => /^AP/.test(p.developer) ? 'ap' : /^Sansiri/.test(p.developer) ? 'sansiri' : /^Noble/.test(p.developer) ? 'noble' : /^Ananda/.test(p.developer) ? 'ananda' : null;
+const devName = p => p.developer.split(' × ')[0];
+
+const FOREIGN = [
+  ['依泰國公寓法，外國人可以用自己的名字持有公寓，每棟大樓的外國人名額是總面積的 49%。購屋款要從海外匯入泰國，並由銀行開立外匯證明（FET），過戶時土地廳會查驗這份文件。', 'Under Thailand\'s Condominium Act, foreigners can own a condo in their own name, up to 49% of each building\'s total floor area. The purchase money must be transferred into Thailand from abroad and the bank must issue a foreign exchange transaction certificate (FET), which the Land Office checks on transfer.'],
+  ['買預售屋通常分成訂金、簽約金、工程期分期款和交屋尾款；買成屋則是付訂金後約 30 天內過戶。外國人名額有限，熱門房型的名額常常先賣完，下訂前最好先確認。小靖可以協助查名額、比價和陪同過戶。', 'Off-plan purchases are usually paid as a deposit, a contract payment, instalments during construction and a final payment on transfer; for a completed unit, transfer typically follows within about 30 days of the deposit. Foreign quota is limited and often sells out first for popular unit types, so check before you commit. Sean can check quota, compare prices and accompany you to the transfer.'],
+];
+const TRANSFER = ['過戶時的費用包括過戶費、印花稅或特別營業稅、預扣稅等。新建案常見的做法是過戶費 2% 由買賣雙方各付一半，其他稅費多由賣方負擔，實際依合約為準。如果要出租，還要算進家具家電、招租佣金和代管費。', 'Transfer costs include the transfer fee, stamp duty or specific business tax, and withholding tax. For new projects the 2% transfer fee is commonly split between buyer and seller, with most other taxes paid by the seller, but the contract decides. If you plan to let, also budget for furniture and appliances, letting fees and management fees.'];
+
+const blogTitle = (slug, en) => { const m = read((en ? 'en/' : '') + 'blog/' + slug + '.html').match(/<h1>([^<]*)<\/h1>/); return m ? m[1].replace(/&amp;/g, '&') : slug; };
+
+/* one line for each new page's card on /projects/ (and on the area guides, which copy those cards) */
+const CARD = {
+  'life-sukhumvit-rama4': ['AP 新預售，BTS Phra Khanong 550 公尺，46 層 1,054 戶。', 'New AP pre-sale, 550 m from BTS Phra Khanong, 46 storeys and 1,054 units.'],
+  'noble-form-thonglor': ['Noble 通羅 46 層高樓，已完工，走路 1 分鐘到 The Commons。', 'Noble\'s completed 46-storey Thong Lo tower, a minute\'s walk from The Commons.'],
+  'culture-thonglor': ['Ananda 已完工公寓，BTS Thong Lo 250 公尺，24 小時共享工作空間。', 'A completed Ananda condo 250 m from BTS Thong Lo, with a 24-hour co-working space.'],
+  'via-61': ['Sansiri 低密度豪宅，全案 57 戶，BTS Ekkamai 370 公尺。', 'Low-density Sansiri luxury with just 57 units, 370 m from BTS Ekkamai.'],
+  'via-34': ['Sansiri 低層豪宅，45 戶，2025 年完工，寵物友善。', 'Low-rise Sansiri luxury with 45 units, completed in 2025, pet-friendly.'],
+  'aspire-onnut-station': ['AP 入門品牌，BTS On Nut 200 公尺，37 層 696 戶。', 'AP\'s entry-level brand, 200 m from BTS On Nut, 37 storeys and 696 units.'],
+  'aspire-sukhumvit-103': ['AP 低層寵物友善社區，6 棟 1,126 戶，有寵物美容與寵物花園。', 'A low-rise, pet-friendly AP community: 6 buildings, 1,126 units, pet grooming and a pet garden.'],
+  'goodday-sukhumvit-93': ['AP 已完工低層社區，附家具可直接入住，1 房 26 到 35 平方米。', 'A completed, fully furnished low-rise AP community; one-bedrooms of 26 to 35 sq m.'],
+  'life-charoennakhon-sathorn': ['AP 河西岸高樓，BTS Krung Thon Buri 600 公尺，一站到 Sathorn。', 'AP\'s west-bank tower, 600 m from BTS Krung Thon Buri, one stop from Sathorn.'],
+  'rhythm-charoennakhon-iconic': ['AP × 三菱地所，ICONSIAM 對面的河景豪宅，已完工。', 'AP × Mitsubishi Estate riverside luxury opposite ICONSIAM, completed.'],
+  'noble-emmerse-phromphong': ['Noble 在 Phrom Phong 的新預售，BTS 350 公尺，預計 2031 年完工。', 'New Noble pre-sale in Phrom Phong, 350 m from the BTS, completion expected in 2031.'],
+};
+const G = genDict(), cards = [];
+
+const DB = loadProperties(), byId = Object.fromEntries(DB.properties.map(p => [p.property_id, p]));
+let built = 0;
+for (const [id, c] of Object.entries(CONTENT)) {
+  const p = byId[id];
+  if (!p) throw new Error(`${id}: not in data/properties.json`);
+  const dict = new Map();
+  const L = (zh, en) => { const k = zh.replace(/\s+/g, ' ').trim(); if (/[\u3400-\u9fff]/.test(k)) dict.set(k, en.replace(/\s+/g, ' ').trim()); return zh; };
+  const T = ([zh, en]) => esc(L(zh, en));
+  const name = projectName(p), nameEn = p.project_name_en, N = esc(name);
+  const price = [priceText(p), priceText(p, true)], status = LABELS.sales_status[p.sales_status];
+  const url = `${ORIGIN}/projects/${id}.html`, area = [areaName(p.primary_area), areaName(p.primary_area, true)];
+  const imgs = (p.images || []).filter(i => i.src), credit = imgs[0] ? [imgs[0].credit_zh, imgs[0].credit] : null;
+  const dk = devKey(p), dev = DEV[dk];
+
+  const title = L(`${name}｜${c.tag[0]}・${price[0]}｜曼谷小靖`, `${nameEn} | ${c.tag[1]} · ${price[1]} | Bangkok Ching`);
+  const desc = L(`${c.desc[0]}${price[0]}。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。`,
+    `${c.desc[1]} ${price[1]}. Bangkok property advisor Sean sets out the specifications, unit types, transport and developer details; get the latest price list free on LINE.`);
+  const specs = [['建案名稱', 'Project', name, nameEn], ['價格', 'Price', ...price], ['區域', 'Area', ...c.area], ...c.specs, ['開發商', 'Developer', p.developer, p.developer], ['銷售狀態', 'Sales status', ...status]];
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ApartmentComplex', '@id': url + '#project', name: nameEn, description: c.desc[0], url, image: imgs.map(i => ORIGIN + i.src),
+      address: { '@type': 'PostalAddress', streetAddress: p.address || c.area[1], addressLocality: 'Bangkok', addressCountry: 'TH' },
+      ...(p.total_units ? { numberOfAccommodationUnits: p.total_units } : {}),
+      additionalProperty: specs.slice(1).map(([k, , v]) => ({ '@type': 'PropertyValue', name: k, value: v })) },
+    { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'zh-Hant', about: { '@id': url + '#project' }, author: { '@id': ORIGIN + '/#sean' }, publisher: { '@id': ORIGIN + '/#business' }, dateModified: UPDATED },
+    { '@type': 'BreadcrumbList', itemListElement: [['首頁', '/'], ['推薦建案', '/projects/'], [name, `/projects/${id}.html`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) },
+    { '@type': 'FAQPage', mainEntity: c.faq.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ] };
+  for (const [q, qe, a, ae] of c.faq) { L(q, qe); L(a, ae); }
+
+  const head = headTop
+    + `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">\n`
+    + `<meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">`
+    + (imgs[0] ? `<meta property="og:image" content="${ORIGIN + imgs[0].src}">` : `<meta property="og:image" content="${ORIGIN}/img/projects/g/nue-2.jpg">`) + '\n'
+    + headStyles + `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>\n`;
+
+  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'], ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
+  const hdr = `<header class="hd"><div class="w2"><span class="cat">${T(['推薦建案', 'Featured Projects'])}</span><h1>${N}</h1>`
+    + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>`
+    + `<div class="facts"><span>${T(status)}</span><span>${esc(p.developer)}</span><span>${T(c.tag)}</span></div>`
+    + `<div class="trust">${trust.map(t => `<span>${T(t)}</span>`).join('')}</div>`
+    + `<p class="upd">${esc(L(`資料更新：${UPDATED_ZH}`, `Updated: ${UPDATED_EN}`))}</p></div></header>\n`;
+
+  const areaLink = `<a href="/areas/${p.primary_area}.html">${esc(L(`看 ${area[0]} 區域指南`, `See the ${area[1]} area guide`))}</a>`;
+  L(`資料截止：${UPDATED_ZH}・⟦0⟧看 ${area[0]} 區域指南⟦/0⟧`, `Data as of ${UPDATED_EN} · ⟦0⟧See the ${area[1]} area guide⟦/0⟧`);
+  const qa = `<!--qa--><div class="sqa"><b>${T(['小靖快答', 'Sean\'s quick answer'])}</b><ul>${c.quick.map(q => `<li>${T(q)}</li>`).join('')}</ul><small>${esc(`資料截止：${UPDATED_ZH}・`)}${areaLink}</small></div><!--/qa-->\n`;
+
+  let gal = '';
+  if (imgs.length) {
+    gal = `<div class="gal">${imgs.map((i, n) => `<img src="${i.src}" alt="${esc(L(`${name} 官方圖片 ${n + 1}（${credit[0]}）`, `${nameEn} official image ${n + 1} (${credit[1]})`))}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+    L(`照片來源：⟦0⟧${credit[0]}⟦/0⟧。建商公開的透視圖或實景照，實際以現場為準。`, `Images: ⟦0⟧${credit[1]}⟦/0⟧. Renderings or photos published by the developer; the finished building may differ.`);
+    gal += `<p class="galnote">照片來源：<a href="${esc(imgs[0].source)}" target="_blank" rel="noopener">${esc(credit[0])}</a>。建商公開的透視圖或實景照，實際以現場為準。</p>\n`;
+  } else {
+    L('建商官網目前沒有公開可以使用的外觀照片，公布後小靖會補上。', 'The developer has not yet published an exterior image we can use; Sean will add one when it does.');
+    gal = `<p class="galnote">建商官網目前沒有公開可以使用的外觀照片，公布後小靖會補上。</p>\n`;
+  }
+
+  const table = rows => `<table class="sp">${rows.map(([a, ae, b, be]) => `<tr><th>${T([a, ae])}</th><td>${T([b, be])}</td></tr>`).join('')}</table>`;
+  const h2 = (zh, en) => `<h2>${T([zh, en])}</h2>`;
+  const ps = list => list.map(x => `<p>${T(x)}</p>`).join('');
+  const pts = list => `<ul class="pts">${list.map(x => `<li>${T(x)}</li>`).join('')}</ul>`;
+  const lineHref = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
+
+  const devSec = dev ? h2(dev[0], dev[1]) + ps([...(c.dev ? [c.dev[1]] : dev[2]), c.devExtra]) : '';
+  const reads = [...c.reads.map(s => [`/blog/${s}.html`, blogTitle(s), blogTitle(s, true)])];
+  reads.forEach(([, z, e]) => L(z, e));
+  const others = DB.properties.filter(o => o.page && o.property_id !== id && o.listed !== false && o.primary_area !== p.primary_area).slice(0, 4);
+  const otherList = others.map(o => { const on = projectName(o), op = [priceText(o), priceText(o, true)], im = (o.images || []).find(i => i.src);
+    return `<li><a href="${o.page}">${im ? `<img src="${im.src}" alt="" loading="lazy">` : ''}${esc(L(`${on}｜${op[0]}`, `${o.project_name_en} | ${op[1]}`))}</a></li>`; }).join('');
+
+  const main = `<main><article class="w2">\n${qa}${gal}`
+    + `<p class="lead" style="font-size:18px">${T(c.lead)}</p>\n`
+    + h2('建案重點', 'Highlights') + pts(c.points) + '\n'
+    + `<div class="mini"><span>${T(['想要價目表、格局圖與付款方式？', 'Want the price list, floor plans and payment terms?'])}</span><a class="btn b-line" href="${lineHref(L(`索取建案資料：${name}`, `Project details request: ${nameEn}`))}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取建案分析', 'Get the project analysis'])}</a></div>\n`
+    + h2('建案規格', 'Project specifications') + table(specs) + '\n'
+    + h2('房型與坪數', 'Unit types and sizes') + table(c.units) + `<p class="small">${T(c.unitsNote)}</p>\n`
+    + h2('公共設施', 'Facilities') + pts(c.facilities) + '\n'
+    + h2('生活機能與交通', 'Amenities and transport') + table(c.transport) + `<p>${T(c.transportNote)}</p>\n`
+    + h2('小靖怎麼看：適合誰買？', 'Sean\'s take: who is it for?') + pts(c.suits) + '\n'
+    + h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
+    + `<p class="small">${T(['價格以建商官網公告為準，資料確認日期 ' + p.last_verified_at + '；小靖不會自行估算價格、剩餘戶數或租金投報。', 'Prices as published by the developer, checked on ' + p.last_verified_at + '. Sean does not estimate prices, remaining units, rents or yields.'])}</p>\n`
+    + h2(`買 ${name} 要準備哪些持有成本？`, `What ownership costs come with ${nameEn}?`)
+    + ps([[`買公寓除了總價，每年還有管理費，交屋時也要一次繳清維修基金。${name} 的管理費和維修基金請以建商或管委會的正式公告為準，用 LINE 詢問時小靖會一起確認。`, `Besides the price, a condo has an annual common fee, and a one-off sinking fund is paid on transfer. For ${nameEn}, go by the developer's or juristic person's official figures; Sean will confirm them when you ask on LINE.`], TRANSFER]) + '\n'
+    + devSec + '\n'
+    + h2(`外國人怎麼買 ${name}？`, `How can foreigners buy at ${nameEn}?`) + ps(FOREIGN) + '\n'
+    + h2(`延伸閱讀：${name} 與買房指南`, `Further reading: ${nameEn} and buying guides`)
+    + `<ul class="pts"><li><a href="/areas/${p.primary_area}.html">${esc(L(`${area[0]} 區域指南：交通、生活機能與全部建案`, `${area[1]} area guide: transport, amenities and all projects`))}</a></li>${reads.map(([u, z]) => `<li><a href="${u}">${esc(z)}</a></li>`).join('')}</ul>\n`
+    + h2('建案位置', 'Location') + `<div class="map"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&amp;output=embed" title="${esc(L(`${name} 地圖`, `${nameEn} map`))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`
+    + `<p class="vcap"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 Google 地圖開啟', 'Open in Google Maps'])}</a></p>\n`
+    + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${c.faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
+    + `<div class="cta"><b>${esc(L(`想知道 ${name} 適不適合你？`, `Is ${nameEn} right for you?`))}</b><p>${T(['留下你的預算與用途，免費索取建案分析；也可以加 LINE 索取價目表、格局圖與付款方式，或預約看屋、視訊帶看。', 'Tell us your budget and plans for a free project analysis, or add us on LINE for the price list, floor plans and payment terms, or to book an in-person or video viewing.'])}</p><div class="row"><a class="btn b-line" href="${lineHref(`索取建案資料：${name}`)}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取完整建案分析', 'Get the full project analysis'])}</a></div></div>\n`
+    + `<section class="rel"><h3>${T(['其他推薦建案', 'More featured projects'])}</h3><ul>${otherList}</ul></section>\n`
+    + `<p class="note">${T([`規格、房型、距離與價格整理自${credit ? ' ' + credit[0] : '建商官網'}${p.price_source && !/apthai|sansiri|noblehome|ananda|scasset/.test(p.price_source) ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
+      `Specifications, unit types, distances and prices are taken from ${credit ? credit[1] : 'the developer\'s website'}${p.price_source && !/apthai|sansiri|noblehome|ananda|scasset/.test(p.price_source) ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
+
+  const html = head + bodyTop + hdr + main + footer + mbar
+    + `<script>track('project_view',{project_id:'${id}',view_type:'project_page'})</script>` + lightbox + '</body></html>';
+  write(`projects/${id}.html`, html);
+
+  /* English: keep what the page dictionary already holds for this page (texts added by other scripts), refresh ours */
+  const df = path.join(root, `js/i18n/src/projects-${id}.json`);
+  const old = fs.existsSync(df) ? JSON.parse(fs.readFileSync(df, 'utf8')) : {};
+  const out = { ...old, ...Object.fromEntries(dict) };
+  const s = '{\n' + Object.entries(out).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n}\n';
+  if (!fs.existsSync(df) || fs.readFileSync(df, 'utf8') !== s) fs.writeFileSync(df, s);
+
+  /* its card on /projects/ */
+  const cimg = imgs[0] ? imgs[0].src : `/img/projects/db/${id}/card.webp`;
+  G.L(c.tag[0], c.tag[1]); G.L(`${c.tag[0]}｜${p.developer}`, `${c.tag[1]} | ${p.developer}`); G.L(...CARD[id]); G.L(name, nameEn);
+  G.L(price[0], price[1]); G.L(...status);
+  cards.push(`<a class="pc" href="/projects/${id}.html"><img src="${cimg}" alt="${esc(name)}" loading="lazy"><div><span class="cat">${esc(status[0])}</span><h2>${N}</h2><p class="pr">${esc(price[0])}</p><p>${esc(c.tag[0])}｜${esc(p.developer)}</p><p>${esc(CARD[id][0])}</p></div></a>`);
+
+  /* the database record points at the page */
+  if (p.page !== `/projects/${id}.html`) p.page = `/projects/${id}.html`;
+  built++;
+}
+{
+  const rel = 'projects/index.html', f = read(rel), block = `<!--dbcards-->${cards.join('')}<!--/dbcards-->`;
+  let t = f.replace(/<!--dbcards-->[\s\S]*?<!--\/dbcards-->/, '');
+  const at = t.indexOf('</div>\n<div class="w2"><div class="cta">');
+  if (at < 0) throw new Error('projects/index.html: no place for the new cards');
+  t = t.slice(0, at) + block + t.slice(at);
+  write(rel, t);
+  saveDict('project-cards', G);
+}
+const dbFile = path.join(root, 'data/properties.json'), dbText = JSON.stringify(DB, null, 1) + '\n';
+if (fs.readFileSync(dbFile, 'utf8') !== dbText) fs.writeFileSync(dbFile, dbText);
+console.log(`project pages built: ${built}`);
