@@ -2,6 +2,7 @@
 // "nearby projects" links to every project page and to the blog articles about those projects.
 // Page chrome (head, menu, footer) is copied from projects/index.html, and the project cards are the same cards
 // that page shows, so a change there carries over here on the next build.
+// Area pictures: img/areas/ (Charoen Nakhon: Sansiri's official LOVE Charoen Nakhon gallery render).
 // English: js/i18n/src/areas-<slug>.json (each area page), core.json (text shared with the project and blog pages).
 // Run: node scripts/build-areas.mjs, then node scripts/i18n-build.mjs, node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
@@ -120,7 +121,7 @@ const AREAS = [
     ],
   },
   {
-    slug: 'onnut-udomsuk', name: 'On Nut / Udomsuk', img: '/img/projects/g/ud-1.jpg',
+    slug: 'onnut-udomsuk', name: 'On Nut / Udomsuk', img: '/img/areas/onnut-udomsuk.jpg',
     title: '曼谷 On Nut／Udomsuk 買房指南：素坤逸東段入門價與推薦建案｜曼谷小靖',
     h1: 'On Nut／Udomsuk 買房指南：素坤逸東段入門價與推薦建案',
     desc: '素坤逸路從 On Nut 往東到 Punnawithi、Udomsuk，有 True Digital Park、Cloud 11 和 T77 國際學校社區。小靖整理這一區的交通、生活機能、租金行情，以及 3 個推薦建案的價格與投報比較。',
@@ -147,7 +148,7 @@ const AREAS = [
     ],
   },
   {
-    slug: 'charoen-nakhon', name: 'Charoen Nakhon 河岸', img: '/img/projects/g/love-2.jpg',
+    slug: 'charoen-nakhon', name: 'Charoen Nakhon 河岸', img: '/img/areas/charoen-nakhon.jpg',
     title: '曼谷 Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈與河景建案｜曼谷小靖',
     h1: 'Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈與河景建案',
     desc: '昭披耶河西岸的 Charoen Nakhon 有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn、Silom。小靖整理這一區的交通、生活機能、河景租金行情，以及推薦建案的價格與投報。',
