@@ -61,6 +61,8 @@ export function translatePage(withAlt, zhPath) {
   I.head();
   I.walk(D.body);
   const missing = I.missing.size;
+  // I18N_MISSING=1 node scripts/build-en.mjs lists the texts that have no English yet
+  if (process.env.I18N_MISSING && missing) console.log([...I.missing].map(k => '  ' + zhPath + ' | ' + k).join('\n'));
 
   // remove what the runtime adds by itself (it adds working switchers on load)
   D.querySelectorAll('.langsw, .langsw-foot').forEach(e => e.remove());
