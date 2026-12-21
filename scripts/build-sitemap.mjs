@@ -24,7 +24,7 @@ const stamp = rel => {
   return next[rel].d;
 };
 
-const order = p => p === '/' ? 0 : /^\/(faq\.html|projects\/|blog\/|listings\/)$/.test(p) ? 1 : /^\/(projects|blog)\//.test(p) ? 2 : 3;
+const order = p => p === '/' ? 0 : /^\/(faq\.html|projects\/|areas\/|blog\/|listings\/)$/.test(p) ? 1 : /^\/(projects|areas|blog)\//.test(p) ? 2 : 3;
 const pages = walk(root).map(f => path.relative(root, f).split(path.sep).join('/'))
   .map(rel => ({ rel, p: urlPath(rel) }))
   .sort((a, b) => order(a.p) - order(b.p) || a.p.localeCompare(b.p));
