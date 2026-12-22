@@ -9,7 +9,7 @@
 // Run: node scripts/build-search.mjs, then node scripts/i18n-build.mjs, node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
 import path from 'path';
-import { loadProperties, listed, LABELS, ENUMS, STALE_AFTER, projectOfListing } from './property-db.mjs';
+import { loadProperties, listed, LABELS, ENUMS, STALE_AFTER, projectOfListing, priceTop } from './property-db.mjs';
 import { DB_CSS, card, dict, saveDict, areaName, unitTypeEn, esc, ORIGIN } from './db-render.mjs';
 import { AREA_LISTINGS } from './area-listings.mjs';
 
@@ -27,10 +27,17 @@ let items = []; try { items = (JSON.parse(read('data/listing-pages.json')).items
 const bedsOf = p => [...new Set((p.unit_types || []).map(t => t === '套房' ? 0 : (t.match(/^(\d) 房/) || [])[1]).filter(v => v != null).map(Number))];
 const linesOf = p => [p.nearest_bts && /^BTS/.test(p.nearest_bts.station) && 'BTS', p.nearest_mrt && 'MRT'].filter(Boolean);
 const FROM = [L('建案與二手屋搜尋', 'property search'), 'property search'];
+/* shown on a card only when the chosen budget is above the starting price: the larger units are what fits it */
+const fitNote = p => {
+  const { top, known } = priceTop(p); if (!(top > p.starting_price)) return '';
+  const zh = known ? `較大的房型符合這個預算，最高約 ${(top / 1e4).toLocaleString('en-US')} 萬泰銖（參考價）` : '較大的房型依面積推估可能符合這個預算，實際價格請詢問';
+  const en = known ? `Larger units fit this budget, up to about THB ${+(top / 1e6).toFixed(2)}M (indicative)` : 'Larger units may fit this budget, estimated from their size; ask for actual prices';
+  return `<small class="dbf" hidden>${esc(L(zh, en))}</small>`;
+};
 const pcards = PS.sort((p, q) => (q.page ? 1 : 0) - (p.page ? 1 : 0) || (p.starting_price || 1e12) - (q.starting_price || 1e12)).map(p => {
   const html = card(p, DB, L, FROM, { cta: 'search', kind: L('新建案', 'New project') })
-    .replace('<ul>', () => `<ul><li>${esc(L(areaName(p.primary_area), areaName(p.primary_area, true)))}</li>`);
-  const attrs = { kind: 'new', area: p.primary_area, areas: [p.primary_area, ...(p.nearby_areas || [])].join(' '), price: p.starting_price || '', beds: bedsOf(p).join(' '),
+    .replace('<ul>', () => fitNote(p) +  `<ul><li>${esc(L(areaName(p.primary_area), areaName(p.primary_area, true)))}</li>`);
+  const attrs = { kind: 'new', area: p.primary_area, areas: [p.primary_area, ...(p.nearby_areas || [])].join(' '), price: p.starting_price || '', top: priceTop(p).top || '', beds: bedsOf(p).join(' '),
     smin: p.unit_sizes?.min ?? '', smax: p.unit_sizes?.max ?? p.unit_sizes?.min ?? '', dev: p.developer.split(' × ')[0], line: linesOf(p).join(' '), status: p.sales_status, page: p.page ? 1 : 0 };
   return html.replace('<div class="dbc"', `<div class="dbc"${Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}`);
 });
@@ -47,7 +54,7 @@ const sel = (id, label, en, opts) => `<label class="sf"><span>${T(label, en)}</s
 const filters = '<form class="sform" id="sform" onsubmit="return false">'
   + sel('f-area', '區域', 'Area', [...Object.keys(AREA_LISTINGS).filter(s => areasUsed.has(s)).map(s => [s, areaName(s), areaName(s, true)]), ...(items.some(x => !x.slug) ? [['other', '其他區域（公司二手屋）', 'Other areas (our resale units)']] : [])])
   + sel('f-kind', '新建案／二手屋', 'New or resale', [['new', '新建案', 'New projects'], ...(items.length ? [['resale', '公司旗下二手屋', 'Our resale units']] : [])])
-  + sel('f-budget', '預算（起價／售價）', 'Budget (starting or asking price)', BUDGET)
+  + sel('f-budget', '預算（總價）', 'Budget (total price)', BUDGET)
   + sel('f-beds', '房型', 'Bedrooms', BEDS)
   + sel('f-size', '面積', 'Size', SIZE)
   + sel('f-dev', '建商', 'Developer', devs.map(d => [d, d]))
@@ -63,6 +70,7 @@ const CSS = '<style>' + DB_CSS
   + '.sreset{align-self:end;min-height:44px;border:1px solid var(--gold);background:transparent;color:#8a6420;font-weight:700;border-radius:999px;cursor:pointer;font:inherit}'
   + '.scount{margin:0 0 8px;color:var(--mute);font-size:15px}.sempty{background:var(--soft);border-radius:14px;padding:18px;margin:8px 0 16px}.sempty[hidden]{display:none}'
   + '.dbc[hidden]{display:none}.salt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.salt button{min-height:44px;border:1px solid var(--gold);background:var(--card);color:#8a6420;font:inherit;font-weight:700;border-radius:999px;padding:0 16px;cursor:pointer}'
+  + '.dbf{display:block;font-size:13px;line-height:1.5;background:#fbf1dc;color:#6d4a0c;border-radius:8px;padding:4px 8px;margin:4px 0}.dbf[hidden]{display:none}'
   + '.snote{font-size:14px;color:var(--mute)}'
   + '</style>';
 
@@ -108,7 +116,8 @@ var rng=function(v){if(!v)return null;var a=v.split('-');return[+a[0]||0,a[1]?+a
 function ok(c){var d=c.dataset,v;
  if((v=$('f-area'))&&(' '+d.areas+' ').indexOf(' '+v+' ')<0)return false;
  if((v=$('f-kind'))&&d.kind!==v)return false;
- if((v=rng($('f-budget')))&&!(d.price&&+d.price>=v[0]&&+d.price<v[1]))return false;
+ /* a project runs from its starting price to its largest units, so it fits when that range meets the budget; a resale unit has one price */
+ if((v=rng($('f-budget')))&&!(d.price&&+d.price<v[1]&&+(d.top||d.price)>=v[0]))return false;
  if((v=$('f-beds'))!==''){var b=(d.beds||'').split(' ').filter(Boolean).map(Number);if(!b.some(function(x){return v==='3'?x>=3:x===+v}))return false}
  if((v=rng($('f-size')))&&!(d.smin!==''&&+d.smax>=v[0]&&+d.smin<v[1]))return false;
  if((v=$('f-dev'))&&d.dev!==v)return false;
@@ -122,7 +131,7 @@ function lab(s){return s.parentNode.querySelector('span').textContent.replace(/ 
 function alts(){var A=document.getElementById('salt');A.textContent='';S.filter(function(s){return s.value}).map(function(s){var v=s.value;s.value='';var c=count();s.value=v;return{s:s,c:c}}).filter(function(x){return x.c}).sort(function(a,b){return b.c-a.c}).slice(0,3).forEach(function(x){
  var b=document.createElement('button'),l=lab(x.s);b.type='button';b.textContent=EN?('Any '+l.toLowerCase()+' ('+x.c+')'):('不限'+l+'（'+x.c+' 筆）');
  b.addEventListener('click',function(){x.s.value='';run();sent('alternative')});A.appendChild(b)});A.hidden=!A.firstChild;document.getElementById('sfree').hidden=!A.hidden}
-function run(){var n=0,nn=0;[].forEach.call(R.querySelectorAll('.dbc'),function(c){var s=ok(c);c.hidden=!s;if(s){n++;if(c.dataset.kind==='new')nn++}});N=n;
+function run(){var n=0,nn=0,bg=rng($('f-budget'));[].forEach.call(R.querySelectorAll('.dbc'),function(c){var s=ok(c),f=c.querySelector('.dbf');c.hidden=!s;if(f)f.hidden=!(bg&&+c.dataset.price<bg[0]);if(s){n++;if(c.dataset.kind==='new')nn++}});N=n;
  C.textContent=EN?(n+(n===1?' result':' results')+(n?': '+nn+' new project'+(nn===1?'':'s')+', '+(n-nn)+' of our resale units':'')):('共 '+n+' 筆結果'+(n?'：新建案 '+nn+' 個、公司旗下二手屋 '+(n-nn)+' 間':''));E.hidden=n>0;if(!n)alts();
  document.getElementById('sonly').hidden=!($('f-status')||$('f-dev')||$('f-line'))||$('f-kind')==='new';
  W.href=ask();
@@ -164,7 +173,7 @@ const html = head
   + `<p class="scount" id="scount" aria-live="polite"></p><p class="snote" id="sonly" hidden>${T('新建案狀態、建商和捷運的條件主要用來篩選新建案；公司旗下二手屋只有部分社區有建商與捷運資料，想看全部二手屋請清除這幾個條件。', 'The status, developer and rail filters are mainly for new projects. Only some of our resale units have a developer and rail line on file, so clear these filters to see all resale units.')}</p>`
   + `<div class="sempty" id="sempty" hidden><b>${T('沒有符合條件的建案或物件', 'No projects or units match these filters')}</b><p>${T('可以放寬其中一個條件，或直接告訴小靖你的需求，我們幫你找。', 'Try loosening one of the filters, or tell Sean what you need and we will look for you.')}</p><div class="salt" id="salt"></div><p id="sfree" hidden>${T('這組條件要放寬兩個以上才會有結果，建議先清除條件再重新選。', 'These filters need at least two changes to find anything; clear them and start again.')}</p><p><a class="btn b-line" id="swish" data-cta="search_empty" href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(L('我在網站上沒找到適合的建案，我的預算和需求是：', "I couldn't find the right property on the website. My budget and needs are:"))}" target="_blank" rel="noopener">${T('LINE 告訴小靖你的需求', 'Tell Sean on LINE')}</a></p></div>\n`
   + `<div class="dbl" id="sr">${pcards.join('')}${items.sort((a, b) => a.price - b.price).map(lcard).join('')}</div>\n`
-  + `<p class="snote">${T('新建案的價格是起價，來源寫在價格下方：建商官網公開起價、小靖團隊向銷售管道或參考公開市場價格確認，或合作銷售管道提供；還沒確認的標示「價格待確認」。二手屋是新享物業旗下物件的售價。資料庫收錄不代表建商代理權，實際價格、可售戶數與付款條件以建商或屋主最新資料為準。每張新建案卡片都標了價格與銷售狀態的確認日期，超過 ' + DAYS + ' 天會標示「需要更新」。', 'New-project prices are starting prices, with the source under each one: published on the developer\'s website, confirmed by Sean\'s team with the sales channel or against public market prices, or provided by a partner sales channel; any not yet confirmed say "Price to be confirmed". Resale prices are the asking prices of units SIChomes handles. Being listed here does not mean we are the developer\'s agent; actual prices, availability and payment terms follow the developer\'s or owner\'s latest information. Each new-project card shows when the price and sales status were checked and is marked "Needs updating" after ' + DAYS + ' days.')}</p>\n`
+  + `<p class="snote">${T('新建案的價格是起價，來源寫在價格下方：建商官網公開起價、小靖團隊向銷售管道或參考公開市場價格確認，或合作銷售管道提供；還沒確認的標示「價格待確認」。用預算篩選時，會一起列出較大房型可能落在這個預算的建案，沒有各房型價格的，用起價和面積推估。二手屋是新享物業旗下物件的售價。資料庫收錄不代表建商代理權，實際價格、可售戶數與付款條件以建商或屋主最新資料為準。每張新建案卡片都標了價格與銷售狀態的確認日期，超過 ' + DAYS + ' 天會標示「需要更新」。', 'New-project prices are starting prices, with the source under each one: published on the developer\'s website, confirmed by Sean\'s team with the sales channel or against public market prices, or provided by a partner sales channel; any not yet confirmed say "Price to be confirmed". The budget filter also lists projects whose larger units may fall within the budget; where we have no price by unit type, we estimate from the starting price and unit size. Resale prices are the asking prices of units SIChomes handles. Being listed here does not mean we are the developer\'s agent; actual prices, availability and payment terms follow the developer\'s or owner\'s latest information. Each new-project card shows when the price and sales status were checked and is marked "Needs updating" after ' + DAYS + ' days.')}</p>\n`
   + `<p class="snote">${T('本頁不含出租物件；想租房可以直接加 LINE 詢問。', 'Rentals are not included here; for rentals, ask on LINE.')}</p>\n`
   + `</div>` + SCRIPT + footTpl;
 write('search/index.html', html);
