@@ -17,6 +17,10 @@ export const ENUMS = {
   sales_access: ['direct_sales', 'confirmed_partner', 'inquiry_required', 'information_only'],
   sales_status: ['selling', 'presale', 'completed_available', 'sold_out', 'suspended', 'unknown'],
   property_type: ['condominium'],
+  /* where starting_price comes from: the developer's website, a partner agency's page, or a price our team confirmed */
+  price_source_type: ['developer_official', 'partner', 'company_verified'],
+  /* ask_developer until the developer confirms how much foreign quota is left */
+  foreign_quota_status: ['ask_developer', 'available', 'sold_out'],
 };
 /* shown on the site, Chinese and English */
 export const LABELS = {
@@ -57,6 +61,16 @@ export function priceText(p, en) {
   if (p.price_per_sqm) return en ? `From THB ${p.price_per_sqm.toLocaleString('en-US')} per sq m` : `每平方米 ${(p.price_per_sqm / 1e4).toLocaleString('zh-TW')} 萬泰銖起`;
   return en ? 'Price to be confirmed' : '價格待確認';
 }
+/* one line on where the starting price comes from; English in js/i18n/src/patterns.js */
+export function priceSourceText(p) {
+  if (!p.starting_price && !p.price_per_sqm) return '';
+  const day = p.price_last_verified;
+  const own = p.developer_price ? `；${p.developer.split(' × ')[0]} 官網目前寫 ${(p.developer_price.amount / 1e4).toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 萬泰銖起（${p.developer_price.checked} 查看）` : '';
+  if (p.price_source_type === 'developer_official') return `起價來源：建商官網公告（${day} 查看）`;
+  if (p.price_source_type === 'partner') return `起價來源：合作代理新聯捷國際地產公開的建案頁（${day} 查看）`;
+  return (/銷售管道/.test(p.price_source) ? `起價來源：小靖團隊向銷售管道確認（${day}）` : `起價來源：小靖團隊參考公開市場價格後確認（${day}），不是建商公告價`) + own;
+}
+export const priceSourceHtml = p => { const t = priceSourceText(p); return t ? `<!--psrc--><p style="margin:0 0 10px;font-size:14px">${t}</p><!--/psrc-->` : ''; };
 export function sizeText(p, en) {
   const s = p.unit_sizes;
   if (!s || s.min == null) return '';
