@@ -3,11 +3,11 @@
 // with saveDict() as js/i18n/src/generated/<name>.json; scripts/i18n-build.mjs adds those files to en-core.js, so
 // the language switch and scripts/build-en.mjs translate these cards like any hand-written text.
 // Every text sits alone in its own element (no Chinese mixed with child elements) so its dictionary key is the text.
-// What a card may say: the developer's public starting price or 價格待確認 (never an estimate), the sales status,
-// the date the data was checked (待更新 once it is older than stale_after_days) and the sales channel label.
+// What a card may say: the starting price with where it comes from, or 價格待確認 (never an estimate), the sales status,
+// the days the price and the status were checked (需要更新 once either is too old, see staleFields) and the sales channel.
 import fs from 'fs';
 import path from 'path';
-import { LABELS, priceText, sizeText, stationText, completionText, isStale } from './property-db.mjs';
+import { LABELS, priceText, sizeText, stationText, completionText, priceBasisText, staleFields, statusDate, hasPrice } from './property-db.mjs';
 import { AREA_LISTINGS } from './area-listings.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
@@ -42,17 +42,28 @@ export function unitTypeEn(t) {
   return t;
 }
 export const unitsText = (p, en) => [...(p.unit_types || []).map(t => en ? unitTypeEn(t) : t), sizeText(p, en)].filter(Boolean).join(en ? ' · ' : '・');
-export function statusText(p, en) {
-  const s = LABELS.sales_status[p.sales_status][en ? 1 : 0], c = completionText(p, en);
-  if (!c) return s;
-  if (p.sales_status === 'completed_available') return en ? `${s} (completed ${c})` : `${s}（${c}完工）`;
-  return en ? `${s} · completion expected ${c}` : `${s}・預計 ${c}完工`;
+export const statusText = (p, en) => LABELS.sales_status[p.sales_status][en ? 1 : 0];
+/* 預計 2029 年 3 月完工 / 2026 年 6 月完工; empty when the date is not known */
+export function completionLine(p, en) {
+  const c = completionText(p, en);
+  if (!c) return '';
+  if (p.sales_status === 'completed_available') return en ? `Completed ${c}` : `${c}完工`;
+  return en ? `Completion expected ${c}` : `預計 ${c}完工`;
 }
 export const accessText = (p, en) => LABELS.sales_access[p.sales_access][en ? 1 : 0];
-export const verifiedText = (p, d, en) => {
-  const stale = isStale(p, d);
-  return en ? `${stale ? 'Needs updating · ' : ''}Checked ${p.last_verified_at}` : `${stale ? '待更新・' : ''}資料確認：${p.last_verified_at}`;
-};
+/* when the price and the sales status were last checked, or which of them needs checking again */
+const CHECKED = { price: ['價格', 'price'], sales_status: ['銷售狀態', 'sales status'], completion: ['完工時間', 'completion date'] };
+export const cardStale = (p, d) => staleFields(p, d).filter(k => CHECKED[k]);
+export function verifiedText(p, d, en) {
+  const i = en ? 1 : 0, old = cardStale(p, d), sd = statusDate(p), pd = hasPrice(p) ? p.price_last_verified : null;
+  if (old.length) {
+    const last = old[0] === 'price' ? pd : sd, names = old.map(k => CHECKED[k][i]).join(en ? ', ' : '、');
+    return en ? `Needs updating: ${names} (last checked ${last})` : `需要更新：${names}（上次確認 ${last}）`;
+  }
+  if (!pd) return en ? `Sales status checked ${sd}` : `銷售狀態確認：${sd}`;
+  if (pd === sd) return en ? `Price and sales status checked ${pd}` : `價格與銷售狀態確認：${pd}`;
+  return en ? `Price checked ${pd} · sales status ${sd}` : `價格確認：${pd}・銷售狀態確認：${sd}`;
+}
 /* the page a visitor lands on for this project: its own page, else its area guide */
 export const pagePath = p => p.page || `/areas/${p.primary_area}.html`;
 /* the project's official photo; a project with an older hand-written page falls back to that page's card photo,
@@ -83,7 +94,8 @@ export const DB_CSS = '.dbfind{margin:6px 0 18px;font-weight:700}.dbfind a{color
   + '.dbc .noimg{display:grid;place-items:center;padding:12px;text-align:center;color:var(--mute);font-family:"Noto Serif TC",serif;font-size:18px}'
   + '.dbc .dbcr{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}'
   + '.dbc .dbb{display:flex;flex-direction:column;gap:2px;padding:10px 14px 14px;flex:1}.dbc .dbn{font-size:17px;color:inherit;text-decoration:none}.dbc a.dbn:hover{color:#8a6420}'
-  + '.dbc .dbd{color:var(--mute);font-size:13.5px}.dbc .dbp{color:#8a5a00;font-weight:700;font-size:16px}'
+  + '.dbc .dbd{color:var(--mute);font-size:13.5px}.dbc .dbp{color:#8a5a00;font-weight:700;font-size:16px}.dbc .dbo{font-size:12.5px;color:var(--mute)}'
+  + '.dbc .dbk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}.dbc .kind{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:#f3e7cf;color:#7a5410}.dbc .kind.r{background:#e3efe6;color:#235a2f}.dbc .kind.s-presale{background:#e4eaf6;color:#26467f}.dbc .kind.s-completed_available{background:#e3efe6;color:#235a2f}.dbc .kind.s-selling{background:#fbe6da;color:#8a3d10}.dbc .kind.s-unknown,.dbc .kind.s-suspended,.dbc .kind.s-sold_out{background:#ececec;color:#4c4c4c}'
   + '.dbc ul{list-style:none;margin:2px 0 4px;padding:0;font-size:14px}.dbc li{margin:0}'
   + '.dbc .dbs{font-size:13px;color:#2e6b3a;font-weight:700}.dbc .dbv{font-size:12.5px;color:var(--mute)}.dbc .dbv.stale{color:#a33}'
   + '.dbc .dbx{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.dbc .dbx a{flex:1;text-align:center;font-size:14px;font-weight:700;border-radius:999px;padding:6px 10px;text-decoration:none;white-space:nowrap}'
@@ -93,24 +105,25 @@ export const DB_CSS = '.dbfind{margin:6px 0 18px;font-weight:700}.dbfind a{color
 const WIDE = new Set(['klos-ratchada7', 'nue-rama9', 'xt10-ekkamai', 'valles-haus', 'noble-be33', 'noble-around-sukhumvit-33']);
 
 /* one project card; from = [zh, en] name of the page it sits on, sent with the LINE message */
-export function card(p, d, L, from, { cta = 'area_db' } = {}) {
+export function card(p, d, L, from, { cta = 'area_db', kind = '' } = {}) {
   const name = projectName(p), img = photo(p), page = pagePath(p);
   L(name, p.project_name_en);
   const pic = img
     ? `<img${WIDE.has(p.property_id) ? ' class="fit"' : ''} src="${esc(img.src)}" alt="${esc(L(`${name} 外觀`, `${p.project_name_en} exterior`))}" loading="lazy" width="640" height="400">${img.credit ? `<span class="dbcr">${esc(L(`圖片來源：${img.credit_zh || img.credit}`, `Image: ${img.credit}`))}</span>` : ''}`
     : `<span class="noimg">${esc(name)}</span>`;
-  const facts = [stationText(p), L(unitsText(p), unitsText(p, true)), L(statusText(p), statusText(p, true))].filter(Boolean);
-  const stale = isStale(p, d);
+  const facts = [stationText(p), L(unitsText(p), unitsText(p, true)), L(completionLine(p), completionLine(p, true))].filter(Boolean);
+  const stale = cardStale(p, d).length > 0;
   const msg = L(lineMsg(p, from), lineMsg(p, from, true));
-  L(priceText(p), priceText(p, true)); L(accessText(p), accessText(p, true)); L(verifiedText(p, d), verifiedText(p, d, true));
+  L(priceText(p), priceText(p, true)); L(priceBasisText(p), priceBasisText(p, true)); L(statusText(p), statusText(p, true)); L(accessText(p), accessText(p, true)); L(verifiedText(p, d), verifiedText(p, d, true));
   L('看建案介紹', 'Project details'); L('看區域指南', 'Area guide'); L('LINE 詢問', 'Ask on LINE');
   const go = p.page ? `<a class="go" href="${page}">看建案介紹</a>` : '';
-  return `<div class="dbc" data-pid="${esc(p.property_id)}" data-ptype="new_project">`
+  return `<div class="dbc" data-pid="${esc(p.property_id)}" data-ptype="new_project" data-pname="${esc(p.project_name_en)}" data-parea="${esc(p.primary_area)}">`
     + (p.page ? `<a class="dbi" href="${page}">${pic}</a>` : `<span class="dbi">${pic}</span>`)
-    + `<div class="dbb">`
+    + `<div class="dbb"><div class="dbk">${kind ? `<span class="kind">${esc(kind)}</span>` : ''}<span class="kind s-${p.sales_status}">${esc(statusText(p))}</span></div>`
     + (p.page ? `<a class="dbn" href="${page}"><b>${esc(name)}</b></a>` : `<b class="dbn">${esc(name)}</b>`)
     + `<span class="dbd">${esc(p.developer)}</span>`
     + `<span class="dbp">${esc(priceText(p))}</span>`
+    + (hasPrice(p) ? `<small class="dbo">${esc(priceBasisText(p))}</small>` : '')
     + `<ul>${facts.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
     + `<span class="dbs">${esc(accessText(p))}</span>`
     + `<small class="dbv${stale ? ' stale' : ''}">${esc(verifiedText(p, d))}</small>`

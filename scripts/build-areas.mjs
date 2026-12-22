@@ -11,7 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import { AREA_LISTINGS_CSS, injectAreaListings } from './area-listings.mjs';
-import { loadProperties, listed, priceText, stationText, LABELS } from './property-db.mjs';
+import { loadProperties, listed, hasPrice, priceText, priceLabel, priceBasisText, stationText, LABELS } from './property-db.mjs';
 import { yieldOf, handYields, range } from './yield-model.mjs';
 import C from './project-pages/new-batch.mjs';
 import X from './project-pages/extra.mjs';
@@ -53,13 +53,13 @@ const AREAS = [
     slug: 'rama9', name: 'Rama 9 / Ratchada', img: '/img/projects/g/nue-2.jpg',
     title: '曼谷 Rama 9／Ratchada 拉瑪九買房指南：建案、二手屋與租金｜曼谷小靖',
     h1: 'Rama 9／Ratchada 買房指南：新 CBD 生活圈與推薦建案',
-    desc: 'Rama 9 拉瑪九是曼谷的新 CBD，約 19 棟 A 級商辦、MRT 藍線與未來橘線交會。小靖整理 Rama 9／Ratchada 的交通、生活機能、租金行情、3 個推薦建案，以及新享物業旗下的二手屋與出租物件。',
-    lead: 'Rama 9 是曼谷的新 CBD，泰國證券交易所、G Tower 和大約 19 棟 A 級商辦都在這裡；往北的 Ratchada 則是熱鬧、好出租的生活圈。這一頁整理這一區的交通、生活機能和租金行情，還有我推薦的 3 個建案。',
+    desc: 'Rama 9 拉瑪九是曼谷的新 CBD，約 19 棟 A 級商辦、MRT 藍線與未來橘線交會。小靖整理 Rama 9／Ratchada 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下的二手屋與出租物件。',
+    lead: 'Rama 9 是曼谷的新 CBD，泰國證券交易所、G Tower 和大約 19 棟 A 級商辦都在這裡；往北的 Ratchada 則是熱鬧、好出租的生活圈。這一頁整理這一區的交通、生活機能和租金行情，還有我推薦的建案。',
     card: '新 CBD，約 19 棟 A 級商辦，MRT 藍線與未來橘線交會，上班族租客多。',
     quick: [
       '適合鎖定上班族租客的投資人：Rama 9 一帶約有 19 棟 A 級商辦，很多企業總部和好幾個國家的大使館都在這裡。',
       '交通：MRT 藍線 Rama 9 站和泰國文化中心站，未來橘線會在泰國文化中心站交會，往下一站 Phetchaburi 可以轉機場線。',
-      '推薦建案 319 萬到 389 萬泰銖起（諾博尚璽 Nue Epic 價格待確認），有預售也有已完工；1 房月租我大多抓 15,000 到 17,000 泰銖。',
+      '', // written from the data below
     ],
     sections: [
       { h: 'Rama 9／Ratchada 在曼谷的哪裡？', p: ['Rama 9 位在 Asok 北邊，屬於 Huai Khwang 和 Din Daeng 一帶。Rama 9 路和 Ratchadaphisek 路交會的十字路口是商業中心，周圍有 Central Rama 9、G Tower、Fortune Town 和 CP Tower 商辦。', '沿著 Ratchadaphisek 路往北，經過泰國文化中心站，就是 Ratchada 和 Huai Khwang 的生活圈。Rama 9 偏商辦，Ratchada 偏生活和夜市，兩邊搭 MRT 都只差一站。'] },
@@ -67,7 +67,7 @@ const AREAS = [
       { h: '交通方便嗎？', pts: ['MRT 藍線：Rama 9 站和泰國文化中心站，到 Sukhumvit、Silom 都不用轉車。', '機場：從 MRT Rama 9 搭一站到 Phetchaburi，轉乘 Makkasan 站的機場線，就能直達素萬那普機場。', '未來 MRT 橘線：會在泰國文化中心站和藍線交會，往東到 Min Buri 一帶，往西連到市中心。'] },
       { h: '生活機能怎麼樣？', pts: ['Central Rama 9：地下室有 TOPS 超市，也直接連到 MRT 站，吃飯、辦電話、跑銀行都在這裡。', 'Fortune Town、Esplanade 和 Big C Place Ratchadaphisek：日常採買和電腦用品都買得到。', 'The Street Ratchada：24 小時營業的商場，加班晚回家也有地方吃飯。', 'Grand Rama 9：Central 集團的第二期開發，佔地 24 萬平方公尺，預計 2028 年第二季完工。'] },
       { h: '誰會來租？租金行情多少？', p: ['Rama 9 和 Ratchada 的租客以上班族為主，很多中國企業也把總部設在這裡，附近的中國租客和學生不少，小坪數單位的需求一直都在。', '依 FazWaz 的刊登，MRT Rama 9 站附近已完工的 Life Asoke Rama 9，32 平方米 1 房月租約 23,000 泰銖；Din Daeng 區 1 房的一般行情約 15,200 泰銖。我試算這一區 26 到 28 平方米的 1 房，大多抓月租 15,000 到 17,000 泰銖。', '小靖團隊在這一區有不少出售和出租物件，上面「小靖手上的物件」列出目前可租、可買的單位和每平方米中位數，每小時自動更新，可以和上面的行情對照。'] },
-      { h: '這一區要注意什麼？', pts: ['大型社區多：Nue Epic Asok-Rama 9 全案 3,107 戶，交屋後同社區會有很多單位同時出租和轉售。', '高樓林立：想住安靜的住宅區，或需要國際學校就在附近的人，可以再比較其他區域。', '預售案要等：推薦建案裡有兩個是預售，要考慮施工進度和交屋時的市場狀況。'] },
+      { h: '這一區要注意什麼？', pts: ['大型社區多：Nue Epic Asok-Rama 9 全案 3,107 戶，交屋後同社區會有很多單位同時出租和轉售。', '高樓林立：想住安靜的住宅區，或需要國際學校就在附近的人，可以再比較其他區域。', '預售案要等：推薦建案裡有預售也有已完工，買預售要考慮施工進度和交屋時的市場狀況。'] },
     ],
     projects: ['nue-rama9', 'klos-ratchada7', 'life-ratchada-rama9', 'aspire-huai-khwang', 'thebase-urban-rama9', 'cobe-ratchada-rama9'],
     reads: ['central-grand-rama9', 'nue-epic-rama9-location', 'klos-ratchada7-location', 'nue-epic-rama9-rent-yield', 'klos-ratchada7-rent-yield'],
@@ -83,16 +83,16 @@ const AREAS = [
     slug: 'rama4', name: 'Rama 4 / Phra Khanong', img: '/img/projects/g/life-1.jpg',
     title: '曼谷 Rama 4／Phra Khanong 買房指南：One Bangkok 走廊建案與二手屋｜曼谷小靖',
     h1: 'Rama 4／Phra Khanong 買房指南：One Bangkok 商業走廊與推薦建案',
-    desc: 'Rama 4 拉瑪四路沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，往東到 Phra Khanong 房價低不少。小靖整理 Rama 4／Phra Khanong 的交通、生活機能、租金行情、3 個推薦建案，以及新享物業旗下的二手屋與出租物件。',
+    desc: 'Rama 4 拉瑪四路沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，往東到 Phra Khanong 房價低不少。小靖整理 Rama 4／Phra Khanong 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下的二手屋與出租物件。',
     lead: 'Rama 4 拉瑪四路是曼谷市中心往東的主要幹道，沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，是這幾年變化最大的商業走廊之一。往東走到 Phra Khanong，房價和租金都比通羅低不少。',
-    card: 'One Bangkok 商業走廊到 Phra Khanong，從 269 萬泰銖的入門價到新 CBD 旁的成屋都有。',
+    card: '', // written from the data below
     quick: [
       '適合鎖定新商業區上班族租客的投資人：One Bangkok、Dusit Central Park 和詩麗吉國家會議中心都在這條路上。',
-      '價格選擇多：Phra Khanong 的 Aspire 269 萬泰銖起，詩麗吉會議中心旁的 Life Rama4-Asoke 429 萬泰銖起。',
-      '3 個推薦建案裡有 2 個已完工，交屋後就能出租；BTS Phra Khanong 附近也有很多已完工的社區。',
+      '', // written from the data below
+      'Life Rama4-Asoke 和 Aspire 都已完工，交屋後就能出租；BTS Phra Khanong 附近也有很多已完工的社區。',
     ],
     sections: [
-      { h: 'Rama 4 在曼谷的哪裡？', p: ['Rama 4 路從 Silom、Lumphini 一路往東，經過 Khlong Toei 和詩麗吉國家會議中心，接到 Sukhumvit 的通羅和 Phra Khanong 一帶。', '我推薦的 3 個建案，分別在詩麗吉會議中心附近（Life Rama4-Asoke）、通羅南邊的 Sukhumvit 36 巷口（Xelf）和 Phra Khanong（Aspire）。'] },
+      { h: 'Rama 4 在曼谷的哪裡？', p: ['Rama 4 路從 Silom、Lumphini 一路往東，經過 Khlong Toei 和詩麗吉國家會議中心，接到 Sukhumvit 的通羅和 Phra Khanong 一帶。', '我推薦的建案，分別在詩麗吉會議中心附近（Life Rama4-Asoke）、通羅南邊的 Sukhumvit 36 巷口（Xelf）和 Phra Khanong（Aspire、Life Sukhumvit-Rama 4）。'] },
       { h: '交通方便嗎？', pts: ['MRT 藍線：詩麗吉國際會議中心站，Life Rama4-Asoke 走路約 450 公尺。', 'BTS：Thong Lor、Phra Khanong 站在北邊的 Sukhumvit 路上，Xelf 和 Aspire 都有接駁車往返。', '開車：Rama 4 是曼谷重要的交通幹道，上高速公路方便；從 Aspire 開車約 10 分鐘到 One Bangkok。'] },
       { h: 'Phra Khanong 一帶：走路到 BTS 的成屋', p: ['Rama 4 路往東、靠近 BTS Phra Khanong 的這一段，已完工的社區很多，走路就能到 BTS：IDEO Sukhumvit Rama 4 離 BTS Phra Khanong 約 500 公尺、Life Sukhumvit 48 約 560 公尺、Aspire Sukhumvit-Rama 4 約 600 公尺。', '從 Phra Khanong 搭 BTS 到通羅、Asok 只要幾站，總價和租金卻比通羅低，適合想買成屋、馬上出租的人。'] },
       { h: '生活機能怎麼樣？', pts: ['新商業區：One Bangkok、Dusit Central Park 都在 Rama 4 路上。', '購物：K Village、Emsphere、Emporium 離 Life Rama4-Asoke 約 1 到 1.7 公里；Phra Khanong 有 Summer Hill、W District 和 Gateway Ekamai。', '醫療：MedPark 醫院離 Life Rama4-Asoke 約 2 公里，Kluaynamthai 醫院離 Aspire 約 130 公尺。'] },
@@ -118,7 +118,7 @@ const AREAS = [
     quick: [
       '適合想買成屋、重視地段的人：Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，兩邊都以完工多年的社區為主。',
       '價格比較高：以 2026 年 12 月公司旗下的出售物件來看，這一區每平方米單價大約在 19 萬到 27 萬泰銖之間，比 Rama 9、Rama 4 高不少。',
-      '目前沒有推薦的預售建案，這一頁以新享物業旗下的二手屋和出租物件為主，物件每小時更新。',
+      '新建案不多：Noble Emmerse Phrom Phong 是預售，其他介紹的建案都已完工；這一頁也列出新享物業旗下的二手屋和出租物件，每小時更新。',
     ],
     sections: [
       { h: 'Asoke／Phrom Phong 在曼谷的哪裡？', p: ['Asok 是素坤逸路和 Asok Montri 路交會的路口，大約在 Sukhumvit 19 到 21 巷，往北接 Ratchadaphisek 路；往東經過 BTS Phrom Phong，大約是 Sukhumvit 24 到 39 巷，再往東就是通羅。', '這一段屬於 Watthana 和 Khlong Toei 區，往南走到 Rama 4 路，就是詩麗吉國家會議中心和班嘉奇蒂森林公園（Benjakitti Park）。'] },
@@ -133,7 +133,7 @@ const AREAS = [
     reads: ['check-bangkok-condo-real-price', 'bangkok-resale-exit', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs'],
     faq: [
       ['Asoke 和 Phrom Phong 適合買房出租嗎？', '適合重視地段、想買成屋馬上出租的人。Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，出租需求穩定；缺點是每平方米單價高，同樣預算買到的坪數比較小。'],
-      ['Asoke／Phrom Phong 有推薦的預售建案嗎？', '目前沒有。這一區以完工多年的社區為主，這一頁列的是新享物業旗下的二手屋和出租物件；想用預售價進場，可以看 Rama 9／Ratchada 或 Rama 4／Phra Khanong。'],
+      ['Asoke／Phrom Phong 有推薦的預售建案嗎？', '有，但不多。Noble Emmerse Phrom Phong 是目前這一區介紹的預售案，官網預計 2031 年 8 月完工；其他介紹的建案都已完工。預算想再低一點，可以看 Rama 9／Ratchada 或 Rama 4／Phra Khanong 的預售案。'],
       ['Asoke 一帶的公寓每平方米多少錢？', '以 2026 年 12 月公司旗下的出售物件來看，這一區每平方米單價大約在 19 萬到 27 萬泰銖之間，實際要看社區、樓層和屋況。'],
       ['Life Asoke、Ashton Asoke Rama 9 算 Asoke 嗎？', '不算在這一頁。這些建案名字有 Asoke，但實際在 Phetchaburi 到 Rama 9 之間，最近的是 MRT Phetchaburi 或 Rama 9 站，請看 Rama 9／Ratchada 區域指南。'],
     ],
@@ -143,12 +143,12 @@ const AREAS = [
     slug: 'thonglor-ekkamai', name: '通羅／Ekkamai', img: '/img/projects/g/xt10-1.jpg',
     title: '曼谷通羅／Ekkamai 買房指南：日本區建案、二手屋與租金｜曼谷小靖',
     h1: '通羅／Ekkamai 買房指南：日本區生活圈與推薦建案',
-    desc: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，租金高、出租穩定。小靖整理通羅／Ekkamai 的交通、生活機能、租金行情、2 個預售推薦建案，以及新享物業旗下走路到 BTS 的成屋物件。',
+    desc: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，租金高、出租穩定。小靖整理通羅／Ekkamai 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下走路到 BTS 的成屋物件。',
     lead: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，日系超市、餐廳、咖啡廳、國際學校和醫院都在附近，租金比外圍區域高，出租也比較穩定。',
     card: '日本人與外派人士最集中的生活圈，租金高、出租穩定。',
     quick: [
       '適合鎖定日本和外派租客的投資人：這一區的租客生活需求在附近都能滿足，租金比外圍區域高。',
-      'Xelf 和 XT 10 Ekkamai 分別 359 萬和 439 萬泰銖起，都是預售，離 BTS 要靠接駁車；想走路到 BTS，可以看 VIA 61、VIA 34 這類靠近車站的建案。',
+      '', // written from the data below
       '想要已完工、走路就到 BTS 的社區也不少，例如 Noble Remix 離 BTS Thong Lo 約 150 公尺、The Esse Sukhumvit 36 約 180 公尺，可以看下面公司旗下的物件。',
     ],
     sections: [
@@ -157,7 +157,7 @@ const AREAS = [
       { h: '已完工、走路到 BTS 的社區', pts: ['BTS Thong Lo：Noble Remix 約 150 公尺、The Esse Sukhumvit 36 約 180 公尺、Quattro by Sansiri 約 550 公尺、HQ by Sansiri 約 800 公尺（有 BTS 接駁車）。', 'BTS Ekkamai：Wyndham Garden Sukhumvit 42 約 300 公尺、Mode Sukhumvit 61 約 440 公尺。', '這些都是完工多年的社區，可以直接看屋、馬上出租；價格和租金以下面公司旗下物件的最新資料為準。'] },
       { h: '生活機能怎麼樣？', pts: ['Donki Mall：離 XT 10 約 150 公尺，有日系超市和餐廳。', '通羅和 Ekkamai 是曼谷餐廳、咖啡廳和酒吧最集中的區域之一。', '學校和醫院：Ekkamai 國際學校離 XT 10 約 600 公尺，Samitivej Sukhumvit 醫院約 1.6 公里。'] },
       { h: '誰會來租？租金行情多少？', p: ['租客以日本人、外派人士和在附近上班的人為主。以 2026 年 12 月小靖團隊的出租物件來看，這一區 1 房的月租大約從 23,000 泰銖（Rhythm Sukhumvit 36-38，33 平方米）到 50,000 泰銖（Khun By Yoo，約 50 平方米），每平方米月租的中位數是 6 個區域指南裡最高的。', '我估 XT 10 Ekkamai 的租金每平方米每月約 750 泰銖，25 平方米約 18,750 泰銖；Xelf 23.75 平方米的 1 房約 15,000 到 17,000 泰銖。'] },
-      { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依平台資料 Xelf 預計 2028 年 7 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不是走路幾分鐘：兩個推薦建案都要靠接駁車、計程車或摩托計程車。'] },
+      { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依平台資料 Xelf 預計 2028 年 7 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不一定是走路幾分鐘：XT 10 Ekkamai 和 Xelf 都要靠接駁車、計程車或摩托計程車。'] },
     ],
     projects: ['xt10-ekkamai', 'xelf', 'noble-form-thonglor', 'culture-thonglor', 'via-61', 'via-34', 'rhythm-ekkamai-estate'],
     reads: ['xt10-ekkamai-location', 'xt10-ekkamai-review', 'xelf-sansiri-location', 'xelf-sansiri-review', 'check-bangkok-condo-real-price'],
@@ -173,11 +173,11 @@ const AREAS = [
     slug: 'onnut-udomsuk', name: 'On Nut / Udomsuk / Bang Na', img: '/img/areas/onnut-udomsuk.jpg',
     title: '曼谷 On Nut 安努／Udomsuk／Bang Na 買房指南：入門價建案與二手屋｜曼谷小靖',
     h1: 'On Nut／Udomsuk／Bang Na 買房指南：素坤逸東段入門價與推薦建案',
-    desc: '素坤逸路從 On Nut 往東到 Punnawithi、Udomsuk、Bang Na 和 Bearing，有 True Digital Park、Cloud 11、BITEC 和 T77 國際學校社區。小靖整理這一區的交通、生活機能、租金行情、3 個推薦建案和公司旗下物件。',
+    desc: '素坤逸路從 On Nut 往東到 Punnawithi、Udomsuk、Bang Na 和 Bearing，有 True Digital Park、Cloud 11、BITEC 和 T77 國際學校社區。小靖整理這一區的交通、生活機能、租金行情、推薦建案和公司旗下物件。',
     lead: '素坤逸路從 On Nut 往東，經過 Bang Chak、Punnawithi、Udomsuk，一直到 Bang Na 和 Bearing，是 BTS 沿線總價比較入門的一段。這一帶有 True Digital Park、Cloud 11 這些新開發，也有 T77 這樣的國際學校社區。',
-    card: '素坤逸東段到 Bang Na，有 True Digital Park 和 T77 國際學校社區，總價 175 萬泰銖起。',
+    card: '', // written from the data below
     quick: [
-      '適合預算有限的投資人：Good Day Sukhumvit 93 和 101 總價 175 萬、189 萬泰銖起，是這一區最入門的新建案。',
+      '', // written from the data below
       '適合有小孩的家庭：Valles Haus 在 T77 社區裡，Bangkok Prep 國際學校約 100 公尺。',
       '重視捷運的人看 Life Udomsuk Station，離 BTS Udomsuk 只有約 100 公尺。',
     ],
@@ -204,7 +204,7 @@ const AREAS = [
     h1: 'Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈與河景建案',
     desc: '昭披耶河西岸的 Charoen Nakhon 有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn、Silom。小靖整理這一區的交通、生活機能、河景租金行情、推薦建案，以及新享物業旗下的河岸二手屋與出租物件。',
     lead: '昭披耶河西岸的 Charoen Nakhon 路，沿著河岸有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn 和 Silom。想要河景、又不想離市中心太遠的人，可以看看這一區。',
-    card: '昭披耶河西岸，ICONSIAM 生活圈，新建案 239 萬泰銖起。',
+    card: '', // written from the data below
     quick: [
       '適合想要河景、或要養寵物的買家：LOVE Charoen Nakhon 正面俯瞰昭披耶河，有寵物戶型和寵物公園。',
       '交通：BTS Krung Thon Buri 站，可以轉金線到 ICONSIAM 旁的 Charoen Nakhon 站；LOVE 離 BTS 約 1.5 公里。',
@@ -242,12 +242,12 @@ for (const p of DBL) {
   if (!p.page) continue;
   const img = (p.images || []).find(i => i.src);
   P[p.property_id] = Object.assign(P[p.property_id] || { name: projectName(p), station: stationText(p), img: img ? img.src : '' },
-    { net: netText(p.property_id), price: L(priceText(p), priceText(p, true)), status: L(LABELS.sales_status[p.sales_status][0], LABELS.sales_status[p.sales_status][1]) });
+    { net: netText(p.property_id), price: L(priceLabel(p, DB), priceLabel(p, DB, true)), source: hasPrice(p) ? L(priceBasisText(p), priceBasisText(p, true)) : '', status: L(LABELS.sales_status[p.sales_status][0], LABELS.sales_status[p.sales_status][1]) });
 }
 for (const s of Object.keys(P)) if (!byId[s]) console.warn(`${s}: not in data/properties.json, has no price, status or yield here`);
 /* "which projects do you recommend here?" is answered from the data, so it follows every price change */
 const enName = s => byId[s] ? byId[s].project_name_en : P[s].name;
-const enPS = s => byId[s] ? `${priceText(byId[s], true)}, ${LABELS.sales_status[byId[s].sales_status][1].toLowerCase()}` : '';
+const enPS = s => byId[s] ? `${priceLabel(byId[s], DB, true)}, ${LABELS.sales_status[byId[s].sales_status][1].toLowerCase()}` : '';
 const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 const dbOthers = a => DBL.filter(p => (p.primary_area === a.slug || (p.nearby_areas || []).includes(a.slug)) && !a.projects.includes(p.property_id));
 for (const a of AREAS) {
@@ -255,10 +255,33 @@ for (const a of AREAS) {
   if (i < 0 || !a.projects.length) continue;
   const n = a.projects.length, m = dbOthers(a).length;
   const zh = `小靖目前在這一區寫了 ${n} 個建案介紹：${a.projects.map(s => `${P[s].name}（${P[s].price}，${P[s].status}）`).join('、')}。`
-    + (m ? `這一頁下方的「其他新建案」還收錄了 ${m} 個建案，價格都是建商公開的起價。` : '');
+    + (m ? `這一頁下方的「其他新建案」還收錄了 ${m} 個建案，每張卡片都標明起價來源與確認日期。` : '');
   const en = `Sean has written up ${n} project${n > 1 ? 's' : ''} in this area: ${andList(a.projects.map(s => `${enName(s)} (${enPS(s)})`))}.`
-    + (m ? ` Further down, "Other new projects" lists ${m} more, all with the developer's published starting prices.` : '');
+    + (m ? ` Further down, "Other new projects" lists ${m} more; each card shows where the starting price comes from and when it was checked.` : '');
   a.faq[i] = [a.faq[i][0], L(zh, en)];
+}
+
+/* sentences that quote a price or a sales status, so they follow the data too */
+{
+  const wan = (...ids) => ids.map(id => priceText(byId[id]).replace(/ 萬泰銖起$/, ' 萬')).join('、'), en = id => priceText(byId[id], true).replace(/^From /, '');
+  const area = s => AREAS.find(a => a.slug === s);
+  const span = s => { const xs = area(s).projects.map(id => byId[id]).filter(p => p && p.starting_price).sort((p, q) => p.starting_price - q.starting_price); return [xs[0], xs[xs.length - 1]]; };
+  const lo = s => span(s)[0];
+  const [a, b] = span('rama9');
+  area('rama9').quick[2] = L(`推薦建案的起價從 ${wan(a.property_id)}到 ${wan(b.property_id)}泰銖，有預售也有已完工；1 房月租我大多抓 15,000 到 17,000 泰銖。`,
+    `Starting prices of the featured projects run from ${en(a.property_id)} to ${en(b.property_id).replace('THB ', '')}, both off-plan and completed. I usually estimate one-bedroom rents at THB 15,000 to 17,000 a month.`);
+  area('rama4').card = L(`One Bangkok 商業走廊到 Phra Khanong，從 ${wan(lo('rama4').property_id)}泰銖的入門價到新 CBD 旁的成屋都有。`,
+    `From the One Bangkok business corridor to Phra Khanong: entry prices from ${en(lo('rama4').property_id)} up to completed condos next to the new CBD.`);
+  area('rama4').quick[1] = L(`價格選擇多：Phra Khanong 的 Aspire ${wan('aspire')}泰銖起，詩麗吉會議中心旁的 Life Rama4-Asoke ${wan('life-rama4-asoke')}泰銖起。`,
+    `A wide price range: Aspire in Phra Khanong starts from ${en('aspire')}, and Life Rama4-Asoke next to the convention centre from ${en('life-rama4-asoke')}.`);
+  area('thonglor-ekkamai').quick[1] = L(`Xelf 和 XT 10 Ekkamai 分別 ${wan('xelf')}和 ${wan('xt10-ekkamai')}泰銖起，都是預售，離 BTS 要靠接駁車；想走路到 BTS，可以看 VIA 61、VIA 34 這類靠近車站的建案。`,
+    `Xelf and XT 10 Ekkamai start from ${en('xelf')} and ${en('xt10-ekkamai').replace('THB ', '')}. Both are off-plan and rely on shuttles to the BTS; if you want to walk to the station, look at projects close to it, such as VIA 61 and VIA 34.`);
+  area('onnut-udomsuk').card = L(`素坤逸東段到 Bang Na，有 True Digital Park 和 T77 國際學校社區，總價 ${wan(lo('onnut-udomsuk').property_id)}泰銖起。`,
+    `Outer Sukhumvit out to Bang Na, with True Digital Park and the T77 international-school community; prices from ${en(lo('onnut-udomsuk').property_id)}.`);
+  area('onnut-udomsuk').quick[0] = L(`適合預算有限的投資人：Good Day Sukhumvit 93 和 101 總價 ${wan('goodday-sukhumvit-93', 'goodday-101')}泰銖起，是這一區最入門的新建案。`,
+    `Suits investors on a tighter budget: Good Day Sukhumvit 93 and 101 start from ${en('goodday-sukhumvit-93')} and ${en('goodday-101').replace('THB ', '')}, the most affordable new projects in the area.`);
+  area('charoen-nakhon').card = L(`昭披耶河西岸，ICONSIAM 生活圈，新建案 ${wan(lo('charoen-nakhon').property_id)}泰銖起。`,
+    `The west bank of the Chao Phraya around ICONSIAM; new projects from ${en(lo('charoen-nakhon').property_id)}.`);
 }
 
 const areasOf = slug => AREAS.filter(a => a.projects.includes(slug));
@@ -276,7 +299,7 @@ const AREA_CSS = '<style>'
   + '.crumb{font-size:14px;color:#c4cbd8;margin:0 0 10px}.crumb a{color:var(--gold2);text-decoration:none}'
   + '.sqa{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 24px}.sqa b{font-family:"Noto Serif TC",serif;font-size:19px}.sqa ul{margin:8px 0 0;padding-left:1.2em}.sqa li{margin:0 0 6px}'
   + '.tbl{overflow-x:auto;margin:0 0 16px}.tbl table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);font-size:15px;line-height:1.6}'
-  + '.tbl th,.tbl td{padding:9px 12px;border-top:1px solid var(--bd);text-align:left;vertical-align:top}.tbl thead th{background:var(--soft);border-top:0}.tbl td a{color:#8a6420;font-weight:700}'
+  + '.tbl th,.tbl td{padding:9px 12px;border-top:1px solid var(--bd);text-align:left;vertical-align:top}.tbl thead th{background:var(--soft);border-top:0}.tbl td a{color:#8a6420;font-weight:700}.tbl small{display:block;color:var(--mute);font-size:12.5px}'
   + '.pl{margin:0 0 16px}.faq details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 10px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:10px 0 0}'
   + '.ar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ar a{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;line-height:1.6}.ar a:hover{border-color:var(--gold)}'
   + '.ar img{width:100%;aspect-ratio:16/9;object-fit:cover}.ar b{display:block;padding:10px 14px 0;font-size:18px}.ar span{display:block;padding:2px 14px 14px;color:var(--mute);font-size:14.5px}'
@@ -311,9 +334,12 @@ function dbSection(a) {
   const find = `<p class="dbfind"><a href="/search/?area=${a.slug}">${L(`用預算、房型和捷運篩選 ${a.name} 的建案與公司二手屋 →`, `Filter new projects and our own resale units in ${en} by budget, bedrooms and rail line →`)}</a></p>\n`;
   if (!more.length) return find;
   return `<h2>${L(`${a.name} 其他新建案`, `Other new projects in ${en}`)}</h2>`
-    + `<p>${L('這一區其他正在銷售或已完工的新建案。價格是建商官網公開的起價；建商沒有公開價格的，是小靖團隊參考市場價格確認的起價，還沒確認的標示「價格待確認」。每張卡片都標了資料確認日期，最新價目表與可售戶數請用 LINE 詢問。', 'Other new projects on sale or recently completed in this area. Prices are the starting prices published on the developer\'s website; where the developer publishes none, they are starting prices Sean\'s team has confirmed against market prices, and any not yet confirmed say "Price to be confirmed". Each card shows the date we last checked it. Ask on LINE for the latest price list and available units.')}</p>`
+    + `<p>${L('這一區其他正在銷售或已完工的新建案。每張卡片都標明起價來源（建商官網、銷售管道或小靖團隊確認）與確認日期，還沒確認的標示「價格待確認」。最新價目表與可售戶數請用 LINE 詢問。', 'Other new projects on sale or recently completed in this area. Each card shows where the starting price comes from (the developer\'s website, a sales channel or a check by Sean\'s team) and when it was checked; any not yet confirmed say "Price to be confirmed". Ask on LINE for the latest price list and available units.')}</p>`
     + `<div class="dbl">${more.map(p => dbCard(p, DB, L, [L(`${a.name} 區域指南`, `${en} area guide`), `${en} area guide`])).join('')}</div>\n` + find;
 }
+
+/* the starting price with where it comes from under it */
+const priceCell = s => P[s].price + (P[s].source ? `<small>${P[s].source}</small>` : '');
 
 /* ---------- one page per area ---------- */
 for (const a of AREAS) {
@@ -327,7 +353,7 @@ for (const a of AREAS) {
   ];
   const sec = a.sections.map(s => `<h2>${s.h}</h2>` + (s.p || []).map(t => `<p>${t}</p>`).join('') + (s.pts ? `<ul class="pts">${s.pts.map(t => `<li>${t}</li>`).join('')}</ul>` : '')).join('\n');
   const table = `<div class="tbl"><table><thead><tr><th>建案</th><th>起價</th><th>狀態</th><th>離捷運</th><th>小靖估淨投報</th></tr></thead><tbody>`
-    + a.projects.map(s => `<tr><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${P[s].price}</td><td>${P[s].status}</td><td>${P[s].station}</td><td>${P[s].net}</td></tr>`).join('')
+    + a.projects.map(s => `<tr><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${priceCell(s)}</td><td>${P[s].status}</td><td>${P[s].station}</td><td>${P[s].net}</td></tr>`).join('')
     + `</tbody></table></div><p class="vcap">${L('淨投報是小靖在各建案頁的試算：（年租金 − 公共管理費 − 8% 房屋管理費）÷ 初始總投入成本（房價、過戶費、維修基金、家具及家電）。未計入空租期、招租佣金、維修與稅費，不是保證收益。', 'Net yields are Sean\'s estimates from each project page: (annual rent − common fee − 8% house management fee) ÷ total initial outlay (price, transfer fee, sinking fund, furniture and appliances). Vacancies, letting fees, repairs and taxes are not included, and returns are not guaranteed.')}</p>`;
   const others = AREAS.filter(o => o !== a);
   const html = head({ title: a.title, desc: a.desc, urlPath, img: a.img, ld })
@@ -355,7 +381,7 @@ for (const a of AREAS) {
     crumbs([['首頁', '/'], ['推薦建案', '/projects/'], ['區域指南', urlPath]]),
     { '@context': 'https://schema.org', '@type': 'ItemList', name: '曼谷買房區域指南', itemListElement: AREAS.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}/areas/${a.slug}.html`, name: a.h1 })) },
   ];
-  const rows = AREAS.flatMap(a => a.projects.map(s => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${P[s].price}</td><td>${P[s].status}</td></tr>`)).join('');
+  const rows = AREAS.flatMap(a => a.projects.map(s => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${priceCell(s)}</td><td>${P[s].status}</td></tr>`)).join('');
   const html = head({ title, desc, urlPath, img: '/img/projects/g/nue-2.jpg', ld })
     + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a></p><span class="cat">區域指南</span><h1>曼谷買房區域指南</h1><p style="margin:0;color:#c4cbd8">在曼谷買房，區域決定了你的租客是誰、租金多少、將來好不好轉手。小靖把曼谷分成 6 個生活圈，每一區整理交通、生活機能、租金行情、推薦建案和公司旗下的二手屋。</p></div></header>\n`
     + `<main><article class="w2">\n<div class="ar">${AREAS.map(a => `<a href="/areas/${a.slug}.html"><img src="${a.img}" alt="" loading="lazy"><b>${a.name}</b><span>${a.card}</span></a>`).join('')}</div>\n`

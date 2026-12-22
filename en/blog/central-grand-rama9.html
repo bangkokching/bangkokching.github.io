@@ -9,7 +9,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=df95ecff"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=b196b58c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central Grand Rama 9: Bangkok's Next Hotspot | Bangkok Ching</title><meta name="description" content="Sean visits Rama 9 in person. Central Group's Grand Rama 9 phase two is due for completion in 2028. G Tower is home to the Stock Exchange of Thailand and the regional headquarters of companies such as Huawei, JD.com and Changan Automobile, and the area links the MRT, the future Orange Line and the Airport Rail Link. Plus a look at prices at the Big C supermarket."><link rel="canonical" href="https://bangkokching.com/en/blog/central-grand-rama9.html"><link rel="alternate" hreflang="zh-Hant" href="https://bangkokching.com/blog/central-grand-rama9.html"><link rel="alternate" hreflang="en" href="https://bangkokching.com/en/blog/central-grand-rama9.html"><link rel="alternate" hreflang="x-default" href="https://bangkokching.com/blog/central-grand-rama9.html">
 <meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:title" content="Inside Central's mega-project Grand Rama 9: why Rama 9 is Bangkok's next golden crossroads | Sean · Bangkok Ching"><meta property="og:description" content="Sean visits Rama 9 in person. Central Group's Grand Rama 9 phase two is due for completion in 2028. G Tower is home to the Stock Exchange of Thailand and the regional headquarters of companies such as Huawei, JD.com and Changan Automobile, and the area links the MRT, the future Orange Line and the Airport Rail Link. Plus a look at prices at the Big C supermarket."><meta property="og:url" content="https://bangkokching.com/en/blog/central-grand-rama9.html"><meta property="og:image" content="https://i.ytimg.com/vi/9zLfw2O8n-w/hqdefault.jpg">
@@ -62,11 +62,17 @@ footer{background:#081224;color:#c4cbd8;padding:32px max(4vw,16px);font-size:14p
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',{link_text:t,line_message:m?decodeURIComponent(m):'(add friend)',page_path:location.pathname});}
- else if(/#contact$/.test(h)){track('consult_click',{link_text:t,page_path:location.pathname});}
- else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open')});}
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
+ else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
 },true);
+function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
+ o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
+ o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
+ o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
+ o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ return o}
 </script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
