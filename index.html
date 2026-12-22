@@ -12,7 +12,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=a42a6c5b"></script>
+<script src="/js/i18n.js?v=8400c37c"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷買房找小靖｜台灣人的泰國房地產顧問・預售屋、二手屋、租屋</title>
@@ -708,7 +708,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="fld"><label for="c-cam">每月公共管理費</label><div class="iw"><input type="text" inputmode="decimal" id="c-cam" value="60" placeholder="0" aria-describedby="c-cam-h c-cam-e"><span>THB／㎡／月</span></div><small id="c-cam-h">大樓公共設施的維護費，依室內面積計算</small><p class="er" id="c-cam-e" hidden></p></div>
         <div class="fld"><label for="c-xfer">房屋過戶費</label><div class="iw"><input type="text" inputmode="numeric" id="c-xfer" placeholder="0" aria-describedby="c-xfer-h c-xfer-e"><span>THB</span></div><small id="c-xfer-h">買方負擔的金額，預設為總價的 1%</small><p class="er" id="c-xfer-e" hidden></p></div>
         <div class="fld"><label for="c-sink">維修基金 Sinking Fund</label><div class="iw"><input type="text" inputmode="decimal" id="c-sink" value="500" placeholder="0" aria-describedby="c-sink-h c-sink-e"><span>THB/㎡</span></div><small id="c-sink-h">交屋時一次繳清的大樓基金</small><p class="er" id="c-sink-e" hidden></p></div>
-        <div class="fld"><label for="c-furn">家具及設備費用</label><div class="iw"><input type="text" inputmode="numeric" id="c-furn" value="150,000" placeholder="0" aria-describedby="c-furn-h c-furn-e"><span>THB</span></div><small id="c-furn-h">一次性添購的家具、家電</small><p class="er" id="c-furn-e" hidden></p></div>
+        <div class="fld"><label for="c-furn">家具及家電費用</label><div class="iw"><input type="text" inputmode="numeric" id="c-furn" value="150,000" placeholder="0" aria-describedby="c-furn-h c-furn-e"><span>THB</span></div><small id="c-furn-h">一次性添購的家具、家電</small><p class="er" id="c-furn-e" hidden></p></div>
         <div class="fld"><label for="c-mgmt">房屋管理費</label><div class="iw"><input type="text" inputmode="decimal" id="c-mgmt" value="8" placeholder="0" aria-describedby="c-mgmt-h c-mgmt-e"><span>%</span></div><small id="c-mgmt-h">委託代管的服務費，占租金的百分比</small><p class="er" id="c-mgmt-e" hidden></p></div>
       </div></details>
       <div class="cbtns"><button class="btn b-gold" type="submit" id="c-go">開始試算</button><button class="btn rs" type="button" id="c-reset">重設</button></div>
@@ -721,12 +721,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="row2"><span>每年預估租金收入</span><b id="o-inc">-</b></div>
       <div class="row2"><span>初始總投入成本</span><b id="o-cash">-</b></div>
       <details class="more2"><summary>看成本明細</summary>
-        <div class="row2"><span>過戶費＋維修基金＋家具設備（一次性）</span><b id="o-extra">-</b></div>
+        <div class="row2"><span>過戶費＋維修基金＋家具家電（一次性）</span><b id="o-extra">-</b></div>
         <div class="row2"><span>每年公共管理費＋房屋管理費</span><b id="o-cost">-</b></div>
         <div class="row2"><span>每年扣除後的租金收入</span><b id="o-take">-</b></div>
       </details>
       <a class="btn b-line" id="c-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">把試算傳給小靖，幫我看這間</a>
-      <p class="fine2">只計入房價、過戶費、維修基金、家具設備、公共管理費與房屋管理費，不含稅費等其他持有成本。結果為估算，僅供參考。</p>
+      <p class="fine2">只計入房價、過戶費、維修基金、家具家電、公共管理費與房屋管理費，不含稅費等其他持有成本。結果為估算，僅供參考。</p>
     </div>
   </div>
 </div></section>
@@ -1419,7 +1419,7 @@ const calc=()=>{const price=val('c-price'),size=val('c-size'),rent=val('c-rent')
  /* the LINE message is written in the page's language here, so the i18n patterns don't need to know its shape */
  const T=n=>en?'THB '+nf(Math.round(n)):fm(n),L=(z,e,v)=>en?e+': '+v:z+'：'+v;
  const cost1={'c-cam':()=>L('公共管理費','Common-area fee',en?'THB '+nf(val('c-cam'))+'/m²/month':nf(val('c-cam'))+' 泰銖／㎡／月'),'c-xfer':()=>L('過戶費','Transfer fee',T(val('c-xfer'))),
-  'c-sink':()=>L('維修基金 Sinking Fund','Sinking fund',en?'THB '+nf(val('c-sink'))+'/m²':nf(val('c-sink'))+' 泰銖／㎡'),'c-furn':()=>L('家具及設備','Furniture and appliances',T(val('c-furn'))),'c-mgmt':()=>L('房屋管理費','Management fee',nf(val('c-mgmt'))+'%')};
+  'c-sink':()=>L('維修基金 Sinking Fund','Sinking fund',en?'THB '+nf(val('c-sink'))+'/m²':nf(val('c-sink'))+' 泰銖／㎡'),'c-furn':()=>L('家具及家電','Furniture and appliances',T(val('c-furn'))),'c-mgmt':()=>L('房屋管理費','Management fee',nf(val('c-mgmt'))+'%')};
  const mine=ADV.filter(id=>touched.has(id)).map(id=>cost1[id]());
  const msg=[en?"Hi Sean, I ran the numbers on your website's yield calculator:":'小靖你好，我用網站試算了一間房：',L('房屋購買價格','Purchase price',T(price)),L('室內面積','Interior area',nf(size)+(en?' m²':' 平方米')),L('預估每月租金','Expected monthly rent',T(rent)),
   L('毛投報率','Gross yield',gross),L('預估淨投報率','Estimated net yield',net),L('初始總投入成本','Total upfront cost',T(cash)),
