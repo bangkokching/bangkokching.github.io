@@ -9,7 +9,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=3fd9fea3"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=eac29f28"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noble Emmerse Phrom Phong｜Sukhumvit 30・Phrom Phong・785 萬泰銖起｜曼谷小靖</title><meta name="description" content="Noble Development 在 Phrom Phong 的新預售豪宅，離 BTS Phrom Phong 約 350 公尺，共 358 戶，官網預計 2031 年 8 月完工。785 萬泰銖起。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。"><link rel="canonical" href="https://bangkokching.com/projects/noble-emmerse-phromphong.html"><link rel="alternate" hreflang="zh-Hant" href="https://bangkokching.com/projects/noble-emmerse-phromphong.html"><link rel="alternate" hreflang="en" href="https://bangkokching.com/en/projects/noble-emmerse-phromphong.html"><link rel="alternate" hreflang="x-default" href="https://bangkokching.com/projects/noble-emmerse-phromphong.html">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="Noble Emmerse Phrom Phong｜Sukhumvit 30・Phrom Phong・785 萬泰銖起｜曼谷小靖"><meta property="og:description" content="Noble Development 在 Phrom Phong 的新預售豪宅，離 BTS Phrom Phong 約 350 公尺，共 358 戶，官網預計 2031 年 8 月完工。785 萬泰銖起。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。"><meta property="og:url" content="https://bangkokching.com/projects/noble-emmerse-phromphong.html"><meta property="og:image" content="https://bangkokching.com/img/projects/db/noble-emmerse-phromphong/1.webp">
@@ -87,6 +87,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
+ else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
+  if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
+  else if(o.page_type==='area'&&d==='/search/'){track('area_to_search',o);}
+  else if(o.page_type==='article'&&/^article_/.test(o.cta_location)){track('article_cta_click',o);}}
 },true);
 function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
  o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
@@ -120,7 +124,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  d.showModal();
 });
 </script>
-<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
+<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/ebook/">電子書</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
 <header class="hd"><div class="w2"><span class="cat">推薦建案</span><h1>Noble Emmerse Phrom Phong</h1><p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">785 萬泰銖起</p><!--psrc--><p style="margin:0 0 10px;font-size:14px">起價來源：小靖團隊參考公開市場價格確認（2026-12-22），不是建商公告價</p><!--/psrc--><div class="facts"><span>預售</span><span>Noble Development</span><span>Sukhumvit 30・Phrom Phong</span></div><div class="trust"><span>✓ 真人顧問親自篩選</span><span>✓ 規格來自建商官網</span><span>✓ 起價標明來源與日期</span><span>✓ 可預約實地看房</span></div><p class="upd">資料更新：2026 年 12 月 22 日</p><!--hcta--><div class="hcta" id="hcta"><a class="btn b-gold" href="/?project=noble-emmerse-phromphong&amp;cta=project_hero#contact" data-inq="form" data-cta="project_hero">詢問這個建案</a><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%BB%BA%E6%A1%88%EF%BC%9ANoble%20Emmerse%20Phrom%20Phong" target="_blank" rel="noopener" data-inq="line" data-cta="project_hero">LINE 諮詢此建案</a></div><p class="hnote">免費索取最新價目表、格局圖與付款方式，也可以預約實地或視訊看房。</p><!--/hcta--></div></header>
 <main><article class="w2">
 <!--qa--><div class="sqa"><b>小靖快答</b><ul><li>Noble Emmerse Phrom Phong 是 Noble 在 Phrom Phong 的新預售案，共 358 戶，離 BTS Phrom Phong 約 350 公尺。</li><li>Noble 官網寫預計 2031 年 8 月完工，是小靖整理的建案裡完工最晚的一個，預售期很長。</li><li>目前起價約 785 萬泰銖（1 房約 31 平方米），每平方米約 25 萬泰銖起；Noble 官網還沒有公開價格。</li></ul><small>資料截止：2026 年 12 月 22 日・<a href="/areas/asoke-phromphong.html">看 Asoke／Phrom Phong 區域指南</a></small></div><!--/qa-->

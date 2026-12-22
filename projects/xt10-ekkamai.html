@@ -9,7 +9,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=3fd9fea3"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=eac29f28"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XT 10 Ekkamai｜Ekkamai 日本區・439 萬泰銖起｜曼谷小靖</title><meta name="description" content="XT 10 Ekkamai（Sansiri，Ekkamai 日本富人區）預售建案，439 萬泰銖起。Sansiri 打造，Ekkamai 日本區稀有寵物宅，鄰 BTS 與 Donki，全戶型挑高。曼谷房地產顧問小靖 Sean 整理建案重點、規格與地圖，LINE 免費索取完整資料。"><link rel="canonical" href="https://bangkokching.com/projects/xt10-ekkamai.html"><link rel="alternate" hreflang="zh-Hant" href="https://bangkokching.com/projects/xt10-ekkamai.html"><link rel="alternate" hreflang="en" href="https://bangkokching.com/en/projects/xt10-ekkamai.html"><link rel="alternate" hreflang="x-default" href="https://bangkokching.com/projects/xt10-ekkamai.html">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="XT 10 Ekkamai｜Ekkamai 日本富人區・439 萬泰銖起｜曼谷建案分析"><meta property="og:description" content="XT 10 Ekkamai（Sansiri，Ekkamai 日本富人區）預售建案，439 萬泰銖起。Sansiri 打造，Ekkamai 日本區稀有寵物宅，鄰 BTS 與 Donki，全戶型挑高。曼谷房地產顧問小靖 Sean 整理建案重點、規格與地圖，LINE 免費索取完整資料。"><meta property="og:url" content="https://bangkokching.com/projects/xt10-ekkamai.html"><meta property="og:image" content="https://bangkokching.com/img/projects/xt10-ekkamai.jpg">
@@ -86,6 +86,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
+ else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
+  if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
+  else if(o.page_type==='area'&&d==='/search/'){track('area_to_search',o);}
+  else if(o.page_type==='article'&&/^article_/.test(o.cta_location)){track('article_cta_click',o);}}
 },true);
 function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
  o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
@@ -119,7 +123,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  d.showModal();
 });
 </script>
-<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
+<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/ebook/">電子書</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
 <header class="hd"><div class="w2"><span class="cat">推薦建案</span><h1>XT 10 Ekkamai</h1><p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">439 萬泰銖起</p><!--psrc--><p style="margin:0 0 10px;font-size:14px">起價來源：建商官網公開起價（2026-12-21 查看）</p><!--/psrc--><div class="facts"><span>預售</span><span>Sansiri</span><span>Ekkamai 日本富人區</span></div><div class="trust"><span>✓ 真人顧問親自篩選</span><span>✓ 實地看屋</span><span>✓ 小靖實地開箱</span><span>✓ 租金依實際行情試算</span></div><p class="upd">資料更新：2026 年 12 月 22 日</p><!--hcta--><div class="hcta" id="hcta"><a class="btn b-gold" href="/?project=xt10-ekkamai&amp;cta=project_hero#contact" data-inq="form" data-cta="project_hero">詢問這個建案</a><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%BB%BA%E6%A1%88%EF%BC%9AXT%2010%20Ekkamai" target="_blank" rel="noopener" data-inq="line" data-cta="project_hero">LINE 諮詢此建案</a></div><p class="hnote">免費索取最新價目表、格局圖與付款方式，也可以預約實地或視訊看房。</p><!--/hcta--></div></header>
 <main><article class="w2">
 <!--qa--><div class="sqa"><b>小靖快答</b><ul><li>XT 10 Ekkamai 是 Sansiri 在 Ekkamai 10 巷和 12 巷之間的新案，439 萬泰銖起，預計 2029 年 5 月完工。</li><li>小靖以每平方米每月約 750 泰銖估租金，25 平方米約 18,750 泰銖，預估淨投報約 4.0%。</li><li>適合想住 Ekkamai、要養寵物或鎖定日本租客的買家；離 BTS Ekkamai 約 1.5 公里，要靠接駁車。</li></ul><small>資料截止：2026 年 12 月 22 日・<a href="/blog/bangkok-condos-under-5m-compare.html">和其他 10 個建案比較</a></small></div><!--/qa-->
