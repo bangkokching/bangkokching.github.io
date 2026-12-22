@@ -62,9 +62,6 @@ I18N.add({"1 房":"1 bedroom","1 房・1 房 Plus・2 房・26.5–75.5 平方�
   P(/^索取物件照片：(.+)$/, function (_, c) { return 'Hi Sean, could you send me photos of listing ' + c + '?'; });
   P(/^(.+) 開箱影片$/, function (_, n) { return part(n) + ' video tour'; });
   P(/^(.+) 地圖$/, function (_, n) { return part(n) + ' map'; });
-  P(/^我用網站試算：總價 ([\d.]+) 萬泰銖、([\d.]+) 平方米、月租 ([\d.]+) 泰銖，淨投報約 (.+)。想請小靖幫我看看這間\/類似物件。$/, function (_, p, s, r, y) {
-    return 'I ran the numbers on your website: price ' + thb(+p) + ', ' + s + ' m², rent THB ' + (+r).toLocaleString('en-US') + '/month, net yield about ' + y + '. Could you take a look at this unit or similar ones for me?';
-  });
   /* area guides (scripts/build-areas.mjs) */
   P(/^看 (.+) 區域指南與全部建案 →$/, function (_, n) { return 'See the ' + part(n) + ' area guide and all its projects →'; });
   P(/^想在 (.+) 買房？$/, function (_, n) { return 'Thinking of buying in ' + part(n) + '?'; });
