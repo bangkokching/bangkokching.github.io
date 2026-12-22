@@ -71,9 +71,10 @@ table.sp th{width:7.5em;text-align:left;background:var(--soft);padding:10px 14px
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
+ if(a.closest('#lineqr'))return;
  if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
- else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
  else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
   if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
@@ -85,10 +86,11 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
 </script>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||a.closest('#lineqr')||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
  e.preventDefault();var web=a.href,path=web.split('/R/')[1],app='line://'+path;
  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){var t=setTimeout(function(){if(!document.hidden)location.href=web},1600);
   document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v)}});
@@ -156,8 +158,10 @@ var W=document.getElementById('swish');
 function words(){return S.filter(function(s){return s.value}).map(function(s){return lab(s)+(EN?': ':'：')+s.options[s.selectedIndex].textContent})}
 function ask(){var w=words();return'https://line.me/R/oaMessage/@bkkhouse/?'+encodeURIComponent(EN?"I couldn't find the right property on the website. "+(w.length?'I searched for: '+w.join(', ')+'. ':'')+'My budget and needs are: ':'我在網站上沒找到適合的建案'+(w.length?'，我的搜尋條件：'+w.join('、'):'')+'。我的預算和需求是：')}
 /* one GA4 event per search: each filter on its own, and how many results it had. how = filters, home (the search box on the home page or any link with filters) or alternative */
+function fstr(){return S.filter(function(s){return s.value}).map(function(s){return s.id.slice(2)+'='+s.value}).join('&').slice(0,100)||'(none)'}
+window.BC_SEARCH=fstr;
 function sent(how){if(!window.track)return;var g=function(k){return $('f-'+k)||'(any)'};
- track('property_search',{search_from:how,search_area:g('area'),search_kind:g('kind'),search_budget:g('budget'),search_beds:g('beds'),search_size:g('size'),search_developer:g('dev'),search_line:g('line'),search_status:g('status'),results:N,filters:S.filter(function(s){return s.value}).map(function(s){return s.id.slice(2)+'='+s.value}).join('&').slice(0,100)||'(none)'})}
+ track('property_search',{search_from:how,search_area:g('area'),search_kind:g('kind'),search_budget:g('budget'),search_beds:g('beds'),search_size:g('size'),search_developer:g('dev'),search_line:g('line'),search_status:g('status'),results:N,zero_results:N?'no':'yes',filters:fstr()})}
 var t;F.addEventListener('change',function(){run();clearTimeout(t);t=setTimeout(function(){sent('filters')},800)});
 document.getElementById('sreset').addEventListener('click',function(){F.reset();run()});
 var u=new URLSearchParams(location.search);S.forEach(function(s){var v=u.get(s.id.slice(2));if(v&&[].some.call(s.options,function(o){return o.value===v}))s.value=v});

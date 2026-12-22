@@ -511,9 +511,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9XQMJKB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
+ if(a.closest('#lineqr'))return;
  if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
- else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
  else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
   if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
@@ -525,6 +526,7 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
 </script>
 <script>
@@ -535,7 +537,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  track(d.appt!=null?'appointment_click':'property_inquiry',{property_id:d.pid||(I&&I.id)||'(none)',property_type:d.ptype||(I&&I.type)||'(none)',property_name:d.pname||(I&&I.name)||'',method:d.inq||(h.indexOf('line.me')>-1?'line':'form'),cta:d.cta||'',area_id:d.parea||(I&&I.area)||'(none)',page_path:location.pathname})},true)})();
 </script>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||a.closest('#lineqr')||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
  e.preventDefault();var web=a.href,path=web.split('/R/')[1],app='line://'+path;
  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){var t=setTimeout(function(){if(!document.hidden)location.href=web},1600);
   document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v)}});
@@ -945,7 +947,7 @@ const render=f=>{pg.innerHTML=projs.filter(p=>f==='all'||p.st===f).map(p=>`<arti
 render('all');
 document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)});
 const dlg=document.getElementById('pd');
-const openP=id=>{const p=projs.find(x=>x.id===id);if(!p)return;window.pview&&pview(p.id,'new_project',p.n);
+const openP=id=>{const p=projs.find(x=>x.id===id);if(!p)return;window.pview&&pview(p.id,'new_project',p.n,PAREA[p.id]);
  const gl=p.g&&p.g.length?p.g:(p.img?[p.img]:[]);
  document.getElementById('pd-img').innerHTML=(gl.length?`<div class="gal" id="gal">${gl.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.n)} 圖 ${i+1}" decoding="async" onerror="this.remove()">`).join('')}</div>`:pic(p))+`<span class="st ${p.st}">${stl[p.st]}</span>`+(gl.length>1?`<div class="gnav"><button type="button" data-g="-1" aria-label="上一張">‹</button><button type="button" data-g="1" aria-label="下一張">›</button></div>`:'');
  document.getElementById('pd-b').innerHTML=`<h3 id="pd-t" style="font-size:26px;font-family:'Noto Serif TC',serif">${esc(p.n)}</h3><p class="price" style="margin:0">${esc(p.price)}</p>${p.ps?`<p class="psrc">${esc(p.ps)}</p>`:''}${p.m?`<a class="vlink" href="#pd-map" data-tomap style="color:var(--gold);font-weight:700;text-decoration:none">查看地圖位置 ↓</a>`:''}<p style="margin:0;color:var(--mute)">${esc(p.d)}</p><ul class="hl">${p.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.m?`<div class="map" id="pd-map"><h4>建案位置</h4><iframe src="${p.m.startsWith('http')?p.m:MAPE+p.m}" title="${esc(p.n)} 地圖" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="vlink" href="${MAPO(p.mq)}" target="_blank" rel="noopener">在 Google 地圖開啟（導航、街景）</a></div>`:''}${p.sp?`<dl class="specs">${p.sp.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${p.v?`<a class="card-link" style="color:var(--gold);font-weight:700;text-decoration:none" href="https://www.youtube.com/watch?v=${esc(p.v)}" target="_blank" rel="noopener">看小靖實地開箱影片</a>`:''}<div class="gate"><b>想看完整價目表、格局圖與付款方式？</b><p style="margin:6px 0 12px;font-size:15px;color:var(--mute)">加 LINE 免費索取完整建案簡介，或直接預約一對一看屋諮詢。</p><div class="cta" style="margin:0"><a class="btn b-line" href="${LINEMSG(p.k)}" target="_blank" rel="noopener" data-inq="line" data-pid="${p.id}" data-ptype="new_project">LINE 索取完整資料</a><a class="btn b-gold" href="#contact" data-ask="${p.id}" data-cta="project_modal" data-inq="form" data-pid="${p.id}" data-ptype="new_project">索取建案分析／預約看屋</a></div></div><p style="margin:14px 0 0"><a href="/projects/${p.id}.html" style="color:var(--gold);font-weight:700;text-decoration:none">開啟 ${esc(p.n)} 完整介紹頁 →</a></p>`;

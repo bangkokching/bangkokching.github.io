@@ -252,7 +252,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
       `${basis === 'developer' ? 'Specifications, unit types, distances and prices' : 'Specifications, unit types and distances'} are taken from ${credit ? credit[1] : 'the developer\'s website'}${/nvtproperty/.test(p.source_url || '') ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
 
   const html = head + bodyTop + hdr + main + footer + mbar
-    + `<script>track('project_view',{project_id:'${id}',view_type:'project_page'})</script>` + lightbox + '</body></html>';
+    + `<script>track('project_view',{project_id:'${id}',view_type:'project_page',page_type:'project',area_id:'${p.primary_area}'})</script>` + lightbox + '</body></html>';
   write(`projects/${id}.html`, html);
 
   /* English: keep what the page dictionary already holds for this page (texts added by other scripts), refresh ours */

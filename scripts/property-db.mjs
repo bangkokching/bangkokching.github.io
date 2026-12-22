@@ -10,6 +10,9 @@
 //  - sales_access says whether we can really arrange a purchase. A project being listed is not an agency claim: a new
 //    record starts as inquiry_required, and direct_sales / confirmed_partner need sales_access_confirmed_at, the day S
 //    confirmed that channel.
+//    This file is public (anyone can open /data/properties.json), so it holds only that date, and optionally
+//    sales_access_next_review_at. What the confirmation rests on (contract, contact, message) stays in a private table
+//    outside the repository, checked by scripts/check-partner-evidence.mjs; PRIVATE_FIELDS below are refused here.
 //  - foreign_quota_status is what the developer's sales office said on foreign_quota_checked_at; the 49% legal limit
 //    says nothing about what is left.
 //  - each kind of data goes out of date at its own pace (staleFields below; the days are in stale_after in the file).
@@ -29,6 +32,9 @@ export const ENUMS = {
   /* ask_developer until the developer confirms how much foreign quota is left */
   foreign_quota_status: ['ask_developer', 'available', 'sold_out'],
 };
+/* what a confirmed sales channel rests on, in the private table only */
+export const EVIDENCE_TYPES = ['developer_confirmation', 'partner_sales_channel', 'written_agreement', 'internal_confirmation', 'public_information_only', 'pending_manual_confirmation'];
+export const PRIVATE_FIELDS = ['sales_access_evidence_type', 'sales_access_evidence_url', 'sales_access_evidence_note', 'sales_access_verified_by'];
 /* shown on the site, Chinese and English */
 export const LABELS = {
   sales_status: {
@@ -182,6 +188,8 @@ export function checkProperties(d, now = new Date()) {
     if (hasPrice(p) && p.price_source_type === 'developer_official' && !/^https:\/\//.test(p.price_source || '')) errs.push(`${at}: a developer_official price needs the developer's page as price_source`);
     if (hasPrice(p) && p.price_source_type === 'company_verified' && !/銷售管道|公開市場價格/.test(p.price_source || '')) errs.push(`${at}: price_source must say 銷售管道 or 公開市場價格`);
     if (SELLABLE.has(p.sales_access) && !p.sales_access_confirmed_at) errs.push(`${at}: sales_access ${p.sales_access} needs sales_access_confirmed_at (use inquiry_required until the channel is confirmed)`);
+    for (const k of PRIVATE_FIELDS) if (k in p) errs.push(`${at}: ${k} does not belong in this public file, keep it in the private evidence table`);
+    if (p.sales_access_next_review_at && !/^\d{4}-\d\d-\d\d$/.test(p.sales_access_next_review_at)) errs.push(`${at}: sales_access_next_review_at must be YYYY-MM-DD`);
     if (p.foreign_quota_status !== 'ask_developer' && !p.foreign_quota_checked_at) errs.push(`${at}: foreign_quota_status ${p.foreign_quota_status} needs foreign_quota_checked_at, the day we asked`);
     for (const k of ['last_verified_at', 'price_last_verified', 'sales_status_verified_at', 'sales_access_confirmed_at', 'foreign_quota_checked_at']) {
       if (p[k] && !/^\d{4}-\d\d-\d\d$/.test(p[k])) errs.push(`${at}: ${k} must be YYYY-MM-DD`);

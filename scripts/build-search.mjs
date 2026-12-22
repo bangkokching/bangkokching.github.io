@@ -148,8 +148,10 @@ var W=document.getElementById('swish');
 function words(){return S.filter(function(s){return s.value}).map(function(s){return lab(s)+(EN?': ':'：')+s.options[s.selectedIndex].textContent})}
 function ask(){var w=words();return'https://line.me/R/oaMessage/@bkkhouse/?'+encodeURIComponent(EN?"I couldn't find the right property on the website. "+(w.length?'I searched for: '+w.join(', ')+'. ':'')+'My budget and needs are: ':'我在網站上沒找到適合的建案'+(w.length?'，我的搜尋條件：'+w.join('、'):'')+'。我的預算和需求是：')}
 /* one GA4 event per search: each filter on its own, and how many results it had. how = filters, home (the search box on the home page or any link with filters) or alternative */
+function fstr(){return S.filter(function(s){return s.value}).map(function(s){return s.id.slice(2)+'='+s.value}).join('&').slice(0,100)||'(none)'}
+window.BC_SEARCH=fstr;
 function sent(how){if(!window.track)return;var g=function(k){return $('f-'+k)||'(any)'};
- track('property_search',{search_from:how,search_area:g('area'),search_kind:g('kind'),search_budget:g('budget'),search_beds:g('beds'),search_size:g('size'),search_developer:g('dev'),search_line:g('line'),search_status:g('status'),results:N,filters:S.filter(function(s){return s.value}).map(function(s){return s.id.slice(2)+'='+s.value}).join('&').slice(0,100)||'(none)'})}
+ track('property_search',{search_from:how,search_area:g('area'),search_kind:g('kind'),search_budget:g('budget'),search_beds:g('beds'),search_size:g('size'),search_developer:g('dev'),search_line:g('line'),search_status:g('status'),results:N,zero_results:N?'no':'yes',filters:fstr()})}
 var t;F.addEventListener('change',function(){run();clearTimeout(t);t=setTimeout(function(){sent('filters')},800)});
 document.getElementById('sreset').addEventListener('click',function(){F.reset();run()});
 var u=new URLSearchParams(location.search);S.forEach(function(s){var v=u.get(s.id.slice(2));if(v&&[].some.call(s.options,function(o){return o.value===v}))s.value=v});
