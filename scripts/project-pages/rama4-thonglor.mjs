@@ -55,7 +55,7 @@ export default {
       ['Life Sukhumvit-Rama 4 離捷運多遠？', 'How far is Life Sukhumvit-Rama 4 from the BTS?', '離 BTS Phra Khanong 約 550 公尺，離 BTS Ekkamai 約 1.2 公里。', 'About 550 m from BTS Phra Khanong and 1.2 km from BTS Ekkamai.'],
       ['Life Sukhumvit-Rama 4 有哪些房型？', 'What unit types does Life Sukhumvit-Rama 4 have?', '1 房 27 到 31 平方米、1 房 Plus 35 平方米、2 房 50 到 60 平方米。', '1-bed of 27 to 31 sq m, 1-bed Plus of 35 sq m and 2-bed of 50 to 60 sq m.'],
       ['Life Sukhumvit-Rama 4 什麼時候完工？', 'When will Life Sukhumvit-Rama 4 be completed?', 'AP 官網還沒有公布完工時間，開放預約時通常會一起公布，小靖會更新在這一頁。', 'AP has not yet published a completion date. It is usually announced when bookings open, and Sean will update this page.'],
-      ['外國人可以買 Life Sukhumvit-Rama 4 嗎？', 'Can foreigners buy at Life Sukhumvit-Rama 4?', '可以，外國人可以持有每棟大樓總面積 49% 以內的單位，購屋款要從海外匯入並取得外匯證明。', 'Yes. Foreigners can own units within 49% of a building\'s total floor area; the money must be sent from abroad with a foreign exchange certificate.'],
+      ['外國人可以買 Life Sukhumvit-Rama 4 嗎？', 'Can foreigners buy at Life Sukhumvit-Rama 4?', '法律上可以，但要看本案剩餘的外國人配額。外國人可以持有每棟大樓總面積 49% 以內的單位，購屋款要從海外匯入並取得外匯證明。本案剩餘配額需向建商確認，可以加 LINE 請小靖協助詢問。', 'By law, yes, but it depends on the foreign quota left in this project. Foreigners can own units within 49% of a building\'s total floor area, provided the money is transferred from abroad with a foreign exchange certificate. The remaining quota has to be confirmed with the developer; message Sean on LINE and he will help you ask.'],
     ],
     reads: ['aspire-sukhumvit-rama4-review', 'bangkok-presale-avoid-markup', 'thailand-condo-buying-process-costs'],
     map: 'LIFE Sukhumvit - Rama 4 AP Thailand',

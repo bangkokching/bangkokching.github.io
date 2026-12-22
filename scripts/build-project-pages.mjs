@@ -10,7 +10,7 @@
 // node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
 import path from 'path';
-import { loadProperties, priceText, LABELS } from './property-db.mjs';
+import { loadProperties, priceText, LABELS, priceSourceHtml } from './property-db.mjs';
 import { yieldOf, num, pct, costNote, ASSUME } from './yield-model.mjs';
 import { projectName, areaName, esc, ORIGIN, dict as genDict, saveDict } from './db-render.mjs';
 import A from './project-pages/rama4-thonglor.mjs';
@@ -63,8 +63,9 @@ const devName = p => p.developer.split(' × ')[0];
 
 const FOREIGN = [
   ['依泰國公寓法，外國人可以用自己的名字持有公寓，每棟大樓的外國人名額是總面積的 49%。購屋款要從海外匯入泰國，並由銀行開立外匯證明（FET），過戶時土地廳會查驗這份文件。', 'Under Thailand\'s Condominium Act, foreigners can own a condo in their own name, up to 49% of each building\'s total floor area. The purchase money must be transferred into Thailand from abroad and the bank must issue a foreign exchange transaction certificate (FET), which the Land Office checks on transfer.'],
-  ['買預售屋通常分成訂金、簽約金、工程期分期款和交屋尾款；買成屋則是付訂金後約 30 天內過戶。外國人名額有限，熱門房型的名額常常先賣完，下訂前最好先確認。小靖可以協助查名額、比價和陪同過戶。', 'Off-plan purchases are usually paid as a deposit, a contract payment, instalments during construction and a final payment on transfer; for a completed unit, transfer typically follows within about 30 days of the deposit. Foreign quota is limited and often sells out first for popular unit types, so check before you commit. Sean can check quota, compare prices and accompany you to the transfer.'],
+  ['買預售屋通常分成訂金、簽約金、工程期分期款和交屋尾款；買成屋則是付訂金後約 30 天內過戶。本案剩餘的外國人配額需向建商確認，下訂前要先問清楚。小靖可以協助詢問配額、比價和陪同過戶。', 'Off-plan purchases are usually paid as a deposit, a contract payment, instalments during construction and a final payment on transfer; for a completed unit, transfer typically follows within about 30 days of the deposit. The foreign quota still available in this project has to be confirmed with the developer, so ask before you commit. Sean can help you ask, compare prices and accompany you to the transfer.'],
 ];
+const QUOTA = ['剩餘外國人配額', 'Remaining foreign quota', '需向建商確認', 'To be confirmed with the developer'];
 const TRANSFER = ['過戶時的費用包括過戶費、印花稅或特別營業稅、預扣稅等。新建案常見的做法是過戶費 2% 由買賣雙方各付一半，其他稅費多由賣方負擔，實際依合約為準。如果要出租，還要準備家具及家電費用，以及每年的房屋管理費。', 'Transfer costs include the transfer fee, stamp duty or specific business tax, and withholding tax. For new projects the 2% transfer fee is commonly split between buyer and seller, with most other taxes paid by the seller, but the contract decides. If you plan to let, also budget for furniture and appliances and the yearly house management fee.'];
 
 const blogTitle = (slug, en) => { const m = read((en ? 'en/' : '') + 'blog/' + slug + '.html').match(/<h1>([^<]*)<\/h1>/); return m ? m[1].replace(/&amp;/g, '&') : slug; };
@@ -117,12 +118,12 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const title = L(`${name}｜${c.tag[0]}・${price[0]}｜曼谷小靖`, `${nameEn} | ${c.tag[1]} · ${price[1]} | Bangkok Ching`);
   const desc = L(`${c.desc[0]}${price[0]}。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。`,
     `${c.desc[1]} ${price[1]}. Bangkok property advisor Sean sets out the specifications, unit types, transport and developer details; get the latest price list free on LINE.`);
-  const specs = [['建案名稱', 'Project', name, nameEn], ['價格', 'Price', ...price], ['區域', 'Area', ...c.area], ...c.specs, ['開發商', 'Developer', p.developer, p.developer], ['銷售狀態', 'Sales status', ...status]];
+  const specs = [['建案名稱', 'Project', name, nameEn], ['價格', 'Price', ...price], ['區域', 'Area', ...c.area], ...c.specs, ['開發商', 'Developer', p.developer, p.developer], ['銷售狀態', 'Sales status', ...status], ...(p.foreign_quota_status === 'ask_developer' ? [QUOTA] : [])];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'ApartmentComplex', '@id': url + '#project', name: nameEn, description: c.desc[0], url, image: imgs.map(i => ORIGIN + i.src),
       address: { '@type': 'PostalAddress', streetAddress: p.address || c.area[1], addressLocality: 'Bangkok', addressCountry: 'TH' },
       ...(p.total_units ? { numberOfAccommodationUnits: p.total_units } : {}),
-      additionalProperty: specs.slice(1).map(([k, , v]) => ({ '@type': 'PropertyValue', name: k, value: v })) },
+      additionalProperty: specs.slice(1).filter(s => s !== QUOTA).map(([k, , v]) => ({ '@type': 'PropertyValue', name: k, value: v })) },
     { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'zh-Hant', about: { '@id': url + '#project' }, author: { '@id': ORIGIN + '/#sean' }, publisher: { '@id': ORIGIN + '/#business' }, dateModified: UPDATED },
     { '@type': 'BreadcrumbList', itemListElement: [['首頁', '/'], ['推薦建案', '/projects/'], [name, `/projects/${id}.html`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) },
     { '@type': 'FAQPage', mainEntity: faq.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -135,9 +136,10 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + (imgs[0] ? `<meta property="og:image" content="${ORIGIN + imgs[0].src}">` : `<meta property="og:image" content="${ORIGIN}/img/projects/g/nue-2.jpg">`) + '\n'
     + headStyles + `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>\n`;
 
-  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], (/^https?:/.test(p.price_source || '') ? ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'] : ['✓ 規格來自建商官網', '✓ Specs from the developer']), ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
+  const ownPrice = p.price_source_type === 'company_verified'; // not a published price: the source line under the price says so
+  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], (p.price_source_type === 'developer_official' ? ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'] : ['✓ 規格來自建商官網', '✓ Specs from the developer']), ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
   const hdr = `<header class="hd"><div class="w2"><span class="cat">${T(['推薦建案', 'Featured Projects'])}</span><h1>${N}</h1>`
-    + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>`
+    + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>${priceSourceHtml(p)}`
     + `<div class="facts"><span>${T(status)}</span><span>${esc(p.developer)}</span><span>${T(c.tag)}</span></div>`
     + `<div class="trust">${trust.map(t => `<span>${T(t)}</span>`).join('')}</div>`
     + `<p class="upd">${esc(L(`資料更新：${UPDATED_ZH}`, `Updated: ${UPDATED_EN}`))}</p></div></header>\n`;
@@ -180,7 +182,8 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const videos = c.videos ? h2('建商官方影片', 'Developer videos') + c.videos.map(([v, z, e]) => `<div class="vid" style="margin-top:0"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="${esc(L(z, e))}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="vcap">${T([z, e])}・<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 YouTube 觀看', 'Watch on YouTube'])}</a></p>`).join('') + '\n' : '';
   const priceSec = h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
     + (c.prices ? tbl([['房型', 'Unit type'], ['坪數', 'Size'], ['價格', 'Price']], c.prices.rows.map(([a, ae, b, be, d, de]) => [[a, ae], [b, be], [d, de]])) + `<p class="small">${T(c.prices.note)}</p>` : '')
-    + `<p class="small">${T(/^https?:/.test(p.price_source || '') ? ['價格以建商官網公告為準，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Prices as published by the developer, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
+    + `<p class="small">${T(p.price_source_type === 'developer_official' ? ['價格以建商官網公告為準，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Prices as published by the developer, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
+      : p.price_source_type === 'partner' ? ['起價依合作代理新聯捷國際地產公開的建案頁，不是建商官網公告，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Starting price from partner agency New Vision Thailand\'s published project page, not the developer\'s website, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
       : ['起價由小靖團隊參考公開市場價格後確認，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Starting price confirmed by Sean\'s team against public market prices on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.'])}</p>\n`;
   let rentSec = '';
   if (c.rent) {
@@ -236,8 +239,8 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
     + `<div class="cta"><b>${esc(L(`想知道 ${name} 適不適合你？`, `Is ${nameEn} right for you?`))}</b><p>${T(['留下你的預算與用途，免費索取建案分析；也可以加 LINE 索取價目表、格局圖與付款方式，或預約看屋、視訊帶看。', 'Tell us your budget and plans for a free project analysis, or add us on LINE for the price list, floor plans and payment terms, or to book an in-person or video viewing.'])}</p><div class="row"><a class="btn b-line" href="${lineHref(`索取建案資料：${name}`)}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取完整建案分析', 'Get the full project analysis'])}</a></div></div>\n`
     + `<section class="rel"><h3>${T(['其他推薦建案', 'More featured projects'])}</h3><ul>${otherList}</ul></section>\n`
-    + `<p class="note">${T([`規格、房型、距離與價格整理自${credit ? ' ' + credit[0] : '建商官網'}${p.price_source && /nvtproperty|新聯捷/.test(p.price_source) ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
-      `Specifications, unit types, distances and prices are taken from ${credit ? credit[1] : 'the developer\'s website'}${p.price_source && /nvtproperty|新聯捷/.test(p.price_source) ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
+    + `<p class="note">${T([`${ownPrice ? '規格、房型與距離' : '規格、房型、距離與價格'}整理自${credit ? ' ' + credit[0] : '建商官網'}${/nvtproperty/.test(p.source_url || '') ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
+      `${ownPrice ? 'Specifications, unit types and distances' : 'Specifications, unit types, distances and prices'} are taken from ${credit ? credit[1] : 'the developer\'s website'}${/nvtproperty/.test(p.source_url || '') ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
 
   const html = head + bodyTop + hdr + main + footer + mbar
     + `<script>track('project_view',{project_id:'${id}',view_type:'project_page'})</script>` + lightbox + '</body></html>';

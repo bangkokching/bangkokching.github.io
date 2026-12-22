@@ -47,6 +47,14 @@ I18N.add({"1 房":"1 bedroom","1 房・1 房 Plus・2 房・26.5–75.5 平方�
   P(/^((?:⟦\d+\/⟧)?)曼谷小靖 Sean・發布 (\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日・資料更新 (\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, a, y, m, d, y2, m2, d2) { return a + 'Sean · Published ' + d + ' ' + MON[m - 1] + ' ' + y + ' · Data updated ' + d2 + ' ' + MON[m2 - 1] + ' ' + y2; });
   P(/^資料更新：(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return 'Data updated: ' + d + ' ' + MON[m - 1] + ' ' + y; });
   P(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return d + ' ' + MON[m - 1] + ' ' + y; });
+  /* where a project's starting price comes from (scripts/property-db.mjs) */
+  var day = function (s) { var d = s.split('-'); return +d[2] + ' ' + MON[d[1] - 1] + ' ' + d[0]; };
+  P(/^起價來源：建商官網公告（([\d-]+) 查看）$/, function (_, d) { return "Starting price as published on the developer's website, checked " + day(d); });
+  P(/^起價來源：合作代理新聯捷國際地產公開的建案頁（([\d-]+) 查看）$/, function (_, d) { return "Starting price from partner agency New Vision Thailand's published project page, checked " + day(d); });
+  P(/^起價來源：小靖團隊向銷售管道確認（([\d-]+)）$/, function (_, d) { return "Starting price confirmed by Sean's team with the sales channel on " + day(d); });
+  P(/^起價來源：小靖團隊參考公開市場價格後確認（([\d-]+)），不是建商公告價(?:；(\S+) 官網目前寫 ([\d.,]+) 萬泰銖起（([\d-]+) 查看）)?$/, function (_, d, dev, n, d2) {
+    return "Starting price confirmed by Sean's team against public market prices on " + day(d) + '; not a developer-published price' + (dev ? '. ' + dev + "'s website currently shows from " + thb(num(n)) + ' (checked ' + day(d2) + ')' : '');
+  });
   P(/^對 (.+) 有興趣？$/, function (_, n) { return 'Interested in ' + part(n) + '?'; });
   P(/^想知道 (.+) 適不適合投資？$/, function (_, n) { return 'Is ' + part(n) + ' a good investment for you?'; });
   P(/^約 ([\d.]+%(?:–[\d.]+%)?)$/, function (_, n) { return 'About ' + n; });
