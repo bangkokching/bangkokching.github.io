@@ -15,7 +15,7 @@ const datesFile = path.join(root, 'data/page-dates.json');
 let dates = {}; try { dates = JSON.parse(fs.readFileSync(datesFile, 'utf8')); } catch {}
 const today = new Date().toISOString().slice(0, 10);
 /* ignore the parts that change without the content changing (script versions, page scripts; structured data does count) */
-const hash = f => crypto.createHash('sha1').update(fs.readFileSync(f, 'utf8').replace(/\?v=\w+/g, '').replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g, '')).digest('hex').slice(0, 12);
+const hash = f => crypto.createHash('sha1').update(fs.readFileSync(f, 'utf8').replace(/\?v=\w+/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g, '')).digest('hex').slice(0, 12);
 const next = {};
 const stamp = rel => {
   const f = path.join(root, rel); if (!fs.existsSync(f)) return null;
