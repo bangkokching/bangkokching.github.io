@@ -159,7 +159,14 @@
     "max": 60
    },
    "floor_plans": [],
-   "images": [],
+   "images": [
+    {
+     "credit": "AP Thailand official website",
+     "credit_zh": "AP Thailand 官網",
+     "src": "/img/projects/db/life-ratchada-rama9/1.webp",
+     "source": "https://www.apthai.com/en/condominium/life-ratchada-rama-9"
+    }
+   ],
    "official_website": "https://www.apthai.com/en/condominium/life-ratchada-rama-9",
    "starting_price": 3890000,
    "price_range": null,
@@ -639,7 +646,14 @@
     "max": 168.75
    },
    "floor_plans": [],
-   "images": [],
+   "images": [
+    {
+     "credit": "Sansiri official website",
+     "credit_zh": "Sansiri 官網",
+     "src": "/img/projects/db/love-charoen-nakhon/1.webp",
+     "source": "https://www.sansiri.com/condominium/love-charoen-nakhon/en/"
+    }
+   ],
    "official_website": "https://www.sansiri.com/condominium/love-charoen-nakhon/en/",
    "starting_price": 3090000,
    "price_range": null,
