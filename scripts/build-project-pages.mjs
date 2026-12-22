@@ -11,6 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import { loadProperties, priceText, LABELS } from './property-db.mjs';
+import { yieldOf, num, pct, costNote, ASSUME } from './yield-model.mjs';
 import { projectName, areaName, esc, ORIGIN, dict as genDict, saveDict } from './db-render.mjs';
 import A from './project-pages/rama4-thonglor.mjs';
 import B from './project-pages/onnut-river-phromphong.mjs';
@@ -64,7 +65,7 @@ const FOREIGN = [
   ['依泰國公寓法，外國人可以用自己的名字持有公寓，每棟大樓的外國人名額是總面積的 49%。購屋款要從海外匯入泰國，並由銀行開立外匯證明（FET），過戶時土地廳會查驗這份文件。', 'Under Thailand\'s Condominium Act, foreigners can own a condo in their own name, up to 49% of each building\'s total floor area. The purchase money must be transferred into Thailand from abroad and the bank must issue a foreign exchange transaction certificate (FET), which the Land Office checks on transfer.'],
   ['買預售屋通常分成訂金、簽約金、工程期分期款和交屋尾款；買成屋則是付訂金後約 30 天內過戶。外國人名額有限，熱門房型的名額常常先賣完，下訂前最好先確認。小靖可以協助查名額、比價和陪同過戶。', 'Off-plan purchases are usually paid as a deposit, a contract payment, instalments during construction and a final payment on transfer; for a completed unit, transfer typically follows within about 30 days of the deposit. Foreign quota is limited and often sells out first for popular unit types, so check before you commit. Sean can check quota, compare prices and accompany you to the transfer.'],
 ];
-const TRANSFER = ['過戶時的費用包括過戶費、印花稅或特別營業稅、預扣稅等。新建案常見的做法是過戶費 2% 由買賣雙方各付一半，其他稅費多由賣方負擔，實際依合約為準。如果要出租，還要算進家具家電、招租佣金和代管費。', 'Transfer costs include the transfer fee, stamp duty or specific business tax, and withholding tax. For new projects the 2% transfer fee is commonly split between buyer and seller, with most other taxes paid by the seller, but the contract decides. If you plan to let, also budget for furniture and appliances, letting fees and management fees.'];
+const TRANSFER = ['過戶時的費用包括過戶費、印花稅或特別營業稅、預扣稅等。新建案常見的做法是過戶費 2% 由買賣雙方各付一半，其他稅費多由賣方負擔，實際依合約為準。如果要出租，還要準備家具及家電費用，以及每年的房屋管理費。', 'Transfer costs include the transfer fee, stamp duty or specific business tax, and withholding tax. For new projects the 2% transfer fee is commonly split between buyer and seller, with most other taxes paid by the seller, but the contract decides. If you plan to let, also budget for furniture and appliances and the yearly house management fee.'];
 
 const blogTitle = (slug, en) => { const m = read((en ? 'en/' : '') + 'blog/' + slug + '.html').match(/<h1>([^<]*)<\/h1>/); return m ? m[1].replace(/&amp;/g, '&') : slug; };
 
@@ -97,13 +98,9 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const url = `${ORIGIN}/projects/${id}.html`, area = [areaName(p.primary_area), areaName(p.primary_area, true)];
   const imgs = (p.images || []).filter(i => i.src), credit = imgs[0] && imgs[0].credit ? [imgs[0].credit_zh || imgs[0].credit, imgs[0].credit] : null;
   const dk = devKey(p), dev = DEV[dk];
-  const num = n => Math.round(n).toLocaleString('en-US'), pct = x => (Math.round(x * 1000) / 10).toFixed(1) + '%';
   const wan = n => `${(n / 10000).toLocaleString('en-US', { maximumFractionDigits: 1 })} 萬泰銖`, mil = n => `THB ${(n / 1e6).toFixed(2).replace(/\.?0+$/, '')}M`;
-  /* rent worksheet: rents[] are monthly scenarios; letting fee 1 month, management 10%, common fee per sq m a month */
-  const R = c.rent && c.rent.price ? (() => {
-    const r = c.rent, rows = r.rents.map(m => { const y = m * 12, cost = m + y * 0.1 + r.fee * r.size * 12; return { m, y, g: y / r.price, n: (y - cost) / r.price, net: y - cost }; });
-    return { ...r, rows, fee12: r.fee * r.size * 12 };
-  })() : null;
+  /* rent worksheet: rents[] are monthly scenarios; the formula and its defaults are in yield-model.mjs */
+  const R = c.rent && c.rent.price ? { ...c.rent, ...yieldOf(c.rent) } : null;
   const scen = n => n === 3 ? [['保守', 'Conservative'], ['中間', 'Middle'], ['樂觀', 'Optimistic']] : [['保守', 'Conservative'], ['樂觀', 'Optimistic']];
   const faq = [...c.faq];
   if (c.rent) {
@@ -112,8 +109,8 @@ for (const [id, c] of Object.entries(CONTENT)) {
       `參考${r.ref[0]}，小靖估${r.label[0]}月租約 ${num(lo)} 到 ${num(hi)} 泰銖。這是依公開刊登租金的試算，實際以成交為準。`,
       `Based on ${r.ref[1]}, Sean estimates THB ${num(lo)} to ${num(hi)} a month for ${r.label[1]}. This is an estimate from public listings; actual rents depend on the deal.`]);
     if (R) faq.push([`${name} 淨投報多少？`, `What is the net yield at ${nameEn}?`,
-      `以 ${wan(R.price)}、${r.label[0]}試算，扣掉招租佣金、代管費和管理費後，淨投報約 ${pct(R.rows[0].n)} 到 ${pct(R.rows[R.rows.length - 1].n)}，還沒算空租期和稅費。`,
-      `Working from ${mil(R.price)} for ${r.label[1]}, the net yield after letting fees, management and the common fee is about ${pct(R.rows[0].n)} to ${pct(R.rows[R.rows.length - 1].n)}, before vacancies and tax.`]);
+      `以 ${wan(R.price)}、${r.label[0]}試算，扣掉公共管理費和 8% 房屋管理費後，除以初始總投入成本 ${num(R.invest)} 泰銖，預估淨投報約 ${pct(R.rows[0].n)} 到 ${pct(R.rows[R.rows.length - 1].n)}。這是試算，未計入空租期、招租佣金、維修和稅費。`,
+      `Working from ${mil(R.price)} for ${r.label[1]}, the estimated net yield is about ${pct(R.rows[0].n)} to ${pct(R.rows[R.rows.length - 1].n)}: rent less the common fee and an 8% house management fee, divided by a total initial outlay of THB ${num(R.invest)}. Vacancies, letting fees, repairs and taxes are not included.`]);
     faq.push([`${name} 管理費多少？`, `What is the common fee at ${nameEn}?`, r.feeSrc[0], r.feeSrc[1]]);
   }
 
@@ -194,16 +191,16 @@ for (const [id, c] of Object.entries(CONTENT)) {
       const sc = scen(R.rows.length);
       rentSec += `<h3>${T(['毛投報率大概多少？', 'What is the gross yield?'])}</h3><p>${T([`以 ${wan(R.price)}買到${r.label[0]}來算：`, `Assuming ${r.label[1]} bought for ${mil(R.price)}:`])}</p>`
         + tbl([['情境', 'Scenario'], ['月租', 'Monthly rent'], ['年租金', 'Annual rent'], ['毛投報', 'Gross yield']], R.rows.map((x, i) => [sc[i], [`${num(x.m)} 泰銖`, `THB ${num(x.m)}`], [`${num(x.y)} 泰銖`, `THB ${num(x.y)}`], [`約 ${pct(x.g)}`, `About ${pct(x.g)}`]]))
-        + `<h3>${T(['扣掉成本之後，淨投報還剩多少？', 'What is left after costs?'])}</h3><p>${T([`管理費${r.feeShort[0]}，再扣掉招租佣金和代管費：`, `Taking the common fee ${r.feeShort[1]}, then letting and management fees:`])}</p>`
+        + `<h3>${T(['扣掉成本之後，淨投報還剩多少？', 'What is left after costs?'])}</h3><p>${T([`公共管理費${r.feeShort[0]}，再扣掉年租金 8% 的房屋管理費，除以初始總投入成本：`, `Taking the common fee ${r.feeShort[1]}, less a house management fee of 8% of annual rent, divided by the total initial outlay:`])}</p>`
         + tbl([['項目', 'Item'], ...sc], [
           [['年租金', 'Annual rent'], ...R.rows.map(x => num(x.y))],
-          [['招租佣金', 'Letting fee'], ...R.rows.map(x => '−' + num(x.m))],
-          [['代管費 10%', 'Management 10%'], ...R.rows.map(x => '−' + num(x.y * 0.1))],
-          [[`管理費（${r.size} 平方米）`, `Common fee (${r.size} sq m)`], ...R.rows.map(() => '−' + num(R.fee12))],
-          [['淨收入', 'Net income'], ...R.rows.map(x => num(x.net))],
-          [['淨投報', 'Net yield'], ...R.rows.map(x => [`約 ${pct(x.n)}`, `About ${pct(x.n)}`])],
+          [[`公共管理費（${r.size} 平方米）`, `Common fee (${r.size} sq m)`], ...R.rows.map(() => '−' + num(R.fee12))],
+          [['房屋管理費 8%', 'House management fee 8%'], ...R.rows.map(x => '−' + num(x.manage))],
+          [['年度淨收入', 'Annual net income'], ...R.rows.map(x => num(x.net))],
+          [['初始總投入成本', 'Total initial outlay'], ...R.rows.map(() => num(R.invest))],
+          [['預估淨投報', 'Estimated net yield'], ...R.rows.map(x => [`約 ${pct(x.n)}`, `About ${pct(x.n)}`])],
         ])
-        + `<p class="small">${T(['試算方式：招租佣金以一個月租金計、代管費以年租金 10% 計，未含空租期、家具與稅費；管理費以每月每平方米計算，實際以管委會公告為準。租金參考資料整理於 ' + UPDATED_ZH + '。', 'Method: a letting fee of one month\'s rent and management at 10% of annual rent, before vacancies, furniture and tax; the common fee is charged per square metre a month, as set by the juristic person. Rent references compiled on ' + UPDATED_EN + '.'])}</p>`;
+        + `<p class="small">${T(costNote(R))}</p><p class="small">${T([`${ASSUME[0]}租金參考資料整理於 ${UPDATED_ZH}。`, `${ASSUME[1]} Rent references compiled on ${UPDATED_EN}.`])}</p>`;
     } else if (r.noYield) rentSec += `<p>${T(r.noYield)}</p><p class="small">${T(['租金參考資料整理於 ' + UPDATED_ZH + '，刊登價通常比成交價高一點。', 'Rent references compiled on ' + UPDATED_EN + '; asking rents are usually a little above agreed rents.'])}</p>`;
     rentSec += '\n';
   }

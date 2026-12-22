@@ -254,7 +254,7 @@ export default {
     map: 'COBE Ratchada-Rama 9, Thiam Ruam Mit Road, Huai Khwang, Bangkok',
     videos: [['ygZG4uoWklc', 'SC Asset 官方影片：COBE Ratchada-Rama 9 樣品屋', 'SC Asset official video: COBE Ratchada-Rama 9 show unit']],
     rent: {
-      size: 23, price: 2690000, rents: [13000, 14000, 15000], fee: 55, sink: ['每平方米 500 泰銖，23 平方米約 11,500 泰銖', 'THB 500 per sq m, or about THB 11,500 for 23 sq m'],
+      size: 23, price: 2690000, rents: [13000, 14000, 15000], fee: 55, sinkRate: 500, sink: ['每平方米 500 泰銖，23 平方米約 11,500 泰銖', 'THB 500 per sq m, or about THB 11,500 for 23 sq m'],
       label: ['約 23 平方米的 Studio', 'a studio of about 23 sq m'],
       ref: ['DDproperty 上 COBE Ratchada-Rama 9 的刊登租金', 'listed rents for COBE Ratchada-Rama 9 on DDproperty'],
       basis: [
@@ -367,7 +367,7 @@ export default {
       ]],
     ],
     pros: [['AP 頂級 Rhythm 系列，只有 303 戶。', 'AP\'s top Rhythm series with only 303 units.'], ['DONKI Mall 和 Big C 就在旁邊。', 'DONKI Mall and Big C right next door.'], ['三層頂樓公設，有無邊際泳池和 Spa。', 'Triplex rooftop facilities with an infinity pool and spa.']],
-    cons: [['離 BTS Ekkamai 約 1.2 公里。', 'About 1.2 km from BTS Ekkamai.'], ['總價 669 萬泰銖起，投報率約 4% 上下。', 'From THB 6.69M, with a yield of around 4%.']],
+    cons: [['離 BTS Ekkamai 約 1.2 公里。', 'About 1.2 km from BTS Ekkamai.'], ['總價 669 萬泰銖起，預估淨投報約 3.7% 到 4.6%。', 'From THB 6.69M, with an estimated net yield of about 3.7% to 4.6%.']],
     verdict: [['Rhythm Ekkamai Estate 適合想住在 Ekkamai、重視隱私和公設品質的自住買家和家庭，也適合鎖定外派租客的長期持有。它不是捷運站旁的建案，優勢在低戶數、品牌和巷內的生活機能。', 'Rhythm Ekkamai Estate suits owner-occupiers and families who want to live in Ekkamai and value privacy and facilities, and long-term holders targeting expatriate tenants. It is not next to a station; its strengths are the low unit count, the brand and life along the soi.']],
   },
 
@@ -779,7 +779,7 @@ export default {
     reads: ['check-bangkok-condo-real-price', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs'],
     map: 'Noble Around Sukhumvit 33, Sukhumvit 33, Khlong Tan Nuea, Watthana, Bangkok',
     rent: {
-      size: 26.6, price: 4700000, rents: [19000, 21000, 23000], fee: 70,
+      size: 26.6, price: 4700000, rents: [19000, 21000, 23000], fee: 70, furn: 0,
       label: ['約 26.6 平方米的套房', 'a studio of about 26.6 sq m'],
       ref: ['DDproperty 上 Noble Around Sukhumvit 33 的刊登租金', 'listed rents for Noble Around Sukhumvit 33 on DDproperty'],
       basis: [
@@ -868,7 +868,7 @@ export default {
     map: 'QUINTARA MHy\'ZEN Phrom Phong, Sukhumvit 39, Khlong Tan Nuea, Watthana, Bangkok',
     videos: [['bMa0mOboPCY', 'Eastern Star 官方影片：QUINTARA MHy\'ZEN Phrom Phong', 'Eastern Star official video: QUINTARA MHy\'ZEN Phrom Phong']],
     rent: {
-      size: 21, price: 2700000, rents: [14000, 15500, 17000], fee: 55, sink: ['第二期每平方米 550 泰銖，21 平方米約 11,550 泰銖', 'THB 550 per sq m in Phase 2, or about THB 11,550 for 21 sq m'],
+      size: 21, price: 2700000, rents: [14000, 15500, 17000], fee: 55, sinkRate: 550, furn: 0, sink: ['第二期每平方米 550 泰銖，21 平方米約 11,550 泰銖', 'THB 550 per sq m in Phase 2, or about THB 11,550 for 21 sq m'],
       label: ['約 21 平方米的 Studio', 'a studio of about 21 sq m'],
       ref: ['DDproperty 上 QUINTARA MHy\'ZEN Phrom Phong 的刊登租金', 'listed rents for QUINTARA MHy\'ZEN Phrom Phong on DDproperty'],
       basis: [

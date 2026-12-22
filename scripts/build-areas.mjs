@@ -12,28 +12,32 @@ import fs from 'fs';
 import path from 'path';
 import { AREA_LISTINGS_CSS, injectAreaListings } from './area-listings.mjs';
 import { loadProperties, listed, priceText, stationText, LABELS } from './property-db.mjs';
+import { yieldOf, handYields, range } from './yield-model.mjs';
+import C from './project-pages/new-batch.mjs';
+import X from './project-pages/extra.mjs';
 import { DB_CSS, card as dbCard, dict, saveDict, projectName, areaName } from './db-render.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const write = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== s) fs.writeFileSync(f, s); };
-const UPDATED = '2026-12-21', UPDATED_ZH = '2026 年 12 月 21 日';
+const UPDATED = '2026-12-22', UPDATED_ZH = '2026 年 12 月 22 日';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/* name, station, net yield and picture as on each project page; price and sales status come from data/properties.json below */
+/* name, station and picture as on each project page; price and sales status come from data/properties.json, the net yield
+   from yield-model.mjs, both below */
 const P = {
-  'nue-rama9': { name: '諾博尚璽 Nue Epic Asok-Rama 9', price: '299 萬泰銖起', status: '預售', station: 'MRT Rama 9 約 450 公尺', net: '約 4.3%–5.0%', img: '/img/projects/nue-rama9.jpg' },
-  'klos-ratchada7': { name: 'KLOS Ratchada 7 近悅', price: '319 萬泰銖起', status: '已完工', station: 'MRT 泰國文化中心站約 500 公尺', net: '約 3.9%–4.5%', img: '/img/projects/klos-ratchada7.jpg' },
-  'life-ratchada-rama9': { name: 'Life Ratchada-Rama 9', price: '356 萬泰銖起', status: '預售', station: 'MRT Phra Ram 9／泰國文化中心站約 750 公尺', net: '約 3.7%–4.2%', img: '/img/projects/g/lrr9-1.jpg' },
-  'life-rama4-asoke': { name: 'Life Rama4-Asoke', price: '459 萬泰銖起', status: '已完工', station: 'MRT 詩麗吉國際會議中心站約 450 公尺', net: '約 3.5%–3.9%', img: '/img/projects/life-card.jpg' },
-  'aspire': { name: 'Aspire Sukhumvit-Rama 4', price: '200 多萬泰銖起', status: '已完工', station: 'BTS Phra Khanong 約 600 公尺', net: '約 4.5%–5.3%', img: '/img/projects/g/aspire-1.jpg' },
-  'xelf': { name: 'Xelf by Sansiri', price: '359 萬泰銖起', status: '預售', station: 'BTS Thong Lor 約 900 公尺（有接駁車）', net: '約 3.7%–4.3%', img: '/img/projects/xelf-card.jpg' },
-  'xt10-ekkamai': { name: 'XT 10 Ekkamai', price: '390 萬泰銖起', status: '預售', station: 'BTS Ekkamai 約 1.5 公里（有接駁車）', net: '約 4.2%', img: '/img/projects/xt10-ekkamai.jpg' },
-  'valles-haus': { name: 'Valles Haus', price: '440 萬泰銖起', status: '已完工', station: 'BTS On Nut 約 1.3 公里（有接駁車）', net: '約 4.0%', img: '/img/projects/valles-haus.jpg' },
-  'goodday-101': { name: 'Good Day Sukhumvit 101', price: '199 萬泰銖起', status: '預售', station: 'BTS Punnawithi 約 1.6 公里（有接駁車）', net: '約 3.6%–5.3%', img: '/img/projects/goodday-101.jpg' },
-  'life-udomsuk-station': { name: 'Life Udomsuk Station', price: '1 房約 399 萬泰銖起', status: '預售', station: 'BTS Udomsuk 約 100 公尺', net: '約 3.3%–3.8%', img: '/img/projects/g/ud-3.jpg' },
-  'love-charoen-nakhon': { name: 'LOVE Charoen Nakhon', price: '339 萬泰銖起（河景戶）', status: '預售', station: 'BTS Krung Thon Buri 約 1.5 公里', net: '約 3.9%–4.8%', img: '/img/projects/g/love-1.jpg' },
+  'nue-rama9': { name: '諾博尚璽 Nue Epic Asok-Rama 9', station: 'MRT Rama 9 約 450 公尺', img: '/img/projects/nue-rama9.jpg' },
+  'klos-ratchada7': { name: 'KLOS Ratchada 7 近悅', station: 'MRT 泰國文化中心站約 500 公尺', img: '/img/projects/klos-ratchada7.jpg' },
+  'life-ratchada-rama9': { name: 'Life Ratchada-Rama 9', station: 'MRT Phra Ram 9／泰國文化中心站約 750 公尺', img: '/img/projects/g/lrr9-1.jpg' },
+  'life-rama4-asoke': { name: 'Life Rama4-Asoke', station: 'MRT 詩麗吉國際會議中心站約 450 公尺', img: '/img/projects/life-card.jpg' },
+  'aspire': { name: 'Aspire Sukhumvit-Rama 4', station: 'BTS Phra Khanong 約 600 公尺', img: '/img/projects/g/aspire-1.jpg' },
+  'xelf': { name: 'Xelf by Sansiri', station: 'BTS Thong Lor 約 900 公尺（有接駁車）', img: '/img/projects/xelf-card.jpg' },
+  'xt10-ekkamai': { name: 'XT 10 Ekkamai', station: 'BTS Ekkamai 約 1.5 公里（有接駁車）', img: '/img/projects/xt10-ekkamai.jpg' },
+  'valles-haus': { name: 'Valles Haus', station: 'BTS On Nut 約 1.3 公里（有接駁車）', img: '/img/projects/valles-haus.jpg' },
+  'goodday-101': { name: 'Good Day Sukhumvit 101', station: 'BTS Punnawithi 約 1.6 公里（有接駁車）', img: '/img/projects/goodday-101.jpg' },
+  'life-udomsuk-station': { name: 'Life Udomsuk Station', station: 'BTS Udomsuk 約 100 公尺', img: '/img/projects/g/ud-3.jpg' },
+  'love-charoen-nakhon': { name: 'LOVE Charoen Nakhon', station: 'BTS Krung Thon Buri 約 1.5 公里', img: '/img/projects/g/love-1.jpg' },
 };
 
 /* blog articles about one project, by file-name prefix */
@@ -230,14 +234,17 @@ const AREAS = [
 const DB = loadProperties(), DBL = listed(DB), byId = Object.fromEntries(DBL.map(p => [p.property_id, p]));
 const D = dict(), L = D.L;
 L('未估算', 'Not estimated');
+/* the net yield shown on each project page */
+const NET = { ...handYields(), ...Object.fromEntries(Object.entries({ ...C, ...X }).filter(([, c]) => c.rent && c.rent.price).map(([id, c]) => [id, yieldOf(c.rent)])) };
+const netText = id => NET[id] ? L(`約 ${range(NET[id], 'n', '–')}`, `About ${range(NET[id], 'n', '–')}`) : '未估算';
 /* price and sales status on the cards, tables and nearby links: the developer's published figure, or 價格待確認 */
 for (const p of DBL) {
   if (!p.page) continue;
   const img = (p.images || []).find(i => i.src);
-  P[p.property_id] = Object.assign(P[p.property_id] || { name: projectName(p), station: stationText(p), net: '未估算', img: img ? img.src : '' },
-    { price: L(priceText(p), priceText(p, true)), status: L(LABELS.sales_status[p.sales_status][0], LABELS.sales_status[p.sales_status][1]) });
+  P[p.property_id] = Object.assign(P[p.property_id] || { name: projectName(p), station: stationText(p), img: img ? img.src : '' },
+    { net: netText(p.property_id), price: L(priceText(p), priceText(p, true)), status: L(LABELS.sales_status[p.sales_status][0], LABELS.sales_status[p.sales_status][1]) });
 }
-for (const s of Object.keys(P)) if (!byId[s]) console.warn(`${s}: not in data/properties.json, keeps the price written here`);
+for (const s of Object.keys(P)) if (!byId[s]) console.warn(`${s}: not in data/properties.json, has no price, status or yield here`);
 /* "which projects do you recommend here?" is answered from the data, so it follows every price change */
 const enName = s => byId[s] ? byId[s].project_name_en : P[s].name;
 const enPS = s => byId[s] ? `${priceText(byId[s], true)}, ${LABELS.sales_status[byId[s].sales_status][1].toLowerCase()}` : '';
@@ -321,7 +328,7 @@ for (const a of AREAS) {
   const sec = a.sections.map(s => `<h2>${s.h}</h2>` + (s.p || []).map(t => `<p>${t}</p>`).join('') + (s.pts ? `<ul class="pts">${s.pts.map(t => `<li>${t}</li>`).join('')}</ul>` : '')).join('\n');
   const table = `<div class="tbl"><table><thead><tr><th>建案</th><th>起價</th><th>狀態</th><th>離捷運</th><th>小靖估淨投報</th></tr></thead><tbody>`
     + a.projects.map(s => `<tr><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${P[s].price}</td><td>${P[s].status}</td><td>${P[s].station}</td><td>${P[s].net}</td></tr>`).join('')
-    + `</tbody></table></div><p class="vcap">淨投報是小靖在各建案頁的試算，已扣招租佣金、代管費和管理費，未含空租期、家具與稅費。</p>`;
+    + `</tbody></table></div><p class="vcap">${L('淨投報是小靖在各建案頁的試算：（年租金 − 公共管理費 − 8% 房屋管理費）÷ 初始總投入成本（房價、過戶費、維修基金、家具及家電）。未計入空租期、招租佣金、維修與稅費，不是保證收益。', 'Net yields are Sean\'s estimates from each project page: (annual rent − common fee − 8% house management fee) ÷ total initial outlay (price, transfer fee, sinking fund, furniture and appliances). Vacancies, letting fees, repairs and taxes are not included, and returns are not guaranteed.')}</p>`;
   const others = AREAS.filter(o => o !== a);
   const html = head({ title: a.title, desc: a.desc, urlPath, img: a.img, ld })
     + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a> › <a href="/areas/">區域指南</a></p><span class="cat">區域指南</span><h1>${a.h1}</h1><p style="margin:0;color:#c4cbd8">${a.lead}</p></div></header>\n`

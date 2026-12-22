@@ -41,6 +41,7 @@
   P(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return d + ' ' + MON[m - 1] + ' ' + y; });
   P(/^對 (.+) 有興趣？$/, function (_, n) { return 'Interested in ' + part(n) + '?'; });
   P(/^想知道 (.+) 適不適合投資？$/, function (_, n) { return 'Is ' + part(n) + ' a good investment for you?'; });
+  P(/^約 ([\d.]+%(?:–[\d.]+%)?)$/, function (_, n) { return 'About ' + n; });
   P(/^([\d,]+) 泰銖$/, function (_, n) { return 'THB ' + n; });
   P(/^฿([\d,]+)⟦0⟧／月⟦\/0⟧$/, function (_, n) { return '฿' + n + '⟦0⟧/mo⟦/0⟧'; });
   P(/^⟦0⟧物件編號 ⟦\/0⟧(.+)$/, function (_, c) { return '⟦0⟧Listing ID\u00a0⟦/0⟧' + c; });

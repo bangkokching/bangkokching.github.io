@@ -92,7 +92,7 @@ export default {
       ]],
     ],
     pros: [['BTS Thong Lo 約 250 公尺。', 'About 250 m to BTS Thong Lo.'], ['24 小時共享工作空間、清潔與洗衣服務。', '24-hour co-working space plus cleaning and laundry services.'], ['已完工，出租刊登多、租金行情透明。', 'Complete, with many rental listings and transparent rents.']],
-    cons: [['Ananda 官網沒有公開售價和管理費。', 'Ananda does not publish prices or the common fee.'], ['總價高，投報率約 4% 上下。', 'High prices put the yield at around 4%.'], ['小坪數為主，家庭客群比較少。', 'Mostly small units, with few family tenants.']],
+    cons: [['Ananda 官網沒有公開售價和管理費。', 'Ananda does not publish prices or the common fee.'], ['總價高，預估淨投報約 2.9% 到 3.4%。', 'High prices put the estimated net yield at about 2.9% to 3.4%.'], ['小坪數為主，家庭客群比較少。', 'Mostly small units, with few family tenants.']],
     verdict: [['Culture Thonglor 適合想要捷運站旁、通羅地址、以小坪數出租給單身外派或上班族的買家。投報率不算高，優勢在出租容易和地段保值；建議和附近同樣小坪數的大樓比較每平方米價格後再決定。', 'Culture Thonglor suits buyers who want a Thong Lo address next to the BTS and plan to let a small unit to single expatriates or professionals. The yield is modest; its strengths are ease of letting and a location that holds value. Compare the price per square metre with similar small units nearby before deciding.']],
   },
 
@@ -212,7 +212,7 @@ export default {
 
   'goodday-sukhumvit-93': {
     rent: {
-      size: 26, price: 1750000, rents: [9000, 10500, 12000], fee: 56,
+      size: 26, price: 1750000, rents: [9000, 10500, 12000], fee: 56, furn: 0,
       label: ['26 平方米的 1 房', 'a 26 sq m one-bedroom'],
       ref: ['Good Day Sukhumvit 93 的實際出租成交', 'actual lettings at Good Day Sukhumvit 93'],
       basis: [
@@ -230,7 +230,7 @@ export default {
         ['預算有限的上班族、學生，以及在 On Nut 到 Punnawithi 一帶工作的人。附家具交屋，房東不用再花錢買家具，可以很快開始出租。', 'Office workers and students on a budget, and people working between On Nut and Punnawithi. Units are handed over furnished, so landlords can start letting quickly without buying furniture.'],
       ]],
       ['這個地段有什麼缺點？', 'What are the drawbacks of the location?', [
-        ['離 BTS 1.2 公里，不是走路就到捷運，每天要搭捷運通勤的租客會比較在意。租金本身不高，扣掉管理費和代管費後，淨收入的金額不大。', 'At 1.2 km from the BTS it is not a walk-to-station project, which matters to daily rail commuters. Rents are modest, so after the common fee and management the net income is small in absolute terms.'],
+        ['離 BTS 1.2 公里，不是走路就到捷運，每天要搭捷運通勤的租客會比較在意。租金本身不高，扣掉公共管理費和房屋管理費後，淨收入的金額不大。', 'At 1.2 km from the BTS it is not a walk-to-station project, which matters to daily rail commuters. Rents are modest, so after the common fee and house management fee the net income is small in absolute terms.'],
       ]],
     ],
     pros: [['總價 175 萬泰銖起，是小靖整理的建案裡最低的之一。', 'From THB 1.75M, one of the lowest prices Sean covers.'], ['已完工、附家具，可以馬上出租。', 'Complete and furnished, ready to let at once.'], ['小靖有實際出租經驗，租金行情清楚。', 'Sean has let units here, so rents are well understood.']],
@@ -271,7 +271,7 @@ export default {
     tours: { items: [['Rhythm Charoennakhon Iconic 360° 導覽（建商官方）', 'Rhythm Charoennakhon Iconic 360° tour (developer)', 'https://at-bangkok.com/virtualtours/RHYTHM-CHAROENNAKHON-ICONIC/']] },
     videos: [['Uv6oP3rIP94', 'AP Thailand 官方影片：Rhythm Charoennakhon Iconic', 'AP Thailand official video: Rhythm Charoennakhon Iconic']],
     rent: {
-      size: 35, price: 7900000, rents: [26000, 28000, 30000], fee: 65, sink: ['依 FazWaz 資料約每平方米 550 泰銖，35 平方米約 19,250 泰銖', 'about THB 550 per sq m according to FazWaz, or about THB 19,250 for 35 sq m'],
+      size: 35, price: 7900000, rents: [26000, 28000, 30000], fee: 65, sinkRate: 550, sink: ['依 FazWaz 資料約每平方米 550 泰銖，35 平方米約 19,250 泰銖', 'about THB 550 per sq m according to FazWaz, or about THB 19,250 for 35 sq m'],
       label: ['35 平方米的 1 房', 'a 35 sq m one-bedroom'],
       ref: ['Rhythm Charoennakhon Iconic 的刊登租金', 'listed rents for Rhythm Charoennakhon Iconic'],
       basis: [
@@ -289,11 +289,11 @@ export default {
         ['想要河景和商場樓下生活的外國專業人士、在 Sathorn 和 Silom 上班的高收入上班族，以及喜歡河岸生活的長住客。ICONSIAM 每年的跨年煙火，在這裡的高樓層看得最清楚。', 'Foreign professionals who want a river view with a mall on the doorstep, well-paid workers in Sathorn and Silom, and long-stay residents who enjoy riverside living. ICONSIAM\'s New Year fireworks are best seen from its upper floors.'],
       ]],
       ['這個地段有什麼缺點？', 'What are the drawbacks of the location?', [
-        ['ICONSIAM 周邊週末和節日人潮多，Charoen Nakhon 路會塞車。總價 790 萬泰銖起，比河西岸其他建案高很多，投報率約 4% 上下。', 'Crowds around ICONSIAM at weekends and holidays mean traffic on Charoen Nakhon Road. From THB 7.9M it costs far more than other west-bank projects, and the yield is around 4%.'],
+        ['ICONSIAM 周邊週末和節日人潮多，Charoen Nakhon 路會塞車。總價 790 萬泰銖起，比河西岸其他建案高很多，預估淨投報約 3.2% 到 3.7%。', 'Crowds around ICONSIAM at weekends and holidays mean traffic on Charoen Nakhon Road. From THB 7.9M it costs far more than other west-bank projects, and the estimated net yield is about 3.2% to 3.7%.'],
       ]],
     ],
     pros: [['ICONSIAM 對面，BTS 金線站約 100 公尺。', 'Opposite ICONSIAM, about 100 m from a Gold Line station.'], ['頂樓河景泳池和 Iconic Lounge，景觀一流。', 'A river-view rooftop pool and the Iconic Lounge, with first-rate views.'], ['已完工，AP 和三菱地所合作。', 'Complete, built by AP with Mitsubishi Estate.']],
-    cons: [['總價高，投報率約 4% 上下。', 'High prices and a yield of around 4%.'], ['ICONSIAM 周邊假日人潮和車流多。', 'Crowds and traffic around ICONSIAM at weekends.']],
+    cons: [['總價高，預估淨投報約 3.2% 到 3.7%。', 'High prices and an estimated net yield of about 3.2% to 3.7%.'], ['ICONSIAM 周邊假日人潮和車流多。', 'Crowds and traffic around ICONSIAM at weekends.']],
     verdict: [['Rhythm Charoennakhon Iconic 是河西岸最頂級的位置之一，適合想要河景和 ICONSIAM 生活圈的自住買家，也適合重視地段保值的長期持有。它不是高投報的建案，優勢在景觀、品牌和稀缺的位置。', 'Rhythm Charoennakhon Iconic occupies one of the best positions on the west bank. It suits owner-occupiers who want a river view and the ICONSIAM lifestyle, and long-term holders who value a location that holds its worth. It is not a high-yield buy; its strengths are the view, the brand and a scarce site.']],
   },
 
@@ -318,7 +318,7 @@ export default {
       ]],
     ],
     pros: [['BTS Phrom Phong 約 350 公尺，EM District 商圈旁。', 'About 350 m to BTS Phrom Phong, beside the EM District.'], ['Noble 的設計品牌，全案 358 戶。', 'A Noble design-led project of 358 units.']],
-    cons: [['預計 2031 年才完工，預售期很長。', 'Not due until 2031, a long pre-sale period.'], ['官網還沒有公開價格和房型。', 'Prices and unit types are not yet published.'], ['總價高，投報率約 4% 上下。', 'High prices and a yield of around 4%.']],
+    cons: [['預計 2031 年才完工，預售期很長。', 'Not due until 2031, a long pre-sale period.'], ['官網還沒有公開價格和房型。', 'Prices and unit types are not yet published.'], ['總價高，預估淨投報約 3.2% 到 3.9%。', 'High prices and an estimated net yield of about 3.2% to 3.9%.']],
     verdict: [['Noble Emmerse 適合看好 Phrom Phong 長期發展、不急著收租、可以接受長預售期的買家。它的優勢是地段，風險是時間；建議先登記拿正式價目表，再和附近已完工的建案比較。', 'Noble Emmerse suits buyers who believe in Phrom Phong for the long term, are in no hurry for rental income and can accept a long pre-sale period. Its strength is the location and its risk is time; register for the official price list first and compare it with completed projects nearby.']],
   },
 };
