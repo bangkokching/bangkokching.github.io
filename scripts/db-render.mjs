@@ -79,7 +79,7 @@ export const lineHref = msg => 'https://line.me/R/oaMessage/@bkkhouse/?' + encod
 
 export const DB_CSS = '.dbfind{margin:6px 0 18px;font-weight:700}.dbfind a{color:#8a6420}.dbl{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:8px 0 12px}'
   + '.dbc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;line-height:1.55}.dbc:hover{border-color:var(--gold)}'
-  + '.dbc .dbi{display:block;position:relative}.dbc .dbi img,.dbc .dbi .noimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}'
+  + '.dbc .dbi{display:block;position:relative}.dbc .dbi img,.dbc .dbi .noimg{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}.dbc .dbi img.fit{object-fit:contain;background:#14213a}'
   + '.dbc .noimg{display:grid;place-items:center;padding:12px;text-align:center;color:var(--mute);font-family:"Noto Serif TC",serif;font-size:18px}'
   + '.dbc .dbcr{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}'
   + '.dbc .dbb{display:flex;flex-direction:column;gap:2px;padding:10px 14px 14px;flex:1}.dbc .dbn{font-size:17px;color:inherit;text-decoration:none}.dbc a.dbn:hover{color:#8a6420}'
@@ -89,12 +89,15 @@ export const DB_CSS = '.dbfind{margin:6px 0 18px;font-weight:700}.dbfind a{color
   + '.dbc .dbx{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.dbc .dbx a{flex:1;text-align:center;font-size:14px;font-weight:700;border-radius:999px;padding:6px 10px;text-decoration:none;white-space:nowrap}'
   + '.dbc .dbx .go{border:1px solid var(--gold);color:#8a6420}.dbc .dbx .ln{background:#06c755;color:#fff}';
 
+/* card photos about twice as wide as they are high: shown whole instead of cropped to the 16:10 frame */
+const WIDE = new Set(['klos-ratchada7', 'nue-rama9', 'xt10-ekkamai', 'valles-haus', 'noble-be33', 'noble-around-sukhumvit-33']);
+
 /* one project card; from = [zh, en] name of the page it sits on, sent with the LINE message */
 export function card(p, d, L, from, { cta = 'area_db' } = {}) {
   const name = projectName(p), img = photo(p), page = pagePath(p);
   L(name, p.project_name_en);
   const pic = img
-    ? `<img src="${esc(img.src)}" alt="${esc(L(`${name} 外觀`, `${p.project_name_en} exterior`))}" loading="lazy" width="640" height="400">${img.credit ? `<span class="dbcr">${esc(L(`圖片來源：${img.credit_zh || img.credit}`, `Image: ${img.credit}`))}</span>` : ''}`
+    ? `<img${WIDE.has(p.property_id) ? ' class="fit"' : ''} src="${esc(img.src)}" alt="${esc(L(`${name} 外觀`, `${p.project_name_en} exterior`))}" loading="lazy" width="640" height="400">${img.credit ? `<span class="dbcr">${esc(L(`圖片來源：${img.credit_zh || img.credit}`, `Image: ${img.credit}`))}</span>` : ''}`
     : `<span class="noimg">${esc(name)}</span>`;
   const facts = [stationText(p), L(unitsText(p), unitsText(p, true)), L(statusText(p), statusText(p, true))].filter(Boolean);
   const stale = isStale(p, d);
