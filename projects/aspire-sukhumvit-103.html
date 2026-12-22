@@ -9,7 +9,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=3fd9fea3"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=eac29f28"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aspire Sukhumvit 103｜Udomsuk 路・Sukhumvit 103・299 萬泰銖起｜曼谷小靖</title><meta name="description" content="AP Thailand 在 Udomsuk 路的低層寵物友善社區，6 棟 8 層共 1,126 戶，離 BTS Udom Suk 約 900 公尺，1 房到 2 房 27 到 45 平方米。299 萬泰銖起。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。"><link rel="canonical" href="https://bangkokching.com/projects/aspire-sukhumvit-103.html"><link rel="alternate" hreflang="zh-Hant" href="https://bangkokching.com/projects/aspire-sukhumvit-103.html"><link rel="alternate" hreflang="en" href="https://bangkokching.com/en/projects/aspire-sukhumvit-103.html"><link rel="alternate" hreflang="x-default" href="https://bangkokching.com/projects/aspire-sukhumvit-103.html">
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="Aspire Sukhumvit 103｜Udomsuk 路・Sukhumvit 103・299 萬泰銖起｜曼谷小靖"><meta property="og:description" content="AP Thailand 在 Udomsuk 路的低層寵物友善社區，6 棟 8 層共 1,126 戶，離 BTS Udom Suk 約 900 公尺，1 房到 2 房 27 到 45 平方米。299 萬泰銖起。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。"><meta property="og:url" content="https://bangkokching.com/projects/aspire-sukhumvit-103.html"><meta property="og:image" content="https://bangkokching.com/img/projects/db/aspire-sukhumvit-103/1.webp">
@@ -87,6 +87,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
+ else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
+  if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
+  else if(o.page_type==='area'&&d==='/search/'){track('area_to_search',o);}
+  else if(o.page_type==='article'&&/^article_/.test(o.cta_location)){track('article_cta_click',o);}}
 },true);
 function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
  o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
@@ -120,7 +124,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  d.showModal();
 });
 </script>
-<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
+<nav><div class="w"><a class="brand" href="/"><img src="/img/mark-light.png" alt=""><span><b>曼谷小靖</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/blog/">小靖專欄</a><a href="/ebook/">電子書</a><a href="/projects/">推薦建案</a><a href="/faq.html">買房問答</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE 諮詢</a></div></div></nav>
 <header class="hd"><div class="w2"><span class="cat">推薦建案</span><h1>Aspire Sukhumvit 103</h1><p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">299 萬泰銖起</p><!--psrc--><p style="margin:0 0 10px;font-size:14px">起價來源：建商官網公開起價（2026-12-21 查看）</p><!--/psrc--><div class="facts"><span>銷售中</span><span>AP Thailand × Mitsubishi Estate</span><span>Udomsuk 路・Sukhumvit 103</span></div><div class="trust"><span>✓ 真人顧問親自篩選</span><span>✓ 規格與價格來自建商官網</span><span>✓ 起價標明來源與日期</span><span>✓ 可預約實地看房</span></div><p class="upd">資料更新：2026 年 12 月 22 日</p><!--hcta--><div class="hcta" id="hcta"><a class="btn b-gold" href="/?project=aspire-sukhumvit-103&amp;cta=project_hero#contact" data-inq="form" data-cta="project_hero">詢問這個建案</a><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%BB%BA%E6%A1%88%EF%BC%9AAspire%20Sukhumvit%20103" target="_blank" rel="noopener" data-inq="line" data-cta="project_hero">LINE 諮詢此建案</a></div><p class="hnote">免費索取最新價目表、格局圖與付款方式，也可以預約實地或視訊看房。</p><!--/hcta--></div></header>
 <main><article class="w2">
 <!--qa--><div class="sqa"><b>小靖快答</b><ul><li>Aspire Sukhumvit 103 是 AP 在 Udomsuk 路的新低層社區，6 棟 8 層共 1,126 戶，建商公告起價 299 萬泰銖。</li><li>C 棟和 D 棟是寵物友善大樓，社區有寵物美容、遊戲室和寵物花園，公設總面積超過 6,000 平方米。</li><li>離 BTS Udom Suk 約 900 公尺，也靠近 MRT 黃線 Si Udom 站和 Cloud 11。</li></ul><small>資料截止：2026 年 12 月 22 日・<a href="/areas/onnut-udomsuk.html">看 On Nut／Udomsuk／Bang Na 區域指南</a></small></div><!--/qa-->

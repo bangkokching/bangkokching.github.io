@@ -70,7 +70,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['大型社區多：Nue Epic Asok-Rama 9 全案 3,107 戶，交屋後同社區會有很多單位同時出租和轉售。', '高樓林立：想住安靜的住宅區，或需要國際學校就在附近的人，可以再比較其他區域。', '預售案要等：推薦建案裡有預售也有已完工，買預售要考慮施工進度和交屋時的市場狀況。'] },
     ],
     projects: ['nue-rama9', 'klos-ratchada7', 'life-ratchada-rama9', 'aspire-huai-khwang', 'thebase-urban-rama9', 'cobe-ratchada-rama9'],
-    reads: ['central-grand-rama9', 'nue-epic-rama9-location', 'klos-ratchada7-location', 'nue-epic-rama9-rent-yield', 'klos-ratchada7-rent-yield'],
+    reads: ['central-grand-rama9', 'nue-epic-rama9-location', 'klos-ratchada7-location', 'nue-epic-rama9-rent-yield', 'klos-ratchada7-rent-yield', 'thailand-property-budget-cash'],
     faq: [
       ['Rama 9 適合買房出租嗎？', '適合想鎖定上班族租客的投資人。Rama 9 一帶約有 19 棟 A 級商辦，泰國證券交易所和許多企業總部都在這裡，還能轉乘機場線，租屋需求穩定。要注意的是大型社區多，同社區的出租競爭也多。'],
       ['Rama 9 到素萬那普機場方便嗎？', '方便。從 MRT Rama 9 搭一站到 Phetchaburi，轉乘 Makkasan 站的機場線，就能直達素萬那普機場。'],
@@ -100,7 +100,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['大社區出租競爭：Life Rama4-Asoke 全案 1,237 戶、Aspire 1,323 戶，出租時要靠裝潢、樓層和景觀做出差異。', '視野會變：Aspire 前方基地還有 AP 的新案，部分座向的視野會受影響。', '坪數小：Xelf 最小戶型只有 23.75 平方米，每平方米單價也不算低。'] },
     ],
     projects: ['life-rama4-asoke', 'aspire', 'life-sukhumvit-rama4', 'xelf'],
-    reads: ['aspire-rama4-location', 'aspire-sukhumvit-rama4-review', 'aspire-rama4-rent-yield', 'xelf-sansiri-location'],
+    reads: ['aspire-rama4-location', 'aspire-sukhumvit-rama4-review', 'aspire-rama4-rent-yield', 'xelf-sansiri-location', 'thailand-property-budget-cash'],
     faq: [
       ['Rama 4 適合買房出租嗎？', '適合想鎖定新商業區上班族的投資人。One Bangkok、Dusit Central Park 和詩麗吉國家會議中心都在這條路上，租屋需求穩定。要注意大社區的出租競爭。'],
       ['Rama 4 有哪些推薦建案？', '小靖目前推薦 3 個：Life Rama4-Asoke（459 萬泰銖起，已完工）、Aspire Sukhumvit-Rama 4（200 多萬泰銖起，已完工）和 Xelf by Sansiri（359 萬泰銖起，預售）。'],
@@ -130,7 +130,7 @@ const AREAS = [
       { h: '和其他區域怎麼比？', pts: ['預算有限、想用預售價進場：看 Rama 9／Ratchada 或 Rama 4／Phra Khanong，離 Asok 都只有幾站。', '想要日本和外派租客、又想要預售價：看通羅／Ekkamai 的預售建案。', '想要成屋、市中心地段：Asoke／Phrom Phong 是素坤逸路上最核心的一段。'] },
     ],
     projects: ['noble-emmerse-phromphong', 'noble-be33', 'noble-around-sukhumvit-33', 'quintara-mhyzen-phromphong'],
-    reads: ['check-bangkok-condo-real-price', 'bangkok-resale-exit', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs'],
+    reads: ['check-bangkok-condo-real-price', 'bangkok-resale-exit', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs', 'thailand-property-budget-cash'],
     faq: [
       ['Asoke 和 Phrom Phong 適合買房出租嗎？', '適合重視地段、想買成屋馬上出租的人。Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，出租需求穩定；缺點是每平方米單價高，同樣預算買到的坪數比較小。'],
       ['Asoke／Phrom Phong 有推薦的預售建案嗎？', '有，但不多。Noble Emmerse Phrom Phong 是目前這一區介紹的預售案，官網預計 2031 年 8 月完工；其他介紹的建案都已完工。預算想再低一點，可以看 Rama 9／Ratchada 或 Rama 4／Phra Khanong 的預售案。'],
@@ -160,7 +160,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依平台資料 Xelf 預計 2028 年 7 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不一定是走路幾分鐘：XT 10 Ekkamai 和 Xelf 都要靠接駁車、計程車或摩托計程車。'] },
     ],
     projects: ['xt10-ekkamai', 'xelf', 'noble-form-thonglor', 'culture-thonglor', 'via-61', 'via-34', 'rhythm-ekkamai-estate'],
-    reads: ['xt10-ekkamai-location', 'xt10-ekkamai-review', 'xelf-sansiri-location', 'xelf-sansiri-review', 'check-bangkok-condo-real-price'],
+    reads: ['xt10-ekkamai-location', 'xt10-ekkamai-review', 'xelf-sansiri-location', 'xelf-sansiri-review', 'check-bangkok-condo-real-price', 'thailand-property-budget-cash'],
     faq: [
       ['通羅和 Ekkamai 適合買房出租嗎？', '適合想鎖定日本和外派租客的投資人。這一區生活機能最成熟，租金比外圍區域高，出租也比較穩定；缺點是每平方米單價高。'],
       ['通羅／Ekkamai 有哪些推薦建案？', '小靖目前推薦 2 個：XT 10 Ekkamai（390 萬泰銖起，預售）和 Xelf by Sansiri（359 萬泰銖起，預售）。'],
@@ -190,7 +190,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['不少建案離 BTS 要搭接駁車，看屋時要問清楚班次和營運時間。', '大型社區出租競爭：Life Udomsuk Station 全案約 1,004 戶，交屋時會一起出租。', '周邊已經有其他完工的社區在出租，租金不能只看樂觀情境。'] },
     ],
     projects: ['goodday-101', 'life-udomsuk-station', 'valles-haus', 'aspire-onnut-station', 'aspire-sukhumvit-103', 'goodday-sukhumvit-93', 'eiris-haus'],
-    reads: ['goodday-101-location', 'goodday-101-review', 'valles-haus-location', 'goodday-101-rent-yield', 'valles-haus-rent-yield'],
+    reads: ['goodday-101-location', 'goodday-101-review', 'valles-haus-location', 'goodday-101-rent-yield', 'valles-haus-rent-yield', 'thailand-property-budget-cash'],
     faq: [
       ['On Nut 和 Udomsuk 適合買房出租嗎？', '適合預算有限、鎖定科技園區上班族或家庭客的投資人。True Digital Park、Cloud 11 帶來工作人口，T77 社區有國際學校；要注意不少建案離 BTS 要搭接駁車。'],
       ['On Nut／Udomsuk 有哪些推薦建案？', '小靖目前推薦 3 個：Good Day Sukhumvit 101（199 萬泰銖起，預售）、Life Udomsuk Station（1 房約 399 萬泰銖起，預售）和 Valles Haus（440 萬泰銖起，已完工）。'],
@@ -219,7 +219,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['離 BTS 比較遠：LOVE 到 BTS Krung Thon Buri 約 1.5 公里。', '河景才是賣點：非河景戶的租金會接近區域一般行情，不要用河景戶的租金去估。', '預售等待期：依平台資料，LOVE Charoen Nakhon 約 2029 年第二季完工。'] },
     ],
     projects: ['love-charoen-nakhon', 'life-charoennakhon-sathorn', 'rhythm-charoennakhon-iconic', 'flo-by-sansiri', 'supalai-tyme-charoen-nakhon'],
-    reads: ['bangkok-condos-under-5m-compare', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'bangkok-resale-exit'],
+    reads: ['bangkok-condos-under-5m-compare', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'bangkok-resale-exit', 'thailand-property-budget-cash'],
     faq: [
       ['Charoen Nakhon 適合買房嗎？', '適合想要河景、又不想離市中心太遠的人。ICONSIAM 就在這條路上，過河就是 Sathorn 和 Silom；要注意離 BTS 比較遠，河景和非河景的租金差很多。'],
       ['Charoen Nakhon 有哪些推薦建案？', '小靖目前推薦 LOVE Charoen Nakhon：Sansiri 和三井不動產合作，城市景觀 1 房約 239 萬泰銖起，河景戶 339 萬泰銖起，預售。'],

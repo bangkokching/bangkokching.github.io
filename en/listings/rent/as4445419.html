@@ -9,7 +9,7 @@
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=3fd9fea3"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=eac29f28"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aspire Sukhumvit Rama4 2 bed 2 bath (combined unit), 62 sq m for rent | ฿35,000/month | Bangkok Ching</title><meta name="description" content="Aspire Sukhumvit Rama4 in Phra Khanong, Bangkok, for rent: 2 bed 2 bath (combined unit), 62 sq m, floor 27, ฿35,000/month. Listing AS4445419. Photos and video on this page; message Sean on LINE to book a viewing.">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:title" content="Aspire Sukhumvit Rama4 2 bed 2 bath (combined unit), 62 sq m for rent | ฿35,000/month | Bangkok Ching"><meta property="og:description" content="Aspire Sukhumvit Rama4 in Phra Khanong, Bangkok, for rent: 2 bed 2 bath (combined unit), 62 sq m, floor 27, ฿35,000/month. Listing AS4445419. Photos and video on this page; message Sean on LINE to book a viewing."><meta property="og:url" content="https://bangkokching.com/en/listings/rent/as4445419.html"><meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczNzr50VtI-skICQyPbVxu70qYPisKlkJil-OCXquOsD7-nAa-Ow_iWZdXkLDMVcclulWEbQt64Za7mwKKGPhlDaL43VCPyGR3aylwoRfp6jcE_Un-OA=w1200-h630-c"><meta property="og:site_name" content="Sean, Bangkok Ching">
@@ -166,6 +166,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
+ else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
+  if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
+  else if(o.page_type==='area'&&d==='/search/'){track('area_to_search',o);}
+  else if(o.page_type==='article'&&/^article_/.test(o.cta_location)){track('article_cta_click',o);}}
 },true);
 function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
  o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
