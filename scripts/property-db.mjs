@@ -99,6 +99,14 @@ export function priceText(p, en) {
   if (p.price_per_sqm) return en ? `From THB ${p.price_per_sqm.toLocaleString('en-US')} per sq m` : `每平方米 ${(p.price_per_sqm / 1e4).toLocaleString('zh-TW')} 萬泰銖起`;
   return en ? 'Price to be confirmed' : '價格待確認';
 }
+/* the top of a project's price range, for matching a budget only. known = a price on file (price_range.max). Without one, the starting price per
+   square metre times the largest unit gives a rough top: good enough to decide whether to show the project, never shown as a price */
+export function priceTop(p) {
+  if (!p.starting_price) return { top: null, known: false };
+  if (p.price_range?.max) return { top: Math.max(p.price_range.max, p.starting_price), known: true };
+  const u = p.unit_sizes;
+  return { top: u?.min && u?.max ? Math.round(p.starting_price / u.min * u.max) : p.starting_price, known: false };
+}
 /* the price in lists and tables: an old price says so, wherever it stands without its source line */
 export const priceLabel = (p, d, en, now) => priceText(p, en) + (priceStale(p, d, now) ? (en ? ' (needs updating)' : '（需要更新）') : '');
 /* one line on where the starting price comes from; English in js/i18n/src/patterns.js */

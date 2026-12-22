@@ -1,5 +1,5 @@
 {
- "_note": "Bangkok Ching new-project database. One record per project; property_id is permanent and is also the page slug (/projects/<id>.html). Edit this file, run node scripts/check-properties.mjs, then node scripts/build-all.mjs. Prices in THB, never an estimate, null = 價格待確認; price_source_type says whose price it is: developer_official = published on the developer's website, company_verified = confirmed by our team (price_source says with the sales channel or against public market prices), partner = given by a partner sales channel. sales_access says whether we can arrange a purchase and needs sales_access_confirmed_at; listing a project is not an agency claim. stale_after = days before each kind of data shows 需要更新 (completion dates: when the date has passed).",
+ "_note": "Bangkok Ching new-project database. One record per project; property_id is permanent and is also the page slug (/projects/<id>.html). Edit this file, run node scripts/check-properties.mjs, then node scripts/build-all.mjs. Prices in THB, never an estimate, null = 價格待確認; price_source_type says whose price it is: developer_official = published on the developer's website, company_verified = confirmed by our team (price_source says with the sales channel or against public market prices), partner = given by a partner sales channel. price_range.max = the highest price we have on file, used by the budget filter in search. sales_access says whether we can arrange a purchase and needs sales_access_confirmed_at; listing a project is not an agency claim. stale_after = days before each kind of data shows 需要更新 (completion dates: when the date has passed).",
  "schema_version": 1,
  "stale_after": {
   "price": 30,
@@ -51,7 +51,10 @@
    "images": [],
    "official_website": "https://www.noblehome.com/en/condominium/nue-epic-asok-rama9",
    "starting_price": 3400000,
-   "price_range": null,
+   "price_range": {
+    "max": 13200000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "小靖團隊向銷售管道確認的起價",
@@ -109,7 +112,10 @@
    "images": [],
    "official_website": "https://home.frasersproperty.co.th/en/condo/klos-ratchada-7",
    "starting_price": 3190000,
-   "price_range": null,
+   "price_range": {
+    "max": 5500000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://home.frasersproperty.co.th/en/condo/klos-ratchada-7",
@@ -176,7 +182,10 @@
    ],
    "official_website": "https://www.apthai.com/en/condominium/life-ratchada-rama-9",
    "starting_price": 3890000,
-   "price_range": null,
+   "price_range": {
+    "max": 8400000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.apthai.com/en/condominium/life-ratchada-rama-9",
@@ -238,7 +247,10 @@
    "images": [],
    "official_website": "https://www.apthai.com/en/condominium/life-rama-4-asoke",
    "starting_price": 4290000,
-   "price_range": null,
+   "price_range": {
+    "max": 9850000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.apthai.com/en/condominium/life-rama-4-asoke",
@@ -300,7 +312,10 @@
    "images": [],
    "official_website": "https://www.apthai.com/en/condominium/aspire-sukhumvit-rama4",
    "starting_price": 2690000,
-   "price_range": null,
+   "price_range": {
+    "max": 6800000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.apthai.com/en/condominium/aspire-sukhumvit-rama4",
@@ -364,7 +379,10 @@
    "images": [],
    "official_website": "https://www.sansiri.com/condominium/xelf-by-sansiri/en/",
    "starting_price": 3590000,
-   "price_range": null,
+   "price_range": {
+    "max": 25000000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.sansiri.com/condominium/",
@@ -424,7 +442,10 @@
    "images": [],
    "official_website": "https://www.sansiri.com/condominium/xt-10ekkamai/en/",
    "starting_price": 4390000,
-   "price_range": null,
+   "price_range": {
+    "max": 22950000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.sansiri.com/condominium/",
@@ -483,7 +504,10 @@
    "images": [],
    "official_website": "https://www.apthai.com/en/condominium/goodday-sukhumvit-101",
    "starting_price": 1890000,
-   "price_range": null,
+   "price_range": {
+    "max": 2760000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.apthai.com/en/condominium/goodday-sukhumvit-101",
@@ -543,7 +567,10 @@
    "images": [],
    "official_website": "https://www.apthai.com/en/condominium/life-udomsuk-station",
    "starting_price": 4290000,
-   "price_range": null,
+   "price_range": {
+    "max": 7720000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.apthai.com/en/condominium/life-udomsuk-station",
@@ -603,7 +630,10 @@
    "images": [],
    "official_website": "https://www.sansiri.com/condominium/valles-haus/en/",
    "starting_price": 4690000,
-   "price_range": null,
+   "price_range": {
+    "max": 9300000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.sansiri.com/condominium/",
@@ -672,7 +702,10 @@
    ],
    "official_website": "https://www.sansiri.com/condominium/love-charoen-nakhon/en/",
    "starting_price": 3090000,
-   "price_range": null,
+   "price_range": {
+    "max": 32000000,
+    "source": "建案頁各房型價格參考"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.sansiri.com/condominium/",
@@ -1703,7 +1736,8 @@
    "starting_price": 15000000,
    "price_range": {
     "min": 15000000,
-    "max": 28000000
+    "max": 28000000,
+    "source": "https://www.sansiri.com/condominium/"
    },
    "price_per_sqm": null,
    "currency": "THB",
@@ -1834,7 +1868,8 @@
    "starting_price": 22000000,
    "price_range": {
     "min": 22000000,
-    "max": 52000000
+    "max": 52000000,
+    "source": "https://www.sansiri.com/condominium/"
    },
    "price_per_sqm": null,
    "currency": "THB",
@@ -2765,7 +2800,11 @@
    ],
    "official_website": "https://www.sansiri.com/condominium/flo-by-sansiri/en/",
    "starting_price": 2390000,
-   "price_range": null,
+   "price_range": {
+    "min": 2390000,
+    "max": 13000000,
+    "source": "https://www.sansiri.com/condominium/"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "https://www.sansiri.com/condominium/",
