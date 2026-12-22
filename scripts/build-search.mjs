@@ -32,11 +32,15 @@ const fitNote = p => {
   const { top, known } = priceTop(p); if (!(top > p.starting_price)) return '';
   const zh = known ? `較大的房型符合這個預算，最高約 ${(top / 1e4).toLocaleString('en-US')} 萬泰銖（參考價）` : '較大的房型依面積推估可能符合這個預算，實際價格請詢問';
   const en = known ? `Larger units fit this budget, up to about THB ${+(top / 1e6).toFixed(2)}M (indicative)` : 'Larger units may fit this budget, estimated from their size; ask for actual prices';
-  return `<small class="dbf" hidden>${esc(L(zh, en))}</small>`;
+  return `<small class="dbf" data-f="fit" hidden>${esc(L(zh, en))}</small>`;
 };
+/* shown when both a budget and a bedroom count are chosen: the price range is the whole project's, not that unit type's */
+const typeNote = p => bedsOf(p).length > 1 ? `<small class="dbf" data-f="type" hidden>${esc(L('預算是用整個建案的價格範圍比對，你選的房型實際價格請詢問', 'The budget is matched against the whole project\'s price range; ask for the price of the unit type you chose'))}</small>` : '';
+/* a project without unit types or sizes on file stays in the results of those filters, and says why */
+const unknownNote = p => !bedsOf(p).length || p.unit_sizes?.min == null ? `<small class="dbf" data-f="unknown" hidden>${esc(L('這個建案的房型或面積資料待確認，是否符合請詢問', 'Unit types or sizes for this project are still to be confirmed; ask whether it fits'))}</small>` : '';
 const pcards = PS.sort((p, q) => (q.page ? 1 : 0) - (p.page ? 1 : 0) || (p.starting_price || 1e12) - (q.starting_price || 1e12)).map(p => {
   const html = card(p, DB, L, FROM, { cta: 'search', kind: L('新建案', 'New project') })
-    .replace('<ul>', () => fitNote(p) +  `<ul><li>${esc(L(areaName(p.primary_area), areaName(p.primary_area, true)))}</li>`);
+    .replace('<ul>', () => fitNote(p) + typeNote(p) + unknownNote(p) + `<ul><li>${esc(L(areaName(p.primary_area), areaName(p.primary_area, true)))}</li>`);
   const attrs = { kind: 'new', area: p.primary_area, areas: [p.primary_area, ...(p.nearby_areas || [])].join(' '), price: p.starting_price || '', top: priceTop(p).top || '', beds: bedsOf(p).join(' '),
     smin: p.unit_sizes?.min ?? '', smax: p.unit_sizes?.max ?? p.unit_sizes?.min ?? '', dev: p.developer.split(' × ')[0], line: linesOf(p).join(' '), status: p.sales_status, page: p.page ? 1 : 0 };
   return html.replace('<div class="dbc"', `<div class="dbc"${Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}`);
@@ -118,8 +122,8 @@ function ok(c){var d=c.dataset,v;
  if((v=$('f-kind'))&&d.kind!==v)return false;
  /* a project runs from its starting price to its largest units, so it fits when that range meets the budget; a resale unit has one price */
  if((v=rng($('f-budget')))&&!(d.price&&+d.price<v[1]&&+(d.top||d.price)>=v[0]))return false;
- if((v=$('f-beds'))!==''){var b=(d.beds||'').split(' ').filter(Boolean).map(Number);if(!b.some(function(x){return v==='3'?x>=3:x===+v}))return false}
- if((v=rng($('f-size')))&&!(d.smin!==''&&+d.smax>=v[0]&&+d.smin<v[1]))return false;
+ if((v=$('f-beds'))!==''){var b=(d.beds||'').split(' ').filter(Boolean).map(Number);if(!(d.kind==='new'&&!b.length)&&!b.some(function(x){return v==='3'?x>=3:x===+v}))return false}
+ if((v=rng($('f-size')))&&!(d.kind==='new'&&d.smin==='')&&!(d.smin!==''&&+d.smax>=v[0]&&+d.smin<v[1]))return false;
  if((v=$('f-dev'))&&d.dev!==v)return false;
  if((v=$('f-line'))&&(' '+d.line+' ').indexOf(' '+v+' ')<0)return false;
  if((v=$('f-status'))&&d.status!==v)return false;
@@ -131,7 +135,8 @@ function lab(s){return s.parentNode.querySelector('span').textContent.replace(/ 
 function alts(){var A=document.getElementById('salt');A.textContent='';S.filter(function(s){return s.value}).map(function(s){var v=s.value;s.value='';var c=count();s.value=v;return{s:s,c:c}}).filter(function(x){return x.c}).sort(function(a,b){return b.c-a.c}).slice(0,3).forEach(function(x){
  var b=document.createElement('button'),l=lab(x.s);b.type='button';b.textContent=EN?('Any '+l.toLowerCase()+' ('+x.c+')'):('不限'+l+'（'+x.c+' 筆）');
  b.addEventListener('click',function(){x.s.value='';run();sent('alternative')});A.appendChild(b)});A.hidden=!A.firstChild;document.getElementById('sfree').hidden=!A.hidden}
-function run(){var n=0,nn=0,bg=rng($('f-budget'));[].forEach.call(R.querySelectorAll('.dbc'),function(c){var s=ok(c),f=c.querySelector('.dbf');c.hidden=!s;if(f)f.hidden=!(bg&&+c.dataset.price<bg[0]);if(s){n++;if(c.dataset.kind==='new')nn++}});N=n;
+function run(){var n=0,nn=0,bg=rng($('f-budget'));[].forEach.call(R.querySelectorAll('.dbc'),function(c){var s=ok(c),d=c.dataset;c.hidden=!s;
+ [].forEach.call(c.querySelectorAll('.dbf'),function(f){var k=f.dataset.f;f.hidden=!(k==='fit'?bg&&+d.price<bg[0]:k==='type'?bg&&$('f-beds')!=='':($('f-beds')!==''&&!d.beds)||($('f-size')&&!d.smin))});if(s){n++;if(c.dataset.kind==='new')nn++}});N=n;
  C.textContent=EN?(n+(n===1?' result':' results')+(n?': '+nn+' new project'+(nn===1?'':'s')+', '+(n-nn)+' of our resale units':'')):('共 '+n+' 筆結果'+(n?'：新建案 '+nn+' 個、公司旗下二手屋 '+(n-nn)+' 間':''));E.hidden=n>0;if(!n)alts();
  document.getElementById('sonly').hidden=!($('f-status')||$('f-dev')||$('f-line'))||$('f-kind')==='new';
  W.href=ask();

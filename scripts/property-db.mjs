@@ -73,8 +73,9 @@ export const daysSince = (date, now = new Date()) => date ? Math.floor((now - ne
    specifications hardly ever. Completion dates have no clock of their own: they need a new check once the date has
    passed while the project is still marked off-plan. Foreign quota is only as good as the day we asked. */
 export const STALE_AFTER = { price: 30, sales_status: 30, foreign_quota: 14, specs: 180 };
-/* the day the sales status was checked: its own date when only the status was updated, else the whole record's */
-export const statusDate = p => p.sales_status_verified_at || p.last_verified_at;
+/* the day the sales status was checked. It has its own date, required by checkProperties, so that checking the specifications
+   (last_verified_at) never makes the sales status look freshly checked too */
+export const statusDate = p => p.sales_status_verified_at;
 /* last day of the month, quarter or year a completion_date names */
 const completionEnd = c => { const [, y, q, m] = c.match(/^(\d{4})(?:-Q([1-4])|-(\d\d))?$/) || []; return y ? new Date(Date.UTC(+y, q ? q * 3 : m ? +m : 12, 0)).toISOString().slice(0, 10) : null; };
 /* which kinds of data are out of date for a project: any of price, sales_status, foreign_quota, specs, completion */
@@ -168,7 +169,7 @@ export function checkProperties(d, now = new Date()) {
     const nk = norm(p.project_name_en);
     if (names.has(nk)) errs.push(`${at}: same project name as ${names.get(nk)} (merge the two records)`);
     names.set(nk, at);
-    for (const k of ['project_name_en', 'project_name_zh', 'developer', 'primary_area', 'source_url', 'last_verified_at']) if (!p[k]) errs.push(`${at}: ${k} is missing`);
+    for (const k of ['project_name_en', 'project_name_zh', 'developer', 'primary_area', 'source_url', 'last_verified_at', 'sales_status_verified_at']) if (!p[k]) errs.push(`${at}: ${k} is missing`);
     if (p.primary_area && !AREA_IDS.includes(p.primary_area)) errs.push(`${at}: primary_area ${p.primary_area} is not one of ${AREA_IDS.join(', ')}`);
     for (const a of p.nearby_areas || []) if (!AREA_IDS.includes(a) || a === p.primary_area) errs.push(`${at}: nearby area ${a} is not valid`);
     for (const [k, vals] of Object.entries(ENUMS)) if (!vals.includes(p[k])) errs.push(`${at}: ${k} "${p[k]}" is not one of ${vals.join(', ')}`);
@@ -182,7 +183,10 @@ export function checkProperties(d, now = new Date()) {
     if (hasPrice(p) && p.price_source_type === 'company_verified' && !/銷售管道|公開市場價格/.test(p.price_source || '')) errs.push(`${at}: price_source must say 銷售管道 or 公開市場價格`);
     if (SELLABLE.has(p.sales_access) && !p.sales_access_confirmed_at) errs.push(`${at}: sales_access ${p.sales_access} needs sales_access_confirmed_at (use inquiry_required until the channel is confirmed)`);
     if (p.foreign_quota_status !== 'ask_developer' && !p.foreign_quota_checked_at) errs.push(`${at}: foreign_quota_status ${p.foreign_quota_status} needs foreign_quota_checked_at, the day we asked`);
-    for (const k of ['last_verified_at', 'price_last_verified', 'sales_status_verified_at', 'sales_access_confirmed_at', 'foreign_quota_checked_at']) if (p[k] && !/^\d{4}-\d\d-\d\d$/.test(p[k])) errs.push(`${at}: ${k} must be YYYY-MM-DD`);
+    for (const k of ['last_verified_at', 'price_last_verified', 'sales_status_verified_at', 'sales_access_confirmed_at', 'foreign_quota_checked_at']) {
+      if (p[k] && !/^\d{4}-\d\d-\d\d$/.test(p[k])) errs.push(`${at}: ${k} must be YYYY-MM-DD`);
+      else if (p[k] && daysSince(p[k], now) < 0) errs.push(`${at}: ${k} ${p[k]} is in the future`);
+    }
     if (p.page && !fs.existsSync(path.join(root, p.page.replace(/^\//, '')))) errs.push(`${at}: page ${p.page} does not exist`);
     if (p.page && p.page !== `/projects/${p.property_id}.html`) errs.push(`${at}: page must be /projects/${p.property_id}.html`);
     if (p.sales_status === 'sold_out' && p.listed !== false) warns.push(`${at}: sold out but still listed`);

@@ -1,0 +1,52 @@
+name: Site quality checks
+# Runs every check of scripts/ci.mjs on each pull request and writes the result as one comment, updated on every push.
+# It reads the pull request and comments on it; it never commits, merges or publishes anything.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # for a pull request this is the result of merging it into main, so a build that only breaks after the merge shows up here
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20   # the version update-stats.yml builds with, so both produce the same files
+      # the same way as update-stats.yml: no package.json or lock file is written, and node_modules is in .gitignore
+      - run: npm install --no-save --no-package-lock jsdom@26
+      - name: Run every check
+        run: node scripts/ci.mjs --report "$RUNNER_TEMP/report.md" --diff "$RUNNER_TEMP/generated-files.patch"
+      - name: Show the report on this run's page
+        if: always()
+        run: if [ -f "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Keep the full difference
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-files-patch
+          path: ${{ runner.temp }}/generated-files.patch
+          if-no-files-found: ignore
+          retention-days: 7
+      # a pull request from a fork has a read-only token: the report is then only on the run's page
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f "$RUNNER_TEMP/report.md" ] || exit 0
+          printf '\n[這次執行的完整紀錄](%s)\n' "$RUN" >> "$RUNNER_TEMP/report.md"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- site-quality -->")))][0].id // empty')
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/report.md" > /dev/null
+          else gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/report.md" > /dev/null; fi

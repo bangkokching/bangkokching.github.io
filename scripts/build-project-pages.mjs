@@ -5,7 +5,7 @@
 // data/properties.json, so a price change there reaches the page on the next build. Rents and yields are Sean's
 // estimates from public rental listings, each with its method and date (approved by S for the older pages); the text
 // never states a discount or a number of units left. Optional content fields: tours (developer 360° tours), videos
-// (developer YouTube videos), prices (price table), rent (rent and yield worksheet), deep (location Q&A), pros/cons/verdict.
+// (developer YouTube videos), prices (price table), rent (rent and yield worksheet; let: true when its rents are actual lettings, not listings), deep (location Q&A), pros/cons/verdict.
 // After this: node scripts/build-project-cta.mjs, node scripts/build-areas.mjs, node scripts/i18n-build.mjs,
 // node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
@@ -94,6 +94,8 @@ const CARD = {
   'noble-emmerse-phromphong': ['Noble 在 Phrom Phong 的新預售，BTS 350 公尺，預計 2031 年完工。', 'New Noble pre-sale in Phrom Phong, 350 m from the BTS, completion expected in 2031.'],
 };
 const G = genDict(), cards = [];
+/* a space between Chinese and a name in Latin letters that follows it */
+const gap = t => (/^[A-Za-z0-9]/.test(t) ? ' ' : '') + t;
 
 const DB = loadProperties(), byId = Object.fromEntries(DB.properties.map(p => [p.property_id, p]));
 let built = 0;
@@ -116,10 +118,10 @@ for (const [id, c] of Object.entries(CONTENT)) {
   if (c.rent) {
     const r = c.rent, lo = r.rents[0], hi = r.rents[r.rents.length - 1];
     faq.push([`${name} 預估月租多少？`, `What rent can ${nameEn} expect?`,
-      `參考${r.ref[0]}，小靖估${r.label[0]}月租約 ${num(lo)} 到 ${num(hi)} 泰銖。這是依公開刊登租金的試算，實際以成交為準。`,
-      `Based on ${r.ref[1]}, Sean estimates THB ${num(lo)} to ${num(hi)} a month for ${r.label[1]}. This is an estimate from public listings; actual rents depend on the deal.`]);
+      `參考${gap(r.ref[0])}，小靖估${r.label[0]}${/[A-Za-z]$/.test(r.label[0]) ? ' ' : ''}月租約 ${num(lo)} 到 ${num(hi)} 泰銖。${r.let ? '這是依實際出租成交的估算，每間成交價依樓層與屋況不同。' : '這是依公開刊登租金的試算，實際以成交為準。'}`,
+      `Based on ${r.ref[1]}, Sean estimates THB ${num(lo)} to ${num(hi)} a month for ${r.label[1]}. ${r.let ? 'This is an estimate from actual lettings; each deal varies with floor and condition.' : 'This is an estimate from public listings; actual rents depend on the deal.'}`]);
     if (R) faq.push([`${name} 淨投報多少？`, `What is the net yield at ${nameEn}?`,
-      `以 ${wan(R.price)}、${r.label[0]}試算，扣掉公共管理費和 8% 房屋管理費後，除以初始總投入成本 ${num(R.invest)} 泰銖，預估淨投報約 ${pct(R.rows[0].n)} 到 ${pct(R.rows[R.rows.length - 1].n)}。這是試算，未計入空租期、招租佣金、維修和稅費。`,
+      `以 ${wan(R.price)}、${r.label[0]}${/[A-Za-z]$/.test(r.label[0]) ? ' ' : ''}試算，扣掉公共管理費和 8% 房屋管理費後，除以初始總投入成本 ${num(R.invest)} 泰銖，預估淨投報約 ${pct(R.rows[0].n)} 到 ${pct(R.rows[R.rows.length - 1].n)}。這是試算，未計入空租期、招租佣金、維修和稅費。`,
       `Working from ${mil(R.price)} for ${r.label[1]}, the estimated net yield is about ${pct(R.rows[0].n)} to ${pct(R.rows[R.rows.length - 1].n)}: rent less the common fee and an 8% house management fee, divided by a total initial outlay of THB ${num(R.invest)}. Vacancies, letting fees, repairs and taxes are not included.`]);
     faq.push([`${name} 管理費多少？`, `What is the common fee at ${nameEn}?`, r.feeSrc[0], r.feeSrc[1]]);
   }
@@ -191,7 +193,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const videos = c.videos ? h2('建商官方影片', 'Developer videos') + c.videos.map(([v, z, e]) => `<div class="vid" style="margin-top:0"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="${esc(L(z, e))}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="vcap">${T([z, e])}・<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 YouTube 觀看', 'Watch on YouTube'])}</a></p>`).join('') + '\n' : '';
   const priceSec = h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
     + (c.prices ? tbl([['房型', 'Unit type'], ['坪數', 'Size'], ['價格', 'Price']], c.prices.rows.map(([a, ae, b, be, d, de]) => [[a, ae], [b, be], [d, de]])) + `<p class="small">${T(c.prices.note)}</p>` : '')
-    + `<p class="small">${T([PRICE_NOTE[basis][0](checked) + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', PRICE_NOTE[basis][1](checked) + ' The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.'])}</p>\n`;
+    + `<p class="small">${T([PRICE_NOTE[basis][0](checked) + `；下面的租金與投報是小靖依${c.rent && c.rent.let ? '實際出租成交' : '公開刊登租金'}的試算，不是保證收益，也不是建商的承諾。`, PRICE_NOTE[basis][1](checked) + ` The rents and yields below are Sean's estimates from ${c.rent && c.rent.let ? 'actual lettings' : 'public rental listings'}, not guaranteed returns or developer promises.`])}</p>\n`;
   let rentSec = '';
   if (c.rent) {
     const r = c.rent;
