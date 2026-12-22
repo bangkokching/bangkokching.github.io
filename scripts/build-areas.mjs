@@ -65,7 +65,7 @@ const AREAS = [
       { h: '誰會來租？租金行情多少？', p: ['Rama 9 和 Ratchada 的租客以上班族為主，很多中國企業也把總部設在這裡，附近的中國租客和學生不少，小坪數單位的需求一直都在。', '依 FazWaz 的刊登，MRT Rama 9 站附近已完工的 Life Asoke Rama 9，32 平方米 1 房月租約 23,000 泰銖；Din Daeng 區 1 房的一般行情約 15,200 泰銖。我試算這一區 26 到 28 平方米的 1 房，大多抓月租 15,000 到 17,000 泰銖。', '小靖團隊在這一區有不少出售和出租物件，上面「小靖手上的物件」列出目前可租、可買的單位和每平方米中位數，每小時自動更新，可以和上面的行情對照。'] },
       { h: '這一區要注意什麼？', pts: ['大型社區多：Nue Epic Asok-Rama 9 全案 3,107 戶，交屋後同社區會有很多單位同時出租和轉售。', '高樓林立：想住安靜的住宅區，或需要國際學校就在附近的人，可以再比較其他區域。', '預售案要等：推薦建案裡有兩個是預售，要考慮施工進度和交屋時的市場狀況。'] },
     ],
-    projects: ['nue-rama9', 'klos-ratchada7', 'life-ratchada-rama9'],
+    projects: ['nue-rama9', 'klos-ratchada7', 'life-ratchada-rama9', 'aspire-huai-khwang', 'thebase-urban-rama9', 'cobe-ratchada-rama9'],
     reads: ['central-grand-rama9', 'nue-epic-rama9-location', 'klos-ratchada7-location', 'nue-epic-rama9-rent-yield', 'klos-ratchada7-rent-yield'],
     faq: [
       ['Rama 9 適合買房出租嗎？', '適合想鎖定上班族租客的投資人。Rama 9 一帶約有 19 棟 A 級商辦，泰國證券交易所和許多企業總部都在這裡，還能轉乘機場線，租屋需求穩定。要注意的是大型社區多，同社區的出租競爭也多。'],
@@ -125,7 +125,7 @@ const AREAS = [
       { h: '這一區要注意什麼？', pts: ['總價高：同樣的預算，在這一區買到的坪數會比 Rama 9、Rama 4 或 On Nut 小很多。', '屋齡差很多：這一區有 2008 年完工的 The Seed Musee，也有 2019、2020 年完工的 Noble Recole、Noble BE19，買二手前要看清楚屋況、管理費和公設維護。', '名字有「Asoke」的建案不一定在這裡：Life Asoke、Ashton Asoke Rama 9 在 Phetchaburi 到 Rama 9 之間，請看 <a href="/areas/rama9.html">Rama 9／Ratchada 區域指南</a>；Life Rama4-Asoke 在 Rama 4 路上，請看 <a href="/areas/rama4.html">Rama 4／Phra Khanong 區域指南</a>。'] },
       { h: '和其他區域怎麼比？', pts: ['預算有限、想用預售價進場：看 Rama 9／Ratchada 或 Rama 4／Phra Khanong，離 Asok 都只有幾站。', '想要日本和外派租客、又想要預售價：看通羅／Ekkamai 的預售建案。', '想要成屋、市中心地段：Asoke／Phrom Phong 是素坤逸路上最核心的一段。'] },
     ],
-    projects: ['noble-emmerse-phromphong'],
+    projects: ['noble-emmerse-phromphong', 'noble-be33', 'noble-around-sukhumvit-33', 'quintara-mhyzen-phromphong'],
     reads: ['check-bangkok-condo-real-price', 'bangkok-resale-exit', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs'],
     faq: [
       ['Asoke 和 Phrom Phong 適合買房出租嗎？', '適合重視地段、想買成屋馬上出租的人。Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，出租需求穩定；缺點是每平方米單價高，同樣預算買到的坪數比較小。'],
@@ -155,7 +155,7 @@ const AREAS = [
       { h: '誰會來租？租金行情多少？', p: ['租客以日本人、外派人士和在附近上班的人為主。以 2026 年 12 月小靖團隊的出租物件來看，這一區 1 房的月租大約從 23,000 泰銖（Rhythm Sukhumvit 36-38，33 平方米）到 50,000 泰銖（Khun By Yoo，約 50 平方米），每平方米月租的中位數是 6 個區域指南裡最高的。', '我估 XT 10 Ekkamai 的租金每平方米每月約 750 泰銖，25 平方米約 18,750 泰銖；Xelf 23.75 平方米的 1 房約 15,000 到 17,000 泰銖。'] },
       { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依平台資料 Xelf 預計 2028 年 7 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不是走路幾分鐘：兩個推薦建案都要靠接駁車、計程車或摩托計程車。'] },
     ],
-    projects: ['xt10-ekkamai', 'xelf', 'noble-form-thonglor', 'culture-thonglor', 'via-61', 'via-34'],
+    projects: ['xt10-ekkamai', 'xelf', 'noble-form-thonglor', 'culture-thonglor', 'via-61', 'via-34', 'rhythm-ekkamai-estate'],
     reads: ['xt10-ekkamai-location', 'xt10-ekkamai-review', 'xelf-sansiri-location', 'xelf-sansiri-review', 'check-bangkok-condo-real-price'],
     faq: [
       ['通羅和 Ekkamai 適合買房出租嗎？', '適合想鎖定日本和外派租客的投資人。這一區生活機能最成熟，租金比外圍區域高，出租也比較穩定；缺點是每平方米單價高。'],
@@ -185,7 +185,7 @@ const AREAS = [
       { h: '誰會來租？租金行情多少？', p: ['租客以科技園區上班族、軟體工程師和家庭客為主，寵物友善的公寓在這一帶很搶手。', '依 FazWaz 的區域資料，Bang Chak 一帶 1 房的一般行情約 15,100 泰銖，半數刊登落在 12,100 到 17,400 泰銖之間。同系列已完工的 Good Day 93，26 平方米實際成交約 9,000 到 12,000 泰銖。'] },
       { h: '這一區要注意什麼？', pts: ['不少建案離 BTS 要搭接駁車，看屋時要問清楚班次和營運時間。', '大型社區出租競爭：Life Udomsuk Station 全案約 1,004 戶，交屋時會一起出租。', '周邊已經有其他完工的社區在出租，租金不能只看樂觀情境。'] },
     ],
-    projects: ['goodday-101', 'life-udomsuk-station', 'valles-haus', 'aspire-onnut-station', 'aspire-sukhumvit-103', 'goodday-sukhumvit-93'],
+    projects: ['goodday-101', 'life-udomsuk-station', 'valles-haus', 'aspire-onnut-station', 'aspire-sukhumvit-103', 'goodday-sukhumvit-93', 'eiris-haus'],
     reads: ['goodday-101-location', 'goodday-101-review', 'valles-haus-location', 'goodday-101-rent-yield', 'valles-haus-rent-yield'],
     faq: [
       ['On Nut 和 Udomsuk 適合買房出租嗎？', '適合預算有限、鎖定科技園區上班族或家庭客的投資人。True Digital Park、Cloud 11 帶來工作人口，T77 社區有國際學校；要注意不少建案離 BTS 要搭接駁車。'],
@@ -214,7 +214,7 @@ const AREAS = [
       { h: '誰會來租？租金行情多少？', p: ['想要河景的上班族、外派人士和養寵物的租客，是這一區的主要客群。', '依 Savills 的刊登，同在河岸的 Chapter Charoennakhorn-Riverside 34 平方米 1 房月租約 30,000 泰銖，河景高樓層也有 25,000 泰銖左右的刊登；FazWaz 的區域資料顯示，附近 Samre 一帶 1 房的一般行情約 14,100 泰銖。我估 LOVE 26 平方米的 1 房月租約 15,000 到 18,000 泰銖。', '以 2026 年 12 月小靖團隊的出租物件來看，同一個 Chapter Charoennakhorn-Riverside 的 25 平方米套房月租約 15,000 泰銖，只有上面 34 平方米 1 房刊登的一半，坪數、房型和景觀的差別很大。'] },
       { h: '這一區要注意什麼？', pts: ['離 BTS 比較遠：LOVE 到 BTS Krung Thon Buri 約 1.5 公里。', '河景才是賣點：非河景戶的租金會接近區域一般行情，不要用河景戶的租金去估。', '預售等待期：依平台資料，LOVE Charoen Nakhon 約 2029 年第二季完工。'] },
     ],
-    projects: ['love-charoen-nakhon', 'life-charoennakhon-sathorn', 'rhythm-charoennakhon-iconic'],
+    projects: ['love-charoen-nakhon', 'life-charoennakhon-sathorn', 'rhythm-charoennakhon-iconic', 'flo-by-sansiri', 'supalai-tyme-charoen-nakhon'],
     reads: ['bangkok-condos-under-5m-compare', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'bangkok-resale-exit'],
     faq: [
       ['Charoen Nakhon 適合買房嗎？', '適合想要河景、又不想離市中心太遠的人。ICONSIAM 就在這條路上，過河就是 Sathorn 和 Silom；要注意離 BTS 比較遠，河景和非河景的租金差很多。'],

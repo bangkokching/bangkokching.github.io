@@ -18,7 +18,7 @@ export default {
       ['頂樓泳池、Sky Lounge 與共享工作空間／圖書室', 'Rooftop pool, Sky Lounge and co-working space / library'],
     ],
     specs: [
-      ['地址', 'Address', '素坤逸路，Phra Khanong 分區', 'Sukhumvit Road, Phra Khanong'],
+      ['地址', 'Address', '1574 Sukhumvit Rd（素坤逸路），Phra Khanong 分區，Khlong Toei 區', '1574 Sukhumvit Rd, Phra Khanong, Khlong Toei'],
       ['基地', 'Land', '約 2-3-79.5 萊', 'About 2-3-79.5 rai'],
       ['規模', 'Buildings', 'A 棟住宅 37 層；B 棟停車樓 8 層', 'Building A: 37-storey residential; Building B: 8-storey car park'],
       ['總戶數', 'Units', '696 戶＋1 間店面，停車位 282 個', '696 units + 1 shop, 282 parking spaces'],
@@ -58,7 +58,7 @@ export default {
       ['Aspire Onnut Station 有停車位嗎？', 'Does Aspire Onnut Station have parking?', '有，B 棟是 8 層停車樓，共 282 個車位。', 'Yes. Building B is an 8-storey car park with 282 spaces.'],
     ],
     reads: ['bangkok-condos-under-5m-compare', 'bangkok-rental-yield-real-cost', 'thailand-condo-buying-process-costs'],
-    map: 'ASPIRE Onnut Station',
+    map: 'Aspire Onnut Station, 1574 Sukhumvit Rd, Phra Khanong, Khlong Toei, Bangkok 10110',
   },
 
   'aspire-sukhumvit-103': {
