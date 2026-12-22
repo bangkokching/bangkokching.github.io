@@ -1,0 +1,28 @@
+// Copies the shared GA4 scripts into every Chinese page and the English listing pages (build-listings.mjs writes both): scripts/click-events.js (clicks, on every page) and scripts/property-events.js
+// (property events, on the home page, project pages and listing pages). The other English pages get them from build-en.mjs.
+// Pages built from another page's head and footer inherit the copy; this pass keeps all of them the same.
+// Run: node scripts/sync-tracking.mjs, then node scripts/build-en.mjs.
+import fs from 'fs';
+import path from 'path';
+
+const root = path.resolve(new URL('..', import.meta.url).pathname);
+const src = f => fs.readFileSync(path.join(root, 'scripts', f), 'utf8').replace(/^\/\/.*\n/gm, '').trim();
+const CLICK = src('click-events.js'), PEV = src('property-events.js');
+/* from the click listener to the end of its script element or, on the home page, to the next comment block */
+const CLICK_RE = /document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest&&e\.target\.closest\('a,button'\);[\s\S]*?\n\},true\);(?:\nfunction where\(a,h,o\)\{[\s\S]*?\n return o\})?/;
+const PEV_RE = /\/\* property events for GA4[\s\S]*?\},true\)\}\)\(\);/;
+
+let n = 0, pages = 0;
+const walk = d => { for (const e of fs.readdirSync(path.join(root, d), { withFileTypes: true })) {
+  const rel = path.join(d, e.name);
+  if (e.isDirectory()) { if (!/^(node_modules|en|img|data|js|scripts|\..*)$/.test(rel)) walk(rel); continue; }
+  if (!e.name.endsWith('.html')) continue;
+  const f = path.join(root, rel), s = fs.readFileSync(f, 'utf8');
+  if (!CLICK_RE.test(s)) { if (/G-R05R8MS127/.test(s)) throw new Error(`${rel}: no click events script`); continue; }
+  pages++;
+  const t = s.replace(CLICK_RE, () => CLICK).replace(PEV_RE, () => PEV);
+  if (t !== s) { fs.writeFileSync(f, t); n++; }
+} };
+walk('');
+if (fs.existsSync(path.join(root, 'en/listings'))) walk('en/listings');
+console.log(`tracking: ${pages} pages checked, ${n} updated`);

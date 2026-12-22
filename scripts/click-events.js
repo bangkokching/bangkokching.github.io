@@ -1,0 +1,16 @@
+// GA4 click events for every page (line_click, consult_click, project_view, social_click). scripts/sync-tracking.mjs copies it into each page's
+// inline script, so change it here only, then run node scripts/sync-tracking.mjs.
+// line_click and consult_click carry where the click happened: page_type, area_id and project_id ("(none)" when there is none) and cta_location:
+// the button's own data-cta, or the part of the page it sits in. On an area page area_id is that area, elsewhere the area of the project or unit. Never personal data.
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
+ if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
+ else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
+ else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
+ else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
+},true);
+function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/index\.html$/,''),I=window.BC_ITEM||{},c=a.closest('[data-pid]'),q=h.match(/[?&]project=([\w-]+)/),x=function(s){return a.closest(s)},s;
+ o.page_type=p==='/'?'home':/^\/projects\/./.test(p)?'project':/^\/areas\/./.test(p)?'area':/^\/blog\/./.test(p)?'article':/^\/listings\/./.test(p)?'listing':p.replace(/^\/|\/$|\.html$/g,'').replace(/\/.*/,'')||'other';
+ o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
+ o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
+ o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ return o}

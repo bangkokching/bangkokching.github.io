@@ -38,7 +38,7 @@ export const ASSUME = [
 ];
 
 /* rent figures behind the 11 hand-written project pages (the generated pages keep theirs in scripts/project-pages/) */
-const HAND = {
+export const HAND = {
   'nue-rama9': { size: 26, fee: 55, rents: [15000, 17000], sinkRate: 500 },
   'klos-ratchada7': { size: 26, fee: 70, rents: [15000, 17000] },
   'life-ratchada-rama9': { size: 28, fee: 49, rents: [15000, 17000], sinkRate: 550 },

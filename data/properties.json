@@ -1,7 +1,12 @@
 {
- "_note": "Bangkok Ching new-project database (V4.1). One record per project; property_id is permanent and is also the page slug for projects that have a page (/projects/<id>.html). Edit this file, run node scripts/check-properties.mjs, then rebuild (see scripts/property-db.mjs). Prices: the developer's public starting price in THB, never an estimate; null = 待確認. sales_access says whether we can actually arrange a purchase; listing a project here is not an agency claim.",
+ "_note": "Bangkok Ching new-project database. One record per project; property_id is permanent and is also the page slug (/projects/<id>.html). Edit this file, run node scripts/check-properties.mjs, then node scripts/build-all.mjs. Prices in THB, never an estimate, null = 價格待確認; price_source_type says whose price it is: developer_official = published on the developer's website, company_verified = confirmed by our team (price_source says with the sales channel or against public market prices), partner = given by a partner sales channel. sales_access says whether we can arrange a purchase and needs sales_access_confirmed_at; listing a project is not an agency claim. stale_after = days before each kind of data shows 需要更新 (completion dates: when the date has passed).",
  "schema_version": 1,
- "stale_after_days": 60,
+ "stale_after": {
+  "price": 30,
+  "sales_status": 30,
+  "foreign_quota": 14,
+  "specs": 180
+ },
  "properties": [
   {
    "property_id": "nue-rama9",
@@ -56,6 +61,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -113,6 +119,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -179,6 +186,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -240,6 +248,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -301,6 +310,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -364,6 +374,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -423,6 +434,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -481,6 +493,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -540,6 +553,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -573,8 +587,8 @@
    "project_type": "low_rise",
    "total_units": 408,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "建案頁寫 2026 年 12 月完工，官網未寫",
+   "completion_date": "2026-12",
+   "completion_note": "小靖團隊 2026-12-22 確認已完工，仍有戶別銷售中；官網未寫完工時間",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -599,13 +613,15 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
-   "sales_status": "selling",
+   "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
    "source_url": "https://www.sansiri.com/condominium/valles-haus/en/",
    "page": "/projects/valles-haus.html",
    "listing_names": [],
-   "youtube": null
+   "youtube": null,
+   "sales_status_verified_at": "2026-12-22"
   },
   {
    "property_id": "love-charoen-nakhon",
@@ -662,10 +678,11 @@
    "price_source": "https://www.sansiri.com/condominium/",
    "price_source_type": "developer_official",
    "price_last_verified": "2026-12-21",
-   "price_note": null,
+   "price_note": "建商官網公開起價；河景戶起價由小靖團隊 2026-12-22 確認，同為 309 萬泰銖起",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -702,7 +719,11 @@
    "completion_date": null,
    "completion_note": null,
    "facilities": [],
-   "unit_types": [],
+   "unit_types": [
+    "1 房",
+    "1 房 Plus",
+    "2 房"
+   ],
    "unit_sizes": {
     "min": 27,
     "max": 45
@@ -792,6 +813,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -828,8 +850,15 @@
    "completion_date": null,
    "completion_note": null,
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "1 房",
+    "Loft",
+    "2 房"
+   ],
+   "unit_sizes": {
+    "min": 28,
+    "max": 58
+   },
    "floor_plans": [],
    "images": [
     {
@@ -901,6 +930,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -924,7 +954,10 @@
    "latitude": null,
    "longitude": null,
    "nearest_bts": null,
-   "nearest_mrt": null,
+   "nearest_mrt": {
+    "station": "MRT Thailand Cultural Centre",
+    "distance_m": null
+   },
    "transportation_information": "鄰近 MRT Thailand Cultural Centre（站距未公開）",
    "walking_distance": null,
    "project_description": null,
@@ -934,8 +967,17 @@
    "completion_date": "2026-06",
    "completion_note": "依新聯捷建案頁；SC Asset 官網待查證",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "套房",
+    "1 房",
+    "1 房 Plus",
+    "2 房",
+    "3 房"
+   ],
+   "unit_sizes": {
+    "min": 23,
+    "max": 106
+   },
    "floor_plans": [],
    "images": [
     {
@@ -1028,6 +1070,7 @@
    "developer_price": null,
    "source_type": "real_estate_company",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -1172,6 +1215,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -1208,7 +1252,13 @@
    "completion_date": null,
    "completion_note": null,
    "facilities": [],
-   "unit_types": [],
+   "unit_types": [
+    "1 房",
+    "1 房 Plus",
+    "2 房",
+    "2 房複層",
+    "Penthouse"
+   ],
    "unit_sizes": {
     "min": 35,
     "max": 177
@@ -1305,6 +1355,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -1442,10 +1493,11 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -1510,10 +1562,11 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -1661,6 +1714,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -1791,6 +1845,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -1968,6 +2023,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -2105,6 +2161,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -2239,6 +2296,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -2261,7 +2319,10 @@
    "address": null,
    "latitude": null,
    "longitude": null,
-   "nearest_bts": null,
+   "nearest_bts": {
+    "station": "BTS On Nut",
+    "distance_m": 1300
+   },
    "nearest_mrt": null,
    "transportation_information": "T77 社區，鄰近 BTS On Nut",
    "walking_distance": null,
@@ -2272,8 +2333,16 @@
    "completion_date": null,
    "completion_note": "官網 2026 年 10 月開賣",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "1 房",
+    "2 房",
+    "3 房",
+    "4 房"
+   ],
+   "unit_sizes": {
+    "min": 35,
+    "max": 140
+   },
    "floor_plans": [],
    "images": [
     {
@@ -2303,6 +2372,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -2429,6 +2499,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "selling",
    "last_verified_at": "2026-12-21",
@@ -2581,6 +2652,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -2617,8 +2689,14 @@
    "completion_date": null,
    "completion_note": "官網標示可立即入住",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "1 房",
+    "2 房"
+   ],
+   "unit_sizes": {
+    "min": 24,
+    "max": 52
+   },
    "floor_plans": [],
    "images": [
     {
@@ -2697,6 +2775,7 @@
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -2719,7 +2798,10 @@
    "address": null,
    "latitude": null,
    "longitude": null,
-   "nearest_bts": null,
+   "nearest_bts": {
+    "station": "BTS Krung Thon Buri",
+    "distance_m": 2200
+   },
    "nearest_mrt": null,
    "transportation_information": null,
    "walking_distance": null,
@@ -2730,8 +2812,16 @@
    "completion_date": null,
    "completion_note": "僅有房產平台資料（興建中），Supalai 官網待查證",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "1 房",
+    "1 房 Plus",
+    "2 房",
+    "3 房"
+   ],
+   "unit_sizes": {
+    "min": 35,
+    "max": 163.5
+   },
    "floor_plans": [],
    "images": [
     {
@@ -2799,7 +2889,7 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價",
    "developer_price": {
     "amount": 2650000,
     "checked": "2026-12-22",
@@ -2807,6 +2897,7 @@
    },
    "source_type": "company_research",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -2845,8 +2936,13 @@
    "completion_date": "2031-08",
    "completion_note": "官網：預計 2031 年 8 月完工；新聯捷建案頁寫 2030 年 8 月，兩者不一致",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "1 房"
+   ],
+   "unit_sizes": {
+    "min": 31,
+    "max": null
+   },
    "floor_plans": [],
    "images": [
     {
@@ -2886,10 +2982,11 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價；新聯捷建案頁：每平方米 25 萬泰銖起",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價；新聯捷建案頁：每平方米 25 萬泰銖起",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
    "last_verified_at": "2026-12-21",
@@ -2912,7 +3009,10 @@
    "address": "Sukhumvit 33, Bangkok",
    "latitude": null,
    "longitude": null,
-   "nearest_bts": null,
+   "nearest_bts": {
+    "station": "BTS Phrom Phong",
+    "distance_m": null
+   },
    "nearest_mrt": null,
    "transportation_information": "官網：距 The Em District 350 公尺",
    "walking_distance": null,
@@ -2923,7 +3023,10 @@
    "completion_date": null,
    "completion_note": "官網標示可立即入住",
    "facilities": [],
-   "unit_types": [],
+   "unit_types": [
+    "1 房",
+    "2 房"
+   ],
    "unit_sizes": null,
    "floor_plans": [],
    "images": [
@@ -2943,10 +3046,11 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -2971,7 +3075,10 @@
    "address": "Sukhumvit 33, Bangkok",
    "latitude": null,
    "longitude": null,
-   "nearest_bts": null,
+   "nearest_bts": {
+    "station": "BTS Phrom Phong",
+    "distance_m": 350
+   },
    "nearest_mrt": null,
    "transportation_information": "官網：距 BTS 約 350 公尺",
    "walking_distance": null,
@@ -2982,8 +3089,15 @@
    "completion_date": null,
    "completion_note": "官網標示可立即入住",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "套房",
+    "1 房",
+    "2 房"
+   ],
+   "unit_sizes": {
+    "min": 26.6,
+    "max": 60
+   },
    "floor_plans": [],
    "images": [
     {
@@ -3002,10 +3116,11 @@
    "price_source": "小靖團隊參考公開市場價格後確認",
    "price_source_type": "company_verified",
    "price_last_verified": "2026-12-22",
-   "price_note": "S 2026-12-22 參考公開仲介平台價格後確認的起價",
+   "price_note": "小靖團隊 2026-12-22 參考公開仲介平台價格後確認的起價",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
@@ -3042,8 +3157,16 @@
    "completion_date": null,
    "completion_note": "依新聯捷建案頁：已完工",
    "facilities": [],
-   "unit_types": [],
-   "unit_sizes": null,
+   "unit_types": [
+    "套房",
+    "1 房",
+    "1 房 Plus",
+    "2 房"
+   ],
+   "unit_sizes": {
+    "min": 21,
+    "max": 60
+   },
    "floor_plans": [],
    "images": [
     {
@@ -3091,6 +3214,7 @@
    "developer_price": null,
    "source_type": "real_estate_company",
    "sales_access": "confirmed_partner",
+   "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",

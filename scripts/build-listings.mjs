@@ -423,7 +423,7 @@ ${x.ag ? `<p class="vcap"><a href="/areas/${x.ag}.html" style="color:var(--gold)
 <p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
 </article></main>`;
       out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body, mbar,
-        item: { id: x.code, type: sale ? 'resale' : 'rental', name: x.n } }));
+        item: { id: x.code, type: sale ? 'resale' : 'rental', name: x.n, area: x.ag || undefined } }));
     }
 
     // index of all listings, grouped by sale / rent, then area

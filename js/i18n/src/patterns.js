@@ -41,12 +41,14 @@
   P(/^(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日$/, function (_, y, m, d) { return d + ' ' + MON[m - 1] + ' ' + y; });
   /* where a project's starting price comes from (scripts/property-db.mjs) */
   var day = function (s) { var d = s.split('-'); return +d[2] + ' ' + MON[d[1] - 1] + ' ' + d[0]; };
-  P(/^起價來源：建商官網公告（([\d-]+) 查看）$/, function (_, d) { return "Starting price as published on the developer's website, checked " + day(d); });
-  P(/^起價來源：合作代理新聯捷國際地產公開的建案頁（([\d-]+) 查看）$/, function (_, d) { return "Starting price from partner agency New Vision Thailand's published project page, checked " + day(d); });
-  P(/^起價來源：小靖團隊向銷售管道確認（([\d-]+)）$/, function (_, d) { return "Starting price confirmed by Sean's team with the sales channel on " + day(d); });
-  P(/^起價來源：小靖團隊參考公開市場價格後確認（([\d-]+)），不是建商公告價(?:；(\S+) 官網目前寫 ([\d.,]+) 萬泰銖起（([\d-]+) 查看）)?$/, function (_, d, dev, n, d2) {
-    return "Starting price confirmed by Sean's team against public market prices on " + day(d) + '; not a developer-published price' + (dev ? '. ' + dev + "'s website currently shows from " + thb(num(n)) + ' (checked ' + day(d2) + ')' : '');
+  var basis = { '建商官網公開起價': "the developer's published starting price", '小靖團隊向銷售管道確認': "confirmed by Sean's team with the sales channel", '小靖團隊參考公開市場價格確認': "confirmed by Sean's team against public market prices", '合作銷售管道提供': "provided by a partner sales channel (New Vision Thailand's project page)" };
+  P(/^(?:價格需要更新，上次確認 ([\d-]+)。)?起價來源：([^（]+)（(?:新聯捷國際地產建案頁，)?([\d-]+)(?: 查看)?）(，不是建商公告價)?(?:；(\S+) 官網目前寫 ([\d.,]+) 萬泰銖起（([\d-]+) 查看）)?$/, function (_, old, b, d, own, dev, n, d2) {
+    if (!basis[b]) return null;
+    return (old ? 'This price needs updating; last checked ' + day(old) + '. ' : '') + 'Starting price: ' + basis[b] + ', ' + (/確認$/.test(b) ? '' : 'checked ') + day(d) + (own ? '; not a developer-published price' : '')
+      + (dev ? '. ' + dev + "'s website currently shows from " + thb(num(n)) + ' (checked ' + day(d2) + ')' : '');
   });
+  /* a price in a list or table once it is too old */
+  P(/^(.+)（需要更新）$/, function (_, s) { var v = T(s); return v == null ? null : v + ' (needs updating)'; });
   P(/^對 (.+) 有興趣？$/, function (_, n) { return 'Interested in ' + part(n) + '?'; });
   P(/^想知道 (.+) 適不適合投資？$/, function (_, n) { return 'Is ' + part(n) + ' a good investment for you?'; });
   P(/^約 ([\d.]+%(?:–[\d.]+%)?)$/, function (_, n) { return 'About ' + n; });

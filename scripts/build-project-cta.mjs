@@ -9,6 +9,7 @@
 // Run: node scripts/build-project-cta.mjs, then node scripts/build-en.mjs
 import fs from 'fs';
 import path from 'path';
+import { loadProperties } from './property-db.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const dir = path.join(root, 'projects');
@@ -29,6 +30,8 @@ const CSS = `<style id="cta-css">
 
 const PEV = fs.readFileSync(path.join(root, 'scripts/property-events.js'), 'utf8').replace(/^\/\/.*\n/gm, '').trim();
 
+const AREA = Object.fromEntries(loadProperties().properties.map(p => [p.property_id, p.primary_area]));
+
 let n = 0;
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html')) {
   const id = f.slice(0, -5), p = path.join(dir, f);
@@ -42,7 +45,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   const hcta = `<!--hcta--><div class="hcta" id="hcta"><a class="btn b-gold" href="${form('project_hero')}" data-inq="form" data-cta="project_hero">詢問這個建案</a><a class="btn b-line" href="${ask}" target="_blank" rel="noopener" data-inq="line" data-cta="project_hero">LINE 諮詢此建案</a></div><p class="hnote">免費索取最新價目表、格局圖與付款方式，也可以預約實地或視訊看房。</p><!--/hcta-->`;
   const inq = `<!--inq--><section class="inq" aria-labelledby="inq-h"><h2 id="inq-h">對 ${N} 有興趣？</h2><p>選一個你現在最需要的，小靖團隊會針對這個建案回覆你。</p><div class="inqg"><a class="io ln" href="${price}" target="_blank" rel="noopener" data-inq="line" data-cta="project_price"><b>了解最新價格</b><span>用 LINE 索取最新價目表與可選戶別</span></a><a class="io" href="${form('project_viewing', '&amp;intent=viewing')}" data-appt data-inq="form" data-cta="project_viewing"><b>預約看房</b><span>實地或視訊看房，留下聯絡方式約 1 分鐘</span></a><a class="io" href="${form('project_analysis')}" data-inq="form" data-cta="project_analysis"><b>索取建案分析</b><span>投資或自住適不適合，小靖依你的預算給建議</span></a></div></section><!--/inq-->`;
   const mbar = `<div class="mbar" aria-label="快速聯絡"><a class="btn b-line" href="${ask}" target="_blank" rel="noopener" data-inq="line" data-cta="project_mbar">LINE 諮詢此建案</a><a class="btn b-gold" href="${form('project_mbar')}" data-inq="form" data-cta="project_mbar">詢問這個建案</a></div>`;
-  const item = JSON.stringify({ id, type: 'new_project', name }).replace(/</g, '\\u003c');
+  const item = JSON.stringify({ id, type: 'new_project', name, area: AREA[id] }).replace(/</g, '\\u003c');
   const pev = `<!--pev--><script>window.BC_ITEM=${item};\n${PEV}\n/* the bottom bar waits while the header's own buttons are on screen */\n(function(){var b=document.querySelector('.mbar'),h=document.getElementById('hcta');if(b&&h&&'IntersectionObserver' in window)new IntersectionObserver(function(es){b.classList.toggle('off',es[0].isIntersecting)}).observe(h)})();</script><!--/pev-->`;
 
   const before = s;

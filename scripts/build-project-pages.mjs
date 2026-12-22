@@ -10,7 +10,7 @@
 // node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
 import path from 'path';
-import { loadProperties, priceText, LABELS, priceSourceHtml } from './property-db.mjs';
+import { loadProperties, priceText, priceLabel, priceBasis, priceBasisText, LABELS, priceSourceHtml } from './property-db.mjs';
 import { yieldOf, num, pct, costNote, ASSUME } from './yield-model.mjs';
 import { projectName, areaName, esc, ORIGIN, dict as genDict, saveDict } from './db-render.mjs';
 import A from './project-pages/rama4-thonglor.mjs';
@@ -67,6 +67,15 @@ const FOREIGN = [
 ];
 const QUOTA = ['剩餘外國人配額', 'Remaining foreign quota', '需向建商確認', 'To be confirmed with the developer'];
 const TRANSFER = ['過戶時的費用包括過戶費、印花稅或特別營業稅、預扣稅等。新建案常見的做法是過戶費 2% 由買賣雙方各付一半，其他稅費多由賣方負擔，實際依合約為準。如果要出租，還要準備家具及家電費用，以及每年的房屋管理費。', 'Transfer costs include the transfer fee, stamp duty or specific business tax, and withholding tax. For new projects the 2% transfer fee is commonly split between buyer and seller, with most other taxes paid by the seller, but the contract decides. If you plan to let, also budget for furniture and appliances and the yearly house management fee.'];
+
+/* what the starting price is, under the price text; one wording per kind of source (see PRICE_BASIS in property-db.mjs) */
+const PRICE_NOTE = {
+  developer: [d => `起價為建商官網公開起價，資料確認日期 ${d}`, d => `The starting price is the one published on the developer's website, checked on ${d}.`],
+  partner: [d => `起價由合作銷售管道提供（新聯捷國際地產公開的建案頁），不是建商官網公告，資料確認日期 ${d}`, d => `The starting price was provided by a partner sales channel (New Vision Thailand's published project page), not the developer's website, checked on ${d}.`],
+  channel: [d => `起價由小靖團隊向銷售管道確認，不是建商官網公告，資料確認日期 ${d}`, d => `The starting price was confirmed by Sean's team with the sales channel on ${d}; it is not published on the developer's website.`],
+  market: [d => `起價由小靖團隊參考公開市場價格後確認，不是建商官網公告，資料確認日期 ${d}`, d => `The starting price was confirmed by Sean's team against public market prices on ${d}; it is not published on the developer's website.`],
+  none: [() => '價格待確認', () => 'The price is still to be confirmed.'],
+};
 
 const blogTitle = (slug, en) => { const m = read((en ? 'en/' : '') + 'blog/' + slug + '.html').match(/<h1>([^<]*)<\/h1>/); return m ? m[1].replace(/&amp;/g, '&') : slug; };
 
@@ -136,10 +145,10 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + (imgs[0] ? `<meta property="og:image" content="${ORIGIN + imgs[0].src}">` : `<meta property="og:image" content="${ORIGIN}/img/projects/g/nue-2.jpg">`) + '\n'
     + headStyles + `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>\n`;
 
-  const ownPrice = p.price_source_type === 'company_verified'; // not a published price: the source line under the price says so
-  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], (p.price_source_type === 'developer_official' ? ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'] : ['✓ 規格來自建商官網', '✓ Specs from the developer']), ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
+  const basis = priceBasis(p), checked = p.price_last_verified;
+  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], (basis === 'developer' ? ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'] : ['✓ 規格來自建商官網', '✓ Specs from the developer']), ['✓ 起價標明來源與日期', '✓ Price source and date shown'], ['✓ 可預約實地看房', '✓ Viewings on request']];
   const hdr = `<header class="hd"><div class="w2"><span class="cat">${T(['推薦建案', 'Featured Projects'])}</span><h1>${N}</h1>`
-    + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>${priceSourceHtml(p)}`
+    + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>${priceSourceHtml(p, DB)}`
     + `<div class="facts"><span>${T(status)}</span><span>${esc(p.developer)}</span><span>${T(c.tag)}</span></div>`
     + `<div class="trust">${trust.map(t => `<span>${T(t)}</span>`).join('')}</div>`
     + `<p class="upd">${esc(L(`資料更新：${UPDATED_ZH}`, `Updated: ${UPDATED_EN}`))}</p></div></header>\n`;
@@ -174,7 +183,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const reads = [...c.reads.map(s => [`/blog/${s}.html`, blogTitle(s), blogTitle(s, true)])];
   reads.forEach(([, z, e]) => L(z, e));
   const others = DB.properties.filter(o => o.page && o.property_id !== id && o.listed !== false && o.primary_area !== p.primary_area).slice(0, 4);
-  const otherList = others.map(o => { const on = projectName(o), op = [priceText(o), priceText(o, true)], im = (o.images || []).find(i => i.src);
+  const otherList = others.map(o => { const on = projectName(o), op = [priceLabel(o, DB), priceLabel(o, DB, true)], im = (o.images || []).find(i => i.src);
     return `<li><a href="${o.page}">${im ? `<img src="${im.src}" alt="" loading="lazy">` : ''}${esc(L(`${on}｜${op[0]}`, `${o.project_name_en} | ${op[1]}`))}</a></li>`; }).join('');
 
   const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${T(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${typeof x === 'string' ? esc(x) : T(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -182,9 +191,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const videos = c.videos ? h2('建商官方影片', 'Developer videos') + c.videos.map(([v, z, e]) => `<div class="vid" style="margin-top:0"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="${esc(L(z, e))}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="vcap">${T([z, e])}・<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 YouTube 觀看', 'Watch on YouTube'])}</a></p>`).join('') + '\n' : '';
   const priceSec = h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
     + (c.prices ? tbl([['房型', 'Unit type'], ['坪數', 'Size'], ['價格', 'Price']], c.prices.rows.map(([a, ae, b, be, d, de]) => [[a, ae], [b, be], [d, de]])) + `<p class="small">${T(c.prices.note)}</p>` : '')
-    + `<p class="small">${T(p.price_source_type === 'developer_official' ? ['價格以建商官網公告為準，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Prices as published by the developer, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
-      : p.price_source_type === 'partner' ? ['起價依合作代理新聯捷國際地產公開的建案頁，不是建商官網公告，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Starting price from partner agency New Vision Thailand\'s published project page, not the developer\'s website, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
-      : ['起價由小靖團隊參考公開市場價格後確認，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Starting price confirmed by Sean\'s team against public market prices on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.'])}</p>\n`;
+    + `<p class="small">${T([PRICE_NOTE[basis][0](checked) + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', PRICE_NOTE[basis][1](checked) + ' The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.'])}</p>\n`;
   let rentSec = '';
   if (c.rent) {
     const r = c.rent;
@@ -239,8 +246,8 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
     + `<div class="cta"><b>${esc(L(`想知道 ${name} 適不適合你？`, `Is ${nameEn} right for you?`))}</b><p>${T(['留下你的預算與用途，免費索取建案分析；也可以加 LINE 索取價目表、格局圖與付款方式，或預約看屋、視訊帶看。', 'Tell us your budget and plans for a free project analysis, or add us on LINE for the price list, floor plans and payment terms, or to book an in-person or video viewing.'])}</p><div class="row"><a class="btn b-line" href="${lineHref(`索取建案資料：${name}`)}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取完整建案分析', 'Get the full project analysis'])}</a></div></div>\n`
     + `<section class="rel"><h3>${T(['其他推薦建案', 'More featured projects'])}</h3><ul>${otherList}</ul></section>\n`
-    + `<p class="note">${T([`${ownPrice ? '規格、房型與距離' : '規格、房型、距離與價格'}整理自${credit ? ' ' + credit[0] : '建商官網'}${/nvtproperty/.test(p.source_url || '') ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
-      `${ownPrice ? 'Specifications, unit types and distances' : 'Specifications, unit types, distances and prices'} are taken from ${credit ? credit[1] : 'the developer\'s website'}${/nvtproperty/.test(p.source_url || '') ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
+    + `<p class="note">${T([`${basis === 'developer' ? '規格、房型、距離與價格' : '規格、房型與距離'}整理自${credit ? ' ' + credit[0] : '建商官網'}${/nvtproperty/.test(p.source_url || '') ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
+      `${basis === 'developer' ? 'Specifications, unit types, distances and prices' : 'Specifications, unit types and distances'} are taken from ${credit ? credit[1] : 'the developer\'s website'}${/nvtproperty/.test(p.source_url || '') ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
 
   const html = head + bodyTop + hdr + main + footer + mbar
     + `<script>track('project_view',{project_id:'${id}',view_type:'project_page'})</script>` + lightbox + '</body></html>';
@@ -256,8 +263,9 @@ for (const [id, c] of Object.entries(CONTENT)) {
   /* its card on /projects/ */
   const cimg = imgs[0] ? imgs[0].src : `/img/projects/db/${id}/card.webp`;
   G.L(c.tag[0], c.tag[1]); G.L(`${c.tag[0]}｜${p.developer}`, `${c.tag[1]} | ${p.developer}`); G.L(...(c.card || CARD[id])); G.L(name, nameEn);
-  G.L(price[0], price[1]); G.L(...status);
-  cards.push(`<a class="pc" href="/projects/${id}.html"><img src="${cimg}" alt="${esc(name)}" loading="lazy"><div><span class="cat">${esc(status[0])}</span><h2>${N}</h2><p class="pr">${esc(price[0])}</p><p>${esc(c.tag[0])}｜${esc(p.developer)}</p><p>${esc((c.card || CARD[id])[0])}</p></div></a>`);
+  const plabel = [priceLabel(p, DB), priceLabel(p, DB, true)], pbasis = [priceBasisText(p), priceBasisText(p, true)];
+  G.L(...plabel); G.L(...pbasis); G.L(...status);
+  cards.push(`<a class="pc" href="/projects/${id}.html"><img src="${cimg}" alt="${esc(name)}" loading="lazy"><div><span class="cat">${esc(status[0])}</span><h2>${N}</h2><p class="pr">${esc(plabel[0])}</p>${basis === 'none' ? '' : `<p class="po" style="font-size:13px">${esc(pbasis[0])}</p>`}<p>${esc(c.tag[0])}｜${esc(p.developer)}</p><p>${esc((c.card || CARD[id])[0])}</p></div></a>`);
 
   /* the database record points at the page */
   if (p.page !== `/projects/${id}.html`) p.page = `/projects/${id}.html`;
