@@ -587,8 +587,8 @@
    "project_type": "low_rise",
    "total_units": 408,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "建案頁寫 2026 年 12 月完工，官網未寫",
+   "completion_date": "2026-12",
+   "completion_note": "小靖團隊 2026-12-22 確認已完工，仍有戶別銷售中；官網未寫完工時間",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -615,12 +615,13 @@
    "sales_access": "confirmed_partner",
    "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
-   "sales_status": "selling",
+   "sales_status": "completed_available",
    "last_verified_at": "2026-12-21",
    "source_url": "https://www.sansiri.com/condominium/valles-haus/en/",
    "page": "/projects/valles-haus.html",
    "listing_names": [],
-   "youtube": null
+   "youtube": null,
+   "sales_status_verified_at": "2026-12-22"
   },
   {
    "property_id": "love-charoen-nakhon",
@@ -677,7 +678,7 @@
    "price_source": "https://www.sansiri.com/condominium/",
    "price_source_type": "developer_official",
    "price_last_verified": "2026-12-21",
-   "price_note": "建商官網的 309 萬泰銖起沒有註明房型與景觀；河景戶價格待確認，不能視為同一個起價",
+   "price_note": "建商官網公開起價；河景戶起價由小靖團隊 2026-12-22 確認，同為 309 萬泰銖起",
    "developer_price": null,
    "source_type": "developer_official",
    "sales_access": "confirmed_partner",
