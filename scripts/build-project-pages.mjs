@@ -80,7 +80,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const name = projectName(p), nameEn = p.project_name_en, N = esc(name);
   const price = [priceText(p), priceText(p, true)], status = LABELS.sales_status[p.sales_status];
   const url = `${ORIGIN}/projects/${id}.html`, area = [areaName(p.primary_area), areaName(p.primary_area, true)];
-  const imgs = (p.images || []).filter(i => i.src), credit = imgs[0] ? [imgs[0].credit_zh, imgs[0].credit] : null;
+  const imgs = (p.images || []).filter(i => i.src), credit = imgs[0] && imgs[0].credit ? [imgs[0].credit_zh || imgs[0].credit, imgs[0].credit] : null;
   const dk = devKey(p), dev = DEV[dk];
 
   const title = L(`${name}｜${c.tag[0]}・${price[0]}｜曼谷小靖`, `${nameEn} | ${c.tag[1]} · ${price[1]} | Bangkok Ching`);
@@ -117,9 +117,15 @@ for (const [id, c] of Object.entries(CONTENT)) {
 
   let gal = '';
   if (imgs.length) {
-    gal = `<div class="gal">${imgs.map((i, n) => `<img src="${i.src}" alt="${esc(L(`${name} 官方圖片 ${n + 1}（${credit[0]}）`, `${nameEn} official image ${n + 1} (${credit[1]})`))}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
-    L(`照片來源：⟦0⟧${credit[0]}⟦/0⟧。建商公開的透視圖或實景照，實際以現場為準。`, `Images: ⟦0⟧${credit[1]}⟦/0⟧. Renderings or photos published by the developer; the finished building may differ.`);
-    gal += `<p class="galnote">照片來源：<a href="${esc(imgs[0].source)}" target="_blank" rel="noopener">${esc(credit[0])}</a>。建商公開的透視圖或實景照，實際以現場為準。</p>\n`;
+    gal = `<div class="gal">${imgs.map((i, n) => `<img src="${i.src}" alt="${esc(credit ? L(`${name} 官方圖片 ${n + 1}（${credit[0]}）`, `${nameEn} official image ${n + 1} (${credit[1]})`) : L(`${name} 官方圖片 ${n + 1}`, `${nameEn} official image ${n + 1}`))}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+    if (credit) {
+      L(`照片來源：⟦0⟧${credit[0]}⟦/0⟧。建商公開的透視圖或實景照，實際以現場為準。`, `Images: ⟦0⟧${credit[1]}⟦/0⟧. Renderings or photos published by the developer; the finished building may differ.`);
+      gal += `<p class="galnote">照片來源：<a href="${esc(imgs[0].source)}" target="_blank" rel="noopener">${esc(credit[0])}</a>。建商公開的透視圖或實景照，實際以現場為準。</p>\n`;
+    } else {
+      /* official images supplied without a credit line (S, 2026-12-22) */
+      L('建商公開的透視圖或實景照，實際以現場為準。', 'Renderings or photos published by the developer; the finished building may differ.');
+      gal += `<p class="galnote">建商公開的透視圖或實景照，實際以現場為準。</p>\n`;
+    }
   } else {
     L('建商官網目前沒有公開可以使用的外觀照片，公布後小靖會補上。', 'The developer has not yet published an exterior image we can use; Sean will add one when it does.');
     gal = `<p class="galnote">建商官網目前沒有公開可以使用的外觀照片，公布後小靖會補上。</p>\n`;

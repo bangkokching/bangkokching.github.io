@@ -1137,7 +1137,12 @@
     "max": 32
    },
    "floor_plans": [],
-   "images": [],
+   "images": [
+    {
+     "src": "/img/projects/db/culture-thonglor/1.webp",
+     "kind": "official"
+    }
+   ],
    "official_website": "https://www.ananda.co.th/en/condominium/culture-thonglor",
    "starting_price": null,
    "price_range": null,
@@ -1905,7 +1910,24 @@
    "unit_types": [],
    "unit_sizes": null,
    "floor_plans": [],
-   "images": [],
+   "images": [
+    {
+     "src": "/img/projects/db/noble-emmerse-phromphong/1.webp",
+     "kind": "official"
+    },
+    {
+     "src": "/img/projects/db/noble-emmerse-phromphong/2.webp",
+     "kind": "official"
+    },
+    {
+     "src": "/img/projects/db/noble-emmerse-phromphong/3.webp",
+     "kind": "official"
+    },
+    {
+     "src": "/img/projects/db/noble-emmerse-phromphong/4.webp",
+     "kind": "official"
+    }
+   ],
    "official_website": "https://www.noblehome.com/en/condominium/emmerse-phromphong",
    "starting_price": null,
    "price_range": null,
