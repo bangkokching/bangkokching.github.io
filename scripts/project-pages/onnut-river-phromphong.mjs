@@ -300,7 +300,7 @@ export default {
     quick: [
       ['Noble Emmerse Phrom Phong 是 Noble 在 Phrom Phong 的新預售案，共 358 戶，離 BTS Phrom Phong 約 350 公尺。', 'Noble Emmerse Phrom Phong is Noble\'s new pre-sale project in Phrom Phong, with 358 units about 350 m from BTS Phrom Phong.'],
       ['Noble 官網寫預計 2031 年 8 月完工，是小靖整理的建案裡完工最晚的一個，預售期很長。', 'Noble\'s site gives an expected completion of August 2031, the latest of the projects Sean covers, so the pre-sale period is long.'],
-      ['公開的價格是每平方米 25 萬泰銖起（資料來自新聯捷國際地產的建案頁，建商官網沒有公開價格）。', 'The published price is from THB 250,000 per sq m (from New Vision Thailand\'s project page; Noble does not publish a price).'],
+      ['目前起價約 785 萬泰銖（1 房約 31 平方米），每平方米約 25 萬泰銖起；Noble 官網還沒有公開價格。', 'Prices start from about THB 7.85M (a one-bedroom of about 31 sq m), or from about THB 250,000 per sq m; Noble has not yet published prices.'],
     ],
     lead: ['Noble Emmerse Phrom Phong 是 Noble Development 在 Phrom Phong 一帶的新豪宅預售案，地點在 Sukhumvit 30 附近，走路到 BTS Phrom Phong 約 350 公尺，EM District 就在站的另一邊。全案共 358 戶，Noble 官網目前還在「即將揭幕」的階段，只公布了預計 2031 年 8 月完工的時間。', 'Noble Emmerse Phrom Phong is a new luxury pre-sale project by Noble Development in Phrom Phong, near Sukhumvit 30, about 350 m on foot from BTS Phrom Phong, with the EM District on the other side of the station. It has 358 units. Noble\'s site is still at the "unveiling soon" stage and so far gives only an expected completion of August 2031.'],
     points: [
@@ -312,7 +312,7 @@ export default {
       ['地址', 'Address', 'Sukhumvit 30 一帶，Phrom Phong', 'Around Sukhumvit 30, Phrom Phong'],
       ['總戶數', 'Units', '358 戶', '358 units'],
       ['完工', 'Completion', '預計 2031 年 8 月（Noble 官網）；新聯捷的建案頁寫 2030 年 8 月，兩者不一致', 'Expected August 2031 (Noble); New Vision Thailand\'s page says August 2030, so the two differ'],
-      ['價格', 'Price', '每平方米 25 萬泰銖起（新聯捷建案頁）', 'From THB 250,000 per sq m (New Vision Thailand\'s page)'],
+      ['每平方米價格', 'Price per sq m', '約 25 萬泰銖起', 'From about THB 250,000'],
     ],
     units: [
       ['房型', 'Unit types', '建商尚未公布', 'Not yet published by the developer'],
@@ -331,10 +331,10 @@ export default {
       ['想鎖定 EM District 一帶長期自住或出租需求的人。', 'Buyers targeting long-term living or letting around the EM District.'],
       ['要多想一下的人：預計 2031 年才完工，資金要卡很久；完工時間兩個來源不一致，房型和總價也還沒公布，建議等建商正式資料出來再比較。', 'Think twice if: completion is not expected until 2031, tying up money for years; the two sources disagree on timing, and unit types and prices are not yet out, so wait for the developer\'s official details before comparing.'],
     ],
-    priceText: [['Noble 官網目前沒有公開價格。新聯捷國際地產的建案頁寫每平方米 25 萬泰銖起，這是公開資料的轉述，不是小靖的估算，也不是正式價目表。正式價格要等 Noble 公布，用 LINE 登記的話，小靖會在拿到價目表時通知你。', 'Noble does not publish a price yet. New Vision Thailand\'s project page gives from THB 250,000 per sq m; this repeats published information and is not Sean\'s estimate or an official price list. Official prices come when Noble releases them; register on LINE and Sean will let you know when the price list is out.']],
+    priceText: [['Noble 官網目前沒有公開價格。這一頁的 785 萬泰銖起（1 房約 31 平方米，每平方米約 25 萬泰銖），是小靖團隊 2026 年 12 月 22 日參考公開市場價格後確認的起價，不是建商的正式價目表。用 LINE 登記的話，小靖會在拿到正式價目表時通知你。', 'Noble does not publish a price yet. The THB 7.85M starting price on this page (a one-bedroom of about 31 sq m, about THB 250,000 per sq m) was confirmed by Sean\'s team on 22 December 2026 against published market prices; it is not the developer\'s official price list. Register on LINE and Sean will let you know when the official price list is out.']],
     devExtra: ['Noble 在 Phrom Phong 和 Asoke 一帶也有已完工的 Noble BE33、Noble Around Sukhumvit 33，想要現房的人可以一起看。', 'Noble also has completed projects around Phrom Phong and Asoke, such as Noble BE33 and Noble Around Sukhumvit 33, if you would rather buy a finished unit.'],
     faq: [
-      ['Noble Emmerse Phrom Phong 多少錢？', 'How much is Noble Emmerse Phrom Phong?', 'Noble 官網沒有公開價格；新聯捷的建案頁寫每平方米 25 萬泰銖起。正式價目表要等 Noble 公布。', 'Noble does not publish a price; New Vision Thailand\'s page gives from THB 250,000 per sq m. The official price list comes when Noble releases it.'],
+      ['Noble Emmerse Phrom Phong 多少錢？', 'How much is Noble Emmerse Phrom Phong?', '目前起價約 785 萬泰銖（1 房約 31 平方米，每平方米約 25 萬泰銖），由小靖團隊參考公開市場價格後確認；正式價目表要等 Noble 公布。', 'Prices start from about THB 7.85M (a one-bedroom of about 31 sq m, about THB 250,000 per sq m), as confirmed by Sean\'s team against published market prices; the official price list comes when Noble releases it.'],
       ['Noble Emmerse Phrom Phong 什麼時候完工？', 'When will Noble Emmerse Phrom Phong be completed?', 'Noble 官網寫預計 2031 年 8 月；新聯捷的建案頁寫 2030 年 8 月，兩個來源不一致，以建商正式合約為準。', 'Noble\'s site says August 2031 and New Vision Thailand\'s page says August 2030; the two differ, so go by the developer\'s contract.'],
       ['Noble Emmerse Phrom Phong 離 BTS 多遠？', 'How far is Noble Emmerse Phrom Phong from the BTS?', '離 BTS Phrom Phong 約 350 公尺。', 'About 350 m from BTS Phrom Phong.'],
       ['Noble Emmerse Phrom Phong 有幾戶？', 'How many units does Noble Emmerse Phrom Phong have?', '共 358 戶，房型和坪數 Noble 還沒有公布。', '358 units; Noble has not yet published unit types or sizes.'],

@@ -304,7 +304,7 @@ function dbSection(a) {
   const find = `<p class="dbfind"><a href="/search/?area=${a.slug}">${L(`用預算、房型和捷運篩選 ${a.name} 的建案與公司二手屋 →`, `Filter new projects and our own resale units in ${en} by budget, bedrooms and rail line →`)}</a></p>\n`;
   if (!more.length) return find;
   return `<h2>${L(`${a.name} 其他新建案`, `Other new projects in ${en}`)}</h2>`
-    + `<p>${L('這一區其他正在銷售或已完工的新建案。價格是建商官網公開的起價，沒有公開價格的標示「價格待確認」；每張卡片都標了資料確認日期，最新價目表與可售戶數請用 LINE 詢問。', 'Other new projects on sale or recently completed in this area. Prices are the starting prices published on the developer\'s website; where none is published, the card says "Price to be confirmed". Each card shows the date we last checked it. Ask on LINE for the latest price list and available units.')}</p>`
+    + `<p>${L('這一區其他正在銷售或已完工的新建案。價格是建商官網公開的起價；建商沒有公開價格的，是小靖團隊參考市場價格確認的起價，還沒確認的標示「價格待確認」。每張卡片都標了資料確認日期，最新價目表與可售戶數請用 LINE 詢問。', 'Other new projects on sale or recently completed in this area. Prices are the starting prices published on the developer\'s website; where the developer publishes none, they are starting prices Sean\'s team has confirmed against market prices, and any not yet confirmed say "Price to be confirmed". Each card shows the date we last checked it. Ask on LINE for the latest price list and available units.')}</p>`
     + `<div class="dbl">${more.map(p => dbCard(p, DB, L, [L(`${a.name} 區域指南`, `${en} area guide`), `${en} area guide`])).join('')}</div>\n` + find;
 }
 

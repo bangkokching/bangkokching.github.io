@@ -104,7 +104,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + (imgs[0] ? `<meta property="og:image" content="${ORIGIN + imgs[0].src}">` : `<meta property="og:image" content="${ORIGIN}/img/projects/g/nue-2.jpg">`) + '\n'
     + headStyles + `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>\n`;
 
-  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'], ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
+  const trust = [['✓ 真人顧問親自篩選', '✓ Hand-picked by a real advisor'], (/^https?:/.test(p.price_source || '') ? ['✓ 規格與價格來自建商官網', '✓ Specs and prices from the developer'] : ['✓ 規格來自建商官網', '✓ Specs from the developer']), ['✓ 價格不自行估算', '✓ No guessed prices'], ['✓ 可預約實地看房', '✓ Viewings on request']];
   const hdr = `<header class="hd"><div class="w2"><span class="cat">${T(['推薦建案', 'Featured Projects'])}</span><h1>${N}</h1>`
     + `<p style="margin:0 0 6px;font-size:20px;color:var(--gold2);font-weight:700">${T(price)}</p>`
     + `<div class="facts"><span>${T(status)}</span><span>${esc(p.developer)}</span><span>${T(c.tag)}</span></div>`
@@ -166,8 +166,8 @@ for (const [id, c] of Object.entries(CONTENT)) {
     + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${c.faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
     + `<div class="cta"><b>${esc(L(`想知道 ${name} 適不適合你？`, `Is ${nameEn} right for you?`))}</b><p>${T(['留下你的預算與用途，免費索取建案分析；也可以加 LINE 索取價目表、格局圖與付款方式，或預約看屋、視訊帶看。', 'Tell us your budget and plans for a free project analysis, or add us on LINE for the price list, floor plans and payment terms, or to book an in-person or video viewing.'])}</p><div class="row"><a class="btn b-line" href="${lineHref(`索取建案資料：${name}`)}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取完整建案分析', 'Get the full project analysis'])}</a></div></div>\n`
     + `<section class="rel"><h3>${T(['其他推薦建案', 'More featured projects'])}</h3><ul>${otherList}</ul></section>\n`
-    + `<p class="note">${T([`規格、房型、距離與價格整理自${credit ? ' ' + credit[0] : '建商官網'}${p.price_source && !/apthai|sansiri|noblehome|ananda|scasset/.test(p.price_source) ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
-      `Specifications, unit types, distances and prices are taken from ${credit ? credit[1] : 'the developer\'s website'}${p.price_source && !/apthai|sansiri|noblehome|ananda|scasset/.test(p.price_source) ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
+    + `<p class="note">${T([`規格、房型、距離與價格整理自${credit ? ' ' + credit[0] : '建商官網'}${p.price_source && /nvtproperty|新聯捷/.test(p.price_source) ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
+      `Specifications, unit types, distances and prices are taken from ${credit ? credit[1] : 'the developer\'s website'}${p.price_source && /nvtproperty|新聯捷/.test(p.price_source) ? ' and New Vision Thailand\'s published project page' : ''}, checked on ${p.last_verified_at}; the developer\'s latest announcement prevails. Compiled by Sean, Bangkok Ching (SIChomes).`])}</p>\n`;
 
   const html = head + bodyTop + hdr + main + footer + mbar
     + `<script>track('project_view',{project_id:'${id}',view_type:'project_page'})</script>` + lightbox + '</body></html>';
