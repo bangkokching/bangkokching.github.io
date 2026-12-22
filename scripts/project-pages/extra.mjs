@@ -214,6 +214,7 @@ export default {
     rent: {
       size: 26, price: 1750000, rents: [9000, 10500, 12000], fee: 56, furn: 0,
       label: ['26 平方米的 1 房', 'a 26 sq m one-bedroom'],
+      let: true,
       ref: ['Good Day Sukhumvit 93 的實際出租成交', 'actual lettings at Good Day Sukhumvit 93'],
       basis: [
         ['Good Day Sukhumvit 93 已經完工、附家具交屋。小靖實際帶客戶出租過這裡，26 平方米 1 房的成交租金大約在 9,000 到 12,000 泰銖之間，依樓層、座向和屋況不同。', 'Good Day Sukhumvit 93 is complete and handed over furnished. Sean has let units here for clients, and 26 sq m one-bedrooms have let for about THB 9,000 to 12,000 a month depending on floor, orientation and condition.'],
