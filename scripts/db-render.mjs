@@ -41,7 +41,8 @@ export function unitTypeEn(t) {
   if ((m = t.match(/^(\d) 房複層$/))) return m[1] + '-bed duplex';
   return t;
 }
-export const unitsText = (p, en) => [...(p.unit_types || []).map(t => en ? unitTypeEn(t) : t), sizeText(p, en)].filter(Boolean).join(en ? ' · ' : '・');
+export const unitsText = (p, en) => [...(p.unit_types || []).map(t => en ? unitTypeEn(t) : t), sizeText(p, en)].filter(Boolean).join(en ? ' · ' : '・')
+  + (p.unit_note ? (en ? ' (from property portals)' : '（房產平台資料）') : '');
 export const statusText = (p, en) => LABELS.sales_status[p.sales_status][en ? 1 : 0];
 /* 預計 2029 年 3 月完工 / 2026 年 6 月完工; empty when the date is not known */
 export function completionLine(p, en) {

@@ -1434,10 +1434,14 @@
     "Rec Room"
    ],
    "unit_types": [
-    "Simplex",
-    "Fullplex"
+    "1 房",
+    "1 房 Plus",
+    "2 房"
    ],
-   "unit_sizes": null,
+   "unit_sizes": {
+    "min": 31.77,
+    "max": 76.17
+   },
    "floor_plans": [],
    "images": [
     {
@@ -1520,7 +1524,10 @@
    ],
    "official_website": "https://www.noblehome.com/en/condominium/form-thonglor",
    "starting_price": 5300000,
-   "price_range": null,
+   "price_range": {
+    "max": 22639000,
+    "source": "https://www.fazwaz.com/projects/thailand/bangkok/watthana/khlong-tan-nuea/noble-form-thonglor（平台刊登價，2026-12-22）"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "小靖團隊參考公開市場價格後確認",
@@ -1537,7 +1544,8 @@
    "source_url": "https://www.noblehome.com/en/condominium/form-thonglor",
    "page": "/projects/noble-form-thonglor.html",
    "listing_names": [],
-   "youtube": null
+   "youtube": null,
+   "unit_note": "房型與面積依房產平台資料，2026-12-22 查看：https://www.fazwaz.com/projects/thailand/bangkok/watthana/khlong-tan-nuea/noble-form-thonglor"
   },
   {
    "property_id": "culture-thonglor",
@@ -2976,11 +2984,14 @@
    "completion_note": "官網：預計 2031 年 8 月完工；新聯捷建案頁寫 2030 年 8 月，兩者不一致",
    "facilities": [],
    "unit_types": [
-    "1 房"
+    "1 房",
+    "2 房",
+    "3 房",
+    "Penthouse"
    ],
    "unit_sizes": {
-    "min": 31,
-    "max": null
+    "min": 30,
+    "max": 521
    },
    "floor_plans": [],
    "images": [
@@ -3015,7 +3026,10 @@
    ],
    "official_website": "https://www.noblehome.com/en/condominium/emmerse-phromphong",
    "starting_price": 7850000,
-   "price_range": null,
+   "price_range": {
+    "max": 41000000,
+    "source": "https://www.ddproperty.com/en/condo-for-sale/at-noble-emmerse-phrom-phong-16839（平台刊登價，2026-12-22）"
+   },
    "price_per_sqm": 250000,
    "currency": "THB",
    "price_source": "小靖團隊參考公開市場價格後確認",
@@ -3032,7 +3046,8 @@
    "source_url": "https://www.noblehome.com/en/condominium/emmerse-phromphong",
    "page": "/projects/noble-emmerse-phromphong.html",
    "listing_names": [],
-   "youtube": null
+   "youtube": null,
+   "unit_note": "房型與面積依房產平台資料，2026-12-22 查看：https://www.ddproperty.com/en/condo-for-sale/at-noble-emmerse-phrom-phong-16839"
   },
   {
    "property_id": "noble-be33",
@@ -3064,9 +3079,14 @@
    "facilities": [],
    "unit_types": [
     "1 房",
-    "2 房"
+    "2 房",
+    "3 房",
+    "Penthouse"
    ],
-   "unit_sizes": null,
+   "unit_sizes": {
+    "min": 34,
+    "max": 139
+   },
    "floor_plans": [],
    "images": [
     {
@@ -3079,7 +3099,10 @@
    ],
    "official_website": "https://www.noblehome.com/en/condominium/be33",
    "starting_price": 5400000,
-   "price_range": null,
+   "price_range": {
+    "max": 31000000,
+    "source": "https://www.ddproperty.com/en/condo-for-sale/at-noble-be33-5480（平台刊登價，2026-12-22）"
+   },
    "price_per_sqm": null,
    "currency": "THB",
    "price_source": "小靖團隊參考公開市場價格後確認",
@@ -3098,7 +3121,8 @@
    "listing_names": [
     "noble be33"
    ],
-   "youtube": null
+   "youtube": null,
+   "unit_note": "房型與面積依房產平台資料，2026-12-22 查看：https://www.ddproperty.com/en/condo-for-sale/at-noble-be33-5480"
   },
   {
    "property_id": "noble-around-sukhumvit-33",
