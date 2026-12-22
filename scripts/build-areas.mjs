@@ -404,7 +404,7 @@ for (const file of fs.readdirSync(path.join(root, 'blog')).filter(f => f.endsWit
   const rel = 'index.html', f = read(rel), base = strip(f), at = base.indexOf('<div class="filters"');
   if (at < 0) console.warn('no insertion point in', rel);
   else {
-    const chips = `<!--area--><p class="arch" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px"><b>按區域找建案：</b>${AREAS.map(a => `<a href="areas/${a.slug}.html" style="text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:2px 12px;color:#8a6420;font-weight:700">${a.name}</a>`).join('')}<a href="areas/" style="color:#8a6420;font-weight:700">區域指南總覽 →</a></p><!--/area-->`;
+    const chips = `<!--area--><p class="arch" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px"><b>按區域找建案：</b>${AREAS.map(a => `<a href="areas/${a.slug}.html" style="text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:2px 12px;color:var(--goldt);font-weight:700">${a.name}</a>`).join('')}<a href="areas/" style="color:var(--goldt);font-weight:700">區域指南總覽 →</a></p><!--/area-->`;
     const out = base.slice(0, at) + chips + base.slice(at);
     if (out !== f) { write(rel, out); n++; }
   }
