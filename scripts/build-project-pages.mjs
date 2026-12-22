@@ -2,8 +2,10 @@
 // scripts/project-pages/*.mjs, and their English dictionaries (js/i18n/src/projects-<id>.json).
 // Page chrome (head scripts, styles, menu, footer, phone bar, photo viewer) is copied from projects/goodday-101.html,
 // so the new pages look and track like the others. Price, sales status, developer and photos come from
-// data/properties.json, so a price change there reaches the page on the next build. The text never states a rent,
-// yield, discount or number of units left: the developers do not publish them for these projects.
+// data/properties.json, so a price change there reaches the page on the next build. Rents and yields are Sean's
+// estimates from public rental listings, each with its method and date (approved by S for the older pages); the text
+// never states a discount or a number of units left. Optional content fields: tours (developer 360° tours), videos
+// (developer YouTube videos), prices (price table), rent (rent and yield worksheet), deep (location Q&A), pros/cons/verdict.
 // After this: node scripts/build-project-cta.mjs, node scripts/build-areas.mjs, node scripts/i18n-build.mjs,
 // node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
@@ -12,12 +14,15 @@ import { loadProperties, priceText, LABELS } from './property-db.mjs';
 import { projectName, areaName, esc, ORIGIN, dict as genDict, saveDict } from './db-render.mjs';
 import A from './project-pages/rama4-thonglor.mjs';
 import B from './project-pages/onnut-river-phromphong.mjs';
+import C from './project-pages/new-batch.mjs';
+import X from './project-pages/extra.mjs';
 
-const CONTENT = { ...A, ...B };
+/* extra.mjs adds the thicker sections (tours, rent, location Q&A...) to the pages of A and B */
+const CONTENT = Object.fromEntries(Object.entries({ ...A, ...B, ...C }).map(([k, v]) => [k, { ...v, ...(X[k] || {}) }]));
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const write = (rel, s) => { const f = path.join(root, rel); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== s) fs.writeFileSync(f, s); };
-const UPDATED = '2026-12-21', UPDATED_ZH = '2026 年 12 月 21 日', UPDATED_EN = '21 December 2026';
+const UPDATED = '2026-12-22', UPDATED_ZH = '2026 年 12 月 22 日', UPDATED_EN = '22 December 2026';
 
 const tpl = read('projects/goodday-101.html');
 const cut = (s, a, b) => s.slice(s.indexOf(a), b ? s.indexOf(b, s.indexOf(a)) : undefined);
@@ -41,8 +46,18 @@ const DEV = {
     ['Noble Development 成立於 1991 年，是泰國證券交易所的上市建商，以設計感強、地段集中在曼谷市中心和捷運沿線聞名。', 'Founded in 1991 and listed on the Stock Exchange of Thailand, Noble Development is known for strong design and for building in central Bangkok along the rail lines.'],
   ]],
   ananda: ['Ananda 是誰？建商背景介紹', 'Who is Ananda? About the developer', []],
+  sc: ['SC Asset 是誰？建商背景介紹', 'Who is SC Asset? About the developer', [
+    ['SC Asset 是泰國證券交易所的上市建商，開發獨棟別墅、聯排住宅和公寓，公寓品牌有 COBE、Reference 等，曼谷的 Rosewood Residences 也是它的作品。SC 很重視售後服務，有自己的住戶服務體系。', 'SC Asset is a developer listed on the Stock Exchange of Thailand that builds detached houses, townhomes and condos; its condo brands include COBE and Reference, and Rosewood Residences Bangkok is also its work. SC puts weight on after-sales service and runs its own resident service programme.'],
+  ]],
+  supalai: ['Supalai 是誰？建商背景介紹', 'Who is Supalai? About the developer', [
+    ['Supalai 是泰國證券交易所的上市建商，也是泰國規模最大的住宅建商之一，在曼谷和各府都有大量公寓與透天社區。Supalai 的定位偏向實用、價格親民，常見的特色是坪數給得比較大方。', 'Supalai is listed on the Stock Exchange of Thailand and is one of the country\'s largest residential developers, with many condos and housing estates in Bangkok and the provinces. Its positioning is practical and keenly priced, and its units are often generously sized.'],
+  ]],
+  eastern: ['Eastern Star 是誰？建商背景介紹', 'Who is Eastern Star? About the developer', [
+    ['Eastern Star Real Estate 是泰國證券交易所的上市建商，旗下 QUINTARA 等住宅品牌重視設計和實用的空間規劃，並導入電動車充電、數位門禁和人臉辨識等智慧居住設備。', 'Eastern Star Real Estate is listed on the Stock Exchange of Thailand. Its residential brands, including QUINTARA, focus on design and practical layouts, with smart-living features such as EV charging, digital door locks and facial recognition.'],
+  ]],
 };
-const devKey = p => /^AP/.test(p.developer) ? 'ap' : /^Sansiri/.test(p.developer) ? 'sansiri' : /^Noble/.test(p.developer) ? 'noble' : /^Ananda/.test(p.developer) ? 'ananda' : null;
+const devKey = p => /^AP/.test(p.developer) ? 'ap' : /^Sansiri/.test(p.developer) ? 'sansiri' : /^Noble/.test(p.developer) ? 'noble' : /^Ananda/.test(p.developer) ? 'ananda'
+  : /^SC Asset/.test(p.developer) ? 'sc' : /^Supalai/.test(p.developer) ? 'supalai' : /^Eastern Star/.test(p.developer) ? 'eastern' : null;
 const devName = p => p.developer.split(' × ')[0];
 
 const FOREIGN = [
@@ -82,6 +97,25 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const url = `${ORIGIN}/projects/${id}.html`, area = [areaName(p.primary_area), areaName(p.primary_area, true)];
   const imgs = (p.images || []).filter(i => i.src), credit = imgs[0] && imgs[0].credit ? [imgs[0].credit_zh || imgs[0].credit, imgs[0].credit] : null;
   const dk = devKey(p), dev = DEV[dk];
+  const num = n => Math.round(n).toLocaleString('en-US'), pct = x => (Math.round(x * 1000) / 10).toFixed(1) + '%';
+  const wan = n => `${(n / 10000).toLocaleString('en-US', { maximumFractionDigits: 1 })} 萬泰銖`, mil = n => `THB ${(n / 1e6).toFixed(2).replace(/\.?0+$/, '')}M`;
+  /* rent worksheet: rents[] are monthly scenarios; letting fee 1 month, management 10%, common fee per sq m a month */
+  const R = c.rent && c.rent.price ? (() => {
+    const r = c.rent, rows = r.rents.map(m => { const y = m * 12, cost = m + y * 0.1 + r.fee * r.size * 12; return { m, y, g: y / r.price, n: (y - cost) / r.price, net: y - cost }; });
+    return { ...r, rows, fee12: r.fee * r.size * 12 };
+  })() : null;
+  const scen = n => n === 3 ? [['保守', 'Conservative'], ['中間', 'Middle'], ['樂觀', 'Optimistic']] : [['保守', 'Conservative'], ['樂觀', 'Optimistic']];
+  const faq = [...c.faq];
+  if (c.rent) {
+    const r = c.rent, lo = r.rents[0], hi = r.rents[r.rents.length - 1];
+    faq.push([`${name} 預估月租多少？`, `What rent can ${nameEn} expect?`,
+      `參考${r.ref[0]}，小靖估${r.label[0]}月租約 ${num(lo)} 到 ${num(hi)} 泰銖。這是依公開刊登租金的試算，實際以成交為準。`,
+      `Based on ${r.ref[1]}, Sean estimates THB ${num(lo)} to ${num(hi)} a month for ${r.label[1]}. This is an estimate from public listings; actual rents depend on the deal.`]);
+    if (R) faq.push([`${name} 淨投報多少？`, `What is the net yield at ${nameEn}?`,
+      `以 ${wan(R.price)}、${r.label[0]}試算，扣掉招租佣金、代管費和管理費後，淨投報約 ${pct(R.rows[0].n)} 到 ${pct(R.rows[R.rows.length - 1].n)}，還沒算空租期和稅費。`,
+      `Working from ${mil(R.price)} for ${r.label[1]}, the net yield after letting fees, management and the common fee is about ${pct(R.rows[0].n)} to ${pct(R.rows[R.rows.length - 1].n)}, before vacancies and tax.`]);
+    faq.push([`${name} 管理費多少？`, `What is the common fee at ${nameEn}?`, r.feeSrc[0], r.feeSrc[1]]);
+  }
 
   const title = L(`${name}｜${c.tag[0]}・${price[0]}｜曼谷小靖`, `${nameEn} | ${c.tag[1]} · ${price[1]} | Bangkok Ching`);
   const desc = L(`${c.desc[0]}${price[0]}。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。`,
@@ -94,9 +128,9 @@ for (const [id, c] of Object.entries(CONTENT)) {
       additionalProperty: specs.slice(1).map(([k, , v]) => ({ '@type': 'PropertyValue', name: k, value: v })) },
     { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: 'zh-Hant', about: { '@id': url + '#project' }, author: { '@id': ORIGIN + '/#sean' }, publisher: { '@id': ORIGIN + '/#business' }, dateModified: UPDATED },
     { '@type': 'BreadcrumbList', itemListElement: [['首頁', '/'], ['推薦建案', '/projects/'], [name, `/projects/${id}.html`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: ORIGIN + u })) },
-    { '@type': 'FAQPage', mainEntity: c.faq.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, , a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ] };
-  for (const [q, qe, a, ae] of c.faq) { L(q, qe); L(a, ae); }
+  for (const [q, qe, a, ae] of faq) { L(q, qe); L(a, ae); }
 
   const head = headTop
     + `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">\n`
@@ -144,26 +178,65 @@ for (const [id, c] of Object.entries(CONTENT)) {
   const otherList = others.map(o => { const on = projectName(o), op = [priceText(o), priceText(o, true)], im = (o.images || []).find(i => i.src);
     return `<li><a href="${o.page}">${im ? `<img src="${im.src}" alt="" loading="lazy">` : ''}${esc(L(`${on}｜${op[0]}`, `${o.project_name_en} | ${op[1]}`))}</a></li>`; }).join('');
 
-  const main = `<main><article class="w2">\n${qa}${gal}`
+  const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${T(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${typeof x === 'string' ? esc(x) : T(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tours = c.tours ? `<section class="vt">${h2('360° 樣品屋線上看', '360° virtual tours')}<p>${T(c.tours.note || ['以下是建商官方提供的 360° 導覽，點開可以在手機或電腦上自由走看（連結開啟建商的導覽頁面）。', 'These are the developer\'s own 360° tours; open one to look around on a phone or computer (the links open the developer\'s tour pages).'])}</p><ul class="pts">${c.tours.items.map(([z, e, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${T([z, e])}</a></li>`).join('')}</ul></section>\n` : '';
+  const videos = c.videos ? h2('建商官方影片', 'Developer videos') + c.videos.map(([v, z, e]) => `<div class="vid" style="margin-top:0"><iframe src="https://www.youtube-nocookie.com/embed/${v}" title="${esc(L(z, e))}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="vcap">${T([z, e])}・<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 YouTube 觀看', 'Watch on YouTube'])}</a></p>`).join('') + '\n' : '';
+  const priceSec = h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
+    + (c.prices ? tbl([['房型', 'Unit type'], ['坪數', 'Size'], ['價格', 'Price']], c.prices.rows.map(([a, ae, b, be, d, de]) => [[a, ae], [b, be], [d, de]])) + `<p class="small">${T(c.prices.note)}</p>` : '')
+    + `<p class="small">${T(/^https?:/.test(p.price_source || '') ? ['價格以建商官網公告為準，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Prices as published by the developer, checked on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.']
+      : ['起價由小靖團隊參考公開市場價格後確認，資料確認日期 ' + p.price_last_verified + '；下面的租金與投報是小靖依公開刊登租金的試算，不是保證收益，也不是建商的承諾。', 'Starting price confirmed by Sean\'s team against public market prices on ' + p.price_last_verified + '. The rents and yields below are Sean\'s estimates from public rental listings, not guaranteed returns or developer promises.'])}</p>\n`;
+  let rentSec = '';
+  if (c.rent) {
+    const r = c.rent;
+    rentSec = h2(`${name} 的租金行情和投報率多少？`, `What rent and yield can ${nameEn} achieve?`) + ps(r.basis);
+    if (r.table) rentSec += tbl([['房型與坪數', 'Unit and size'], ['刊登月租', 'Listed monthly rent']], r.table.map(([a, ae, b, be]) => [[a, ae], [b, be]])) + `<p class="small">${T(r.tableNote)}</p>`;
+    if (R) {
+      const sc = scen(R.rows.length);
+      rentSec += `<h3>${T(['毛投報率大概多少？', 'What is the gross yield?'])}</h3><p>${T([`以 ${wan(R.price)}買到${r.label[0]}來算：`, `Assuming ${r.label[1]} bought for ${mil(R.price)}:`])}</p>`
+        + tbl([['情境', 'Scenario'], ['月租', 'Monthly rent'], ['年租金', 'Annual rent'], ['毛投報', 'Gross yield']], R.rows.map((x, i) => [sc[i], [`${num(x.m)} 泰銖`, `THB ${num(x.m)}`], [`${num(x.y)} 泰銖`, `THB ${num(x.y)}`], [`約 ${pct(x.g)}`, `About ${pct(x.g)}`]]))
+        + `<h3>${T(['扣掉成本之後，淨投報還剩多少？', 'What is left after costs?'])}</h3><p>${T([`管理費${r.feeShort[0]}，再扣掉招租佣金和代管費：`, `Taking the common fee ${r.feeShort[1]}, then letting and management fees:`])}</p>`
+        + tbl([['項目', 'Item'], ...sc], [
+          [['年租金', 'Annual rent'], ...R.rows.map(x => num(x.y))],
+          [['招租佣金', 'Letting fee'], ...R.rows.map(x => '−' + num(x.m))],
+          [['代管費 10%', 'Management 10%'], ...R.rows.map(x => '−' + num(x.y * 0.1))],
+          [[`管理費（${r.size} 平方米）`, `Common fee (${r.size} sq m)`], ...R.rows.map(() => '−' + num(R.fee12))],
+          [['淨收入', 'Net income'], ...R.rows.map(x => num(x.net))],
+          [['淨投報', 'Net yield'], ...R.rows.map(x => [`約 ${pct(x.n)}`, `About ${pct(x.n)}`])],
+        ])
+        + `<p class="small">${T(['試算方式：招租佣金以一個月租金計、代管費以年租金 10% 計，未含空租期、家具與稅費；管理費以每月每平方米計算，實際以管委會公告為準。租金參考資料整理於 ' + UPDATED_ZH + '。', 'Method: a letting fee of one month\'s rent and management at 10% of annual rent, before vacancies, furniture and tax; the common fee is charged per square metre a month, as set by the juristic person. Rent references compiled on ' + UPDATED_EN + '.'])}</p>`;
+    } else if (r.noYield) rentSec += `<p>${T(r.noYield)}</p><p class="small">${T(['租金參考資料整理於 ' + UPDATED_ZH + '，刊登價通常比成交價高一點。', 'Rent references compiled on ' + UPDATED_EN + '; asking rents are usually a little above agreed rents.'])}</p>`;
+    rentSec += '\n';
+  }
+  const costSec = h2(`買 ${name} 要準備哪些持有成本？`, `What ownership costs come with ${nameEn}?`)
+    + (c.rent && c.rent.fee ? ps([
+      [`買公寓除了總價，每年還有管理費要繳。${c.rent.feeSrc[0]}以 ${c.rent.size} 平方米計算，一年大約 ${num(c.rent.fee * c.rent.size * 12)} 泰銖。`, `Besides the price, a condo has an annual common fee. ${c.rent.feeSrc[1]} For ${c.rent.size} sq m that is about THB ${num(c.rent.fee * c.rent.size * 12)} a year.`],
+      c.rent.sink ? [`交屋時還要一次繳清維修基金，${c.rent.sink[0]}。這筆錢用在大樓未來的大型維修，不會退還。`, `A one-off sinking fund is also paid on transfer: ${c.rent.sink[1]}. It pays for major future repairs to the building and is not refundable.`]
+        : ['交屋時還要一次繳清維修基金，金額依建商公告，常見是每平方米 500 到 1,000 泰銖。這筆錢用在大樓未來的大型維修，不會退還。', 'A one-off sinking fund is also paid on transfer, as set by the developer, commonly THB 500 to 1,000 per sq m. It pays for major future repairs to the building and is not refundable.'],
+      TRANSFER])
+      : ps([[`買公寓除了總價，每年還有管理費，交屋時也要一次繳清維修基金。${name} 的管理費和維修基金請以建商或管委會的正式公告為準，用 LINE 詢問時小靖會一起確認。`, `Besides the price, a condo has an annual common fee, and a one-off sinking fund is paid on transfer. For ${nameEn}, go by the developer's or juristic person's official figures; Sean will confirm them when you ask on LINE.`], TRANSFER])) + '\n';
+  const deepSec = c.deep ? h2(`${name} 周邊生活機能深入看`, `${nameEn}: the neighbourhood in depth`)
+    + c.deep.map(([q, qe, body, dist]) => `<h3>${T([q, qe])}</h3>${dist ? tbl([['地點', 'Place'], ['距離', 'Distance']], dist.map(([a, ae, b, be]) => [[a, ae], [b, be]])) : ''}${body.map(x => Array.isArray(x[0]) ? pts(x) : `<p>${T(x)}</p>`).join('')}`).join('') + '\n' : '';
+  const pcSec = c.pros ? h2(`${name} 的優點和缺點？`, `${nameEn}: pros and cons`) + `<h3>${T(['優點', 'Pros'])}</h3>` + pts(c.pros) + `<h3>${T(['缺點', 'Cons'])}</h3>` + pts(c.cons)
+    + (c.verdict ? h2(`小靖的結論：${name} 值得買嗎？`, `Sean's verdict: is ${nameEn} worth buying?`) + ps(c.verdict) : '') + '\n' : '';
+
+  const main = `<main><article class="w2">\n${qa}${gal}${tours}`
     + `<p class="lead" style="font-size:18px">${T(c.lead)}</p>\n`
     + h2('建案重點', 'Highlights') + pts(c.points) + '\n'
     + `<div class="mini"><span>${T(['想要價目表、格局圖與付款方式？', 'Want the price list, floor plans and payment terms?'])}</span><a class="btn b-line" href="${lineHref(L(`索取建案資料：${name}`, `Project details request: ${nameEn}`))}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取建案分析', 'Get the project analysis'])}</a></div>\n`
     + h2('建案規格', 'Project specifications') + table(specs) + '\n'
+    + videos
     + h2('房型與坪數', 'Unit types and sizes') + table(c.units) + `<p class="small">${T(c.unitsNote)}</p>\n`
     + h2('公共設施', 'Facilities') + pts(c.facilities) + '\n'
     + h2('生活機能與交通', 'Amenities and transport') + table(c.transport) + `<p>${T(c.transportNote)}</p>\n`
     + h2('小靖怎麼看：適合誰買？', 'Sean\'s take: who is it for?') + pts(c.suits) + '\n'
-    + h2(`${name} 的價格是多少？`, `How much does ${nameEn} cost?`) + ps(c.priceText)
-    + `<p class="small">${T(['價格以建商官網公告為準，資料確認日期 ' + p.last_verified_at + '；小靖不會自行估算價格、剩餘戶數或租金投報。', 'Prices as published by the developer, checked on ' + p.last_verified_at + '. Sean does not estimate prices, remaining units, rents or yields.'])}</p>\n`
-    + h2(`買 ${name} 要準備哪些持有成本？`, `What ownership costs come with ${nameEn}?`)
-    + ps([[`買公寓除了總價，每年還有管理費，交屋時也要一次繳清維修基金。${name} 的管理費和維修基金請以建商或管委會的正式公告為準，用 LINE 詢問時小靖會一起確認。`, `Besides the price, a condo has an annual common fee, and a one-off sinking fund is paid on transfer. For ${nameEn}, go by the developer's or juristic person's official figures; Sean will confirm them when you ask on LINE.`], TRANSFER]) + '\n'
+    + `<div class="xp">` + priceSec + rentSec + costSec + deepSec + pcSec + `</div>\n`
     + devSec + '\n'
     + h2(`外國人怎麼買 ${name}？`, `How can foreigners buy at ${nameEn}?`) + ps(FOREIGN) + '\n'
     + h2(`延伸閱讀：${name} 與買房指南`, `Further reading: ${nameEn} and buying guides`)
     + `<ul class="pts"><li><a href="/areas/${p.primary_area}.html">${esc(L(`${area[0]} 區域指南：交通、生活機能與全部建案`, `${area[1]} area guide: transport, amenities and all projects`))}</a></li>${reads.map(([u, z]) => `<li><a href="${u}">${esc(z)}</a></li>`).join('')}</ul>\n`
     + h2('建案位置', 'Location') + `<div class="map"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&amp;output=embed" title="${esc(L(`${name} 地圖`, `${nameEn} map`))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`
     + `<p class="vcap"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">${T(['在 Google 地圖開啟', 'Open in Google Maps'])}</a></p>\n`
-    + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${c.faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
+    + `<section class="faq"><h2>${T(['常見問題', 'FAQ'])}</h2>${faq.map(([q, qe, a, ae]) => `<details><summary>${T([q, qe])}</summary><p>${T([a, ae])}</p></details>`).join('')}</section>`
     + `<div class="cta"><b>${esc(L(`想知道 ${name} 適不適合你？`, `Is ${nameEn} right for you?`))}</b><p>${T(['留下你的預算與用途，免費索取建案分析；也可以加 LINE 索取價目表、格局圖與付款方式，或預約看屋、視訊帶看。', 'Tell us your budget and plans for a free project analysis, or add us on LINE for the price list, floor plans and payment terms, or to book an in-person or video viewing.'])}</p><div class="row"><a class="btn b-line" href="${lineHref(`索取建案資料：${name}`)}" target="_blank" rel="noopener">${T(['LINE 索取完整資料', 'Get full details on LINE'])}</a><a class="btn b-gold" href="/?project=${id}#contact">${T(['索取完整建案分析', 'Get the full project analysis'])}</a></div></div>\n`
     + `<section class="rel"><h3>${T(['其他推薦建案', 'More featured projects'])}</h3><ul>${otherList}</ul></section>\n`
     + `<p class="note">${T([`規格、房型、距離與價格整理自${credit ? ' ' + credit[0] : '建商官網'}${p.price_source && /nvtproperty|新聯捷/.test(p.price_source) ? '與新聯捷國際地產的公開建案頁' : ''}，資料確認日期 ${p.last_verified_at}；實際以建商最新公告為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`,
@@ -182,9 +255,9 @@ for (const [id, c] of Object.entries(CONTENT)) {
 
   /* its card on /projects/ */
   const cimg = imgs[0] ? imgs[0].src : `/img/projects/db/${id}/card.webp`;
-  G.L(c.tag[0], c.tag[1]); G.L(`${c.tag[0]}｜${p.developer}`, `${c.tag[1]} | ${p.developer}`); G.L(...CARD[id]); G.L(name, nameEn);
+  G.L(c.tag[0], c.tag[1]); G.L(`${c.tag[0]}｜${p.developer}`, `${c.tag[1]} | ${p.developer}`); G.L(...(c.card || CARD[id])); G.L(name, nameEn);
   G.L(price[0], price[1]); G.L(...status);
-  cards.push(`<a class="pc" href="/projects/${id}.html"><img src="${cimg}" alt="${esc(name)}" loading="lazy"><div><span class="cat">${esc(status[0])}</span><h2>${N}</h2><p class="pr">${esc(price[0])}</p><p>${esc(c.tag[0])}｜${esc(p.developer)}</p><p>${esc(CARD[id][0])}</p></div></a>`);
+  cards.push(`<a class="pc" href="/projects/${id}.html"><img src="${cimg}" alt="${esc(name)}" loading="lazy"><div><span class="cat">${esc(status[0])}</span><h2>${N}</h2><p class="pr">${esc(price[0])}</p><p>${esc(c.tag[0])}｜${esc(p.developer)}</p><p>${esc((c.card || CARD[id])[0])}</p></div></a>`);
 
   /* the database record points at the page */
   if (p.page !== `/projects/${id}.html`) p.page = `/projects/${id}.html`;
