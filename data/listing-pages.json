@@ -117,7 +117,8 @@
    "price": 135000000,
    "pr": "13,500 萬泰銖",
    "zhPath": "/listings/sale/98wl-001-02.html",
-   "img": "/img/listings/657529e0c21d814a-480x300.webp"
+   "img": "/img/listings/657529e0c21d814a-480x300.webp",
+   "slug": null
   },
   {
    "code": "AAR9-001-02",
@@ -129,7 +130,8 @@
    "price": 8000000,
    "pr": "800 萬泰銖",
    "zhPath": "/listings/sale/aar9-001-02.html",
-   "img": "/img/listings/6187ecaee1f77815-480x300.webp"
+   "img": "/img/listings/6187ecaee1f77815-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "AAR9-003-02",
@@ -141,7 +143,8 @@
    "price": 15000000,
    "pr": "1,500 萬泰銖",
    "zhPath": "/listings/sale/aar9-003-02.html",
-   "img": "/img/listings/845b93aa1262747c-480x300.webp"
+   "img": "/img/listings/845b93aa1262747c-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "AOS156806-02",
@@ -153,7 +156,8 @@
    "price": 4000000,
    "pr": "400 萬泰銖",
    "zhPath": "/listings/sale/aos156806-02.html",
-   "img": "/img/listings/6be2668c532a792c-480x300.webp"
+   "img": "/img/listings/6be2668c532a792c-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "ID219502-02",
@@ -165,7 +169,8 @@
    "price": 3100000,
    "pr": "310 萬泰銖",
    "zhPath": "/listings/sale/id219502-02.html",
-   "img": "/img/listings/4f481e8e99da7780-480x300.webp"
+   "img": "/img/listings/4f481e8e99da7780-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "LAK4620-02",
@@ -177,7 +182,8 @@
    "price": 5200000,
    "pr": "520 萬泰銖",
    "zhPath": "/listings/sale/lak4620-02.html",
-   "img": "/img/listings/94ad84692fc914b8-480x300.webp"
+   "img": "/img/listings/94ad84692fc914b8-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LCS-02",
@@ -189,7 +195,8 @@
    "price": 5000000,
    "pr": "500 萬泰銖",
    "zhPath": "/listings/sale/lcs-02.html",
-   "img": "/img/listings/a798dc4eaf59cade-480x300.webp"
+   "img": "/img/listings/a798dc4eaf59cade-480x300.webp",
+   "slug": "charoen-nakhon"
   },
   {
    "code": "L4A259901-02",
@@ -201,7 +208,8 @@
    "price": 6800000,
    "pr": "680 萬泰銖",
    "zhPath": "/listings/sale/l4a259901-02.html",
-   "img": "/img/listings/93f6e06214d81b04-480x300.webp"
+   "img": "/img/listings/93f6e06214d81b04-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "L4A259928-02",
@@ -213,7 +221,8 @@
    "price": 7500000,
    "pr": "750 萬泰銖",
    "zhPath": "/listings/sale/l4a259928-02.html",
-   "img": "/img/listings/4c9c3eaa87c32077-480x300.webp"
+   "img": "/img/listings/4c9c3eaa87c32077-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "L481505-02",
@@ -225,7 +234,8 @@
    "price": 5500000,
    "pr": "550 萬泰銖",
    "zhPath": "/listings/sale/l481505-02.html",
-   "img": "/img/listings/2d4ae36f1ab65958-480x300.webp"
+   "img": "/img/listings/2d4ae36f1ab65958-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "M61301-02",
@@ -237,7 +247,8 @@
    "price": 7900000,
    "pr": "790 萬泰銖",
    "zhPath": "/listings/sale/m61301-02.html",
-   "img": "/img/listings/5395e4cbc6637a46-480x300.webp"
+   "img": "/img/listings/5395e4cbc6637a46-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "M61302-02",
@@ -249,7 +260,8 @@
    "price": 7500000,
    "pr": "750 萬泰銖",
    "zhPath": "/listings/sale/m61302-02.html",
-   "img": "/img/listings/13cdbeebdbfe549d-480x300.webp"
+   "img": "/img/listings/13cdbeebdbfe549d-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "N198901-02",
@@ -261,7 +273,8 @@
    "price": 7580000,
    "pr": "758 萬泰銖",
    "zhPath": "/listings/sale/n198901-02.html",
-   "img": "/img/listings/f518d302c5b18894-480x300.webp"
+   "img": "/img/listings/f518d302c5b18894-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "N331902",
@@ -273,7 +286,8 @@
    "price": 6800000,
    "pr": "680 萬泰銖",
    "zhPath": "/listings/sale/n331902.html",
-   "img": "/img/listings/036e9e33701d6d66-480x300.webp"
+   "img": "/img/listings/036e9e33701d6d66-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "NBRM-001",
@@ -285,7 +299,8 @@
    "price": 5665000,
    "pr": "566.5 萬泰銖",
    "zhPath": "/listings/sale/nbrm-001.html",
-   "img": "/img/listings/b561837aab3c4b4b-480x300.webp"
+   "img": "/img/listings/b561837aab3c4b4b-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "NBRC-002-02",
@@ -297,7 +312,8 @@
    "price": 16500000,
    "pr": "1,650 萬泰銖",
    "zhPath": "/listings/sale/nbrc-002-02.html",
-   "img": "/img/listings/787f4cd45a2ae154-480x300.webp"
+   "img": "/img/listings/787f4cd45a2ae154-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "NNS96905-02",
@@ -309,7 +325,8 @@
    "price": 3800000,
    "pr": "380 萬泰銖",
    "zhPath": "/listings/sale/nns96905-02.html",
-   "img": "/img/listings/70a35c32f91179b3-480x300.webp"
+   "img": "/img/listings/70a35c32f91179b3-480x300.webp",
+   "slug": null
   },
   {
    "code": "OHS339908-02",
@@ -321,7 +338,8 @@
    "price": 4900000,
    "pr": "490 萬泰銖",
    "zhPath": "/listings/sale/ohs339908-02.html",
-   "img": "/img/listings/3969429592a1b761-480x300.webp"
+   "img": "/img/listings/3969429592a1b761-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "P246807-02",
@@ -333,7 +351,8 @@
    "price": 12800000,
    "pr": "1,280 萬泰銖",
    "zhPath": "/listings/sale/p246807-02.html",
-   "img": "/img/listings/7ab0a4525faa0f05-480x300.webp"
+   "img": "/img/listings/7ab0a4525faa0f05-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "POT9901-02",
@@ -345,7 +364,8 @@
    "price": 8500000,
    "pr": "850 萬泰銖",
    "zhPath": "/listings/sale/pot9901-02.html",
-   "img": "/img/listings/04b0f5ae7e7c8938-480x300.webp"
+   "img": "/img/listings/04b0f5ae7e7c8938-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "QMH17601-02",
@@ -357,7 +377,8 @@
    "price": 2800000,
    "pr": "280 萬泰銖",
    "zhPath": "/listings/sale/qmh17601-02.html",
-   "img": "/img/listings/0eefaa982dea9048-480x300.webp"
+   "img": "/img/listings/0eefaa982dea9048-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "RA238810-02",
@@ -369,7 +390,8 @@
    "price": 3900000,
    "pr": "390 萬泰銖",
    "zhPath": "/listings/sale/ra238810-02.html",
-   "img": "/img/listings/bffd3ebf8eef3e78-480x300.webp"
+   "img": "/img/listings/bffd3ebf8eef3e78-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "R365503-02",
@@ -381,7 +403,8 @@
    "price": 6800000,
    "pr": "680 萬泰銖",
    "zhPath": "/listings/sale/r365503-02.html",
-   "img": "/img/listings/3d57f3bcdaea6c90-480x300.webp"
+   "img": "/img/listings/3d57f3bcdaea6c90-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "R365504-02",
@@ -393,7 +416,8 @@
    "price": 4350000,
    "pr": "435 萬泰銖",
    "zhPath": "/listings/sale/r365504-02.html",
-   "img": "/img/listings/66b5eda1422a7046-480x300.webp"
+   "img": "/img/listings/66b5eda1422a7046-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "R365505-02",
@@ -405,7 +429,8 @@
    "price": 6350000,
    "pr": "635 萬泰銖",
    "zhPath": "/listings/sale/r365505-02.html",
-   "img": "/img/listings/c9e9b82b3dc298fd-480x300.webp"
+   "img": "/img/listings/c9e9b82b3dc298fd-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "TEA33303-02",
@@ -417,7 +442,8 @@
    "price": 14800000,
    "pr": "1,480 萬泰銖",
    "zhPath": "/listings/sale/tea33303-02.html",
-   "img": "/img/listings/da0374e4a989e80a-480x300.webp"
+   "img": "/img/listings/da0374e4a989e80a-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "TPP25903-02",
@@ -429,7 +455,8 @@
    "price": 3700000,
    "pr": "370 萬泰銖",
    "zhPath": "/listings/sale/tpp25903-02.html",
-   "img": "/img/listings/de6d87f9bf419cad-480x300.webp"
+   "img": "/img/listings/de6d87f9bf419cad-480x300.webp",
+   "slug": null
   },
   {
    "code": "101300901-02",
@@ -441,7 +468,8 @@
    "price": 3800000,
    "pr": "380 萬泰銖",
    "zhPath": "/listings/sale/101300901-02.html",
-   "img": "/img/listings/cf56c263ebd2e63c-480x300.webp"
+   "img": "/img/listings/cf56c263ebd2e63c-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "TPR140001-02",
@@ -453,7 +481,8 @@
    "price": 2350000,
    "pr": "235 萬泰銖",
    "zhPath": "/listings/sale/tpr140001-02.html",
-   "img": "/img/listings/505b93bd0ec476db-480x300.webp"
+   "img": "/img/listings/505b93bd0ec476db-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "TRS204-02",
@@ -465,7 +494,8 @@
    "price": 67500000,
    "pr": "6,750 萬泰銖",
    "zhPath": "/listings/sale/trs204-02.html",
-   "img": "/img/listings/ac2d0c261d7fd429-480x300.webp"
+   "img": "/img/listings/ac2d0c261d7fd429-480x300.webp",
+   "slug": null
   },
   {
    "code": "TMO28901-02",
@@ -477,7 +507,8 @@
    "price": 155000000,
    "pr": "15,500 萬泰銖",
    "zhPath": "/listings/sale/tmo28901-02.html",
-   "img": "/img/listings/6f3ac02237dcaa19-480x300.webp"
+   "img": "/img/listings/6f3ac02237dcaa19-480x300.webp",
+   "slug": "charoen-nakhon"
   },
   {
    "code": "TC50-001-02",
@@ -489,7 +520,8 @@
    "price": 6660000,
    "pr": "666 萬泰銖",
    "zhPath": "/listings/sale/tc50-001-02.html",
-   "img": "/img/listings/708781ad75211984-480x300.webp"
+   "img": "/img/listings/708781ad75211984-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "XTH29804-02",
@@ -501,7 +533,8 @@
    "price": 5000000,
    "pr": "500 萬泰銖",
    "zhPath": "/listings/sale/xth29804-02.html",
-   "img": "/img/listings/04395bd9b28bfa83-480x300.webp"
+   "img": "/img/listings/04395bd9b28bfa83-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "XTH29805-02",
@@ -513,7 +546,8 @@
    "price": 7880000,
    "pr": "788 萬泰銖",
    "zhPath": "/listings/sale/xth29805-02.html",
-   "img": "/img/listings/4dba928d34fbef58-480x300.webp"
+   "img": "/img/listings/4dba928d34fbef58-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "98WL-001",
@@ -525,7 +559,8 @@
    "price": 250000,
    "pr": "฿250,000／月",
    "zhPath": "/listings/rent/98wl-001.html",
-   "img": "/img/listings/657529e0c21d814a-480x300.webp"
+   "img": "/img/listings/657529e0c21d814a-480x300.webp",
+   "slug": null
   },
   {
    "code": "AA946913",
@@ -537,7 +572,8 @@
    "price": 27000,
    "pr": "฿27,000／月",
    "zhPath": "/listings/rent/aa946913.html",
-   "img": "/img/listings/c4020f8bff9fb3d1-480x300.webp"
+   "img": "/img/listings/c4020f8bff9fb3d1-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "AAR9-003",
@@ -549,7 +585,8 @@
    "price": 50000,
    "pr": "฿50,000／月",
    "zhPath": "/listings/rent/aar9-003.html",
-   "img": "/img/listings/845b93aa1262747c-480x300.webp"
+   "img": "/img/listings/845b93aa1262747c-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "AAS11901",
@@ -561,7 +598,8 @@
    "price": 27000,
    "pr": "฿27,000／月",
    "zhPath": "/listings/rent/aas11901.html",
-   "img": "/img/listings/28565f6da60f6bd0-480x300.webp"
+   "img": "/img/listings/28565f6da60f6bd0-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "ASL18602",
@@ -573,7 +611,8 @@
    "price": 40000,
    "pr": "฿40,000／月",
    "zhPath": "/listings/rent/asl18602.html",
-   "img": "/img/listings/c23f5389c4c82bdc-480x300.webp"
+   "img": "/img/listings/c23f5389c4c82bdc-480x300.webp",
+   "slug": null
   },
   {
    "code": "AOS156811",
@@ -585,7 +624,8 @@
    "price": 20000,
    "pr": "฿20,000／月",
    "zhPath": "/listings/rent/aos156811.html",
-   "img": "/img/listings/b3b0cd957c54520e-480x300.webp"
+   "img": "/img/listings/b3b0cd957c54520e-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "AS4445416",
@@ -597,7 +637,8 @@
    "price": 14000,
    "pr": "฿14,000／月",
    "zhPath": "/listings/rent/as4445416.html",
-   "img": "/img/listings/05e40925075939d9-480x300.webp"
+   "img": "/img/listings/05e40925075939d9-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "AS4445417",
@@ -609,7 +650,8 @@
    "price": 20000,
    "pr": "฿20,000／月",
    "zhPath": "/listings/rent/as4445417.html",
-   "img": "/img/listings/6bbea4325af90ad6-480x300.webp"
+   "img": "/img/listings/6bbea4325af90ad6-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "AS4445419",
@@ -621,7 +663,8 @@
    "price": 35000,
    "pr": "฿35,000／月",
    "zhPath": "/listings/rent/as4445419.html",
-   "img": "/img/listings/ad899302cdd64742-480x300.webp"
+   "img": "/img/listings/ad899302cdd64742-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "BGR14101",
@@ -633,7 +676,8 @@
    "price": 40000,
    "pr": "฿40,000／月",
    "zhPath": "/listings/rent/bgr14101.html",
-   "img": "/img/listings/fee461b766c3541b-480x300.webp"
+   "img": "/img/listings/fee461b766c3541b-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "BWO",
@@ -645,7 +689,8 @@
    "price": 60000,
    "pr": "฿60,000／月",
    "zhPath": "/listings/rent/bwo.html",
-   "img": "/img/listings/634f4b593e9f91af-480x300.webp"
+   "img": "/img/listings/634f4b593e9f91af-480x300.webp",
+   "slug": null
   },
   {
    "code": "CCR140302",
@@ -657,7 +702,8 @@
    "price": 15000,
    "pr": "฿15,000／月",
    "zhPath": "/listings/rent/ccr140302.html",
-   "img": "/img/listings/9d6476922479519f-480x300.webp"
+   "img": "/img/listings/9d6476922479519f-480x300.webp",
+   "slug": "charoen-nakhon"
   },
   {
    "code": "CRR6507",
@@ -669,7 +715,8 @@
    "price": 14500,
    "pr": "฿14,500／月",
    "zhPath": "/listings/rent/crr6507.html",
-   "img": "/img/listings/270fee3845cbc0fa-480x300.webp"
+   "img": "/img/listings/270fee3845cbc0fa-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "CRR6508",
@@ -681,7 +728,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/crr6508.html",
-   "img": "/img/listings/50291d528cc82ef0-480x300.webp"
+   "img": "/img/listings/50291d528cc82ef0-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "CRR6510",
@@ -693,7 +741,8 @@
    "price": 15500,
    "pr": "฿15,500／月",
    "zhPath": "/listings/rent/crr6510.html",
-   "img": "/img/listings/9f25055d14e8effe-480x300.webp"
+   "img": "/img/listings/9f25055d14e8effe-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "CRR6511",
@@ -705,7 +754,8 @@
    "price": 18000,
    "pr": "฿18,000／月",
    "zhPath": "/listings/rent/crr6511.html",
-   "img": "/img/listings/26c27d42b54a7b54-480x300.webp"
+   "img": "/img/listings/26c27d42b54a7b54-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "HQS19801",
@@ -717,7 +767,8 @@
    "price": 35000,
    "pr": "฿35,000／月",
    "zhPath": "/listings/rent/hqs19801.html",
-   "img": "/img/listings/d1ad1b96cb61eae5-480x300.webp"
+   "img": "/img/listings/d1ad1b96cb61eae5-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "ID219505",
@@ -729,7 +780,8 @@
    "price": 25000,
    "pr": "฿25,000／月",
    "zhPath": "/listings/rent/id219505.html",
-   "img": "/img/listings/1a2e30fe2178edcf-480x300.webp"
+   "img": "/img/listings/1a2e30fe2178edcf-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "ID981807",
@@ -741,7 +793,8 @@
    "price": 67000,
    "pr": "฿67,000／月",
    "zhPath": "/listings/rent/id981807.html",
-   "img": "/img/listings/5d3fd11dc7067b07-480x300.webp"
+   "img": "/img/listings/5d3fd11dc7067b07-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "IDL909",
@@ -753,7 +806,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/idl909.html",
-   "img": "/img/listings/31ff8d86cfdb27a6-480x300.webp"
+   "img": "/img/listings/31ff8d86cfdb27a6-480x300.webp",
+   "slug": null
   },
   {
    "code": "IDL910",
@@ -765,7 +819,8 @@
    "price": 22000,
    "pr": "฿22,000／月",
    "zhPath": "/listings/rent/idl910.html",
-   "img": "/img/listings/91312bba9009dfa8-480x300.webp"
+   "img": "/img/listings/91312bba9009dfa8-480x300.webp",
+   "slug": null
   },
   {
    "code": "ID4418906",
@@ -777,7 +832,8 @@
    "price": 32000,
    "pr": "฿32,000／月",
    "zhPath": "/listings/rent/id4418906.html",
-   "img": "/img/listings/8214951b6b9d83ee-480x300.webp"
+   "img": "/img/listings/8214951b6b9d83ee-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "ID4418907",
@@ -789,7 +845,8 @@
    "price": 19000,
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/id4418907.html",
-   "img": "/img/listings/63a771910c9abd59-480x300.webp"
+   "img": "/img/listings/63a771910c9abd59-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "KBY33801",
@@ -801,7 +858,8 @@
    "price": 50000,
    "pr": "฿50,000／月",
    "zhPath": "/listings/rent/kby33801.html",
-   "img": "/img/listings/29d55527aea81367-480x300.webp"
+   "img": "/img/listings/29d55527aea81367-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "LAK4619",
@@ -813,7 +871,8 @@
    "price": 19000,
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/lak4619.html",
-   "img": "/img/listings/6cab7b48ec66527c-480x300.webp"
+   "img": "/img/listings/6cab7b48ec66527c-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LAK4620",
@@ -825,7 +884,8 @@
    "price": 19000,
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/lak4620.html",
-   "img": "/img/listings/94ad84692fc914b8-480x300.webp"
+   "img": "/img/listings/94ad84692fc914b8-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LAH33902",
@@ -837,7 +897,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/lah33902.html",
-   "img": "/img/listings/cadc66869e9a5c8b-480x300.webp"
+   "img": "/img/listings/cadc66869e9a5c8b-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LAH33912",
@@ -849,7 +910,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/lah33912.html",
-   "img": "/img/listings/763af4663c5f3dc9-480x300.webp"
+   "img": "/img/listings/763af4663c5f3dc9-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LAH33914",
@@ -861,7 +923,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/lah33914.html",
-   "img": "/img/listings/8315b02a0b5fb490-480x300.webp"
+   "img": "/img/listings/8315b02a0b5fb490-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LCS65601",
@@ -873,7 +936,8 @@
    "price": 25000,
    "pr": "฿25,000／月",
    "zhPath": "/listings/rent/lcs65601.html",
-   "img": "/img/listings/68a014b836c732b6-480x300.webp"
+   "img": "/img/listings/68a014b836c732b6-480x300.webp",
+   "slug": "charoen-nakhon"
   },
   {
    "code": "LLV98605",
@@ -885,7 +949,8 @@
    "price": 20500,
    "pr": "฿20,500／月",
    "zhPath": "/listings/rent/llv98605.html",
-   "img": "/img/listings/f0d74c7a867f333d-480x300.webp"
+   "img": "/img/listings/f0d74c7a867f333d-480x300.webp",
+   "slug": null
   },
   {
    "code": "LOW102",
@@ -897,7 +962,8 @@
    "price": 23000,
    "pr": "฿23,000／月",
    "zhPath": "/listings/rent/low102.html",
-   "img": "/img/listings/9f460c40a3809156-480x300.webp"
+   "img": "/img/listings/9f460c40a3809156-480x300.webp",
+   "slug": null
   },
   {
    "code": "LOW110",
@@ -909,7 +975,8 @@
    "price": 19000,
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/low110.html",
-   "img": "/img/listings/34993e0d446f9280-480x300.webp"
+   "img": "/img/listings/34993e0d446f9280-480x300.webp",
+   "slug": null
   },
   {
    "code": "LOW115",
@@ -921,7 +988,8 @@
    "price": 58000,
    "pr": "฿58,000／月",
    "zhPath": "/listings/rent/low115.html",
-   "img": "/img/listings/f1f7709313f44858-480x300.webp"
+   "img": "/img/listings/f1f7709313f44858-480x300.webp",
+   "slug": null
   },
   {
    "code": "L4A259907",
@@ -933,7 +1001,8 @@
    "price": 26000,
    "pr": "฿26,000／月",
    "zhPath": "/listings/rent/l4a259907.html",
-   "img": "/img/listings/24d5bb19da87f9ad-480x300.webp"
+   "img": "/img/listings/24d5bb19da87f9ad-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "L481505",
@@ -945,7 +1014,8 @@
    "price": 23000,
    "pr": "฿23,000／月",
    "zhPath": "/listings/rent/l481505.html",
-   "img": "/img/listings/2d4ae36f1ab65958-480x300.webp"
+   "img": "/img/listings/2d4ae36f1ab65958-480x300.webp",
+   "slug": "rama4"
   },
   {
    "code": "LSS9901",
@@ -957,7 +1027,8 @@
    "price": 18000,
    "pr": "฿18,000／月",
    "zhPath": "/listings/rent/lss9901.html",
-   "img": "/img/listings/49a707b77664abb4-480x300.webp"
+   "img": "/img/listings/49a707b77664abb4-480x300.webp",
+   "slug": null
   },
   {
    "code": "LSP151501",
@@ -969,7 +1040,8 @@
    "price": 21000,
    "pr": "฿21,000／月",
    "zhPath": "/listings/rent/lsp151501.html",
-   "img": "/img/listings/09ec95772af60723-480x300.webp"
+   "img": "/img/listings/09ec95772af60723-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "LSP151502",
@@ -981,7 +1053,8 @@
    "price": 15000,
    "pr": "฿15,000／月",
    "zhPath": "/listings/rent/lsp151502.html",
-   "img": "/img/listings/765cc4dbb1244a45-480x300.webp"
+   "img": "/img/listings/765cc4dbb1244a45-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "MPS83803",
@@ -993,7 +1066,8 @@
    "price": 13000,
    "pr": "฿13,000／月",
    "zhPath": "/listings/rent/mps83803.html",
-   "img": "/img/listings/fee5562a5137d28b-480x300.webp"
+   "img": "/img/listings/fee5562a5137d28b-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "NNR46502",
@@ -1005,7 +1079,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/nnr46502.html",
-   "img": "/img/listings/41d9a6f1c3bade7f-480x300.webp"
+   "img": "/img/listings/41d9a6f1c3bade7f-480x300.webp",
+   "slug": null
   },
   {
    "code": "NNS96903",
@@ -1017,7 +1092,8 @@
    "price": 9000,
    "pr": "฿9,000／月",
    "zhPath": "/listings/rent/nns96903.html",
-   "img": "/img/listings/a1961617bd89ac8c-480x300.webp"
+   "img": "/img/listings/a1961617bd89ac8c-480x300.webp",
+   "slug": null
   },
   {
    "code": "NR918506",
@@ -1029,7 +1105,8 @@
    "price": 21000,
    "pr": "฿21,000／月",
    "zhPath": "/listings/rent/nr918506.html",
-   "img": "/img/listings/dbbccc1890b37cac-480x300.webp"
+   "img": "/img/listings/dbbccc1890b37cac-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "P246804",
@@ -1041,7 +1118,8 @@
    "price": 17000,
    "pr": "฿17,000／月",
    "zhPath": "/listings/rent/p246804.html",
-   "img": "/img/listings/1da92e0d8427a499-480x300.webp"
+   "img": "/img/listings/1da92e0d8427a499-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "POT9906",
@@ -1053,7 +1131,8 @@
    "price": 50000,
    "pr": "฿50,000／月",
    "zhPath": "/listings/rent/pot9906.html",
-   "img": "/img/listings/eeb70101b5ee6bd2-480x300.webp"
+   "img": "/img/listings/eeb70101b5ee6bd2-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "QBS13401",
@@ -1065,7 +1144,8 @@
    "price": 65000,
    "pr": "฿65,000／月",
    "zhPath": "/listings/rent/qbs13401.html",
-   "img": "/img/listings/07c4e03d8af3164e-480x300.webp"
+   "img": "/img/listings/07c4e03d8af3164e-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "RA238807",
@@ -1077,7 +1157,8 @@
    "price": 20000,
    "pr": "฿20,000／月",
    "zhPath": "/listings/rent/ra238807.html",
-   "img": "/img/listings/5981f231c0e50cae-480x300.webp"
+   "img": "/img/listings/5981f231c0e50cae-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "R365503",
@@ -1089,7 +1170,8 @@
    "price": 23000,
    "pr": "฿23,000／月",
    "zhPath": "/listings/rent/r365503.html",
-   "img": "/img/listings/3d57f3bcdaea6c90-480x300.webp"
+   "img": "/img/listings/3d57f3bcdaea6c90-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "R365504",
@@ -1101,7 +1183,8 @@
    "price": 19800,
    "pr": "฿19,800／月",
    "zhPath": "/listings/rent/r365504.html",
-   "img": "/img/listings/66b5eda1422a7046-480x300.webp"
+   "img": "/img/listings/66b5eda1422a7046-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "R365505",
@@ -1113,7 +1196,8 @@
    "price": 26000,
    "pr": "฿26,000／月",
    "zhPath": "/listings/rent/r365505.html",
-   "img": "/img/listings/c9e9b82b3dc298fd-480x300.webp"
+   "img": "/img/listings/c9e9b82b3dc298fd-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "R365506",
@@ -1125,7 +1209,8 @@
    "price": 40000,
    "pr": "฿40,000／月",
    "zhPath": "/listings/rent/r365506.html",
-   "img": "/img/listings/968794cc966b75a1-480x300.webp"
+   "img": "/img/listings/968794cc966b75a1-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "REE11103",
@@ -1137,7 +1222,8 @@
    "price": 85000,
    "pr": "฿85,000／月",
    "zhPath": "/listings/rent/ree11103.html",
-   "img": "/img/listings/e87dfdb0249fba44-480x300.webp"
+   "img": "/img/listings/e87dfdb0249fba44-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "SR939702",
@@ -1149,7 +1235,8 @@
    "price": 33000,
    "pr": "฿33,000／月",
    "zhPath": "/listings/rent/sr939702.html",
-   "img": "/img/listings/0dff1cd40f90cf36-480x300.webp"
+   "img": "/img/listings/0dff1cd40f90cf36-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "SRL39501",
@@ -1161,7 +1248,8 @@
    "price": 24000,
    "pr": "฿24,000／月",
    "zhPath": "/listings/rent/srl39501.html",
-   "img": "/img/listings/aabd0c7f63697b10-480x300.webp"
+   "img": "/img/listings/aabd0c7f63697b10-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "SIS29502",
@@ -1173,7 +1261,8 @@
    "price": 50000,
    "pr": "฿50,000／月",
    "zhPath": "/listings/rent/sis29502.html",
-   "img": "/img/listings/c4518b7476c85a72-480x300.webp"
+   "img": "/img/listings/c4518b7476c85a72-480x300.webp",
+   "slug": null
   },
   {
    "code": "TCG27002",
@@ -1185,7 +1274,8 @@
    "price": 12000,
    "pr": "฿12,000／月",
    "zhPath": "/listings/rent/tcg27002.html",
-   "img": "/img/listings/cea12765fb9bb694-480x300.webp"
+   "img": "/img/listings/cea12765fb9bb694-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "TCS11501",
@@ -1197,7 +1287,8 @@
    "price": 31000,
    "pr": "฿31,000／月",
    "zhPath": "/listings/rent/tcs11501.html",
-   "img": "/img/listings/2bcd28ace6ad6b8b-480x300.webp"
+   "img": "/img/listings/2bcd28ace6ad6b8b-480x300.webp",
+   "slug": null
   },
   {
    "code": "TES99201",
@@ -1209,7 +1300,8 @@
    "price": 79000,
    "pr": "฿79,000／月",
    "zhPath": "/listings/rent/tes99201.html",
-   "img": "/img/listings/559c980a872b1a31-480x300.webp"
+   "img": "/img/listings/559c980a872b1a31-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "TFB305",
@@ -1221,7 +1313,8 @@
    "price": 52000,
    "pr": "฿52,000／月",
    "zhPath": "/listings/rent/tfb305.html",
-   "img": "/img/listings/77f78b6529f0f7e0-480x300.webp"
+   "img": "/img/listings/77f78b6529f0f7e0-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "TPP25901",
@@ -1233,7 +1326,8 @@
    "price": 21000,
    "pr": "฿21,000／月",
    "zhPath": "/listings/rent/tpp25901.html",
-   "img": "/img/listings/340eec676dc88ac6-480x300.webp"
+   "img": "/img/listings/340eec676dc88ac6-480x300.webp",
+   "slug": null
   },
   {
    "code": "TPP25903",
@@ -1245,7 +1339,8 @@
    "price": 17500,
    "pr": "฿17,500／月",
    "zhPath": "/listings/rent/tpp25903.html",
-   "img": "/img/listings/de6d87f9bf419cad-480x300.webp"
+   "img": "/img/listings/de6d87f9bf419cad-480x300.webp",
+   "slug": null
   },
   {
    "code": "TLR59801",
@@ -1257,7 +1352,8 @@
    "price": 24000,
    "pr": "฿24,000／月",
    "zhPath": "/listings/rent/tlr59801.html",
-   "img": "/img/listings/33881df5eb9b93af-480x300.webp"
+   "img": "/img/listings/33881df5eb9b93af-480x300.webp",
+   "slug": null
   },
   {
    "code": "TRS204",
@@ -1269,7 +1365,8 @@
    "price": 210000,
    "pr": "฿210,000／月",
    "zhPath": "/listings/rent/trs204.html",
-   "img": "/img/listings/ac2d0c261d7fd429-480x300.webp"
+   "img": "/img/listings/ac2d0c261d7fd429-480x300.webp",
+   "slug": null
   },
   {
    "code": "TRS7801",
@@ -1281,7 +1378,8 @@
    "price": 45000,
    "pr": "฿45,000／月",
    "zhPath": "/listings/rent/trs7801.html",
-   "img": "/img/listings/b0d1ea3c9be90c61-480x300.webp"
+   "img": "/img/listings/b0d1ea3c9be90c61-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "TMO28901",
@@ -1293,7 +1391,8 @@
    "price": 350000,
    "pr": "฿350,000／月",
    "zhPath": "/listings/rent/tmo28901.html",
-   "img": "/img/listings/6f3ac02237dcaa19-480x300.webp"
+   "img": "/img/listings/6f3ac02237dcaa19-480x300.webp",
+   "slug": "charoen-nakhon"
   },
   {
    "code": "TSM11901",
@@ -1305,7 +1404,8 @@
    "price": 31000,
    "pr": "฿31,000／月",
    "zhPath": "/listings/rent/tsm11901.html",
-   "img": "/img/listings/9a4d89d1390b69a9-480x300.webp"
+   "img": "/img/listings/9a4d89d1390b69a9-480x300.webp",
+   "slug": "asoke-phromphong"
   },
   {
    "code": "TC50-001",
@@ -1317,7 +1417,8 @@
    "price": 23000,
    "pr": "฿23,000／月",
    "zhPath": "/listings/rent/tc50-001.html",
-   "img": "/img/listings/708781ad75211984-480x300.webp"
+   "img": "/img/listings/708781ad75211984-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "WGS1901",
@@ -1329,7 +1430,8 @@
    "price": 25000,
    "pr": "฿25,000／月",
    "zhPath": "/listings/rent/wgs1901.html",
-   "img": "/img/listings/d60c7df86323297d-480x300.webp"
+   "img": "/img/listings/d60c7df86323297d-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "XTE25906",
@@ -1341,7 +1443,8 @@
    "price": 37000,
    "pr": "฿37,000／月",
    "zhPath": "/listings/rent/xte25906.html",
-   "img": "/img/listings/1b888e2a91dc44ce-480x300.webp"
+   "img": "/img/listings/1b888e2a91dc44ce-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "XTH29806",
@@ -1353,7 +1456,8 @@
    "price": 19000,
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/xth29806.html",
-   "img": "/img/listings/c9fea6ed70912d86-480x300.webp"
+   "img": "/img/listings/c9fea6ed70912d86-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "XTP51501",
@@ -1365,7 +1469,8 @@
    "price": 25000,
    "pr": "฿25,000／月",
    "zhPath": "/listings/rent/xtp51501.html",
-   "img": "/img/listings/1167eb3b247a9167-480x300.webp"
+   "img": "/img/listings/1167eb3b247a9167-480x300.webp",
+   "slug": null
   }
  ]
 }

@@ -89,7 +89,8 @@ export function listingBlock(slug, items) {
 }
 
 /* summary of one listing, as build-listings.mjs saves it */
-export const summary = (x, pr, ty, img) => ({ code: x.code, mode: x.mode, n: x.n, area: x.area, ty, size: x.size, price: x.price, pr, zhPath: x.zhPath, img: img || '' });
+/* slug: the area guide the unit belongs to (null outside them), used by the search page (search/index.html) */
+export const summary = (x, pr, ty, img) => ({ code: x.code, mode: x.mode, n: x.n, area: x.area, ty, size: x.size, price: x.price, pr, zhPath: x.zhPath, img: img || '', slug: areaOf(x) });
 
 /* rewrite the block on every area page that has the markers; returns how many pages changed */
 export function injectAreaListings(root, items) {
