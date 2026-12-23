@@ -111,7 +111,7 @@ for (const f of walk(root)) {
   }
   const names = Object.fromEntries(DB.properties.filter(p => p.page && !HAND[p.property_id]).map(p => [p.property_id, p.project_name_zh || p.project_name_en]));
   const areas = Object.fromEntries(DB.properties.filter(p => p.page).map(p => [p.property_id, p.primary_area]));
-  s = s.replace(/^const DBP=.*$/m, () => `const DBP=${JSON.stringify(names)},PAREA=${JSON.stringify(areas)};`);
+  s = s.replace(/^const DBP=.*$/m, () => `const DBP=${JSON.stringify(names)},PAREA=${JSON.stringify(areas)};window.PAREA=PAREA;`);
   save('index.html', s);
 }
 console.log(`prices next to project links updated in ${n} pages`);

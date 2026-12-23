@@ -28,6 +28,7 @@ const step = (name, r, { detail = lines(r.out, /ERROR|Error|failed/), warn = lin
 
 step('JavaScript 語法', node('check-js.mjs'));
 step('建案資料驗證', node('check-properties.mjs'), { note: '' });
+step('電子書網頁與 PDF 版本', node('check-ebooks.mjs'));
 
 const build = node('build-all.mjs', '--no-check');
 step('完整網站建置', build, { detail: build.out.split('\n').slice(-15), warn: lines(build.out, /change it by hand|not in data\/properties/), note: (build.out.match(/^sitemap: .*$/m) || [''])[0] });
@@ -45,6 +46,7 @@ if (build.ok) {
       ...patch.split('\n').filter(l => /^(diff|[-+])/.test(l)).slice(0, 40).map(l => l.length > 220 ? l.slice(0, 220) + ' ...' : l)] : [] });
 
   step('Sitemap 與 llms.txt', node('check-sitemap.mjs'));
+  step('GA4 事件與追蹤規格', node('check-tracking.mjs'));
   step('資料、中英文、FAQ 與投報一致性', node('check-consistency.mjs'));
 }
 

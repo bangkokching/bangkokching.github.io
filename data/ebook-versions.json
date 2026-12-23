@@ -1,0 +1,44 @@
+{
+ "_note": "The e-books' web pages and PDFs, as they were last compared. scripts/check-ebooks.mjs fails when one of them changes without the other being compared again. data_as_of = the date the book itself gives for its data, null when it gives none. pdf_created = the date inside the PDF file. known_differences = wording that differs on purpose.",
+ "books": [
+  {
+   "slug": "bangkok-property-guide-2027",
+   "data_as_of": "2026-11-04",
+   "pdf_created": "2026-11-04",
+   "key_figures": [
+    "49%",
+    "2.2%"
+   ],
+   "known_differences": [
+    "The web page is titled 2027, the PDF 2026/27",
+    "Chapters 5, 9 and the glossary: since 2026-12-20 the web page says an FET is always needed at transfer; the PDF of 2026-11-04 still lists other bank documents. Goes away when the PDF is exported again"
+   ],
+   "pdf_sha256": "1fecc9e03f78e685a3f06f659ee9dce13bb94d656ac50d6ad8ddafda90779b98",
+   "web_zh_sha256": "df03b147c48dfa3dd4a6925e1471f9738266ebb8f6c9c879a814088337e415ad",
+   "web_en_sha256": "92703f2cb2f0699c738e1c3db3341093fca8043cd17906cf5141b1406cfa3860",
+   "compared_at": "2026-12-22"
+  },
+  {
+   "slug": "thailand-property-tax-legal-guide",
+   "data_as_of": null,
+   "pdf_created": "2026-12-20",
+   "key_figures": [
+    "9.7%",
+    "83.1%",
+    "49%",
+    "0.5%",
+    "3.3%",
+    "0.02%",
+    "30+30+30"
+   ],
+   "known_differences": [
+    "Chapter 2: the web page adds that lease renewals need both sides to agree and register again",
+    "Chapters 2, 6 and 7: the PDF writes 2026 where the web page does not"
+   ],
+   "pdf_sha256": "0bbca0a81048859de6fccf492e6f2a282111e1ea3a72cc8ac0adf2c4beebb922",
+   "web_zh_sha256": "d28e97f0294850c884087c4d2bb46878035ff11f9976fbdd4e1d3f2bf3276c45",
+   "web_en_sha256": "878ce43a6b9ec5f15e53db34bcb3eba7a1295ff7c1b33c5c029f475ec694847b",
+   "compared_at": "2026-12-22"
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "_note": "The GA4 tracking plan: every event the site sends, what it means and what it carries. scripts/check-tracking.mjs compares it with the pages. Stages in order: visit, interest, next_step, contact_intent, form, lead, qualified. Events in same_action describe one click or view twice: never add them up. Counts of events are not counts of people: use GA4's Total users or Sessions. Names, phone numbers, email addresses, chat ids and messages are never sent. custom_dimensions: what to register in GA4 (Admin, Custom definitions); requested_before_phase_5 says whether the owner was already asked to register it, not whether it exists.",
+ "measurement_id": "G-R05R8MS127",
+ "groups": {
+  "where": ["page_type", "project_id", "area_id", "cta_location", "page_path", "filters"],
+  "form": ["service", "project_id", "property_id", "property_type", "cta", "source_page", "area_id"]
+ },
+ "events": {
+  "page_view": {
+   "stage": "visit",
+   "when": "GA4 sends it by itself when a page opens. With 'page changes based on browser history events' switched on it also fires each time a search filter changes, because the filters go in the address",
+   "automatic": true
+  },
+  "project_view": {
+   "stage": "interest",
+   "when": "A project page opens (view_type project_page) or a project's window opens on the home page (home_popup)",
+   "groups": ["where"],
+   "params": ["view_type"],
+   "same_action": ["property_view"]
+  },
+  "property_view": {
+   "stage": "interest",
+   "when": "The same view as project_view for a new project, and the only one for resale and rental units. Once per property and page",
+   "params": ["property_id", "property_type", "property_name", "area_id"],
+   "same_action": ["project_view"]
+  },
+  "property_search": {
+   "stage": "interest",
+   "when": "0.8 seconds after the last filter change on the search page, or on arriving there with filters (search_from=home), or a suggested wider search (alternative). A visitor who sets three filters slowly sends three: compare users, not events",
+   "params": ["search_from", "search_area", "search_kind", "search_budget", "search_beds", "search_size", "search_developer", "search_line", "search_status", "results", "zero_results", "filters"]
+  },
+  "calc_use": {
+   "stage": "interest",
+   "when": "First change in the yield calculator, once per page"
+  },
+  "calc_complete": {
+   "stage": "interest",
+   "when": "The calculator shows a result for the visitor's own figures, once per page",
+   "params": ["mode"]
+  },
+  "article_cta_click": {
+   "stage": "next_step",
+   "when": "A next-step button in an article (cta_location article_*), except those to a project page, LINE or the form",
+   "groups": ["where"],
+   "params": ["destination"]
+  },
+  "content_to_project": {
+   "stage": "next_step",
+   "when": "A link from an article, area guide, e-book or the FAQ to a project page",
+   "groups": ["where"],
+   "params": ["destination"]
+  },
+  "area_to_search": {
+   "stage": "next_step",
+   "when": "A link from an area guide to the search page",
+   "groups": ["where"],
+   "params": ["destination"]
+  },
+  "line_click": {
+   "stage": "contact_intent",
+   "when": "Any LINE button. The visitor opened LINE; whether a message was sent is only known in LINE. On the search page filters holds the search on screen",
+   "groups": ["where"],
+   "params": ["link_text", "line_message"],
+   "same_action": ["property_inquiry", "calc_line_click"]
+  },
+  "consult_click": {
+   "stage": "contact_intent",
+   "when": "Any button to the enquiry form",
+   "groups": ["where"],
+   "params": ["link_text"],
+   "same_action": ["property_inquiry"]
+  },
+  "property_inquiry": {
+   "stage": "contact_intent",
+   "when": "The LINE or form button of one property. The same click also sends line_click or consult_click, so never add them up",
+   "params": ["property_id", "property_type", "property_name", "method", "cta", "area_id", "page_path"],
+   "same_action": ["line_click", "consult_click"]
+  },
+  "appointment_click": {
+   "stage": "contact_intent",
+   "when": "A viewing-appointment button of one property",
+   "params": ["property_id", "property_type", "property_name", "method", "cta", "area_id", "page_path"],
+   "same_action": ["line_click", "consult_click"]
+  },
+  "phone_click": {
+   "stage": "contact_intent",
+   "when": "A telephone link",
+   "params": ["page_path", "property_id"]
+  },
+  "calc_line_click": {
+   "stage": "contact_intent",
+   "when": "The LINE button of the calculator; the same click sends line_click",
+   "params": ["mode", "completed"],
+   "same_action": ["line_click"]
+  },
+  "form_start": {
+   "stage": "form",
+   "when": "First touch of the enquiry form. GA4's own 'form interactions' uses the same event name, so switch that off",
+   "groups": ["form"]
+  },
+  "form_step1": {
+   "stage": "form",
+   "when": "Step 1 of the enquiry form is filled in correctly",
+   "groups": ["form"]
+  },
+  "form_step2": {
+   "stage": "form",
+   "when": "Step 2 of the enquiry form opens",
+   "groups": ["form"]
+  },
+  "form_error": {
+   "stage": "form",
+   "when": "A form could not be sent",
+   "params": ["form", "step", "error_type", "service"]
+  },
+  "ebook_form_open": {
+   "stage": "form",
+   "when": "The e-book form opens. from=end opens by itself at the end of the book, so it is not a click",
+   "params": ["ebook", "from"]
+  },
+  "ebook_complete": {
+   "stage": "interest",
+   "when": "The reader reaches the end of an e-book",
+   "params": ["ebook"]
+  },
+  "ebook_pdf_download": {
+   "stage": "form",
+   "when": "The PDF download button, shown after the e-book form was sent",
+   "params": ["ebook"]
+  },
+  "generate_lead": {
+   "stage": "lead",
+   "when": "The CRM answered that it stored the enquiry. form=consult or ebook. This is the only event that counts leads",
+   "groups": ["form"],
+   "params": ["form", "ebook", "budget"]
+  },
+  "qualified_lead": {
+   "stage": "qualified",
+   "when": "Only when the CRM's answer says qualified. It does not do so today, so this stays at zero; count qualified leads in the CRM",
+   "groups": ["form"],
+   "params": ["form"]
+  },
+  "social_click": {
+   "stage": "other",
+   "when": "Instagram, Facebook or YouTube link",
+   "params": ["link_url"]
+  },
+  "intro_video_open": {
+   "stage": "other",
+   "when": "The introduction video on the home page"
+  },
+  "language_switch": {
+   "stage": "other",
+   "when": "Chinese / English switch",
+   "params": ["language"]
+  },
+  "listing_tour_open": {
+   "stage": "other",
+   "when": "The photo tour of a company unit opens",
+   "params": ["listing_code", "mode", "photos"]
+  },
+  "listing_tour_end": {
+   "stage": "other",
+   "when": "The photo tour ends",
+   "params": ["listing_code", "mode"]
+  },
+  "listing_gallery_end": {
+   "stage": "other",
+   "when": "The last photo stays on screen for 5 seconds",
+   "params": ["listing_code", "mode"]
+  },
+  "listing_video_end": {
+   "stage": "other",
+   "when": "A video in the tour or gallery ends",
+   "params": ["listing_code", "mode", "where"]
+  },
+  "listing_idle_line": {
+   "stage": "other",
+   "when": "The LINE suggestion appears after a pause",
+   "params": ["listing_code", "mode", "where"]
+  },
+  "listing_share": {
+   "stage": "other",
+   "when": "A company unit is shared",
+   "params": ["listing_code", "mode", "where"]
+  }
+ },
+ "custom_dimensions": [
+  {
+   "parameter": "page_type",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Which kind of page: article, area, project, search, ebook"
+  },
+  {
+   "parameter": "project_id",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Which project, for views and enquiries"
+  },
+  {
+   "parameter": "area_id",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Which area"
+  },
+  {
+   "parameter": "cta_location",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Which button"
+  },
+  {
+   "parameter": "source_page",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "The page a form visitor came from"
+  },
+  {
+   "parameter": "search_area",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Most searched areas"
+  },
+  {
+   "parameter": "search_budget",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Most searched budgets"
+  },
+  {
+   "parameter": "destination",
+   "scope": "event",
+   "requested_before_phase_5": true,
+   "answers": "Where an article or area guide led"
+  },
+  {
+   "parameter": "filters",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "The whole search: which combinations are used, find nothing, or lead to LINE"
+  },
+  {
+   "parameter": "zero_results",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Searches without results"
+  },
+  {
+   "parameter": "form",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Consultation or e-book lead"
+  },
+  {
+   "parameter": "ebook",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Which e-book"
+  },
+  {
+   "parameter": "from",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Whether the e-book form was opened by a click or by itself"
+  },
+  {
+   "parameter": "method",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "LINE or form, for enquiries about one property"
+  }
+ ]
+}

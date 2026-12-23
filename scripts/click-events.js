@@ -3,12 +3,16 @@
 // inline script, so change it here only, then run node scripts/sync-tracking.mjs.
 // One click sends one of these events at most. The last three follow a reader from an article, area guide, e-book or the FAQ to the next page
 // (destination = its path); a LINE button in an article is line_click with page_type=article, not an event of its own.
-// They and line_click and consult_click carry where the click happened: page_type, area_id and project_id ("(none)" when there is none) and cta_location:
+// They and line_click, consult_click and project_view carry where the click happened: page_type, area_id and project_id ("(none)" when there is none) and cta_location:
 // the button's own data-cta, or the part of the page it sits in. On an area page area_id is that area, elsewhere the area of the project or unit. Never personal data.
+// On the search page they also carry filters, the search the visitor had on screen (BC_SEARCH, build-search.mjs).
+// The links inside the desktop QR code window (#lineqr) are not counted: the LINE button that opened it already was.
+// Every event and parameter is listed in scripts/ga4-events.json; scripts/check-tracking.mjs fails when a page sends one that is not.
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
+ if(a.closest('#lineqr'))return;
  if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
- else if(a.hasAttribute('data-open')){track('project_view',{project_id:a.getAttribute('data-open'),page_path:location.pathname});}
+ else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
  else if(a.href&&a.origin===location.origin){var o=where(a,h,{page_path:location.pathname}),d=a.pathname.replace(/^\/en\//,'/'),j=(d.match(/^\/projects\/([\w-]+)\.html$/)||[])[1];o.destination=d+(a.hash==='#calc'?a.hash:'');
   if(j&&j!=='index'&&/^(article|area|ebook|faq)$/.test(o.page_type)){o.project_id=j;track('content_to_project',o);}
@@ -20,4 +24,5 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
