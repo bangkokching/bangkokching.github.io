@@ -1155,7 +1155,7 @@
    "total_units": 1054,
    "building_details": "1 棟 46 層，1,054 戶＋2 店面",
    "completion_date": null,
-   "completion_note": "官網：預約尚未開放，可先登記",
+   "completion_note": "已開放預售下訂（小靖 2026-12-23 確認）；官網尚未公布完工時間",
    "facilities": [
     "頂樓空中交誼",
     "花園休憩區"
@@ -1264,7 +1264,7 @@
    "sales_access_confirmed_at": "2026-12-22",
    "foreign_quota_status": "ask_developer",
    "sales_status": "presale",
-   "sales_status_verified_at": "2026-12-21",
+   "sales_status_verified_at": "2026-12-23",
    "last_verified_at": "2026-12-21",
    "source_url": "https://www.apthai.com/en/condominium/life-sukhumvit-rama-4",
    "page": "/projects/life-sukhumvit-rama4.html",
@@ -3008,7 +3008,7 @@
    "total_units": 358,
    "building_details": "358 戶",
    "completion_date": "2031-08",
-   "completion_note": "官網：預計 2031 年 8 月完工；新聯捷建案頁寫 2030 年 8 月，兩者不一致",
+   "completion_note": "官網：預計 2031 年 8 月完工（小靖 2026-12-23 確認以建商官網為準）",
    "facilities": [],
    "unit_types": [
     "1 房",

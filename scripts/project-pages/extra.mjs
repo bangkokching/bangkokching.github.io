@@ -14,7 +14,7 @@ export default {
       label: ['約 27 平方米的 1 房', 'a one-bedroom of about 27 sq m'],
       ref: ['BTS Phra Khanong 一帶已完工公寓的刊登租金', 'listed rents at completed condos around BTS Phra Khanong'],
       basis: [
-        ['Life Sukhumvit-Rama 4 還沒開賣，我參考同在 BTS Phra Khanong 一帶、已經完工的公寓。小靖整理過的 Aspire Sukhumvit-Rama 4，27 平方米套房月租約 16,000 泰銖，31 到 36 平方米的 1 房約 17,000 到 21,000 泰銖；FazWaz 的區域資料顯示，Phra Khanong 一帶 1 房的一般行情約 20,400 到 22,200 泰銖。', 'Life Sukhumvit-Rama 4 is not yet on sale, so Sean looks at completed condos around BTS Phra Khanong. At Aspire Sukhumvit-Rama 4, which Sean has covered, a 27 sq m studio lets for about THB 16,000 a month and a 31 to 36 sq m one-bedroom for about THB 17,000 to 21,000; FazWaz\'s area data puts a typical one-bedroom around Phra Khanong at about THB 20,400 to 22,200.'],
+        ['Life Sukhumvit-Rama 4 是預售案，還沒有自己的租金紀錄，我參考同在 BTS Phra Khanong 一帶、已經完工的公寓。小靖整理過的 Aspire Sukhumvit-Rama 4，27 平方米套房月租約 16,000 泰銖，31 到 36 平方米的 1 房約 17,000 到 21,000 泰銖；FazWaz 的區域資料顯示，Phra Khanong 一帶 1 房的一般行情約 20,400 到 22,200 泰銖。', 'Life Sukhumvit-Rama 4 is off-plan and has no rental record of its own yet, so Sean looks at completed condos around BTS Phra Khanong. At Aspire Sukhumvit-Rama 4, which Sean has covered, a 27 sq m studio lets for about THB 16,000 a month and a 31 to 36 sq m one-bedroom for about THB 17,000 to 21,000; FazWaz\'s area data puts a typical one-bedroom around Phra Khanong at about THB 20,400 to 22,200.'],
         ['Life 是 AP 比 Aspire 高一級的品牌，離 BTS 550 公尺，走路約 7 分鐘。27 平方米的 1 房我抓保守 16,000、中間 17,500、樂觀 19,000 泰銖。全案 1,054 戶，交屋時同社區出租的單位多，初期租金不能只看樂觀情境。', 'Life sits a level above Aspire in AP\'s range, and the BTS is 550 m away, about a 7-minute walk. For a 27 sq m one-bedroom Sean uses THB 16,000 (conservative), 17,500 (middle) and 19,000 (optimistic). With 1,054 units, many will come onto the rental market at handover, so early rents should not be judged on the optimistic case alone.'],
       ],
       feeShort: ['以每月每平方米約 55 泰銖試算（AP 尚未公告）', 'at about THB 55 per sq m a month (not yet published by AP)'],
@@ -32,8 +32,8 @@ export default {
       ]],
     ],
     pros: [['BTS Phra Khanong 約 550 公尺，一兩站到 Ekkamai 和通羅。', 'About 550 m to BTS Phra Khanong, one or two stops from Ekkamai and Thong Lo.'], ['AP 的 Life 品牌，坪數實用，房型從 27 到 60 平方米。', 'AP\'s Life brand with practical layouts from 27 to 60 sq m.'], ['Rama 4 路開車往 Khlong Toei、Silom 方便。', 'Rama 4 Road gives drivers easy access to Khlong Toei and Silom.']],
-    cons: [['還沒開放預約，完工時間和正式價目表都還沒公布。', 'Bookings have not opened, and neither the completion date nor the price list is out.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
-    verdict: [['Life Sukhumvit-Rama 4 的優勢是用低於通羅的總價，住在離 Ekkamai、通羅一兩站的位置。適合想搭 BTS 通勤、預算在 400 萬泰銖左右的買家。它還沒開賣，建議先登記，等正式價目表出來再比較樓層和座向。', 'Life Sukhumvit-Rama 4 offers a location one or two stops from Ekkamai and Thong Lo at a price well below Thong Lo. It suits buyers who commute by BTS with a budget of around THB 4M. It is not yet on sale, so register first and compare floors and orientations once the price list is out.']],
+    cons: [['完工時間官網還沒有公布，預售期的資金安排要先想好。', 'The developer has not published a completion date, so plan your cash flow for the pre-sale period.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
+    verdict: [['Life Sukhumvit-Rama 4 的優勢是用低於通羅的總價，住在離 Ekkamai、通羅一兩站的位置。適合想搭 BTS 通勤、預算在 400 萬泰銖左右的買家。目前已經開放預售下訂，建議先拿價目表比較樓層和座向，並確認合約上的完工日期再決定。', 'Life Sukhumvit-Rama 4 offers a location one or two stops from Ekkamai and Thong Lo at a price well below Thong Lo. It suits buyers who commute by BTS with a budget of around THB 4M. Pre-sale bookings are now open: get the price list, compare floors and orientations, and check the completion date in the contract before deciding.']],
   },
 
   'noble-form-thonglor': {
@@ -315,7 +315,7 @@ export default {
         ['Phrom Phong 是曼谷日本人最集中的區域，BTS 站旁就是 Emporium、EmQuartier 和 EmSphere 組成的 EM District 商圈，Benchasiri 和 Benchakitti 公園也在附近。日系超市、餐廳、診所和國際學校都很齊全，是外派家庭最常選的生活圈之一。', 'Phrom Phong is the heart of Bangkok\'s Japanese community. Next to the BTS station is the EM District of Emporium, EmQuartier and EmSphere, with Benchasiri and Benchakitti parks nearby. Japanese supermarkets, restaurants, clinics and international schools make it one of the most popular areas for expatriate families.'],
       ], [['BTS Phrom Phong', 'BTS Phrom Phong', '約 350 公尺', 'About 350 m'], ['EM District', 'EM District', 'BTS Phrom Phong 站旁', 'Next to BTS Phrom Phong']]],
       ['這個建案有什麼要注意的？', 'What should buyers watch out for?', [
-        ['預計 2031 年 8 月完工，是小靖整理的建案裡完工最晚的一個，預售期很長，資金會被綁比較久。Noble 官網和合作代理的完工時間寫法不一致，建議簽約前確認合約上的完工日期。', 'Completion is expected in August 2031, the latest of all the projects Sean covers, so money is tied up for a long pre-sale period. Noble\'s site and a partner agency give different completion dates, so confirm the date in the contract before signing.'],
+        ['預計 2031 年 8 月完工，是小靖整理的建案裡完工最晚的一個，預售期很長，資金會被綁比較久。建議簽約前確認合約上的完工日期。', 'Completion is expected in August 2031, the latest of all the projects Sean covers, so money is tied up for a long pre-sale period. Confirm the completion date in the contract before signing.'],
       ]],
     ],
     pros: [['BTS Phrom Phong 約 350 公尺，EM District 商圈旁。', 'About 350 m to BTS Phrom Phong, beside the EM District.'], ['Noble 的設計品牌，全案 358 戶。', 'A Noble design-led project of 358 units.']],
