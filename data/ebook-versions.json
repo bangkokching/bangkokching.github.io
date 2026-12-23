@@ -11,12 +11,12 @@
    ],
    "known_differences": [
     "The web page is titled 2027, the PDF 2026/27",
-    "Chapters 5, 9 and the glossary: since 2026-12-20 the web page says an FET is always needed at transfer; the PDF of 2026-11-04 still lists other bank documents. Goes away when the PDF is exported again"
+    "Chapter 5: the FET paragraph is shorter in the PDF, with the same rule. Corrected in the PDF of 2026-11-04 on 2026-12-23 (chapters 5, 9 and the glossary)"
    ],
-   "pdf_sha256": "1fecc9e03f78e685a3f06f659ee9dce13bb94d656ac50d6ad8ddafda90779b98",
-   "web_zh_sha256": "df03b147c48dfa3dd4a6925e1471f9738266ebb8f6c9c879a814088337e415ad",
-   "web_en_sha256": "92703f2cb2f0699c738e1c3db3341093fca8043cd17906cf5141b1406cfa3860",
-   "compared_at": "2026-12-22"
+   "pdf_sha256": "01aa006d95a7e3458199113f5f94a844919740d0ec8e0044c8075c9aa1132172",
+   "web_zh_sha256": "be06d41aa1b8b9bfc98a2a2c22b7f0a57757fbb7586c97bdf11c56b1adefc711",
+   "web_en_sha256": "dcc208c21207d2c311925be5c749a18b0ef275bcb05ed80c85a3b8767671d1e3",
+   "compared_at": "2026-12-23"
   },
   {
    "slug": "thailand-property-tax-legal-guide",
