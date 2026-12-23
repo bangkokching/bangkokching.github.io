@@ -1,0 +1,13 @@
+{
+ "_note": "When each of the channel's videos that has a page on this site was published, exactly as YouTube gives it (uploadDate on the video's own page, read 2026-12-23). scripts/sync-videos.mjs writes it into the VideoObject structured data; Google wants a time and a time zone. A new video: copy the value from YouTube, never write a guess.",
+ "SCwusYCP1Zg": "2026-09-08T04:47:59-07:00",
+ "VQpBtzhq61Y": "2026-10-20T04:00:09-07:00",
+ "KQdOBMSPKss": "2026-10-01T04:30:09-07:00",
+ "NTY4T1nPfa8": "2026-10-27T03:00:11-07:00",
+ "wuvKdzgojvU": "2026-11-12T01:30:15-08:00",
+ "dckP_yH8ajE": "2026-07-27T06:00:01-07:00",
+ "9zLfw2O8n-w": "2026-10-08T06:23:29-07:00",
+ "iKbf0sXuaiI": "2026-11-21T03:40:25-08:00",
+ "2JOYVX5RaFo": "2026-12-02T05:05:41-08:00",
+ "qd2qvVDUSOk": "2026-11-04T02:00:07-08:00"
+}

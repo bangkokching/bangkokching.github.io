@@ -5,7 +5,7 @@ import { spawnSync } from 'child_process';
 import path from 'path';
 
 const dir = path.dirname(new URL(import.meta.url).pathname);
-const STEPS = ['check-properties', 'sync-prices', 'build-project-pages', 'build-project-cta', 'build-areas', 'build-articles', 'build-search', 'sync-tracking', 'build-llms', 'i18n-build', 'build-en', 'build-sitemap', 'check-consistency'];
+const STEPS = ['check-properties', 'sync-prices', 'build-project-pages', 'build-project-cta', 'build-areas', 'build-articles', 'sync-videos', 'build-search', 'sync-tracking', 'build-llms', 'i18n-build', 'build-en', 'build-sitemap', 'check-consistency'];
 /* --no-check: build only (scripts/ci.mjs runs the checks as steps of their own) */
 for (const s of STEPS.filter(s => !(process.argv.includes('--no-check') && s.startsWith('check-')))) {
   console.log('\n> ' + s);

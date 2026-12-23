@@ -2,6 +2,7 @@
 //  - each project page, area page, project card, home page card and llms.txt: price, price source, sales status, checked date
 //  - structured data parses, and its prices and breadcrumbs match the page
 //  - canonical and hreflang on every page, Chinese and English pairs, sitemap, internal links
+//  - every video in the structured data has a publishing time with a time zone, the one in data/videos.json
 //  - every LINE or enquiry button on a project card or page names that project; one click-events script per page
 //  - old starting prices left in articles (a warning unless the article says it is dated)
 //  - sales status, sales channel and foreign quota shown for each project, and 需要更新 on exactly the prices that are past their window
@@ -34,6 +35,14 @@ const pageUrl = f => '/' + f.replace(/(^|\/)index\.html$/, '$1');
 const wan = n => (n / 1e4).toLocaleString('en-US', { maximumFractionDigits: 2 }), mil = n => String(+(n / 1e6).toFixed(2));
 
 const OLD = [/需要更新/, /needs? updating/i];
+
+/* videos: Google rejects an uploadDate without a time and time zone */
+const VIDEOS = JSON.parse(read('data/videos.json'));
+for (const f of files) for (const m of page.get(f).matchAll(/"@type": ?"VideoObject"[\s\S]*?"thumbnailUrl": ?"[^"]*\/vi\/([\w-]{11})\/[^"]*"(?:, ?"uploadDate": ?"([^"]*)")?/g)) {
+  const [, id, d = ''] = m;
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(d) || isNaN(Date.parse(d))) err(f, `video ${id}: uploadDate "${d}" has no time and time zone, add the value from YouTube to data/videos.json`);
+  else if (d !== VIDEOS[id]) err(f, `video ${id}: uploadDate ${d}, data/videos.json says ${VIDEOS[id] || 'nothing'}`);
+}
 
 /* project cards: search, areas */
 for (const f of files.filter(f => /^(en\/)?(search|areas)\//.test(f))) {
