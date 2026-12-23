@@ -7,11 +7,13 @@
 // the button's own data-cta, or the part of the page it sits in. On an area page area_id is that area, elsewhere the area of the project or unit. Never personal data.
 // source_page is the page the click happened on, the same parameter the form events use, so one report shows which pages lead to LINE and to the form.
 // On the search page they also carry filters, the search the visitor had on screen (BC_SEARCH, build-search.mjs).
+// line_message_type says what kind of LINE button it was, from a fixed list (lineType below, values in ga4-events.json). The message the button writes
+// for the visitor is never read into an event: on the calculator and the search page it holds what the visitor typed or chose.
 // The links inside the desktop QR code window (#lineqr) are not counted: the LINE button that opened it already was.
 // Every event and parameter is listed in scripts/ga4-events.json; scripts/check-tracking.mjs fails when a page sends one that is not.
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
  if(a.closest('#lineqr'))return;
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
+ if(h.indexOf('line.me')>-1){var l=where(a,h,{link_text:t,page_path:location.pathname});l.line_message_type=lineType(a,h,l);track('line_click',l);}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
@@ -28,3 +30,6 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.source_page=location.pathname;
  if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
+function lineType(a,h,o){var m=h.split('oaMessage/')[1];
+ return !m?(/\/ti\/p\//.test(h)?'add_friend':'other'):a.id==='c-line'?'calculator':o.page_type==='search'?'search_result':/\?\d+$/.test(m)?'keyword':
+ o.project_id!=='(none)'?'project_inquiry':a.dataset.pid||(window.BC_ITEM&&BC_ITEM.type!=='new_project')?'listing_inquiry':/\?./.test(m)?'general_inquiry':'other'}

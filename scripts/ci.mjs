@@ -47,6 +47,7 @@ if (build.ok) {
 
   step('Sitemap 與 llms.txt', node('check-sitemap.mjs'));
   step('GA4 事件與追蹤規格', node('check-tracking.mjs'));
+  step('GA4 事件實際執行（模擬 CRM）', node('test-tracking.mjs'));
   step('資料、中英文、FAQ 與投報一致性', node('check-consistency.mjs'));
 }
 
