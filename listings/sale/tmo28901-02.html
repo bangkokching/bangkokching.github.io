@@ -5,11 +5,13 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-R05R8MS127');
+  if(/^$|^localhost$|^127\.|^\[::1\]$|\.githack\.com$|^htmlpreview\.github\.io$|\.github\.dev$|\.claudeusercontent\.com$/.test(location.hostname))window['ga-disable-G-R05R8MS127']=true;
+  var bcTeam=false;try{var bcQ=new URL(location.href),bcT=bcQ.searchParams.get('bc_team');if(bcT!==null){bcT==='1'?localStorage.setItem('bc-team','1'):localStorage.removeItem('bc-team');bcQ.searchParams.delete('bc_team');history.replaceState(history.state,'',bcQ.pathname+bcQ.search+bcQ.hash)}bcTeam=localStorage.getItem('bc-team')==='1'}catch(e){}
+  gtag('config', 'G-R05R8MS127', bcTeam?{traffic_type:'internal'}:{});
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
-<meta charset="utf-8"><script src="/js/i18n.js?v=d4d17909"></script>
+<meta charset="utf-8"><script src="/js/i18n.js?v=1933ef6c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Residences at Mandarin Oriental Bangkok 3 房 4 衛 244㎡ 出售｜15,500 萬泰銖｜曼谷小靖</title><meta name="description" content="曼谷 Charoen Nakhon The Residences at Mandarin Oriental Bangkok出售：3 房 4 衛、244 平方米（約 73.8 坪）、32 樓，15,500 萬泰銖。物件編號 TMO28901-02，附實拍照片與影片，LINE 傳編號給小靖即可預約看房。">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="The Residences at Mandarin Oriental Bangkok 3 房 4 衛 244㎡ 出售｜15,500 萬泰銖｜曼谷小靖"><meta property="og:description" content="曼谷 Charoen Nakhon The Residences at Mandarin Oriental Bangkok出售：3 房 4 衛、244 平方米（約 73.8 坪）、32 樓，15,500 萬泰銖。物件編號 TMO28901-02，附實拍照片與影片，LINE 傳編號給小靖即可預約看房。"><meta property="og:url" content="https://bangkokching.com/listings/sale/tmo28901-02.html"><meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczM7DZ0c-w-CXN9pteZGJmHICAxHqe8jIuRElLlMfxOJm2kiTy9Dr0d0oqIXKakIrAl3kaRseKIyQt5m38jZck100PyTnLbTu3zgcGr1EXjeaY9Ii2tO=w1200-h630-c"><meta property="og:site_name" content="曼谷小靖 Sean">
@@ -177,6 +179,7 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ o.source_page=location.pathname;
  if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
 </script>

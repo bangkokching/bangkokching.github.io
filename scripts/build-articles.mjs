@@ -2,7 +2,9 @@
 //  - the two small boxes in an article (class "mini": data-slot "mid" and "end"): the next step that fits what the reader is after
 //    (PLAN below: e-book, yield calculator, area guide, search ...), never the same offer in every article
 //  - the box at the end (class "cta"): in an article about one project, the form link carries that project (/?project=<id>&cta=blog#contact)
-//  - data-cta on these buttons: article_mid, article_end, article_line, article_form. GA4 gets it as cta_location (scripts/click-events.js)
+//  - the box under the video (class "mini after-video"), in the articles that go with a video of the channel: visitors from YouTube know the video already,
+//    so they get the next step on its subject and the e-book right there (VIDEO below, data-cta article_video)
+//  - data-cta on these buttons: article_video, article_mid, article_end, article_line, article_form. GA4 gets it as cta_location (scripts/click-events.js)
 //  - <!--budget:N--> tables in thailand-property-budget-cash.html: the projects in each price band, from data/properties.json
 // A new article needs a line in PLAN (or a project prefix in PROJECT); the script stops when it has none.
 // English: js/i18n/src/generated/articles.json, written here. Run: node scripts/build-articles.mjs, then i18n-build and build-en.
@@ -53,6 +55,19 @@ const PLAN = {
   'bangkok-condos-under-5m-compare': [null, S.budget],
   'central-grand-rama9': [areaGuide('rama9'), inArea('rama9')],
 };
+/* under the video: the step that fits its subject, then the e-book */
+const VIDEO = {
+  'bangkok-resale-exit': [S.resale, S.guide],
+  'check-bangkok-condo-real-price': [S.search, S.guide],
+  'bangkok-rental-yield-real-cost': [S.calc, S.guide],
+  'bangkok-cost-of-living-40k': [S.rent, S.guide],
+  'bangkok-new-condo-price-78-percent': [S.search, S.guide],
+  'buy-thailand-property-5-things': [S.search, S.taxbook],
+  'thailand-relocation-5-pitfalls': [S.rent, S.guide],
+  'central-grand-rama9': [areaGuide('rama9'), S.guide],
+};
+const AFTER = L('看完影片，接著可以：', 'After the video, you can:'), PROJECT_PAGE = L('看建案完整資料', 'See the full project details');
+const afterVideo = steps => `<div class="mini after-video"><span>${AFTER}</span><div class="row">${steps.map((x, i) => `<a class="btn ${i ? 'b-ghost' : 'b-gold'}" href="${esc(x.href)}" data-cta="article_video">${x.b}</a>`).join('')}</div></div>`;
 /* articles about one project, by file-name prefix */
 const PROJECT = [[/^aspire-(rama4|sukhumvit-rama4)-/, 'aspire'], [/^goodday-101-/, 'goodday-101'], [/^klos-ratchada7-/, 'klos-ratchada7'], [/^nue-epic-rama9-/, 'nue-rama9'],
   [/^valles-haus-/, 'valles-haus'], [/^xelf-sansiri-/, 'xelf'], [/^xt10-ekkamai-/, 'xt10-ekkamai']];
@@ -77,6 +92,8 @@ for (const f of files) {
   const name = f.slice(0, -5), id = (PROJECT.find(([re]) => re.test(name)) || [])[1], p = id && PS.find(p => p.property_id === id);
   const file = path.join(dir, f), before = fs.readFileSync(file, 'utf8');
   let s = before, plan = PLAN[name];
+  /* out first, so the boxes below are counted without it; back in at the end */
+  s = s.replace(/\n<div class="mini after-video">[\s\S]*?<\/div><\/div>/, '');
   const minis = [...s.matchAll(/<div class="mini"[^>]*>[\s\S]*?<\/div>/g)].map(m => m[0]);
   if (p) {
     /* a review keeps its own "get the project's full details on LINE" in the middle; the other two lead to what they are about */
@@ -94,6 +111,12 @@ for (const f of files) {
     .replace(/<a class="btn b-gold"(?: data-cta="\w+")? href="[^"]*">[^<]*<\/a>/, `<a class="btn b-gold" data-cta="article_form" href="/?${id ? `project=${id}&amp;` : ''}cta=blog#contact">${id ? '詢問這個建案' : '免費預約需求評估'}</a>`));
   for (const x of ['data-slot="end"', 'data-cta="article_line"', 'data-cta="article_form"']) if (!s.includes(x)) throw new Error(`blog/${f}: could not place ${x}`);
   s = s.replace(/<!--budget:(\d)-->[\s\S]*?<!--\/budget-->/g, (_, k) => `<!--budget:${k}-->${table(k)}<!--/budget-->`);
+  if (/"@type": ?"VideoObject"/.test(s)) {
+    const steps = p ? [{ b: PROJECT_PAGE, href: p.page }, S.guide] : VIDEO[name];
+    if (!steps || !steps[0].href) throw new Error(`blog/${f}: no next step under the video, add it to VIDEO in scripts/build-articles.mjs`);
+    if (!/<div class="vid">[\s\S]*?<\/iframe><\/div>/.test(s)) throw new Error(`blog/${f}: no video on the page`);
+    s = s.replace(/<div class="vid">[\s\S]*?<\/iframe><\/div>/, m => m + '\n' + afterVideo(steps));
+  }
   if (s !== before) { fs.writeFileSync(file, s); n++; }
 }
 saveDict('articles', D);

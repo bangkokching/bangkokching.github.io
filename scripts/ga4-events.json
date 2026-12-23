@@ -2,7 +2,7 @@
  "_note": "The GA4 tracking plan: every event the site sends, what it means and what it carries. scripts/check-tracking.mjs compares it with the pages. Stages in order: visit, interest, next_step, contact_intent, form, lead, qualified. Events in same_action describe one click or view twice: never add them up. Counts of events are not counts of people: use GA4's Total users or Sessions. Names, phone numbers, email addresses, chat ids and messages are never sent. custom_dimensions: what to register in GA4 (Admin, Custom definitions); requested_before_phase_5 says whether the owner was already asked to register it, not whether it exists.",
  "measurement_id": "G-R05R8MS127",
  "groups": {
-  "where": ["page_type", "project_id", "area_id", "cta_location", "page_path", "filters"],
+  "where": ["page_type", "project_id", "area_id", "cta_location", "source_page", "page_path", "filters"],
   "form": ["service", "project_id", "property_id", "property_type", "cta", "source_page", "area_id"]
  },
  "events": {
@@ -100,17 +100,17 @@
   },
   "form_step1": {
    "stage": "form",
-   "when": "Step 1 of the enquiry form is filled in correctly",
+   "when": "Step 1 of the enquiry form is filled in correctly, once per page. Sent since 2026-12-05",
    "groups": ["form"]
   },
   "form_step2": {
    "stage": "form",
-   "when": "Step 2 of the enquiry form opens",
+   "when": "Step 2 of the enquiry form opens, once per page. Visitors who press send after step 1 skip it, so it is always lower than form_step1. Sent since 2026-12-17",
    "groups": ["form"]
   },
   "form_error": {
    "stage": "form",
-   "when": "A form could not be sent",
+   "when": "A form could not be sent. form=consult or ebook",
    "params": ["form", "step", "error_type", "service"]
   },
   "ebook_form_open": {
@@ -130,7 +130,7 @@
   },
   "generate_lead": {
    "stage": "lead",
-   "when": "The CRM answered that it stored the enquiry. form=consult or ebook. This is the only event that counts leads",
+   "when": "The CRM answered that it stored the enquiry. form=consult or ebook. Not sent when the CRM says it already had it (the same person pressing send again), unless the first answer never arrived. This is the only event that counts leads. Before 2026-12-17 the form could not tell whether the enquiry was stored",
    "groups": ["form"],
    "params": ["form", "ebook", "budget"]
   },
@@ -214,7 +214,7 @@
    "parameter": "source_page",
    "scope": "event",
    "requested_before_phase_5": true,
-   "answers": "The page a form visitor came from"
+   "answers": "Which page led to it: for clicks the page of the button, for form events the page before the form"
   },
   {
    "parameter": "search_area",

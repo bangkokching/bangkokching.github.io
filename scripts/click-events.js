@@ -5,6 +5,7 @@
 // (destination = its path); a LINE button in an article is line_click with page_type=article, not an event of its own.
 // They and line_click, consult_click and project_view carry where the click happened: page_type, area_id and project_id ("(none)" when there is none) and cta_location:
 // the button's own data-cta, or the part of the page it sits in. On an area page area_id is that area, elsewhere the area of the project or unit. Never personal data.
+// source_page is the page the click happened on, the same parameter the form events use, so one report shows which pages lead to LINE and to the form.
 // On the search page they also carry filters, the search the visitor had on screen (BC_SEARCH, build-search.mjs).
 // The links inside the desktop QR code window (#lineqr) are not counted: the LINE button that opened it already was.
 // Every event and parameter is listed in scripts/ga4-events.json; scripts/check-tracking.mjs fails when a page sends one that is not.
@@ -24,5 +25,6 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ o.source_page=location.pathname;
  if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}

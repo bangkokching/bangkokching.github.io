@@ -5,12 +5,14 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-R05R8MS127');
+  if(/^$|^localhost$|^127\.|^\[::1\]$|\.githack\.com$|^htmlpreview\.github\.io$|\.github\.dev$|\.claudeusercontent\.com$/.test(location.hostname))window['ga-disable-G-R05R8MS127']=true;
+  var bcTeam=false;try{var bcQ=new URL(location.href),bcT=bcQ.searchParams.get('bc_team');if(bcT!==null){bcT==='1'?localStorage.setItem('bc-team','1'):localStorage.removeItem('bc-team');bcQ.searchParams.delete('bc_team');history.replaceState(history.state,'',bcQ.pathname+bcQ.search+bcQ.hash)}bcTeam=localStorage.getItem('bc-team')==='1'}catch(e){}
+  gtag('config', 'G-R05R8MS127', bcTeam?{traffic_type:'internal'}:{});
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=d4d17909"></script>
+<script src="/js/i18n.js?v=1933ef6c"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bangkok Condo Consultant | New Projects, Resale Units &amp; Rental Management – Bangkok Ching</title>
@@ -524,6 +526,7 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.project_id=a.dataset.ask||(c?(c.dataset.ptype==='new_project'?c.dataset.pid:''):q?q[1]:I.type==='new_project'?I.id:'')||'(none)';
  o.area_id=(p.match(/^\/areas\/([\w-]+)\.html/)||[])[1]||(c&&c.dataset.parea)||(typeof PAREA!=='undefined'&&PAREA[o.project_id])||I.area||'(none)';
  o.cta_location=a.dataset.cta||(x('.mbar')?'mbar':x('dialog')?'dialog':x('footer')?'footer':x('header')?'header':x('nav')?'nav':x('.dbc,.pc,.proj,.ls')?'card':x('.faq')?'faq':(s=x('section[id]'))?'section_'+s.id:'body');
+ o.source_page=location.pathname;
  if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
 </script>
@@ -1298,6 +1301,8 @@ const SRC=(()=>{const f=fromPage();return f?f.replace(location.origin,''):locati
 const areaOf=()=>PAREA[ctx.project]||(SRC.match(/\/areas\/([\w-]+)\.html/)||[])[1]||'(none)';
 const gp=()=>({service:one('service')||'(none)',project_id:ctx.project||'(none)',property_id:ctx.project||ctx.code||'(none)',property_type:ctx.ptype||'(none)',cta:ctx.cta||'(none)',source_page:SRC,area_id:areaOf()});
 let started=false;const start=()=>{if(started)return;started=true;track('form_start',gp())};
+/* each step counts once per page, also after going back or sending again */
+let stepped1=false,stepped2=false,unanswered=false;
 form.addEventListener('focusin',start);form.addEventListener('change',start);
 const prog=$f('prog-bar');
 const goStep=n=>{st1.style.display=n===1?'grid':'none';st2.style.display=n===2?'grid':'none';prog.style.width=n===1?'50%':'100%';form.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -1315,12 +1320,12 @@ const check1=()=>{
  if(!val('f-phone')&&!val('f-email')){$f('f-phone').setAttribute('aria-invalid','true');$f('f-email').setAttribute('aria-invalid','true');probs.push(['手機號碼或 Email 請至少填一項，方便小靖聯繫你。',$f('f-phone'),'missing_required'])}
  const em=val('f-email');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$f('f-email').setAttribute('aria-invalid','true');probs.push(['Email 格式好像不太對，請再確認一次。',$f('f-email'),'email_format'])}
  return probs[0]||null};
-const fail1=(p,step)=>{const box=step===1?err1:err;box.textContent=p[0];track('form_error',{step,error_type:p[2],service:one('service')||'(none)'});p[1].focus()};
+const fail1=(p,step)=>{const box=step===1?err1:err;box.textContent=p[0];track('form_error',{form:'consult',step,error_type:p[2],service:one('service')||'(none)'});p[1].focus()};
 $f('next').addEventListener('click',()=>{err1.textContent='';const p=check1();
  if(p){window.__skip=false;fail1(p,1);return}
- track('form_step1',gp());
+ if(!stepped1){stepped1=true;track('form_step1',gp())}
  if(window.__skip){window.__skip=false;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));return}
- goStep(2);track('form_step2',gp());setTimeout(()=>{const f=st2.querySelector(isRent()?'#qr input':'#qs input');f&&f.focus({preventScroll:true})},400)});
+ goStep(2);if(!stepped2){stepped2=true;track('form_step2',gp())}setTimeout(()=>{const f=st2.querySelector(isRent()?'#qr input':'#qs input');f&&f.focus({preventScroll:true})},400)});
 $f('back').addEventListener('click',()=>goStep(1));
 $f('skip').addEventListener('click',()=>{window.__skip=true;$f('next').click()});
 const readJSON=k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}};
@@ -1376,20 +1381,21 @@ form.addEventListener('submit',ev=>{
  document.body.append(frame,post);
  let settled=false;
  const cleanup=()=>{window.removeEventListener('message',onMessage);clearTimeout(timeout);post.remove();frame.remove()};
- const fail=(message,type)=>{if(settled)return;settled=true;cleanup();(onStep1?err1:err).textContent=message||'送出失敗，請稍後再試。';form.dataset.sending='';busy(false);(onStep1?skip:send).textContent='重新送出諮詢';track('form_error',{step:onStep1?1:2,error_type:type||'server',service:payload.service})};
+ const fail=(message,type)=>{if(settled)return;settled=true;cleanup();(onStep1?err1:err).textContent=message||'送出失敗，請稍後再試。';form.dataset.sending='';busy(false);(onStep1?skip:send).textContent='重新送出諮詢';track('form_error',{form:'consult',step:onStep1?1:2,error_type:type||'server',service:payload.service})};
  const onMessage=event=>{
   const d=event.data;
   if(!d||d.source!=='bkk-crm'||d.requestId!==requestId)return;
   if(!d.ok){fail(d.message,'server');return}
   if(settled)return;settled=true;cleanup();
-  track('generate_lead',Object.assign({form:'consult'},gp()));
+  /* d.duplicate: the CRM already had this enquiry, so it is not a second lead. It still counts when the first answer never arrived */
+  if(d.duplicate!==true||unanswered)track('generate_lead',Object.assign({form:'consult'},gp()));
   /* qualified_lead: only when the CRM says so in its reply (d.qualified), so the rule stays in one place, the CRM */
   if(d.qualified===true)track('qualified_lead',Object.assign({form:'consult'},gp()));
   for(const el of form.children)el.style.display='none';
   $f('done').style.display='block';if(d.confirmation)$f('done-mail').hidden=false;
  };
  window.addEventListener('message',onMessage);
- const timeout=setTimeout(()=>fail('送出逾時，請確認網路後重試，或直接加入 LINE 聯繫小靖。','timeout'),30000);
+ const timeout=setTimeout(()=>{unanswered=true;fail('送出逾時，請確認網路後重試，或直接加入 LINE 聯繫小靖。','timeout')},30000);
  post.submit();
 });
 }
