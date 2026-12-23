@@ -45,6 +45,7 @@ const PLAN = {
   'bangkok-new-condo-price-78-percent': [S.guide, S.areas],
   'thailand-foreign-condo-transfers-2026q3': [S.guide, S.areas],
   'thai-baht-20-month-low-2026': [S.budget, S.calc],
+  'thailand-appraisal-value-2027': [S.taxbook, S.budget],
   'bangkok-rental-yield-real-cost': [S.calc, S.areas],
   'bangkok-resale-exit': [S.areas, S.resale],
   'check-bangkok-condo-real-price': [S.check, S.resale],
