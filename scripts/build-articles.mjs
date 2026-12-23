@@ -67,7 +67,7 @@ const VIDEO = {
   'central-grand-rama9': [areaGuide('rama9'), S.guide],
 };
 const AFTER = L('看完影片，接著可以：', 'After the video, you can:'), PROJECT_PAGE = L('看建案完整資料', 'See the full project details');
-const afterVideo = steps => `<div class="mini after-video"><span>${AFTER}</span><div class="row">${steps.map((x, i) => `<a class="btn ${i ? 'b-ghost' : 'b-gold'}" href="${esc(x.href)}" data-cta="article_video">${x.b}</a>`).join('')}</div></div>`;
+const afterVideo = steps => `<div class="mini after-video"><span>${AFTER}</span><div style="display:flex;gap:10px;flex-wrap:wrap">${steps.map((x, i) => `<a class="btn ${i ? 'b-ghost' : 'b-gold'}" href="${esc(x.href)}" data-cta="article_video">${x.b}</a>`).join('')}</div></div>`;
 /* articles about one project, by file-name prefix */
 const PROJECT = [[/^aspire-(rama4|sukhumvit-rama4)-/, 'aspire'], [/^goodday-101-/, 'goodday-101'], [/^klos-ratchada7-/, 'klos-ratchada7'], [/^nue-epic-rama9-/, 'nue-rama9'],
   [/^valles-haus-/, 'valles-haus'], [/^xelf-sansiri-/, 'xelf'], [/^xt10-ekkamai-/, 'xt10-ekkamai']];
