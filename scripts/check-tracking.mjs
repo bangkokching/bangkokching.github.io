@@ -1,9 +1,10 @@
 // Checks every GA4 event the pages send against the tracking plan, scripts/ga4-events.json. Changes nothing.
 //  - every event and parameter on the pages is in the plan, and every event in the plan is sent somewhere
+//  - no event carries the text of a LINE message, and every page has the current shared scripts
 //  - no event reads a field of a form that holds a name, phone number, email, chat id or message
 //  - GA4 is set up once per page; the Chinese and English version of a page send the same events
 //  - GA4's own limits: 40 characters for an event name, 25 parameters per event, 50 event-scoped custom dimensions
-// It reads the code only. Whether GA4 really receives an event has to be seen in DebugView.
+// It reads the code only; scripts/test-tracking.mjs runs it. Whether GA4 really receives an event has to be seen in DebugView.
 // Run: node scripts/check-tracking.mjs (--list prints the plan)
 import fs from 'fs';
 import path from 'path';
@@ -27,6 +28,7 @@ function keys(a) { const out = []; let d = 0, q = '', cur = ''; const end = () =
   const at = a.indexOf('{'); if (at < 0) return out;
   for (let i = at + 1; i < a.length; i++) { const c = a[i]; if (q) { if (c === '\\') { cur += c + a[++i]; continue; } if (c === q) q = ''; } else if (/['"`]/.test(c)) q = c; else if (/[([{]/.test(c)) d++; else if (/[)\]}]/.test(c)) { if (!d) break; d--; } else if (c === ',' && !d) { end(); continue; } cur += c; }
   end(); return out; }
+const SHARED = ['ga4-setup.js', 'click-events.js', 'line-links.js'].map(f => [f, read('scripts/' + f).replace(/^\/\/.*\n/gm, '').trim()]);
 const PERSONAL = /\b(?:val|v|one)\(\s*'(?:f-)?(?:name|phone|email|line|note|notes)'\s*\)|payload\.(?:name|phone|email|line|notes|contactApp|attribution)\b/;
 
 const sent = new Map(), perPage = new Map(), checked = new Set();
@@ -41,6 +43,7 @@ for (const f of [...files, 'js/i18n.js']) {
       if (checked.has(n + a)) continue; checked.add(n + a);
       if (!EV[n]) { err(f, `event ${n} is not in scripts/ga4-events.json`); continue; }
       const ok = params(EV[n]); for (const k of keys(a)) if (!ok.includes(k)) err(f, `${n} sends ${k}, which is not in the plan`);
+      if (/oaMessage|decodeURIComponent|line_message\b/.test(a)) err(f, `${n} sends the text of a LINE message: ${a.slice(0, 80)}`);
       if (PERSONAL.test(a)) err(f, `${n} reads a personal field: ${a.slice(0, 80)}`);
     }
   }
@@ -50,7 +53,9 @@ for (const f of [...files, 'js/i18n.js']) {
   perPage.set(f, mine);
   const c = [...code.matchAll(/gtag\('config',\s*'([^']+)'/g)].map(m => m[1]);
   if (c.length !== 1 || c[0] !== PLAN.measurement_id) err(f, `GA4 is set up ${c.length} times (${c.join(', ')}), expected ${PLAN.measurement_id} once`);
-  if (code.includes('lineqr') && !code.includes("a.closest('#lineqr')||e.defaultPrevented")) err(f, 'the links inside the LINE QR code window do not work: run sync-tracking.mjs');
+  if (/\bline_message\b/.test(code)) err(f, 'still has line_message, the text of a LINE message');
+  /* the shared scripts are the current ones, character for character, on every page */
+  for (const [file, text] of SHARED) if (!code.includes(text)) err(f, `does not have the current ${file}: run sync-tracking.mjs, then build-en.mjs`);
 }
 for (const [f, a] of perPage) if (!f.startsWith('en/') && perPage.has('en/' + f)) { const b = perPage.get('en/' + f), d = [...a].filter(x => !b.has(x)).concat([...b].filter(x => !a.has(x))); if (d.length) err(f, `Chinese and English send different events: ${d.join(', ')}`); }
 for (const [n, e] of Object.entries(EV)) {

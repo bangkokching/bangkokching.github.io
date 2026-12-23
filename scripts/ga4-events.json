@@ -58,9 +58,10 @@
   },
   "line_click": {
    "stage": "contact_intent",
-   "when": "Any LINE button. The visitor opened LINE; whether a message was sent is only known in LINE. On the search page filters holds the search on screen",
+   "when": "Any LINE button. The visitor opened LINE; whether a message was sent is only known in LINE. On the search page filters holds the search on screen. line_message_type is the kind of button (keyword: a button that sends a code such as 123 for the e-book). The message itself is never sent",
    "groups": ["where"],
-   "params": ["link_text", "line_message"],
+   "params": ["link_text", "line_message_type"],
+   "values": {"line_message_type": ["add_friend", "general_inquiry", "project_inquiry", "listing_inquiry", "calculator", "search_result", "keyword", "other"]},
    "same_action": ["property_inquiry", "calc_line_click"]
   },
   "consult_click": {
@@ -128,6 +129,12 @@
    "when": "The PDF download button, shown after the e-book form was sent",
    "params": ["ebook"]
   },
+  "form_submit": {
+   "stage": "form",
+   "when": "A completed form was sent to the CRM. form=consult or ebook. Sent again when the visitor tries again after an error, and before the CRM has answered, so it is not a lead: generate_lead is. Sent by the site since Phase 6.1; earlier form_submit data came from GA4's own form interactions and meant something else",
+   "groups": ["form"],
+   "params": ["form", "ebook"]
+  },
   "generate_lead": {
    "stage": "lead",
    "when": "The CRM answered that it stored the enquiry. form=consult or ebook. Not sent when the CRM says it already had it (the same person pressing send again), unless the first answer never arrived. This is the only event that counts leads. Before 2026-12-17 the form could not tell whether the enquiry was stored",
@@ -136,7 +143,7 @@
   },
   "qualified_lead": {
    "stage": "qualified",
-   "when": "Only when the CRM's answer says qualified. It does not do so today, so this stays at zero; count qualified leads in the CRM",
+   "when": "Only when the CRM's answer says qualified, and never for an enquiry it already had. It does not do so today, so this stays at zero; count qualified leads in the CRM",
    "groups": ["form"],
    "params": ["form"]
   },
@@ -269,6 +276,12 @@
    "scope": "event",
    "requested_before_phase_5": false,
    "answers": "LINE or form, for enquiries about one property"
+  },
+  {
+   "parameter": "line_message_type",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Which kind of LINE button: project, unit, calculator, search, e-book code, general or add friend"
   }
  ]
 }

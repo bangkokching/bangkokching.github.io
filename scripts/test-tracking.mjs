@@ -1,0 +1,99 @@
+// Runs the tracking scripts of real pages in jsdom and looks at what they would send to GA4. Nothing leaves this computer: GA4 is only the page's own
+// dataLayer here, and the CRM is a stand-in that answers what each case needs. So this is not a test of the real CRM or of the GA4 account.
+//  - LINE buttons: one line_click each, a line_message_type from the plan, never the message; the link itself still opens with its message
+//  - GA4's own outbound click measurement never gets to see a LINE message, also when its listener was there before the page's
+//  - the enquiry form and both e-book forms: sent, refused, pressed twice, answered twice, already in the CRM, no answer, reloaded, sent again
+//  - ?bc_team=1 marks this browser only, on later pages too, until ?bc_team=0
+// Run: node scripts/test-tracking.mjs (needs jsdom)
+import fs from 'fs';
+import path from 'path';
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const root = path.resolve(new URL('..', import.meta.url).pathname), O = 'https://bangkokching.com';
+const PLAN = JSON.parse(fs.readFileSync(path.join(root, 'scripts/ga4-events.json'), 'utf8')), TYPES = PLAN.events.line_click.values.line_message_type;
+let fails = 0, n = 0;
+const ok = (name, good, got) => { n++; if (!good) { fails++; console.log(`ERROR    ${name}: ${JSON.stringify(got)}`); } else if (process.argv.includes('--list')) console.log('ok       ' + name); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* a page with its own scripts running; seen = the links GA4's outbound measurement would have sent, store = localStorage of an earlier page */
+function open(url, { store = {} } = {}) {
+  const u = new URL(url, O), file = path.join(root, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname), posts = [], seen = [], timers = [];
+  const dom = new JSDOM(fs.readFileSync(file, 'utf8'), { url: u.href, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: new VirtualConsole().on('jsdomError', e => { if (e.type !== 'not-implemented' && !/Not implemented|parse CSS/i.test(e.message)) ok('script error on ' + url, false, e.message); }), beforeParse(w) {
+    for (const [k, v] of Object.entries(store)) w.localStorage.setItem(k, v);
+    w.document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.host !== w.location.host && !e.defaultPrevented) seen.push(a.href); });
+    w.HTMLFormElement.prototype.submit = function () { posts.push(JSON.parse(this.querySelector('[name=payload]').value)); };
+    w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+    w.HTMLElement.prototype.scrollIntoView = w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false, addEventListener() {} });
+    const real = w.setTimeout; w.setTimeout = (f, ms, ...a) => ms === 30000 ? (timers.push(f), 0) : real.call(w, f, ms, ...a);   /* the form's 30 seconds, run by hand */
+    w.fetch = () => new Promise(() => {}); w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+  } });
+  const w = dom.window, ev = name => w.dataLayer.filter(a => a[0] === 'event' && (!name || a[1] === name)).map(a => ({ name: a[1], ...a[2] }));
+  return { w, d: w.document, posts, seen, ev, count: k => ev(k).length, timeout: () => timers.pop()(),
+    answer: (o, i = posts.length - 1) => w.dispatchEvent(new w.MessageEvent('message', { data: { source: 'bkk-crm', requestId: posts[i].requestId, ...o } })), close: () => w.close() };
+}
+const click = (p, a, o = {}) => a.dispatchEvent(new p.w.MouseEvent('click', { bubbles: true, cancelable: true, ...o }));
+
+/* ---- LINE ---- */
+const WANT = [['/', '#calc', 'calculator', p => { for (const [i, v] of [['c-price', '3,456,789'], ['c-size', '31'], ['c-rent', '17,654']]) p.d.getElementById(i).value = v; p.d.getElementById('cf').dispatchEvent(new p.w.Event('submit', { cancelable: true })); return p.d.getElementById('c-line'); }],
+  ['/', 'project card', 'project_inquiry', p => p.d.querySelector('a[data-inq=line][data-ptype=new_project]')],
+  ['/projects/aspire.html', 'project page', 'project_inquiry'], ['/areas/rama4.html', 'area page', 'general_inquiry', p => p.d.querySelector('.cta a[href*=oaMessage]')],
+  ['/search/?area=rama4&budget=0-3000000', 'no results', 'search_result', p => p.d.getElementById('swish')],
+  ['/listings/' + fs.readdirSync(path.join(root, 'listings/sale')).filter(f => f.endsWith('.html')).map(f => 'sale/' + f)[0], 'unit page', 'listing_inquiry'],
+  ['/faq.html', 'add friend', 'add_friend', p => p.d.querySelector('a[href*="/ti/p/"]')], ['/faq.html', 'e-book code', 'keyword', p => p.d.querySelector('a[href$="?123"]')]];
+for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
+  const p = open(L + url), a = (find || (p => p.d.querySelector('a[href*=oaMessage]')))(p), name = `LINE ${L}${url} ${what}`;
+  if (!a) { ok(name, false, 'button not found'); p.close(); continue; }
+  const href = a.href, text = decodeURIComponent(href.split('oaMessage/@bkkhouse/?')[1] || ''), before = p.ev().length;
+  click(p, a); const e = p.ev('line_click'), all = JSON.stringify(p.ev().slice(before)), box = p.d.getElementById('lineqr');
+  ok(`${name}: one line_click, ${type}`, e.length === 1 && e[0].line_message_type === type, e);
+  ok(`${name}: nothing of the message`, !/oaMessage|"line_message"/.test(all) && !(text.length > 5 && all.includes(text.slice(0, 100))) && !/3,456,789|17,654/.test(all), all);
+  ok(`${name}: GA4's outbound clicks get nothing`, !p.seen.length, p.seen);
+  ok(`${name}: still opens LINE with its message`, a.href === href && box && box.open && box.querySelector('[data-m]').textContent === text && box.querySelector('[data-app]').href === 'line://' + href.split('/R/')[1], box && box.innerHTML.slice(0, 100));
+  if (box) { click(p, box.querySelector('[data-app]')); ok(`${name}: LINE for computers, not counted again`, p.count('line_click') === 1 && !p.seen.some(h => /oaMessage/.test(h)), p.seen); }
+  let opened = ''; p.w.open = u => { opened = u; }; click(p, a, { ctrlKey: true }); ok(`${name}: Ctrl and click`, opened === href && !p.seen.some(h => /oaMessage/.test(h)), [opened, p.seen]);
+  p.close();
+}
+/* every LINE button of every page gets a type from the plan */
+{ const src = fs.readFileSync(path.join(root, 'scripts/click-events.js'), 'utf8'), line = src.slice(src.indexOf('function lineType')), used = [...line.matchAll(/'([a-z_]+)'/g)].map(m => m[1]).filter(x => !['new_project', 'search'].includes(x) && /_|calculator|keyword|other/.test(x));
+  ok('line_message_type: code and plan have the same values', [...new Set(used)].sort().join() === [...TYPES].sort().join(), used); }
+
+/* ---- forms ---- */
+const consult = p => { const f = p.d.getElementById('lead'); f.dispatchEvent(new p.w.Event('focusin', { bubbles: true })); for (const k of ['service', 'budget', 'app']) f.querySelector(`input[name=${k}]`).click(); for (const [i, v] of [['f-name', 'SECRETNAME'], ['f-line', 'SECRETLINE'], ['f-phone', '0812345678'], ['f-email', 'secret@example.com'], ['f-note', 'SECRETNOTE']]) p.d.getElementById(i).value = v; };
+const ebook = p => { const f = p.d.getElementById('ebf'), s = (k, v) => { f.elements[k].value = v; }; f.querySelector('input[name=service]').click(); f.querySelector('input[name=app]').click(); s('name', 'SECRETNAME'); s('line', 'SECRETLINE'); s('phone', '0812345678'); s('email', 'secret@example.com'); s('notes', 'SECRETNOTE'); const b = f.elements.budget; if (b.tagName === 'SELECT') b.selectedIndex = 1; else b[0].checked = true; };
+const FORMS = [['/', consult, p => p.d.getElementById('skip').click()], ...['bangkok-property-guide-2027', 'thailand-property-tax-legal-guide'].map(s => [`/ebook/${s}.html`, ebook, p => p.d.getElementById('ebf').dispatchEvent(new p.w.Event('submit', { cancelable: true }))])];
+const is = (name, p, want) => { const got = Object.fromEntries(Object.keys(want).map(k => [k, k === 'posts' ? p.posts.length : p.count(k)])); ok(name, JSON.stringify(got) === JSON.stringify(want), got);
+  const all = JSON.stringify(p.ev()); ok(name + ', nothing personal', !/SECRET|0812345678|secret@/i.test(all), all); };
+for (const L of ['', '/en']) for (const [url, fill, send] of FORMS) {
+  const at = `form ${L}${url}`, start = () => { const p = open(L + url); fill(p); return p; };
+  let p = open(L + url); send(p); is(`${at} empty`, p, { posts: 0, form_submit: 0, generate_lead: 0 }); p.close();
+  p = start(); send(p); is(`${at} waiting for the CRM`, p, { posts: 1, form_submit: 1, generate_lead: 0, qualified_lead: 0 });
+  send(p); is(`${at} pressed twice`, p, { posts: 1, form_submit: 1, generate_lead: 0 });
+  p.answer({ ok: true }); p.answer({ ok: true }); is(`${at} stored, answered twice`, p, { posts: 1, form_submit: 1, generate_lead: 1, qualified_lead: 0, form_error: 0 }); p.close();
+  p = open(L + url); is(`${at} reloaded`, p, { posts: 0, form_submit: 0, generate_lead: 0 });
+  fill(p); send(p); p.answer({ ok: true, duplicate: true, qualified: true }); is(`${at} sent again after going back, CRM already had it`, p, { posts: 1, form_submit: 1, generate_lead: 0, qualified_lead: 0 }); p.close();
+  p = start(); send(p); p.answer({ ok: false }); is(`${at} refused`, p, { posts: 1, form_submit: 1, generate_lead: 0, form_error: 1 });
+  send(p); p.answer({ ok: true }); is(`${at} refused, then stored`, p, { posts: 2, form_submit: 2, generate_lead: 1, form_error: 1 }); p.close();
+  p = start(); send(p); p.timeout(); is(`${at} no answer`, p, { posts: 1, form_submit: 1, generate_lead: 0, form_error: 1 });
+  send(p); p.answer({ ok: true }, 0); is(`${at} late answer to the first try`, p, { posts: 2, generate_lead: 0 });
+  p.answer({ ok: true, duplicate: true }); is(`${at} no answer, then already stored`, p, { posts: 2, form_submit: 2, generate_lead: 1 }); p.close();
+}
+{ const p = open('/'); consult(p); p.d.getElementById('next').click(); p.d.getElementById('back').click(); p.d.getElementById('next').click(); is('form / steps', p, { form_start: 1, form_step1: 1, form_step2: 1, form_submit: 0 });
+  p.d.getElementById('lead').dispatchEvent(new p.w.Event('submit', { cancelable: true })); p.answer({ ok: true, qualified: true }); is('form / the CRM says qualified', p, { form_submit: 1, generate_lead: 1, qualified_lead: 1 }); p.close(); }
+
+/* ---- team devices ---- */
+const cfg = p => p.w.dataLayer.filter(a => a[0] === 'config' || a[0] === 'set').map(a => JSON.stringify(a[a.length - 1])).join(), OFF = 'ga-disable-G-R05R8MS127', gone = p => p.w.localStorage.getItem('bc-team');
+for (const L of ['', '/en']) {
+  let p = open(L + '/faq.html'); ok(`team ${L}: a visitor is not marked`, cfg(p) === '{}' && !p.w[OFF] && !gone(p), cfg(p)); p.close();
+  p = open(L + '/projects/aspire.html?utm_source=x&bc_team=1#a'); const held = p.ev().length === 0 && p.w[OFF] === true;
+  p.w.google_tag_manager = { 'G-R05R8MS127': {} }; await wait(600);
+  const names = p.ev().map(e => e.name);
+  ok(`team ${L}: marked before anything is sent, nothing lost`, held && /internal/.test(cfg(p)) && p.w[OFF] === false && names[0] === 'page_view' && names.filter(x => x === 'page_view').length === 1 && names.includes('project_view'), [held, cfg(p), names]);
+  ok(`team ${L}: address cleaned`, p.w.location.search === '?utm_source=x' && p.w.location.hash === '#a' && gone(p) === '1', p.w.location.href); p.close();
+  p = open(L + '/faq.html', { store: { 'bc-team': '1' } }); ok(`team ${L}: remembered on the next page`, /internal/.test(cfg(p)), cfg(p)); p.close();
+  p = open(L + '/faq.html?bc_team=0', { store: { 'bc-team': '1' } }); ok(`team ${L}: switched off`, cfg(p) === '{}' && !gone(p), cfg(p)); p.close();
+}
+{ const p = open('https://raw.githack.com/faq.html?bc_team=1'); p.w.google_tag_manager = { 'G-R05R8MS127': {} }; await wait(600); ok('test address: stays off, also on a team device', p.w[OFF] === true, p.w[OFF]); p.close(); }
+{ const p = open('https://bangkokching.github.io/faq.html'); ok('github.io is still counted', !p.w[OFF], p.w[OFF]); p.close(); }
+
+console.log(`${n} checks, ${fails ? fails + ' failed' : 'no problems'}`);
+process.exit(fails ? 1 : 0);

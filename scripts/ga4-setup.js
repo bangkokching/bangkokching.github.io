@@ -5,7 +5,12 @@
 //  - The team's own devices: open any page once with ?bc_team=1 (?bc_team=0 undoes it). The browser remembers it and marks its hits traffic_type=internal,
 //    which GA4's data filter "Internal Traffic" reads. Until that filter is set to Active in GA4 nothing is left out. The address is cleaned at once,
 //    so a copied link never marks a customer.
+//    Why it takes more than a parameter of config: the Google tag has 'ignore duplicate instances of on-page configuration' switched on (seen in gtag.js on
+//    2026-12-23), so it sets itself up, sends the first page_view and ignores what config says. On a team device GA4 is therefore held back until the tag has
+//    loaded, then the page_view and the events that waited go out, all marked. It works the same when that setting is switched off. Visitors never get this branch.
 gtag('js', new Date());
   if(/^$|^localhost$|^127\.|^\[::1\]$|\.githack\.com$|^htmlpreview\.github\.io$|\.github\.dev$|\.claudeusercontent\.com$/.test(location.hostname))window['ga-disable-G-R05R8MS127']=true;
   var bcTeam=false;try{var bcQ=new URL(location.href),bcT=bcQ.searchParams.get('bc_team');if(bcT!==null){bcT==='1'?localStorage.setItem('bc-team','1'):localStorage.removeItem('bc-team');bcQ.searchParams.delete('bc_team');history.replaceState(history.state,'',bcQ.pathname+bcQ.search+bcQ.hash)}bcTeam=localStorage.getItem('bc-team')==='1'}catch(e){}
-  gtag('config', 'G-R05R8MS127', bcTeam?{traffic_type:'internal'}:{});
+  if(bcTeam&&!window['ga-disable-G-R05R8MS127'])(function(k,g,q,n){window[k]=true;gtag=function(){q.push(arguments)};g('set',{traffic_type:'internal'});g('config','G-R05R8MS127',{traffic_type:'internal',send_page_view:false});
+    var t=setInterval(function(){if(!(window.google_tag_manager&&google_tag_manager['G-R05R8MS127'])&&++n<100)return;clearInterval(t);setTimeout(function(){window[k]=false;gtag=g;g('event','page_view');q.forEach(function(a){g.apply(null,a)})},300)},100)})('ga-disable-G-R05R8MS127',gtag,[],0);
+  else gtag('config', 'G-R05R8MS127', {});

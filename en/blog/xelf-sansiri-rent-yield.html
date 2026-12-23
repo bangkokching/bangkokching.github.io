@@ -7,7 +7,9 @@
   gtag('js', new Date());
   if(/^$|^localhost$|^127\.|^\[::1\]$|\.githack\.com$|^htmlpreview\.github\.io$|\.github\.dev$|\.claudeusercontent\.com$/.test(location.hostname))window['ga-disable-G-R05R8MS127']=true;
   var bcTeam=false;try{var bcQ=new URL(location.href),bcT=bcQ.searchParams.get('bc_team');if(bcT!==null){bcT==='1'?localStorage.setItem('bc-team','1'):localStorage.removeItem('bc-team');bcQ.searchParams.delete('bc_team');history.replaceState(history.state,'',bcQ.pathname+bcQ.search+bcQ.hash)}bcTeam=localStorage.getItem('bc-team')==='1'}catch(e){}
-  gtag('config', 'G-R05R8MS127', bcTeam?{traffic_type:'internal'}:{});
+  if(bcTeam&&!window['ga-disable-G-R05R8MS127'])(function(k,g,q,n){window[k]=true;gtag=function(){q.push(arguments)};g('set',{traffic_type:'internal'});g('config','G-R05R8MS127',{traffic_type:'internal',send_page_view:false});
+    var t=setInterval(function(){if(!(window.google_tag_manager&&google_tag_manager['G-R05R8MS127'])&&++n<100)return;clearInterval(t);setTimeout(function(){window[k]=false;gtag=g;g('event','page_view');q.forEach(function(a){g.apply(null,a)})},300)},100)})('ga-disable-G-R05R8MS127',gtag,[],0);
+  else gtag('config', 'G-R05R8MS127', {});
   window.track=function(n,p){gtag('event',n,p||{});};
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
@@ -65,7 +67,7 @@ footer{background:#081224;color:#c4cbd8;padding:32px max(4vw,16px);font-size:14p
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
  if(a.closest('#lineqr'))return;
- if(h.indexOf('line.me')>-1){var m=h.split('oaMessage/@bkkhouse/?')[1];track('line_click',where(a,h,{link_text:t,line_message:m?decodeURIComponent(m).slice(0,100):'(add friend)',page_path:location.pathname}));}
+ if(h.indexOf('line.me')>-1){var l=where(a,h,{link_text:t,page_path:location.pathname});l.line_message_type=lineType(a,h,l);track('line_click',l);}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
@@ -82,10 +84,14 @@ function where(a,h,o){var p=location.pathname.replace(/^\/en\//,'/').replace(/in
  o.source_page=location.pathname;
  if(window.BC_SEARCH)o.filters=BC_SEARCH();
  return o}
+function lineType(a,h,o){var m=h.split('oaMessage/')[1];
+ return !m?(/\/ti\/p\//.test(h)?'add_friend':'other'):a.id==='c-line'?'calculator':o.page_type==='search'?'search_result':/\?\d+$/.test(m)?'keyword':
+ o.project_id!=='(none)'?'project_inquiry':a.dataset.pid||(window.BC_ITEM&&BC_ITEM.type!=='new_project')?'listing_inquiry':/\?./.test(m)?'general_inquiry':'other'}
 </script>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||a.closest('#lineqr')||e.defaultPrevented||e.metaKey||e.ctrlKey)return;
- e.preventDefault();var web=a.href,path=web.split('/R/')[1],app='line://'+path;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||a.closest('#lineqr')||e.defaultPrevented)return;
+ e.preventDefault();var web=a.href;if(e.metaKey||e.ctrlKey){window.open(web,'_blank','noopener');return}
+ var path=web.split('/R/')[1],app='line://'+path;
  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){var t=setTimeout(function(){if(!document.hidden)location.href=web},1600);
   document.addEventListener('visibilitychange',function v(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',v)}});
   location.href=app;return;}
@@ -100,13 +106,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   '<div data-mw style="display:none;background:#f4f1ea;border-radius:12px;padding:10px 12px;margin:0 0 12px;text-align:left;font-size:14px"><div style="color:#5b6577;font-size:12px;margin-bottom:4px">加好友後傳這句給小靖：</div><div data-m style="font-weight:600;word-break:break-all"></div><button type="button" data-c style="margin-top:8px;border:1px solid #c99b46;background:#fff;color:#8a6420;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer">複製訊息</button></div>'+
   '<a data-app style="display:block;background:#06c755;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 0;margin-bottom:8px">已安裝電腦版 LINE？直接開啟</a>'+
   '<a data-web target="_blank" rel="noopener" style="font-size:13px;color:#5b6577">開啟 LINE 加好友網頁</a>';
-  d.addEventListener('click',function(ev){if(ev.target===d||ev.target.closest('[data-x]'))d.close();
+  d.addEventListener('click',function(ev){var l=ev.target.closest('[data-app]');if(l){ev.preventDefault();location.href=l.href;return}
+   if(ev.target===d||ev.target.closest('[data-x]'))d.close();
    var c=ev.target.closest('[data-c]');if(c){var tx=d.querySelector('[data-m]').textContent;(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){c.textContent='已複製 ✓'},function(){var r=document.createRange();r.selectNodeContents(d.querySelector('[data-m]'));var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='請按 Ctrl+C 複製'});}});
   document.body.appendChild(d);}
  d.querySelector('[data-mw]').style.display=m?'block':'none';d.querySelector('[data-m]').textContent=m;d.querySelector('[data-c]').textContent='複製訊息';
  d.querySelector('[data-app]').href=app;d.querySelector('[data-web]').href='https://line.me/R/ti/p/@bkkhouse';
  d.showModal();
-});
+},true);
 </script>
 <nav><div class="w"><a class="brand" href="/en/"><img src="/img/mark-light.png" alt=""><span><b>Sean</b><small>BANGKOK CHING</small></span></a><div class="sp"><a href="/en/blog/">Insights</a><a href="/en/ebook/">E-books</a><a href="/en/projects/">Projects</a><a href="/en/faq.html">Buyer FAQ</a><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">LINE</a></div></div></nav>
 <header class="hd"><div class="w2"><span class="cat">Project Review</span><h1>What Rent Could Xelf by Sansiri Earn? A Yield Estimate Based on Nearby Thonglor Rents</h1><div class="meta"><img src="/img/sean-grey.jpg" alt="">Sean · Published 20 December 2026 · Data updated 22 December 2026</div><div class="trust"><span>✓ A real advisor</span><span>✓ Viewed in person</span><span>✓ Rents from real market data</span></div></div></header>
