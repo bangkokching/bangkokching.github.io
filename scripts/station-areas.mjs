@@ -18,7 +18,7 @@ export default [
     lead: ['Silom 和 Sathorn 是曼谷的傳統金融區，銀行、外商和大使館集中，BTS Silom 線和 MRT 藍線都經過。這一頁比較各站的租金、通勤和代表社區，也提醒你：有些名字有「Sathorn」的建案，其實在河的對岸。', 'Silom and Sathorn are Bangkok\'s traditional financial district, home to banks, multinationals and embassies, on both the BTS Silom Line and the MRT Blue Line. This page compares rents, commutes and well-known buildings station by station, and flags the projects named "Sathorn" that are actually across the river.'],
     card: ['傳統金融區，BTS Silom 線與 MRT 藍線交會，Dusit Central Park 和 One Bangkok 都在附近。', 'The traditional financial district, where the BTS Silom Line meets the MRT Blue Line, near Dusit Central Park and One Bangkok.'],
     quick: [
-      ['適合在金融區上班、想走路或搭一兩站通勤的人，以及想鎖定外商主管租客的屋主。', 'Suits people who work in the financial district and want a short commute, and owners aiming at corporate tenants.'],
+      ['適合在金融區上班、想走路或搭一兩站通勤的人，以及想買來收租、鎖定外商主管租客的買家。', 'Suits people who work in the financial district and want a short commute, and buyers who plan to rent to corporate tenants.'],
       ['租金：泰國公開資料行情顯示（PropertyScout 刊登），Chong Nonsi、Sala Daeng、Saint Louis 三站附近 1 房刊登平均月租約 31,700 到 33,000 泰銖。', 'Rents: public market data in Thailand (PropertyScout listings) puts the average asking rent for a one-bedroom near Chong Nonsi, Sala Daeng and Saint Louis at about THB 31,700 to 33,000 a month.'],
       ['預算較低可以看河對岸 BTS Talat Phlu 的 Life Sathorn Sierra：搭 Silom 線可以直達 Chong Nonsi，不用轉車。', 'On a lower budget, look across the river at Life Sathorn Sierra by BTS Talat Phlu: the Silom Line runs straight to Chong Nonsi with no change.'],
     ],
@@ -44,7 +44,7 @@ export default [
         ['One Bangkok：Rama 4 路和 Wireless 路口的大型開發，有地下通道連到 MRT Lumphini，從 2024 年起分期啟用。', 'One Bangkok: the large development at Rama 4 and Wireless Road, linked to MRT Lumphini by tunnel and opening in phases since 2024.'] ] },
       { h: ['買之前要注意什麼？', 'What should you check before buying?'], pts: [
         ['市中心新案單價高：Knight Frank 統計，2026 年第一季曼谷 CBD 新建公寓平均開價約每平方米 236,800 泰銖，市區外圍約 123,500 泰銖。', 'Central prices are high: Knight Frank puts the average asking price of new Bangkok condos in Q1 2026 at about THB 236,800 per sq m in the CBD and THB 123,500 in the city fringe.'],
-        ['大社區要看競爭：Life Sathorn Sierra 有 1,971 戶，出租前先看同社區目前有多少戶在租。', 'Check the competition in large buildings: Life Sathorn Sierra has 1,971 units, so see how many are on the rental market first.'],
+        ['大社區要看競爭：Life Sathorn Sierra 有 1,971 戶，想買來收租，下訂前先看同社區目前有多少戶在租。', 'Check the competition in large buildings: Life Sathorn Sierra has 1,971 units. If you are buying for rent, see how many are on the rental market before you commit.'],
         ['「Sathorn」是行銷常用的名字，看地圖上離哪一個車站，比看案名準。', '"Sathorn" is a popular marketing name. The nearest station on the map tells you more than the project name does.'] ] },
     ],
     reads: ['bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'thailand-condo-buying-process-costs', 'bangkok-rail-fare-cap-45-baht-2027'],
@@ -69,7 +69,7 @@ export default [
     lead: ['Phloen Chit 和 Chit Lom 是相鄰的兩站 BTS，周邊是使館、五星飯店和精品百貨，也是曼谷租金最高的地段之一。這一區買房最容易忽略的不是價格，而是產權：Lang Suan 一帶有不少公寓是租賃產權，不是永久產權。', 'Phloen Chit and Chit Lom are neighbouring BTS stations surrounded by embassies, five-star hotels and luxury malls, with some of the highest rents in Bangkok. What buyers here most often miss is not the price but the tenure: a number of condos around Lang Suan are leasehold, not freehold.'],
     card: ['使館區與精品百貨區，租金全市前段，買房要先分清永久產權和租賃產權。', 'The embassy and luxury-retail district, with rents near the top of the city; check freehold versus leasehold before buying.'],
     quick: [
-      ['適合預算高、想住市中心，或鎖定外派主管租客的人。', 'Suits people with a larger budget who want to live in the centre, and owners aiming at senior expat tenants.'],
+      ['適合預算高、想住市中心，或想買來收租、鎖定外派主管租客的買家。', 'Suits people with a larger budget who want to live in the centre, and buyers who plan to rent to senior expats.'],
       ['租金：泰國公開資料行情顯示（PropertyScout 刊登），兩站附近 1 房刊登平均月租都約 40,000 泰銖，2 房約 81,000 到 86,000 泰銖。', 'Rents: public market data in Thailand (PropertyScout listings) puts average asking rents near both stations at about THB 40,000 for a one-bedroom and THB 81,000 to 86,000 for a two-bedroom.'],
       ['小坪數不一定那麼貴：2026 年 12 月小靖團隊刊登的 Life One Wireless，28 平方米套房月租 19,000 泰銖、35 平方米 1 房 23,000 泰銖。', 'Small units need not cost that much: in December 2026 our team listed Life One Wireless at THB 19,000 a month for a 28 sq m studio and THB 23,000 for a 35 sq m one-bedroom.'],
     ],
@@ -102,7 +102,7 @@ export default [
     faq: [
       [['Phloen Chit 和 Chit Lom 的 1 房月租多少？', 'How much is a one-bedroom near Phloen Chit or Chit Lom?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：兩站附近 1 房都約 40,000 泰銖。小坪數會低很多，2026 年 12 月小靖團隊刊登的 Life One Wireless 35 平方米 1 房是 23,000 泰銖。', 'Public market data in Thailand (PropertyScout asking averages): about THB 40,000 near both stations. Small units ask much less: in December 2026 our team listed a 35 sq m one-bedroom at Life One Wireless for THB 23,000.']],
       [['Lang Suan 的公寓都是租賃產權嗎？', 'Are all Lang Suan condos leasehold?'], ['不是，兩種都有。Sindhorn Residence、Baan Sindhorn 和 Urbana Langsuan 是租賃產權；買之前要逐棟確認產權和剩餘年限。', 'No, both kinds exist. Sindhorn Residence, Baan Sindhorn and Urbana Langsuan are leasehold; check the tenure and years remaining building by building.']],
-      [['Phloen Chit 和 Asoke 哪一區比較適合出租？', 'Is Phloen Chit or Asoke better for renting out?'], ['看預算。Phloen Chit 靠近使館和高級飯店，租金上限高，但總價也高；Asoke 有 BTS 和 MRT 交會，社區和物件的選擇比較多。可以對照 Asoke／Phrom Phong 區域指南再決定。', 'It depends on budget. Phloen Chit is close to embassies and luxury hotels, with a higher rent ceiling and higher prices; Asoke has the BTS and MRT interchange and a wider choice of buildings. Compare it with the Asoke / Phrom Phong area guide.']],
+      [['想買來收租，Phloen Chit 和 Asoke 選哪一區？', 'Buying to rent out: Phloen Chit or Asoke?'], ['看預算。Phloen Chit 靠近使館和高級飯店，租金上限高，但總價也高；Asoke 有 BTS 和 MRT 交會，社區和物件的選擇比較多。可以對照 Asoke／Phrom Phong 區域指南再決定。', 'It depends on budget. Phloen Chit is close to embassies and luxury hotels, with a higher rent ceiling and higher prices; Asoke has the BTS and MRT interchange and a wider choice of buildings. Compare it with the Asoke / Phrom Phong area guide.']],
     ],
     sources: [ps('bts', 'phloen-chit', 'BTS Phloen Chit'),
       ['https://propertyscout.co.th/en/bangkok/bts/chit-lom/rentals/condo/pet-friendly/', ['PropertyScout：BTS Chit Lom 站附近公寓租金', 'PropertyScout: condo rents near BTS Chit Lom']],
@@ -132,7 +132,7 @@ export default [
       ] }, p: [RENT_NOTE] },
       { h: ['為什麼 Ari 有名？', 'What makes Ari popular?'], p: [
         ['Ari 的特色在巷子裡：Phahon Yothin 7 巷（Soi Ari）往西延伸，咖啡廳、餐廳和獨立小店走路就能逛。財政部、自然資源與環境部和公共關係廳都在車站西邊，靠近 Rama 6 路，站前也有 Pearl Bangkok、EXIM 等辦公大樓。', 'Ari\'s character is in its lanes: Phahon Yothin Soi 7 (Soi Ari) runs west past cafés, restaurants and independent shops, all walkable. The Ministry of Finance, the Ministry of Natural Resources and Environment and the Public Relations Department are west of the station near Rama 6 Road, and office towers such as Pearl Bangkok and EXIM stand along the main road.'],
-        ['所以這裡的租客不只有外國人，也有在附近上班的泰國白領。想出租的人，中文以外也要準備泰文和英文的刊登。', 'So tenants here include Thai professionals working nearby as well as foreigners. If you plan to let, advertise in Thai and English, not only Chinese.'] ] },
+        ['所以這裡的租客不只有外國人，也有在附近上班的泰國白領。', 'So tenants here include Thai professionals working nearby as well as foreigners.'] ] },
       { h: ['Saphan Khwai：低一點的入門價', 'Saphan Khwai: a lower way in'], p: [
         ['The Line Phahon-Pradipat 是 Sansiri 開發的 46 層社區，共 981 戶，2019 年完工，離 BTS Saphan Khwai 約 500 公尺。', 'The Line Phahon-Pradipat is a 46-storey Sansiri building with 981 units, completed in 2019, about 500 m from BTS Saphan Khwai.'],
         ['小靖團隊 2026 年 12 月同時刊登同一戶的售價和租金：26.91 平方米 1 房，售價 370 萬泰銖，每平方米約 137,500 泰銖；月租開價 17,500 泰銖。這是開價，還沒扣公共管理費、空租期、佣金、維修和稅費，算投報時要把這些都放進去。', 'In December 2026 our team listed the same unit both for sale and for rent: a 26.91 sq m one-bedroom at THB 3.7M, about THB 137,500 per sq m, with an asking rent of THB 17,500 a month. Those are asking figures, before common fees, vacancy, commission, repairs and tax, all of which belong in any yield calculation.'] ] },
@@ -189,7 +189,7 @@ export default [
         ['IDEO Q Phayathai 和 Noble Revent：都離 BTS Phaya Thai 200 公尺以內。', 'IDEO Q Phayathai and Noble Revent: both within 200 m of BTS Phaya Thai.'] ] },
       { h: ['買之前要注意什麼？', 'What should you check before buying?'], pts: [
         ['主幹道車流大：Phaya Thai 路和 Phetchaburi 路旁的低樓層會吵，看屋時挑尖峰時間去。', 'Heavy traffic: low floors along Phaya Thai and Phetchaburi roads are noisy, so view at rush hour.'],
-        ['大社區競爭：XT Phayathai 有 1,435 戶，出租前先看同社區同房型的開價。', 'Competition in large buildings: XT Phayathai has 1,435 units, so check asking rents for the same layout first.'],
+        ['大社區競爭：XT Phayathai 有 1,435 戶，想買來收租，下訂前先看同社區同房型的租金開價。', 'Competition in large buildings: XT Phayathai has 1,435 units. If you are buying for rent, check asking rents for the same layout before you commit.'],
         ['雨季積水：部分路段大雨時會淹，租或買之前先問管理室。', 'Rainy-season flooding: some streets flood in heavy rain, so ask the building office before renting or buying.'] ] },
     ],
     reads: ['bangkok-rail-fare-cap-45-baht-2027', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'thailand-relocation-5-pitfalls'],
@@ -240,7 +240,7 @@ export default [
         ['搭火車：Krung Thep Aphiwat 中央車站可以從 MRT Bang Sue 站到達。', 'Trains: Krung Thep Aphiwat Central Terminal is reached from MRT Bang Sue.'] ] },
       { h: ['買之前要注意什麼？', 'What should you check before buying?'], pts: [
         ['Lat Phrao 路很長：從 Chatuchak 一路到 Bang Kapi，越往東越靠黃線，到市中心要多轉一次車。', 'Lat Phrao Road is long, running from Chatuchak to Bang Kapi. The further east you go, the more you depend on the Yellow Line and an extra change into the centre.'],
-        ['大社區競爭：Life Ladprao Valley 有 1,140 戶，出租時會和同社區的開價直接比較。', 'Competition in large buildings: Life Ladprao Valley has 1,140 units, so tenants compare asking rents within the building.'],
+        ['大社區競爭：Life Ladprao Valley 有 1,140 戶，想買來收租，下訂前先看同社區的租金開價。', 'Competition in large buildings: Life Ladprao Valley has 1,140 units. If you are buying for rent, check asking rents in the building before you commit.'],
         ['The Central Phaholyothin 還沒開幕，不要把它當成已經有的生活機能來估價。', 'The Central Phaholyothin has not opened, so do not price it in as an existing amenity.'] ] },
     ],
     reads: ['bangkok-rental-yield-real-cost', 'bangkok-condos-under-5m-compare', 'bangkok-rail-fare-cap-45-baht-2027', 'check-bangkok-condo-real-price'],
