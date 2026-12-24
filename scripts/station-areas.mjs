@@ -189,8 +189,7 @@ export default [
         ['IDEO Q Phayathai 和 Noble Revent：都離 BTS Phaya Thai 200 公尺以內。', 'IDEO Q Phayathai and Noble Revent: both within 200 m of BTS Phaya Thai.'] ] },
       { h: ['買之前要注意什麼？', 'What should you check before buying?'], pts: [
         ['主幹道車流大：Phaya Thai 路和 Phetchaburi 路旁的低樓層會吵，看屋時挑尖峰時間去。', 'Heavy traffic: low floors along Phaya Thai and Phetchaburi roads are noisy, so view at rush hour.'],
-        ['大社區競爭：XT Phayathai 有 1,435 戶，想買來收租，下訂前先看同社區同房型的租金開價。', 'Competition in large buildings: XT Phayathai has 1,435 units. If you are buying for rent, check asking rents for the same layout before you commit.'],
-        ['雨季積水：部分路段大雨時會淹，租或買之前先問管理室。', 'Rainy-season flooding: some streets flood in heavy rain, so ask the building office before renting or buying.'] ] },
+        ['大社區競爭：XT Phayathai 有 1,435 戶，想買來收租，下訂前先看同社區同房型的租金開價。', 'Competition in large buildings: XT Phayathai has 1,435 units. If you are buying for rent, check asking rents for the same layout before you commit.'] ] },
     ],
     reads: ['bangkok-rail-fare-cap-45-baht-2027', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'thailand-relocation-5-pitfalls'],
     faq: [
