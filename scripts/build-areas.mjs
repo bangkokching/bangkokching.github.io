@@ -10,11 +10,12 @@
 // Run: node scripts/build-areas.mjs, then node scripts/i18n-build.mjs, node scripts/build-en.mjs, node scripts/build-sitemap.mjs
 import fs from 'fs';
 import path from 'path';
-import { AREA_LISTINGS_CSS, injectAreaListings } from './area-listings.mjs';
+import { AREA_LISTINGS_CSS, injectAreaListings, areaOf } from './area-listings.mjs';
 import { loadProperties, listed, hasPrice, priceText, priceLabel, priceBasisText, stationText, LABELS } from './property-db.mjs';
 import { yieldOf, handYields, range } from './yield-model.mjs';
 import C from './project-pages/new-batch.mjs';
 import X from './project-pages/extra.mjs';
+import STATION_AREAS, { STATIONS } from './station-areas.mjs';
 import { DB_CSS, card as dbCard, dict, saveDict, projectName, areaName } from './db-render.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
@@ -113,7 +114,7 @@ const AREAS = [
     title: '曼谷 Asoke／Phrom Phong 買房指南：素坤逸市中心二手公寓與租金｜曼谷小靖',
     h1: 'Asoke／Phrom Phong 買房指南：素坤逸市中心的二手公寓與租屋',
     desc: 'Asoke 和 Phrom Phong 是素坤逸路最核心的一段，BTS 和 MRT 在 Asok 交會，Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。小靖整理這一區的交通、生活機能、價格與租金，以及誠境物業管理旗下的二手屋和出租物件。',
-    lead: 'Asoke（Asok）和 Phrom Phong 是曼谷素坤逸路最核心的一段：BTS 素坤逸線和 MRT 藍線在 Asok 交會，往東兩站的 Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。這一區幾乎都是完工多年的社區，這一頁整理交通、生活機能、價格與租金，以及小靖團隊手上的物件。',
+    lead: 'Asoke（Asok）和 Phrom Phong 是曼谷素坤逸路最核心的一段：BTS 素坤逸線和 MRT 藍線在 Asok 交會，往東一站的 Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。這一區幾乎都是完工多年的社區，這一頁整理交通、生活機能、價格與租金，以及小靖團隊手上的物件。',
     card: '素坤逸市中心，BTS 與 MRT 在 Asok 交會，完工的品牌社區多，適合買成屋。',
     quick: [
       '適合想買成屋、重視地段的人：Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，兩邊都以完工多年的社區為主。',
@@ -229,11 +230,27 @@ const AREAS = [
   },
 ];
 
+/* guides written in both languages in scripts/station-areas.mjs: the Chinese goes into the page, the English into js/i18n/src/areas-<slug>.json */
+const STATION_EN = {};
+const SHARED = []; // names, cards and headings that other pages show too, added to the shared dictionary below
+for (const s of STATION_AREAS) {
+  const en = STATION_EN[s.slug] = {};
+  const key = t => { let i = -1; const open = []; return t.replace(/<a [^>]*>|<\/a>/g, m => m === '</a>' ? `⟦/${open.pop()}⟧` : (open.push(++i), `⟦${i}⟧`)); };
+  const T = v => { if (typeof v === 'string') return v; if (/[\u3400-\u9fff]/.test(v[0])) en[key(v[0])] = key(v[1]); return v[0]; };
+  SHARED.push(s.card, s.h1);
+  AREAS.push({
+    slug: s.slug, name: s.name, img: s.img, title: T(s.title) + '｜曼谷小靖', h1: T(s.h1), desc: T(s.desc), lead: T(s.lead), card: T(s.card), quick: s.quick.map(T), projects: [], reads: s.reads,
+    updated: '2026-12-24', updatedZh: '2026 年 12 月 24 日', updatedEn: '24 December 2026', sources: s.sources.map(([u, t]) => [u, T(t)]), faq: s.faq.map(([q, x]) => [T(q), T(x)]),
+    sections: s.sections.map(c => ({ h: T(c.h), p: (c.p || []).map(T), pts: c.pts && c.pts.map(T), table: c.table && { head: c.table.head.map(T), rows: c.table.rows.map(r => r.map(T)) } })),
+  });
+}
+
 /* each project's areas (Xelf sits between Thong Lo and Rama 4) */
 /* ---------- the new-project database (data/properties.json) ---------- */
 const DB = loadProperties(), DBL = listed(DB), byId = Object.fromEntries(DBL.map(p => [p.property_id, p]));
 const D = dict(), L = D.L;
 L('未估算', 'Not estimated');
+for (const [zh, en] of SHARED) L(zh, en);
 /* the net yield shown on each project page */
 const NET = { ...handYields(), ...Object.fromEntries(Object.entries({ ...C, ...X }).filter(([, c]) => c.rent && c.rent.price).map(([id, c]) => [id, yieldOf(c.rent)])) };
 const netText = id => NET[id] ? L(`約 ${range(NET[id], 'n', '–')}`, `About ${range(NET[id], 'n', '–')}`) : '未估算';
@@ -300,6 +317,8 @@ const AREA_CSS = '<style>'
   + '.sqa{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 24px}.sqa b{font-family:"Noto Serif TC",serif;font-size:19px}.sqa ul{margin:8px 0 0;padding-left:1.2em}.sqa li{margin:0 0 6px}'
   + '.tbl{overflow-x:auto;margin:0 0 16px}.tbl table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);font-size:15px;line-height:1.6}'
   + '.tbl th,.tbl td{padding:9px 12px;border-top:1px solid var(--bd);text-align:left;vertical-align:top}.tbl thead th{background:var(--soft);border-top:0}.tbl td a{color:#8a6420;font-weight:700}.tbl small{display:block;color:var(--mute);font-size:12.5px}'
+  + '.plist{list-style:none;margin:0;padding:0}.plist li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:3px 0}'
+  + '.tbl.st table{min-width:0}@media(max-width:640px){.tbl.st table{font-size:13px}.tbl.st th,.tbl.st td{padding:8px 6px}}'
   + '.pl{margin:0 0 16px}.faq details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 10px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:10px 0 0}'
   + '.ar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ar a{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;line-height:1.6}.ar a:hover{border-color:var(--gold)}'
   + '.ar img{width:100%;aspect-ratio:16/9;object-fit:cover}.ar b{display:block;padding:10px 14px 0;font-size:18px}.ar span{display:block;padding:2px 14px 14px;color:var(--mute);font-size:14.5px}'
@@ -326,13 +345,15 @@ const blogTitle = slug => { const m = read('blog/' + slug + '.html').match(/<h1>
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
 const CTA = (b, p, msg) => `<div class="cta"><b>${b}</b><p>${p}</p><div class="row"><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINE 告訴小靖你的需求</a><a class="btn b-gold" href="/?cta=areas#contact">免費預約需求評估</a></div></div>`;
 
+let LISTINGS = []; try { LISTINGS = JSON.parse(read('data/listing-pages.json')).items || []; } catch {}
 /* the area's other projects in the database, as cards: on sale first, then by price (no public price last) */
 const ORDER = { selling: 0, presale: 0, completed_available: 1, unknown: 2, suspended: 3, sold_out: 4 };
 function dbSection(a) {
   const more = dbOthers(a).sort((p, q) => ORDER[p.sales_status] - ORDER[q.sales_status] || (p.starting_price || 1e12) - (q.starting_price || 1e12));
   const en = areaName(a.slug, true);
   const find = `<p class="dbfind"><a href="/search/?area=${a.slug}">${L(`用預算、房型和捷運篩選 ${a.name} 的建案與公司二手屋 →`, `Filter new projects and our own resale units in ${en} by budget, bedrooms and rail line →`)}</a></p>\n`;
-  if (!more.length) return find;
+  /* a guide without projects or units for sale has nothing to filter in the search */
+  if (!more.length) return a.projects.length || LISTINGS.some(x => x.mode === 'sale' && areaOf(x) === a.slug) ? find : '';
   return `<h2>${L(`${a.name} 其他新建案`, `Other new projects in ${en}`)}</h2>`
     + `<p>${L('這一區其他正在銷售或已完工的新建案。每張卡片都標明起價來源（建商官網、銷售管道或小靖團隊確認）與確認日期，還沒確認的標示「價格待確認」。最新價目表與可售戶數請用 LINE 詢問。', 'Other new projects on sale or recently completed in this area. Each card shows where the starting price comes from (the developer\'s website, a sales channel or a check by Sean\'s team) and when it was checked; any not yet confirmed say "Price to be confirmed". Ask on LINE for the latest price list and available units.')}</p>`
     + `<div class="dbl">${more.map(p => dbCard(p, DB, L, [L(`${a.name} 區域指南`, `${en} area guide`), `${en} area guide`])).join('')}</div>\n` + find;
@@ -346,12 +367,13 @@ for (const a of AREAS) {
   const urlPath = `/areas/${a.slug}.html`;
   const ld = [
     crumbs([['首頁', '/'], ['推薦建案', '/projects/'], ['區域指南', '/areas/'], [a.name, urlPath]]),
-    { '@context': 'https://schema.org', '@type': 'Article', headline: a.h1, description: a.desc, image: ORIGIN + a.img, dateModified: UPDATED, inLanguage: 'zh-Hant',
+    { '@context': 'https://schema.org', '@type': 'Article', headline: a.h1, description: a.desc, image: ORIGIN + a.img, dateModified: a.updated || UPDATED, inLanguage: 'zh-Hant',
       author: { '@type': 'Person', '@id': ORIGIN + '/#sean', name: '曼谷小靖 Sean', url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#business' }, mainEntityOfPage: ORIGIN + urlPath },
     ...(a.projects.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: a.h1, itemListElement: a.projects.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}/projects/${s}.html`, name: P[s].name })) }] : []),
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) },
   ];
-  const sec = a.sections.map(s => `<h2>${s.h}</h2>` + (s.p || []).map(t => `<p>${t}</p>`).join('') + (s.pts ? `<ul class="pts">${s.pts.map(t => `<li>${t}</li>`).join('')}</ul>` : '')).join('\n');
+  const grid = t => `<div class="tbl st"><table><thead><tr>${t.head.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const sec = a.sections.map(s => `<h2>${s.h}</h2>` + (s.table ? grid(s.table) : '') + (s.p || []).map(t => `<p>${t}</p>`).join('') + (s.pts ? `<ul class="pts">${s.pts.map(t => `<li>${t}</li>`).join('')}</ul>` : '')).join('\n');
   const table = `<div class="tbl"><table><thead><tr><th>建案</th><th>起價</th><th>狀態</th><th>離捷運</th><th>小靖估淨投報</th></tr></thead><tbody>`
     + a.projects.map(s => `<tr><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${priceCell(s)}</td><td>${P[s].status}</td><td>${P[s].station}</td><td>${P[s].net}</td></tr>`).join('')
     + `</tbody></table></div><p class="vcap">${L('淨投報是小靖在各建案頁的試算：（年租金 − 公共管理費 − 8% 房屋管理費）÷ 初始總投入成本（房價、過戶費、維修基金、家具及家電）。未計入空租期、招租佣金、維修與稅費，不是保證收益。', 'Net yields are Sean\'s estimates from each project page: (annual rent − common fee − 8% house management fee) ÷ total initial outlay (price, transfer fee, sinking fund, furniture and appliances). Vacancies, letting fees, repairs and taxes are not included, and returns are not guaranteed.')}</p>`;
@@ -362,12 +384,14 @@ for (const a of AREAS) {
     + `<p class="qcta">想直接問這一區的建案或二手屋？<a href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(`我想了解 ${a.name} 的建案和二手屋，預算和需求是：`)}" target="_blank" rel="noopener">LINE 問小靖 →</a></p>\n`
     + (a.projects.length ? `<h2>${a.name} 的推薦建案</h2><div class="pl">${a.projects.map(s => cards[s]).join('')}</div>\n${table}\n` : '')
     + dbSection(a)
-    + `<!--listings--><!--/listings-->\n${sec}\n`
+    /* a guide without projects starts with its own text, then the units */
+    + (a.projects.length ? `<!--listings--><!--/listings-->\n${sec}\n` : `${sec}\n<!--listings--><!--/listings-->\n`)
     + `<h2>延伸閱讀</h2><ul class="pts">${a.reads.map(s => `<li><a href="/blog/${s}.html">${blogTitle(s)}</a></li>`).join('')}</ul>\n`
     + `<section class="faq"><h2>常見問題</h2>${a.faq.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</section>\n`
+    + (a.sources ? `<h2>${L('資料來源', 'Sources')}</h2><ul class="pts">${a.sources.map(([u, t]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>\n` : '')
     + CTA(`想在 ${a.name} 買房？`, '告訴我你的預算、用途和偏好，我幫你比較這一區的建案和二手物件。', `我想了解 ${a.name} 的建案，預算和需求是：`)
     + `\n<h2>其他區域</h2><div class="ar">${others.map(o => `<a href="/areas/${o.slug}.html"><img src="${o.img}" alt="" loading="lazy"><b>${o.name}</b><span>${o.card}</span></a>`).join('')}</div>\n`
-    + `<p class="note">${a.note || `價格、租金與距離整理自各建案頁、誠境物業管理旗下物件與小靖的實地影片，資料更新：${UPDATED_ZH}；實際以建商最新公告與租屋市場為準。資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。`}</p>\n</article>`
+    + `<p class="note">${a.note || (a.sources ? L(`租金、社區與交通資料整理自上面列出的公開來源，小靖團隊的物件以本頁列表為準，資料更新：${a.updatedZh}。資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。`, `Rents, buildings and transport come from the public sources listed above; for our own units, the list on this page is current. Data updated: ${a.updatedEn}. Compiled by Sean · Bangkok Ching (CERTA).`) : '') || `價格、租金與距離整理自各建案頁、誠境物業管理旗下物件與小靖的實地影片，資料更新：${UPDATED_ZH}；實際以建商最新公告與租屋市場為準。資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。`}</p>\n</article>`
     + footTpl;
   write(`areas/${a.slug}.html`, html);
 }
@@ -375,18 +399,20 @@ for (const a of AREAS) {
 /* ---------- area index ---------- */
 {
   const urlPath = '/areas/';
-  const title = '曼谷買房區域指南：Rama 9、Rama 4、Asoke、通羅、On Nut、河岸怎麼選｜曼谷小靖';
-  const desc = '曼谷買房先選區域。小靖整理 Rama 9／Ratchada、Rama 4／Phra Khanong、Asoke／Phrom Phong、通羅／Ekkamai、On Nut／Udomsuk／Bang Na 和 Charoen Nakhon 河岸的生活圈、交通、租金行情、推薦建案與公司旗下物件。';
+  const title = `曼谷買房區域指南：${AREAS.length} 個生活圈、熱門 BTS／MRT 站怎麼選｜曼谷小靖`;
+  const desc = '曼谷買房先選區域。小靖整理 Rama 9／Ratchada、Rama 4／Phra Khanong、Asoke／Phrom Phong、通羅／Ekkamai、On Nut／Udomsuk／Bang Na、Charoen Nakhon 河岸，以及 Silom、Phloen Chit、Phaya Thai、Ari 和 Lat Phrao 的交通、租金行情、推薦建案與公司旗下物件。';
   const ld = [
     crumbs([['首頁', '/'], ['推薦建案', '/projects/'], ['區域指南', urlPath]]),
     { '@context': 'https://schema.org', '@type': 'ItemList', name: '曼谷買房區域指南', itemListElement: AREAS.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}/areas/${a.slug}.html`, name: a.h1 })) },
   ];
-  const rows = AREAS.flatMap(a => a.projects.map(s => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><a href="/projects/${s}.html">${P[s].name}</a></td><td>${priceCell(s)}</td><td>${P[s].status}</td></tr>`)).join('');
+  // one row per area, its projects listed in the same cell; where each price comes from is on the project page
+  const rows = AREAS.filter(a => a.projects.length).map(a => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><ul class="plist">${a.projects.map(s => `<li><a href="/projects/${s}.html">${P[s].name}</a> <small>${P[s].price}</small></li>`).join('')}</ul></td></tr>`).join('');
   const html = head({ title, desc, urlPath, img: '/img/projects/g/nue-2.jpg', ld })
-    + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a></p><span class="cat">區域指南</span><h1>曼谷買房區域指南</h1><p style="margin:0;color:#c4cbd8">在曼谷買房，區域決定了你的租客是誰、租金多少、將來好不好轉手。小靖把曼谷分成 6 個生活圈，每一區整理交通、生活機能、租金行情、推薦建案和公司旗下的二手屋。</p></div></header>\n`
+    + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a></p><span class="cat">區域指南</span><h1>曼谷買房區域指南</h1><p style="margin:0;color:#c4cbd8">在曼谷買房，區域決定了你的租客是誰、租金多少、將來好不好轉手。小靖把曼谷分成 ${AREAS.length} 個生活圈，整理每一區的交通、生活機能、租金行情和公司旗下物件，有推薦建案的區域也會列出比較。</p></div></header>\n`
     + `<main><article class="w2">\n<div class="ar">${AREAS.map(a => `<a href="/areas/${a.slug}.html"><img src="${a.img}" alt="" loading="lazy"><b>${a.name}</b><span>${a.card}</span></a>`).join('')}</div>\n`
-    + `<h2>各區域的推薦建案</h2><div class="tbl"><table><thead><tr><th>區域</th><th>推薦建案</th><th>起價</th><th>狀態</th></tr></thead><tbody>${rows}</tbody></table></div>\n`
-    + `<h2>怎麼選區域？</h2><ul class="pts"><li>想要上班族租客、交通方便：看 Rama 9／Ratchada 或 Rama 4／Phra Khanong。</li><li>想要成屋、素坤逸市中心地段：看 Asoke／Phrom Phong。</li><li>想要日本和外派租客、生活機能最成熟：看通羅／Ekkamai。</li><li>預算有限、或要找有國際學校的家庭社區：看 On Nut／Udomsuk／Bang Na。</li><li>想要河景：看 Charoen Nakhon 河岸。</li></ul>\n`
+    + `<h2>用捷運站找區域指南</h2><div class="tbl st"><table><thead><tr><th>區域指南</th><th>捷運站</th></tr></thead><tbody>${STATIONS.map(([slug, st]) => `<tr><td><a href="/areas/${slug}.html">${AREAS.find(a => a.slug === slug).name}</a></td><td>${st}</td></tr>`).join('')}</tbody></table></div>\n`
+    + `<h2>各區域的推薦建案</h2><div class="tbl st"><table><thead><tr><th>區域</th><th>推薦建案</th></tr></thead><tbody>${rows}</tbody></table></div>\n`
+    + `<h2>怎麼選區域？</h2><ul class="pts"><li>想要上班族租客、交通方便：看 Rama 9／Ratchada 或 Rama 4／Phra Khanong。</li><li>想要成屋、素坤逸市中心地段：看 Asoke／Phrom Phong。</li><li>想要日本和外派租客、生活機能最成熟：看通羅／Ekkamai。</li><li>預算有限、或要找有國際學校的家庭社區：看 On Nut／Udomsuk／Bang Na。</li><li>想要河景：看 Charoen Nakhon 河岸。</li><li>在金融區上班：看 Silom／Sathorn；預算高、想住使館區：看 Phloen Chit／Chit Lom。</li><li>常飛或在醫院工作：看 Phaya Thai／Ratchathewi。</li><li>喜歡咖啡街區：看 Ari／Saphan Khwai；想用較低租金住捷運旁：看 Lat Phrao／Chatuchak。</li></ul>\n`
     + CTA('不確定哪一區適合你？', '告訴我你的預算、用途和偏好，我幫你篩選適合的區域和建案。', '我想請小靖幫我選曼谷買房的區域，預算和需求是：')
     + `\n<p class="note">資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。價格與租金以各建案頁為準，實際以建商最新公告與租屋市場為準。</p>\n</article>`
     + footTpl;
@@ -449,4 +475,10 @@ for (const file of fs.readdirSync(path.join(root, 'blog')).filter(f => f.endsWit
   injectAreaListings(root, items);
 }
 saveDict('areas-db', D);
+const core = JSON.parse(read('js/i18n/src/core.json'));
+for (const [slug, en] of Object.entries(STATION_EN)) {
+  /* the "further reading" titles, from each article's own dictionary */
+  for (const b of AREAS.find(a => a.slug === slug).reads) { const t = blogTitle(b), f = `js/i18n/src/blog-${b}.json`, d = JSON.parse(read(f)); if (d[t]) en[t] = d[t]; else if (!core[t]) console.warn(`${f}: no English for the title "${t}"`); }
+  write(`js/i18n/src/areas-${slug}.json`, '{\n' + Object.entries(en).map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n}\n');
+}
 console.log(`areas: ${AREAS.length} area pages + index; nearby-project links updated in ${n} pages`);
