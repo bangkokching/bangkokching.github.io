@@ -1,9 +1,10 @@
 {
- "_note": "Where the article covers in img/blog/ come from and under which terms. Add a line for every new picture. Cropped to 16:9.",
+ "_note": "Where the article covers in img/blog/ and area pictures in img/areas/ come from and under which terms. Add a line for every new picture. Cropped to 16:9.",
  "bangkok-gold-line-train.jpg": { "used_in": "blog/bangkok-rail-fare-cap-45-baht-2027", "from": "img/projects/db/rhythm-charoennakhon-iconic/5.webp", "source": "AP Thailand, official project picture already on this site" },
  "bangkok-rama9-road.jpg": { "used_in": "blog/thailand-appraisal-value-2027", "from": "img/projects/db/thebase-urban-rama9/1.webp", "source": "Sansiri, official project picture already on this site" },
  "bangkok-currency-exchange.jpg": { "used_in": "blog/thai-baht-20-month-low-2026", "from": "https://commons.wikimedia.org/wiki/File:SuperRich_currency_exchange_in_Dusit_Central_Park_(2026).jpg", "source": "Chainwit., Wikimedia Commons", "license": "CC BY 4.0 (commercial use allowed, credit shown under the picture)" },
  "bangkok-river-condos.jpg": { "used_in": "blog/thailand-foreign-condo-transfers-2026q3", "from": "img/projects/db/life-charoennakhon-sathorn/4.webp", "source": "AP Thailand, official project picture already on this site" },
  "bangkok-condo-terrace.jpg": { "used_in": "blog/thailand-property-pros-cons", "from": "img/projects/db/aspire-onnut-station/3.webp", "source": "AP Thailand, official project picture already on this site" },
- "sean-bangkok-agent.jpg": { "used_in": "blog/bangkok-chinese-property-agent", "from": "img/sean-grey.jpg", "source": "Sean's own portrait, plain background widened to 16:9" }
+ "sean-bangkok-agent.jpg": { "used_in": "blog/bangkok-chinese-property-agent", "from": "img/sean-grey.jpg", "source": "Sean's own portrait, plain background widened to 16:9" },
+ "areas/phayathai-ratchathewi.jpg": { "used_in": "areas/phayathai-ratchathewi", "from": "https://www.sansiri.com/condominium/shush-ratchathewi/en", "source": "Sansiri, official project picture of SHUSH Ratchathewi, cropped" }
 }

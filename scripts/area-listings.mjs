@@ -45,6 +45,37 @@ export const AREA_LISTINGS = {
     areas: ['asoke', 'asok', 'phrom phong'],
     names: ['park 24', 'the seed musee sukhumvit 26'],
   },
+  /* the order matters: a unit goes to the first area that knows one of its area names */
+  'silom-sathorn': {
+    en: 'Silom / Sathorn',
+    name: 'Silom／Sathorn',
+    areas: ['silom', 'sathorn', 'lumpini', 'lumphini', 'sala daeng', 'chong nonsi', 'saphan taksin'],
+    names: ['the cube urban sathorn - chan'],
+  },
+  'ploenchit-chidlom': {
+    en: 'Phloen Chit / Chit Lom',
+    name: 'Phloen Chit／Chit Lom',
+    areas: ['ploenchit', 'phloen chit', 'chidlom', 'chit lom', 'lang suan', 'langsuan'],
+    names: [],
+  },
+  'ari-saphankhwai': {
+    en: 'Ari / Saphan Khwai',
+    name: 'Ari／Saphan Khwai',
+    areas: ['ari', 'saphan kwai', 'saphan khwai', 'sanam pao'],
+    names: [],
+  },
+  'phayathai-ratchathewi': {
+    en: 'Phaya Thai / Ratchathewi',
+    name: 'Phaya Thai／Ratchathewi',
+    areas: ['phaya thai', 'phayathai', 'ratchathewi', 'victory monument'],
+    names: [],
+  },
+  'ladprao-chatuchak': {
+    en: 'Lat Phrao / Chatuchak',
+    name: 'Lat Phrao／Chatuchak',
+    areas: ['lat phrao', 'ladprao', 'chatuchak', 'jatujak', 'mo chit'],
+    names: [],
+  },
 };
 
 const toks = a => (a || '').split(/\s*,\s*/).map(s => s.trim().toLowerCase().replace(/\s+/g, ' ')).filter(Boolean);

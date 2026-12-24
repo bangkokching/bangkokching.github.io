@@ -25,7 +25,7 @@ const projects = ['價格是起價，以泰銖計，括號內是來源與確認�
   ...AREA_IDS.flatMap(a => { const xs = PS.filter(p => p.primary_area === a); return xs.length ? [`### ${areaName(a)}`, ...xs.map(project), ''] : []; })].join('\n').trimEnd();
 
 const areas = [`- [曼谷買房區域指南](${O}/areas/)：${meta(read('areas/index.html'))}英文版：${O}/en/areas/`,
-  ...AREA_IDS.map(a => `- [${areaName(a)}](${O}/areas/${a}.html)：${meta(read(`areas/${a}.html`))}收錄建案：${PS.filter(p => p.primary_area === a).map(p => projectName(p)).join('、')}。`)].join('\n');
+  ...AREA_IDS.map(a => `- [${areaName(a)}](${O}/areas/${a}.html)：${meta(read(`areas/${a}.html`))}${PS.some(p => p.primary_area === a) ? `收錄建案：${PS.filter(p => p.primary_area === a).map(p => projectName(p)).join('、')}。` : ''}`)].join('\n');
 
 /* an article keeps the starting price of the day it was written: say so when that project's price has moved since */
 const order = [...new Set([...read('blog/index.html').matchAll(/href="(?:\/blog\/)?([\w-]+\.html)"/g)].map(m => m[1]))].filter(f => f !== 'index.html');

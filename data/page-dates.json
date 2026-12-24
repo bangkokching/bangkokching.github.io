@@ -1,18 +1,18 @@
 {
  "index.html": {
-  "h": "e1a1ae663e48",
+  "h": "dc79382fb138",
   "d": "2026-12-24"
  },
  "en/index.html": {
-  "h": "118e00518aeb",
+  "h": "032ce96ff2da",
   "d": "2026-12-24"
  },
  "areas/index.html": {
-  "h": "497a6c5782da",
+  "h": "0744b18c6c63",
   "d": "2026-12-24"
  },
  "en/areas/index.html": {
-  "h": "0926c288ce6a",
+  "h": "4fef9171bbbe",
   "d": "2026-12-24"
  },
  "blog/index.html": {
@@ -40,59 +40,99 @@
   "d": "2026-12-24"
  },
  "projects/index.html": {
-  "h": "74c7f4065703",
+  "h": "df83d6d97813",
   "d": "2026-12-24"
  },
  "en/projects/index.html": {
-  "h": "bb3dba19a26d",
+  "h": "72fb02b6e5a8",
+  "d": "2026-12-24"
+ },
+ "areas/ari-saphankhwai.html": {
+  "h": "7965a317c8d5",
+  "d": "2026-12-24"
+ },
+ "en/areas/ari-saphankhwai.html": {
+  "h": "26366ecaba6c",
   "d": "2026-12-24"
  },
  "areas/asoke-phromphong.html": {
-  "h": "b1cc40751d9a",
+  "h": "87824c5364af",
   "d": "2026-12-24"
  },
  "en/areas/asoke-phromphong.html": {
-  "h": "ca72edad7a8a",
+  "h": "5dbeb6628917",
   "d": "2026-12-24"
  },
  "areas/charoen-nakhon.html": {
-  "h": "7e1c2ca1ccee",
+  "h": "339dbd5cb41f",
   "d": "2026-12-24"
  },
  "en/areas/charoen-nakhon.html": {
-  "h": "bba866449021",
+  "h": "148959f80b82",
+  "d": "2026-12-24"
+ },
+ "areas/ladprao-chatuchak.html": {
+  "h": "7d00f15ae08f",
+  "d": "2026-12-24"
+ },
+ "en/areas/ladprao-chatuchak.html": {
+  "h": "0bf735e4d79f",
   "d": "2026-12-24"
  },
  "areas/onnut-udomsuk.html": {
-  "h": "ce1cc3105f10",
+  "h": "39b3497fccc2",
   "d": "2026-12-24"
  },
  "en/areas/onnut-udomsuk.html": {
-  "h": "6dff93b222ce",
+  "h": "0a1e0e503ec4",
+  "d": "2026-12-24"
+ },
+ "areas/phayathai-ratchathewi.html": {
+  "h": "e0b5aa71a0fb",
+  "d": "2026-12-24"
+ },
+ "en/areas/phayathai-ratchathewi.html": {
+  "h": "9763527b2da5",
+  "d": "2026-12-24"
+ },
+ "areas/ploenchit-chidlom.html": {
+  "h": "762c2cca8267",
+  "d": "2026-12-24"
+ },
+ "en/areas/ploenchit-chidlom.html": {
+  "h": "828ae3ec5f3e",
   "d": "2026-12-24"
  },
  "areas/rama4.html": {
-  "h": "f2e3c15574b5",
+  "h": "c692ff95bf20",
   "d": "2026-12-24"
  },
  "en/areas/rama4.html": {
-  "h": "96d503fc55cc",
+  "h": "37ee73491880",
   "d": "2026-12-24"
  },
  "areas/rama9.html": {
-  "h": "1c9b4e10dd61",
+  "h": "aa975b4e9721",
   "d": "2026-12-24"
  },
  "en/areas/rama9.html": {
-  "h": "34eb943578c9",
+  "h": "d19cba49b1c5",
+  "d": "2026-12-24"
+ },
+ "areas/silom-sathorn.html": {
+  "h": "a847813b3bd8",
+  "d": "2026-12-24"
+ },
+ "en/areas/silom-sathorn.html": {
+  "h": "a80757e317ac",
   "d": "2026-12-24"
  },
  "areas/thonglor-ekkamai.html": {
-  "h": "b3137316b456",
+  "h": "552613858774",
   "d": "2026-12-24"
  },
  "en/areas/thonglor-ekkamai.html": {
-  "h": "eed6fd06b5f1",
+  "h": "523164188127",
   "d": "2026-12-24"
  },
  "blog/aspire-rama4-location.html": {
@@ -104,19 +144,19 @@
   "d": "2026-12-24"
  },
  "blog/aspire-rama4-rent-yield.html": {
-  "h": "c17bb94f2ecb",
+  "h": "0146988b01d9",
   "d": "2026-12-24"
  },
  "en/blog/aspire-rama4-rent-yield.html": {
-  "h": "e62238400a03",
+  "h": "9e1c619d431a",
   "d": "2026-12-24"
  },
  "blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "3c2c4470311a",
+  "h": "46d422b97362",
   "d": "2026-12-24"
  },
  "en/blog/aspire-sukhumvit-rama4-review.html": {
-  "h": "72e42d4486c9",
+  "h": "93d667f4e451",
   "d": "2026-12-24"
  },
  "blog/bangkok-chinese-property-agent.html": {
@@ -128,19 +168,19 @@
   "d": "2026-12-24"
  },
  "blog/bangkok-condos-under-5m-compare.html": {
-  "h": "8ec8e7f23eeb",
+  "h": "4f762ec0986b",
   "d": "2026-12-24"
  },
  "en/blog/bangkok-condos-under-5m-compare.html": {
-  "h": "cfe6e9e61495",
+  "h": "1a402bc31e59",
   "d": "2026-12-24"
  },
  "blog/bangkok-cost-of-living-40k.html": {
-  "h": "eea9900d7c38",
+  "h": "2db2507f55f4",
   "d": "2026-12-24"
  },
  "en/blog/bangkok-cost-of-living-40k.html": {
-  "h": "eae69799e22b",
+  "h": "7bf9dac3f74e",
   "d": "2026-12-24"
  },
  "blog/bangkok-new-condo-price-78-percent.html": {
@@ -464,11 +504,11 @@
   "d": "2026-12-24"
  },
  "projects/aspire.html": {
-  "h": "78030ee49304",
+  "h": "41ad05363865",
   "d": "2026-12-24"
  },
  "en/projects/aspire.html": {
-  "h": "d608deaf664f",
+  "h": "8ecbc8e3439a",
   "d": "2026-12-24"
  },
  "projects/cobe-ratchada-rama9.html": {
@@ -1560,11 +1600,11 @@
   "d": "2026-12-24"
  },
  "search/index.html": {
-  "h": "4612a54e1b93",
+  "h": "f9d71fd0866f",
   "d": "2026-12-24"
  },
  "en/search/index.html": {
-  "h": "0b26a9e93156",
+  "h": "e56da9f05c07",
   "d": "2026-12-24"
  }
 }
