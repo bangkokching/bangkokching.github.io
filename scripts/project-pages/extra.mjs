@@ -231,7 +231,7 @@ export default {
         ['預算有限的上班族、學生，以及在 On Nut 到 Punnawithi 一帶工作的人。附家具交屋，房東不用再花錢買家具，可以很快開始出租。', 'Office workers and students on a budget, and people working between On Nut and Punnawithi. Units are handed over furnished, so landlords can start letting quickly without buying furniture.'],
       ]],
       ['這個地段有什麼缺點？', 'What are the drawbacks of the location?', [
-        ['離 BTS 1.2 公里，不是走路就到捷運，每天要搭捷運通勤的租客會比較在意。租金本身不高，扣掉公共管理費和房屋管理費後，淨收入的金額不大。', 'At 1.2 km from the BTS it is not a walk-to-station project, which matters to daily rail commuters. Rents are modest, so after the common fee and house management fee the net income is small in absolute terms.'],
+        ['離 BTS 1.3 公里，不是走路就到捷運，每天要搭捷運通勤的租客會比較在意。租金本身不高，扣掉公共管理費和房屋管理費後，淨收入的金額不大。', 'At 1.3 km from the BTS it is not a walk-to-station project, which matters to daily rail commuters. Rents are modest, so after the common fee and house management fee the net income is small in absolute terms.'],
       ]],
     ],
     pros: [['總價 175 萬泰銖起，是小靖整理的建案裡最低的之一。', 'From THB 1.75M, one of the lowest prices Sean covers.'], ['已完工、附家具，可以馬上出租。', 'Complete and furnished, ready to let at once.'], ['小靖有實際出租經驗，租金行情清楚。', 'Sean has let units here, so rents are well understood.']],
