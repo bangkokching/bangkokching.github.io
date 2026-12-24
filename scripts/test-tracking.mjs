@@ -58,7 +58,7 @@ for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
   ok('line_message_type: code and plan have the same values', [...new Set(used)].sort().join() === [...TYPES].sort().join(), used); }
 
 /* ---- forms ---- */
-const consult = p => { const f = p.d.getElementById('lead'); f.dispatchEvent(new p.w.Event('focusin', { bubbles: true })); for (const k of ['service', 'budget', 'app']) f.querySelector(`input[name=${k}]`).click(); for (const [i, v] of [['f-name', 'SECRETNAME'], ['f-line', 'SECRETLINE'], ['f-phone', '0812345678'], ['f-email', 'secret@example.com'], ['f-note', 'SECRETNOTE']]) p.d.getElementById(i).value = v; };
+const consult = p => { const f = p.d.getElementById('lead'); f.dispatchEvent(new p.w.Event('focusin', { bubbles: true })); for (const k of ['service', 'budget', 'timeline', 'app']) f.querySelector(`input[name=${k}]`).click(); for (const [i, v] of [['f-name', 'SECRETNAME'], ['f-line', 'SECRETLINE'], ['f-phone', '0812345678'], ['f-email', 'secret@example.com'], ['f-note', 'SECRETNOTE']]) p.d.getElementById(i).value = v; };
 const ebook = p => { const f = p.d.getElementById('ebf'), s = (k, v) => { f.elements[k].value = v; }; f.querySelector('input[name=service]').click(); f.querySelector('input[name=app]').click(); s('name', 'SECRETNAME'); s('line', 'SECRETLINE'); s('phone', '0812345678'); s('email', 'secret@example.com'); s('notes', 'SECRETNOTE'); const b = f.elements.budget; if (b.tagName === 'SELECT') b.selectedIndex = 1; else b[0].checked = true; };
 const FORMS = [['/', consult, p => p.d.getElementById('skip').click()], ...['bangkok-property-guide-2027', 'thailand-property-tax-legal-guide'].map(s => [`/ebook/${s}.html`, ebook, p => p.d.getElementById('ebf').dispatchEvent(new p.w.Event('submit', { cancelable: true }))])];
 const is = (name, p, want) => { const got = Object.fromEntries(Object.keys(want).map(k => [k, k === 'posts' ? p.posts.length : p.count(k)])); ok(name, JSON.stringify(got) === JSON.stringify(want), got);
@@ -79,6 +79,16 @@ for (const L of ['', '/en']) for (const [url, fill, send] of FORMS) {
 }
 { const p = open('/'); consult(p); p.d.getElementById('next').click(); p.d.getElementById('back').click(); p.d.getElementById('next').click(); is('form / steps', p, { form_start: 1, form_step1: 1, form_step2: 1, form_submit: 0 });
   p.d.getElementById('lead').dispatchEvent(new p.w.Event('submit', { cancelable: true })); p.answer({ ok: true, qualified: true }); is('form / the CRM says qualified', p, { form_submit: 1, generate_lead: 1, qualified_lead: 1 }); p.close(); }
+
+/* the purchase time is asked in step 1: a buyer has to answer it and it reaches the CRM, somebody with a home to rent out is never asked */
+for (const L of ['', '/en']) {
+  const at = `form ${L}/ purchase time`, box = p => p.d.querySelector('#st1 fieldset[data-k=timeline]'), send = p => p.d.getElementById('skip').click();
+  let p = open(L + '/'); consult(p); box(p).querySelector(':checked').checked = false; send(p);
+  is(`${at} missing`, p, { posts: 0, form_submit: 0, form_error: 1 }); ok(`${at} missing, marked and explained`, box(p).classList.contains('bad') && !!p.d.getElementById('err1').textContent, p.d.getElementById('err1').textContent);
+  box(p).querySelector('input').click(); send(p); ok(`${at} sent after skipping step 2`, p.posts.length === 1 && p.posts[0].timeline === '1 個月內', p.posts); p.close();
+  p = open(L + '/'); consult(p); p.d.querySelector('input[name=service][value="出租代管"]').click(); box(p).querySelector(':checked').checked = false; send(p);
+  ok(`${at} not asked for rental management`, box(p).style.display === 'none' && p.posts.length === 1 && p.posts[0].timeline === '', p.posts); p.close();
+}
 
 /* ---- team devices ---- */
 const cfg = p => p.w.dataLayer.filter(a => a[0] === 'config' || a[0] === 'set').map(a => JSON.stringify(a[a.length - 1])).join(), OFF = 'ga-disable-G-R05R8MS127', gone = p => p.w.localStorage.getItem('bc-team');
