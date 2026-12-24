@@ -16,7 +16,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=1694cf4e"></script>
+<script src="/js/i18n.js?v=6a20460e"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷買房找小靖｜台灣人的泰國房地產顧問・預售屋、二手屋、租屋</title>
@@ -626,7 +626,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <h3>已有曼谷房產，想出租或交給人管</h3>
       <ul><li>房屋出租與招租刊登</li><li>租客媒合與簽約</li><li>租金收取與物業管理</li></ul>
       <a class="btn b-gold" href="#contact" data-svc="rental" data-cta="door_rental">詢問出租代管</a>
-      <p class="more"><a href="#services">代管服務內容</a><a href="#reviews">客戶評價</a></p>
+      <p class="more"><a href="services/rental-management.html">代管服務內容與收費</a><a href="#reviews">客戶評價</a></p>
     </article>
   </div>
 </div></section>
