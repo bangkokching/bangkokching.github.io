@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import { loadProperties, listed, hasPrice, priceLabel, priceBasisText } from './property-db.mjs';
 import { dict, saveDict, esc, projectName, areaName, statusText } from './db-render.mjs';
+import { COMPARES } from './compare/content.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname), dir = path.join(root, 'blog');
 const DB = loadProperties(), PS = listed(DB), D = dict(), L = D.L;
@@ -55,6 +56,8 @@ const PLAN = {
   'bangkok-presale-avoid-markup': [S.presale, S.process],
   'bangkok-condos-under-5m-compare': [null, S.budget],
   'central-grand-rama9': [areaGuide('rama9'), inArea('rama9')],
+  /* three projects of one area compared (scripts/build-compare.mjs) */
+  ...Object.fromEntries(COMPARES.map(c => [c.slug, [S.calc, inArea(c.area)]])),
 };
 /* under the video: the step that fits its subject, then the e-book */
 const VIDEO = {

@@ -15,6 +15,7 @@ import { loadProperties, listed, hasPrice, priceText, priceLabel, priceBasisText
 import { yieldOf, handYields, range } from './yield-model.mjs';
 import C from './project-pages/new-batch.mjs';
 import X from './project-pages/extra.mjs';
+import { COMPARES } from './compare/content.mjs';
 import { DB_CSS, card as dbCard, dict, saveDict, projectName, areaName } from './db-render.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
@@ -46,7 +47,7 @@ const BLOG_PROJECT = [
   [/^nue-epic-rama9-/, 'nue-rama9'], [/^valles-haus-/, 'valles-haus'], [/^xelf-sansiri-/, 'xelf'], [/^xt10-ekkamai-/, 'xt10-ekkamai'],
 ];
 /* blog articles about an area rather than one project */
-const BLOG_AREA = { 'central-grand-rama9': 'rama9' };
+const BLOG_AREA = { 'central-grand-rama9': 'rama9', ...Object.fromEntries(COMPARES.map(c => [c.slug, c.area])) };
 
 const AREAS = [
   {
@@ -363,7 +364,7 @@ for (const a of AREAS) {
     + (a.projects.length ? `<h2>${a.name} 的推薦建案</h2><div class="pl">${a.projects.map(s => cards[s]).join('')}</div>\n${table}\n` : '')
     + dbSection(a)
     + `<!--listings--><!--/listings-->\n${sec}\n`
-    + `<h2>延伸閱讀</h2><ul class="pts">${a.reads.map(s => `<li><a href="/blog/${s}.html">${blogTitle(s)}</a></li>`).join('')}</ul>\n`
+    + `<h2>延伸閱讀</h2><ul class="pts">${[...COMPARES.filter(c => c.area === a.slug).map(c => c.slug), ...a.reads].map(s => `<li><a href="/blog/${s}.html">${blogTitle(s)}</a></li>`).join('')}</ul>\n`
     + `<section class="faq"><h2>常見問題</h2>${a.faq.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</section>\n`
     + CTA(`想在 ${a.name} 買房？`, '告訴我你的預算、用途和偏好，我幫你比較這一區的建案和二手物件。', `我想了解 ${a.name} 的建案，預算和需求是：`)
     + `\n<h2>其他區域</h2><div class="ar">${others.map(o => `<a href="/areas/${o.slug}.html"><img src="${o.img}" alt="" loading="lazy"><b>${o.name}</b><span>${o.card}</span></a>`).join('')}</div>\n`
@@ -396,9 +397,11 @@ for (const a of AREAS) {
 /* ---------- "nearby projects" on project pages and blog articles ---------- */
 const pj = slugs => `<div class="pj">${slugs.map(s => `<a href="/projects/${s}.html"><img src="${P[s].img}" alt="" loading="lazy"><span>${P[s].name}<small>${P[s].price}</small></span></a>`).join('')}</div>`;
 const areaLinks = as => as.map(a => `<p class="vcap"><a href="/areas/${a.slug}.html" style="color:var(--gold);font-weight:700">看 ${a.name} 區域指南與全部建案 →</a></p>`).join('');
+/* the comparison articles (scripts/build-compare.mjs) a project is in */
+const comparesOf = s => COMPARES.filter(c => c.ids.includes(s)).map(c => `<p class="vcap"><a href="/blog/${c.slug}.html" style="color:var(--gold);font-weight:700">${blogTitle(c.slug)} →</a></p>`).join('');
 function block(as, exclude) {
   const mates = [...new Set(as.flatMap(a => a.projects))].filter(s => !exclude.includes(s));
-  return `<!--area--><section class="rel"><h3>附近的建案</h3>${mates.length ? pj(mates) : ''}${areaLinks(as)}</section><!--/area-->`;
+  return `<!--area--><section class="rel"><h3>附近的建案</h3>${mates.length ? pj(mates) : ''}${exclude.length === 1 ? comparesOf(exclude[0]) : ''}${areaLinks(as)}</section><!--/area-->`;
 }
 const strip = s => s.replace(/<!--area-->[\s\S]*?<!--\/area-->/g, '');
 let n = 0;
@@ -418,7 +421,7 @@ for (const file of fs.readdirSync(path.join(root, 'blog')).filter(f => f.endsWit
   if (as) {
     const at = base.lastIndexOf('<p class="note">');
     if (at < 0) { console.warn('no insertion point in', rel); continue; }
-    out = base.slice(0, at) + block(as, own ? [own] : []) + base.slice(at);
+    out = base.slice(0, at) + block(as, own ? [own] : (COMPARES.find(c => c.slug === slug) || { ids: [] }).ids) + base.slice(at);
   } else if (slug === 'bangkok-condos-under-5m-compare') {
     const at = base.lastIndexOf('<p class="note">');
     out = base.slice(0, at) + `<!--area--><section class="rel"><h3>按區域看建案</h3>${areaLinks(AREAS)}</section><!--/area-->` + base.slice(at);

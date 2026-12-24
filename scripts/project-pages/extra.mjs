@@ -225,8 +225,8 @@ export default {
     },
     deep: [
       ['Good Day 93 在曼谷的哪一區？', 'Where in Bangkok is Good Day 93?', [
-        ['建案在 Sukhumvit 93 巷內，屬於 Bang Chak 一帶，最近的捷運是 BTS Bang Chak，約 1.2 公里。這一區是 On Nut 往東延伸的住宅區，生活機能以在地市場、超市和小吃為主。', 'The project is inside Sukhumvit Soi 93 in the Bang Chak area; the nearest station is BTS Bang Chak, about 1.2 km away. The area is a residential extension east of On Nut, with local markets, supermarkets and street food.'],
-      ], [['BTS Bang Chak', 'BTS Bang Chak', '約 1.2 公里', 'About 1.2 km'], ['BTS On Nut', 'BTS On Nut', '約 2.1 公里', 'About 2.1 km'], ['Big C On Nut', 'Big C On Nut', '約 2.8 公里', 'About 2.8 km']]],
+        ['建案在 Sukhumvit 93 巷內，屬於 Bang Chak 一帶，最近的捷運是 BTS Bang Chak，約 1.3 公里。這一區是 On Nut 往東延伸的住宅區，生活機能以在地市場、超市和小吃為主。', 'The project is inside Sukhumvit Soi 93 in the Bang Chak area; the nearest station is BTS Bang Chak, about 1.3 km away. The area is a residential extension east of On Nut, with local markets, supermarkets and street food.'],
+      ], [['BTS Bang Chak', 'BTS Bang Chak', '約 1.3 公里', 'About 1.3 km'], ['BTS On Nut', 'BTS On Nut', '約 2.1 公里', 'About 2.1 km'], ['Big C On Nut', 'Big C On Nut', '約 2.8 公里', 'About 2.8 km']]],
       ['誰會來租這裡？', 'Who rents here?', [
         ['預算有限的上班族、學生，以及在 On Nut 到 Punnawithi 一帶工作的人。附家具交屋，房東不用再花錢買家具，可以很快開始出租。', 'Office workers and students on a budget, and people working between On Nut and Punnawithi. Units are handed over furnished, so landlords can start letting quickly without buying furniture.'],
       ]],
@@ -235,7 +235,7 @@ export default {
       ]],
     ],
     pros: [['總價 175 萬泰銖起，是小靖整理的建案裡最低的之一。', 'From THB 1.75M, one of the lowest prices Sean covers.'], ['已完工、附家具，可以馬上出租。', 'Complete and furnished, ready to let at once.'], ['小靖有實際出租經驗，租金行情清楚。', 'Sean has let units here, so rents are well understood.']],
-    cons: [['離 BTS Bang Chak 約 1.2 公里。', 'About 1.2 km from BTS Bang Chak.'], ['租金金額不高，空租的影響比較大。', 'Modest rents make vacancies weigh more.']],
+    cons: [['離 BTS Bang Chak 約 1.3 公里。', 'About 1.3 km from BTS Bang Chak.'], ['租金金額不高，空租的影響比較大。', 'Modest rents make vacancies weigh more.']],
     verdict: [['Good Day Sukhumvit 93 適合想用 200 萬泰銖以下開始在曼谷收租的小資投資人，或預算有限的自住買家。它的優勢是總價低和附家具，要接受的是離捷運有一段距離。', 'Good Day Sukhumvit 93 suits small investors who want to start letting in Bangkok for under THB 2M, and owner-occupiers on a budget. Its strengths are the low price and furniture; the trade-off is the distance to the BTS.']],
   },
 
