@@ -2,7 +2,7 @@
  "subscribers": 1160,
  "topViews": 171140,
  "videos": {
-  "wuvKdzgojvU": 171140,
+  "wuvKdzgojvU": 171132,
   "2JOYVX5RaFo": 1948,
   "4QRHYleGJB4": 307,
   "iKbf0sXuaiI": 2280,
@@ -17,14 +17,20 @@
   "6K35NFHsE44": 15425,
   "dckP_yH8ajE": 4226,
   "mZ5LcNOex_Q": 1570,
-  "kDL4-QHUpBs": 1683,
+  "kDL4-QHUpBs": 1684,
   "YNTq6pCB_uY": 79,
-  "hNHX1QfxRBo": 1445,
-  "obZg8fp6m-0": 90
+  "hNHX1QfxRBo": 1454,
+  "obZg8fp6m-0": 90,
+  "I6MjITjgn3s": 3
  },
  "source": "rss",
- "updated": "2026-12-24T08:22:31.946Z",
+ "updated": "2026-12-24T09:22:48.449Z",
  "latest": [
+  {
+   "id": "I6MjITjgn3s",
+   "t": "【曼谷買房血淚史】泰國房子為什麼賣不掉？買新房前先看這 5 點",
+   "d": "2026-12-24"
+  },
   {
    "id": "hNHX1QfxRBo",
    "t": "【曼谷房市分析】泰國人最愛這 5 區：Rama 9、Wireless、Sukhumvit、Sathorn、Lat Phrao｜為什麼只認大建商？",
@@ -49,11 +55,6 @@
    "id": "wuvKdzgojvU",
    "t": "【曼谷買房血淚史】套房想賣賣不掉？揭開曼谷二手屋轉手真相與「安全下車」3 大關鍵",
    "d": "2026-11-12"
-  },
-  {
-   "id": "qd2qvVDUSOk",
-   "t": "【泰國長居】新手移居泰國必避 5 大雷區｜長居簽證、代辦、外匯證明、買房一次講清楚",
-   "d": "2026-11-04"
   }
  ]
 }
