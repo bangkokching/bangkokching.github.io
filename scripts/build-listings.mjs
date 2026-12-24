@@ -197,8 +197,8 @@ function valueOf(x, en, fl) {
     : `${n} 屬於開發商的高端產品線，建材用料、公設規劃與物業管理都比一般建案高一個等級，在二手與租賃市場的品牌認可度高。`);
   const prime = a.find(t => PRIME.includes(t.replace(/\s+/g, ' ')));
   if (prime) v.push(en
-    ? `It is in ${esc(x.area)}, one of Bangkok's prime areas: demand from expats and Japanese and Korean tenants is steady, and units here tend to hold their value and sell faster.`
-    : `位在 ${esc(x.area)} 精華生活圈，外派人士與日韓租客需求穩定，好地段的物件抗跌、轉手也比較快。`);
+    ? `It is in ${esc(x.area)}${sale ? `, one of Bangkok's prime areas and popular with expats and Japanese and Korean tenants. How easily a unit rents or resells still depends on prices in the building, the floor and its condition.` : `, one of Bangkok's prime areas and popular with expats and Japanese and Korean tenants.`}`
+    : `位在 ${esc(x.area)} 精華生活圈${sale ? `，是外派人士與日韓租客常找房的地段。將來好不好租、好不好轉手，還要看同棟行情、樓層與屋況。` : `，是外派人士與日韓租客常找房的地段。`}`);
   else if (a.includes('rama 9')) v.push(en
     ? 'Rama 9 is Bangkok\'s new central business district: new malls, offices and the Orange Line keep adding to the area, so its value is still growing.'
     : 'Rama 9 是曼谷的新商業中心（New CBD），大型商場、辦公大樓與橘線地鐵陸續到位，區域價值仍在成長。');
