@@ -2,6 +2,7 @@
 //  - <!--hcta-->: "ask about this project" and "LINE about this project", in the header next to the price
 //  - <!--inq-->: three choices before the FAQ (latest price on LINE, book a viewing, project analysis)
 //  - the phone's bottom bar, with this project's own LINE message and form link
+//  - <!--rent-src-->: where the rents come from (scripts/rent-sources.mjs)
 //  - <!--pev-->: GA4 property events for the page (property_view, property_inquiry, appointment_click), no personal data
 // The form links (/?project=<id>&cta=...#contact) let the contact form on the home page fill in the project's name,
 // type and page by itself (index.html, "the property a visitor asks about").
@@ -10,6 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import { loadProperties } from './property-db.mjs';
+import { withRentSource } from './rent-sources.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const dir = path.join(root, 'projects');
@@ -56,6 +58,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   s = s.replace(/<!--inq-->[\s\S]*?<!--\/inq-->/, '');
   s = s.replace('<section class="faq">', inq + '<section class="faq">');
   s = s.replace(/<div class="mbar" aria-label="快速聯絡">[\s\S]*?<\/div>/, mbar);
+  s = withRentSource(s, id, /租金行情和投報率/);
   s = s.replace(/<!--pev-->[\s\S]*?<!--\/pev-->/, '');
   s = s.replace('</body>', pev + '</body>');
   for (const m of ['<!--hcta-->', '<!--inq-->', '<!--pev-->', 'id="cta-css"', 'data-cta="project_mbar"']) if (!s.includes(m)) throw new Error(`${f}: could not place ${m}`);
