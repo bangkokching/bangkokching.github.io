@@ -3,7 +3,7 @@
 // so edit both languages here, not in that JSON file. [Chinese, English] everywhere; links must be in the same order in both.
 // Rents: PropertyScout's averages of the condos listed near each station (asking rents of all sizes and ages, not contracts).
 // Update them, and `updated`, together. Every outside fact has its page in `sources`.
-// Pictures: views from the company's own units (img/areas/) or the developer's official photo already on the site.
+// Pictures: views from the company's own units (img/areas/) or the developer's official picture (sources: data/image-sources.json).
 const RENT_NOTE = ['泰國公開資料行情顯示（PropertyScout 刊登）：上表是各站附近公寓的刊登平均月租（2026 年 10 到 12 月查閱，取整數）。這是開價，不是實際成交，也混合了不同坪數、屋齡和裝潢，適合比較各站高低，不適合直接當成某一戶的租金。',
   'Public market data in Thailand (PropertyScout listings): the table shows average asking rents for condos near each station (read October to December 2026, rounded). They are asking rents, not agreed rents, and mix sizes, ages and fit-outs, so use them to compare stations rather than to price one unit.'];
 const TH = [['車站', 'Station'], ['路線', 'Line'], ['1 房刊登平均月租', 'Average asking rent, 1-bed'], ['特色', 'What it is like']];
