@@ -53,7 +53,7 @@ const AREAS = [
     slug: 'rama9', name: 'Rama 9 / Ratchada', img: '/img/projects/g/nue-2.jpg',
     title: '曼谷 Rama 9／Ratchada 拉瑪九買房指南：建案、二手屋與租金｜曼谷小靖',
     h1: 'Rama 9／Ratchada 買房指南：新 CBD 生活圈與推薦建案',
-    desc: 'Rama 9 拉瑪九是曼谷的新 CBD，約 19 棟 A 級商辦、MRT 藍線與未來橘線交會。小靖整理 Rama 9／Ratchada 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下的二手屋與出租物件。',
+    desc: 'Rama 9 拉瑪九是曼谷的新 CBD，約 19 棟 A 級商辦、MRT 藍線與未來橘線交會。小靖整理 Rama 9／Ratchada 的交通、生活機能、租金行情、推薦建案，以及誠境物業管理旗下的二手屋與出租物件。',
     lead: 'Rama 9 是曼谷的新 CBD，泰國證券交易所、G Tower 和大約 19 棟 A 級商辦都在這裡；往北的 Ratchada 則是熱鬧、好出租的生活圈。這一頁整理這一區的交通、生活機能和租金行情，還有我推薦的建案。',
     card: '新 CBD，約 19 棟 A 級商辦，MRT 藍線與未來橘線交會，上班族租客多。',
     quick: [
@@ -83,7 +83,7 @@ const AREAS = [
     slug: 'rama4', name: 'Rama 4 / Phra Khanong', img: '/img/projects/g/life-1.jpg',
     title: '曼谷 Rama 4／Phra Khanong 買房指南：One Bangkok 走廊建案與二手屋｜曼谷小靖',
     h1: 'Rama 4／Phra Khanong 買房指南：One Bangkok 商業走廊與推薦建案',
-    desc: 'Rama 4 拉瑪四路沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，往東到 Phra Khanong 房價低不少。小靖整理 Rama 4／Phra Khanong 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下的二手屋與出租物件。',
+    desc: 'Rama 4 拉瑪四路沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，往東到 Phra Khanong 房價低不少。小靖整理 Rama 4／Phra Khanong 的交通、生活機能、租金行情、推薦建案，以及誠境物業管理旗下的二手屋與出租物件。',
     lead: 'Rama 4 拉瑪四路是曼谷市中心往東的主要幹道，沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，是這幾年變化最大的商業走廊之一。往東走到 Phra Khanong，房價和租金都比通羅低不少。',
     card: '', // written from the data below
     quick: [
@@ -112,13 +112,13 @@ const AREAS = [
     slug: 'asoke-phromphong', name: 'Asoke / Phrom Phong', img: '/img/projects/official/ashton-asoke/1.webp',
     title: '曼谷 Asoke／Phrom Phong 買房指南：素坤逸市中心二手公寓與租金｜曼谷小靖',
     h1: 'Asoke／Phrom Phong 買房指南：素坤逸市中心的二手公寓與租屋',
-    desc: 'Asoke 和 Phrom Phong 是素坤逸路最核心的一段，BTS 和 MRT 在 Asok 交會，Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。小靖整理這一區的交通、生活機能、價格與租金，以及新享物業旗下的二手屋和出租物件。',
+    desc: 'Asoke 和 Phrom Phong 是素坤逸路最核心的一段，BTS 和 MRT 在 Asok 交會，Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。小靖整理這一區的交通、生活機能、價格與租金，以及誠境物業管理旗下的二手屋和出租物件。',
     lead: 'Asoke（Asok）和 Phrom Phong 是曼谷素坤逸路最核心的一段：BTS 素坤逸線和 MRT 藍線在 Asok 交會，往東兩站的 Phrom Phong 有 EmQuartier、Emporium 和日本人生活圈。這一區幾乎都是完工多年的社區，這一頁整理交通、生活機能、價格與租金，以及小靖團隊手上的物件。',
     card: '素坤逸市中心，BTS 與 MRT 在 Asok 交會，完工的品牌社區多，適合買成屋。',
     quick: [
       '適合想買成屋、重視地段的人：Asok 是 BTS 和 MRT 的交會站，Phrom Phong 是日本人和外派人士的生活圈，兩邊都以完工多年的社區為主。',
       '價格比較高：以 2026 年 12 月公司旗下的出售物件來看，這一區每平方米單價大約在 19 萬到 27 萬泰銖之間，比 Rama 9、Rama 4 高不少。',
-      '新建案不多：Noble Emmerse Phrom Phong 是預售，其他介紹的建案都已完工；這一頁也列出新享物業旗下的二手屋和出租物件，每小時更新。',
+      '新建案不多：Noble Emmerse Phrom Phong 是預售，其他介紹的建案都已完工；這一頁也列出誠境物業管理旗下的二手屋和出租物件，每小時更新。',
     ],
     sections: [
       { h: 'Asoke／Phrom Phong 在曼谷的哪裡？', p: ['Asok 是素坤逸路和 Asok Montri 路交會的路口，大約在 Sukhumvit 19 到 21 巷，往北接 Ratchadaphisek 路；往東經過 BTS Phrom Phong，大約是 Sukhumvit 24 到 39 巷，再往東就是通羅。', '這一段屬於 Watthana 和 Khlong Toei 區，往南走到 Rama 4 路，就是詩麗吉國家會議中心和班嘉奇蒂森林公園（Benjakitti Park）。'] },
@@ -137,13 +137,13 @@ const AREAS = [
       ['Asoke 一帶的公寓每平方米多少錢？', '以 2026 年 12 月公司旗下的出售物件來看，這一區每平方米單價大約在 19 萬到 27 萬泰銖之間，實際要看社區、樓層和屋況。'],
       ['Life Asoke、Ashton Asoke Rama 9 算 Asoke 嗎？', '不算在這一頁。這些建案名字有 Asoke，但實際在 Phetchaburi 到 Rama 9 之間，最近的是 MRT Phetchaburi 或 Rama 9 站，請看 Rama 9／Ratchada 區域指南。'],
     ],
-    note: '價格、租金與距離整理自新享物業旗下物件與開發商公開資料，資料更新：2026 年 12 月 21 日；實際以最新物件資訊為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。',
+    note: '價格、租金與距離整理自誠境物業管理旗下物件與開發商公開資料，資料更新：2026 年 12 月 21 日；實際以最新物件資訊為準。資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。',
   },
   {
     slug: 'thonglor-ekkamai', name: '通羅／Ekkamai', img: '/img/projects/g/xt10-1.jpg',
     title: '曼谷通羅／Ekkamai 買房指南：日本區建案、二手屋與租金｜曼谷小靖',
     h1: '通羅／Ekkamai 買房指南：日本區生活圈與推薦建案',
-    desc: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，租金高、出租穩定。小靖整理通羅／Ekkamai 的交通、生活機能、租金行情、推薦建案，以及新享物業旗下走路到 BTS 的成屋物件。',
+    desc: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，租金高、出租穩定。小靖整理通羅／Ekkamai 的交通、生活機能、租金行情、推薦建案，以及誠境物業管理旗下走路到 BTS 的成屋物件。',
     lead: '通羅和 Ekkamai 是曼谷日本人和外派人士最集中的生活圈，日系超市、餐廳、咖啡廳、國際學校和醫院都在附近，租金比外圍區域高，出租也比較穩定。',
     card: '日本人與外派人士最集中的生活圈，租金高、出租穩定。',
     quick: [
@@ -202,7 +202,7 @@ const AREAS = [
     slug: 'charoen-nakhon', name: 'Charoen Nakhon 河岸', img: '/img/areas/charoen-nakhon.jpg',
     title: '曼谷 Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈、河景建案與二手屋｜曼谷小靖',
     h1: 'Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈與河景建案',
-    desc: '昭披耶河西岸的 Charoen Nakhon 有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn、Silom。小靖整理這一區的交通、生活機能、河景租金行情、推薦建案，以及新享物業旗下的河岸二手屋與出租物件。',
+    desc: '昭披耶河西岸的 Charoen Nakhon 有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn、Silom。小靖整理這一區的交通、生活機能、河景租金行情、推薦建案，以及誠境物業管理旗下的河岸二手屋與出租物件。',
     lead: '昭披耶河西岸的 Charoen Nakhon 路，沿著河岸有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn 和 Silom。想要河景、又不想離市中心太遠的人，可以看看這一區。',
     card: '', // written from the data below
     quick: [
@@ -367,7 +367,7 @@ for (const a of AREAS) {
     + `<section class="faq"><h2>常見問題</h2>${a.faq.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</section>\n`
     + CTA(`想在 ${a.name} 買房？`, '告訴我你的預算、用途和偏好，我幫你比較這一區的建案和二手物件。', `我想了解 ${a.name} 的建案，預算和需求是：`)
     + `\n<h2>其他區域</h2><div class="ar">${others.map(o => `<a href="/areas/${o.slug}.html"><img src="${o.img}" alt="" loading="lazy"><b>${o.name}</b><span>${o.card}</span></a>`).join('')}</div>\n`
-    + `<p class="note">${a.note || `價格、租金與距離整理自各建案頁、新享物業旗下物件與小靖的實地影片，資料更新：${UPDATED_ZH}；實際以建商最新公告與租屋市場為準。資料整理：曼谷小靖 Sean（新享物業 SIChomes）。`}</p>\n</article>`
+    + `<p class="note">${a.note || `價格、租金與距離整理自各建案頁、誠境物業管理旗下物件與小靖的實地影片，資料更新：${UPDATED_ZH}；實際以建商最新公告與租屋市場為準。資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。`}</p>\n</article>`
     + footTpl;
   write(`areas/${a.slug}.html`, html);
 }
@@ -388,7 +388,7 @@ for (const a of AREAS) {
     + `<h2>各區域的推薦建案</h2><div class="tbl"><table><thead><tr><th>區域</th><th>推薦建案</th><th>起價</th><th>狀態</th></tr></thead><tbody>${rows}</tbody></table></div>\n`
     + `<h2>怎麼選區域？</h2><ul class="pts"><li>想要上班族租客、交通方便：看 Rama 9／Ratchada 或 Rama 4／Phra Khanong。</li><li>想要成屋、素坤逸市中心地段：看 Asoke／Phrom Phong。</li><li>想要日本和外派租客、生活機能最成熟：看通羅／Ekkamai。</li><li>預算有限、或要找有國際學校的家庭社區：看 On Nut／Udomsuk／Bang Na。</li><li>想要河景：看 Charoen Nakhon 河岸。</li></ul>\n`
     + CTA('不確定哪一區適合你？', '告訴我你的預算、用途和偏好，我幫你篩選適合的區域和建案。', '我想請小靖幫我選曼谷買房的區域，預算和需求是：')
-    + `\n<p class="note">資料整理：曼谷小靖 Sean（新享物業 SIChomes）。價格與租金以各建案頁為準，實際以建商最新公告與租屋市場為準。</p>\n</article>`
+    + `\n<p class="note">資料整理：曼谷小靖 Sean（誠境物業管理 CERTA）。價格與租金以各建案頁為準，實際以建商最新公告與租屋市場為準。</p>\n</article>`
     + footTpl;
   write('areas/index.html', html);
 }

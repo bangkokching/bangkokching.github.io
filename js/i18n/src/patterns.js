@@ -77,7 +77,7 @@
   P(/^樓中樓 (\d) 房 (\d) 衛$/, function (_, b, w) { return 'Duplex, ' + b + ' bed · ' + w + ' bath'; });
   /* the company's units on an area guide (scripts/area-listings.mjs) */
   P(/^小靖手上的 (.+) 物件$/, function (_, n) { return "Sean's listings in " + part(n); });
-  P(/^目前有 (\d+) 間出售、(\d+) 間出租物件，都是新享物業旗下物件，每小時與物件表同步。$/, function (_, s, r) { return 'We currently have ' + s + (+s === 1 ? ' unit' : ' units') + ' for sale and ' + r + ' for rent here, all SIChomes\' own listings, synced with our listing sheet every hour.'; });
+  P(/^目前有 (\d+) 間出售、(\d+) 間出租物件，都是誠境物業管理旗下物件，每小時與物件表同步。$/, function (_, s, r) { return 'We currently have ' + s + (+s === 1 ? ' unit' : ' units') + ' for sale and ' + r + ' for rent here, all CERTA\'s own listings, synced with our listing sheet every hour.'; });
   P(/^出售物件每平方米單價中位數約 ฿([\d,]+)。$/, function (_, n) { return 'Median asking price of the units for sale: about ฿' + n + ' per sq m.'; });
   P(/^出租物件每平方米月租中位數約 ฿([\d,]+)。$/, function (_, n) { return 'Median asking rent of the units for rent: about ฿' + n + ' per sq m a month.'; });
   P(/^看這一區全部 (\d+) 間(出售|出租)物件 →$/, function (_, n, k) { return 'See all ' + n + ' units ' + (k === '出售' ? 'for sale' : 'for rent') + ' →'; });

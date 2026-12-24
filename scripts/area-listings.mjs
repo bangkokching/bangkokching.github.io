@@ -81,10 +81,10 @@ export function listingBlock(slug, items) {
   const group = (xs, m) => !xs.length ? '' : `<h3>${m === 'sale' ? '出售中' : '出租中'}</h3><div class="lgrid">${xs.slice(0, SHOW).map(card).join('')}</div>`
     + (xs.length > SHOW ? `<p class="more"><a href="/listings/#${m}">看這一區全部 ${xs.length} 間${m === 'sale' ? '出售' : '出租'}物件 →</a></p>` : '');
   return `<section class="alst" id="listings"><h2>小靖手上的 ${a.name} 物件</h2>`
-    + `<p>目前有 ${sale.length} 間出售、${rent.length} 間出租物件，都是新享物業旗下物件，每小時與物件表同步。</p>`
+    + `<p>目前有 ${sale.length} 間出售、${rent.length} 間出租物件，都是誠境物業管理旗下物件，每小時與物件表同步。</p>`
     + (stats ? `<ul class="pts">${stats}</ul>` : '')
     + group(sale, 'sale') + group(rent, 'rent')
-    + (sale.length ? '<p class="vcap">二手屋出售僅限新享物業旗下物件，暫不接受外部屋主委託出售或代售。</p>' : '')
+    + (sale.length ? '<p class="vcap">二手屋出售僅限誠境物業管理旗下物件，暫不接受外部屋主委託出售或代售。</p>' : '')
     + '</section>';
 }
 
