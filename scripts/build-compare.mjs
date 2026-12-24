@@ -48,7 +48,7 @@ const cut = (a, b) => { const i = tpl.indexOf(a), j = tpl.indexOf(b, i); if (i <
 const PART = { top: tpl.slice(0, tpl.indexOf('<title>')), css: cut('<link rel="icon"', '</style>').replace(/<\/style>$/, ''), body: cut('</head>', '</nav>'), author: cut('<aside class="author"', '</aside>'), end: tpl.slice(tpl.indexOf('</article>')) };
 /* the comparison table: the first column stays in view while the projects scroll sideways on a phone */
 const CSS = '.tbl.vs table{table-layout:fixed;min-width:680px;font-size:14.5px;overflow:visible;border-collapse:separate;border-spacing:0}.tbl.vs th:first-child{width:118px;position:sticky;left:0;z-index:1;background:var(--soft)}'
-  + '.tbl.vs thead a{color:#8a6420}.tbl.vs tr:last-child td{font-weight:400}.tbl.vs small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}.vs-hint{display:none;font-size:13px;color:var(--mute);margin:0 0 6px}@media(max-width:760px){.vs-hint{display:block}.tbl.vs th:first-child{width:96px}}'
+  + '.tbl.vs thead a{color:#8a6420}.tbl.vs tr:last-child td{font-weight:400}.tbl.vs small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}.tbl.vs .ask{color:#8a6420;font-weight:700}.vs-hint{display:none;font-size:13px;color:var(--mute);margin:0 0 6px}@media(max-width:760px){.vs-hint{display:block}.tbl.vs th:first-child{width:96px}}'
   + '.pjv{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin:0 0 22px}.pjv>img{width:100%;aspect-ratio:16/8;object-fit:cover}.pjv>div{padding:16px 18px 18px}.pjv h3{font-size:20px;margin:0 0 2px}.pjv .pr{font-weight:700;color:#8a6420;margin:0 0 10px}'
   + '.pjv .gb{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}.pjv h4{margin:0 0 4px;font-size:16px}.pjv ul{margin:0 0 10px;padding-left:20px;line-height:1.7;font-size:16px}.pjv .row{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:640px){.pjv .gb{grid-template-columns:1fr}.pjv .row .btn{flex:1}}'
   + '.src{font-size:15px;line-height:1.8;padding-left:20px;margin:0 0 16px}.src a{color:#8a6420}';
@@ -87,7 +87,13 @@ for (const c of COMPARES) {
     [['總戶數', 'Total units'], id => [`${num(byId[id].total_units)} 戶`, `${num(byId[id].total_units)} units`]],
     [['公共管理費（每月）', 'Common fee (monthly)'], id => PROJECTS[id].fee],
     [['寵物', 'Pets'], id => PROJECTS[id].pets],
-    [['剩餘外國人配額', 'Foreign quota left'], id => { if (byId[id].foreign_quota_status !== 'ask_developer') throw new Error(`${id}: foreign quota has been checked, write how to show it here`); return ['需向建商確認', 'To be confirmed with the developer']; }],
+    [['剩餘外國人配額', 'Foreign quota left'], id => { if (byId[id].foreign_quota_status !== 'ask_developer') throw new Error(`${id}: foreign quota has been checked, write how to show it here`); 
+      /* the visitor asks Sean, who checks with the developer: the cell opens LINE with the project and the question filled in */
+      const ask = `我想確認 ${name(id)} 目前剩餘的外國人配額。頁面：${O}${url}`;
+      D.L(ask, `Hi Sean, I would like to check the foreign quota left at ${name(id)}. Page: ${O}/en${url}`);
+      const a = t => `<a class="ask" data-cta="article_line" data-pid="${id}" data-ptype="new_project" data-parea="${byId[id].primary_area}" href="${esc(line(ask))}" target="_blank" rel="noopener">${t}</a>`;
+      D.L('用 LINE 跟小靖確認', 'Check with Sean on LINE');
+      return [a('用 LINE 跟小靖確認'), a('Check with Sean on LINE')]; }],
   ];
   const table = `<p class="vs-hint">${H('表格可以左右滑動', 'Swipe sideways to see the whole table')}</p><div class="tbl vs"><table><thead><tr><th scope="col">${H('比較項目', 'Compared on')}</th>${c.ids.map(id => `<th scope="col">${link(id)}</th>`).join('')}</tr></thead><tbody>`
     + ROWS.map(([h, f]) => `<tr><th scope="row">${H(...h)}</th>${c.ids.map(id => `<td>${H(...f(id))}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
