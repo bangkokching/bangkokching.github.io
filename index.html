@@ -16,7 +16,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=b5d10c14"></script>
+<script src="/js/i18n.js?v=4ac1ff68"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷買房找小靖｜台灣人的泰國房地產顧問・預售屋、二手屋、租屋</title>
@@ -233,6 +233,7 @@ fieldset.bad .opt span{border-color:#c0392b}input[aria-invalid=true]{border-colo
 /* company */
 .co{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .co .chip{display:inline-flex;background:#fff;border-radius:14px;padding:12px 18px;border:1px solid var(--bd)}
+.co .renamed{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--mute)}
 .co .chip img{height:44px;width:auto}
 .co .kicker{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.08em;margin:18px 0 8px}
 .co .addr{font-size:15px;color:var(--mute);margin:14px 0 0}
@@ -668,9 +669,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div>
     <span class="chip"><img src="/img/certa-logo.png" alt="誠境物業管理 CERTA" loading="lazy"></span>
     <p class="kicker">泰國在地公司・實體辦公室</p>
-    <h2>小靖隸屬<br>誠境物業管理 CERTA 團隊</h2>
+    <h2>小靖<br>誠境物業管理 CERTA 團隊</h2>
     <p class="lead">你面對的不只是一位顧問。誠境物業管理是曼谷在地的房地產公司，團隊以泰、英、中三語服務國際客戶，購屋、出租、代管與裝修都由同一個團隊處理，簽約後也找得到人。</p>
     <p class="addr">辦公室：2034/72 Italthai Tower 15F, New Phetchaburi Rd, Bangkok<br><a href="https://sichomes.com/" target="_blank" rel="noopener">前往誠境物業管理官網</a></p>
+    <p class="renamed">原 SIC 新享已更名為誠境物業管理</p>
   </div>
   <div class="costats" aria-label="誠境物業管理團隊實績">
     <div class="cs"><span class="ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><circle cx="4.5" cy="10" r="2"/><path d="M1.5 19v-1a3 3 0 0 1 4-2.8"/><circle cx="19.5" cy="10" r="2"/><path d="M22.5 19v-1a3 3 0 0 0-4-2.8"/></svg></span><b>4,215<sup>+</sup></b><span>成功交易</span></div>
