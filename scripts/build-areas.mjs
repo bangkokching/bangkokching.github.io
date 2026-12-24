@@ -317,7 +317,7 @@ const AREA_CSS = '<style>'
   + '.sqa{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:14px;padding:14px 18px;margin:0 0 24px}.sqa b{font-family:"Noto Serif TC",serif;font-size:19px}.sqa ul{margin:8px 0 0;padding-left:1.2em}.sqa li{margin:0 0 6px}'
   + '.tbl{overflow-x:auto;margin:0 0 16px}.tbl table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);font-size:15px;line-height:1.6}'
   + '.tbl th,.tbl td{padding:9px 12px;border-top:1px solid var(--bd);text-align:left;vertical-align:top}.tbl thead th{background:var(--soft);border-top:0}.tbl td a{color:#8a6420;font-weight:700}.tbl small{display:block;color:var(--mute);font-size:12.5px}'
-  + '.pj{list-style:none;margin:0;padding:0}.pj li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:3px 0}'
+  + '.plist{list-style:none;margin:0;padding:0}.plist li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:3px 0}'
   + '.tbl.st table{min-width:0}@media(max-width:640px){.tbl.st table{font-size:13px}.tbl.st th,.tbl.st td{padding:8px 6px}}'
   + '.pl{margin:0 0 16px}.faq details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 10px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:10px 0 0}'
   + '.ar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.ar a{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;line-height:1.6}.ar a:hover{border-color:var(--gold)}'
@@ -406,7 +406,7 @@ for (const a of AREAS) {
     { '@context': 'https://schema.org', '@type': 'ItemList', name: '曼谷買房區域指南', itemListElement: AREAS.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}/areas/${a.slug}.html`, name: a.h1 })) },
   ];
   // one row per area, its projects listed in the same cell; where each price comes from is on the project page
-  const rows = AREAS.filter(a => a.projects.length).map(a => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><ul class="pj">${a.projects.map(s => `<li><a href="/projects/${s}.html">${P[s].name}</a> <small>${P[s].price}</small></li>`).join('')}</ul></td></tr>`).join('');
+  const rows = AREAS.filter(a => a.projects.length).map(a => `<tr><td><a href="/areas/${a.slug}.html">${a.name}</a></td><td><ul class="plist">${a.projects.map(s => `<li><a href="/projects/${s}.html">${P[s].name}</a> <small>${P[s].price}</small></li>`).join('')}</ul></td></tr>`).join('');
   const html = head({ title, desc, urlPath, img: '/img/projects/g/nue-2.jpg', ld })
     + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a></p><span class="cat">區域指南</span><h1>曼谷買房區域指南</h1><p style="margin:0;color:#c4cbd8">在曼谷買房，區域決定了你的租客是誰、租金多少、將來好不好轉手。小靖把曼谷分成 ${AREAS.length} 個生活圈，整理每一區的交通、生活機能、租金行情和公司旗下物件，有推薦建案的區域也會列出比較。</p></div></header>\n`
     + `<main><article class="w2">\n<div class="ar">${AREAS.map(a => `<a href="/areas/${a.slug}.html"><img src="${a.img}" alt="" loading="lazy"><b>${a.name}</b><span>${a.card}</span></a>`).join('')}</div>\n`
