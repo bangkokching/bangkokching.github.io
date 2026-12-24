@@ -190,6 +190,16 @@
    "stage": "other",
    "when": "A company unit is shared",
    "params": ["listing_code", "mode", "where"]
+  },
+  "section_view": {
+   "stage": "other",
+   "when": "Home page only: a section (or dialog) has been in the middle of the screen for 2 seconds, once per section per page",
+   "params": ["section_id"]
+  },
+  "section_time": {
+   "stage": "other",
+   "when": "Home page only: when the visitor leaves or switches tab, one per section with the seconds it spent in the middle of the screen while the visitor was active (idle over 2 minutes is not counted, a playing video is); add up section_seconds per section_id",
+   "params": ["section_id", "section_seconds"]
   }
  },
  "custom_dimensions": [
@@ -282,6 +292,20 @@
    "scope": "event",
    "requested_before_phase_5": false,
    "answers": "Which kind of LINE button: project, unit, calculator, search, e-book code, general or add friend"
+  },
+  {
+   "parameter": "section_id",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Which part of the home page: top, start, stats, pillars, gift, about, team, services, reviews, projects, calc, truth, listings, blog, knowledge, videos, process, contact, faq, footer, or a dialog: project_popup, listing_tour, intro_video"
+  }
+ ],
+ "custom_metrics": [
+  {
+   "parameter": "section_seconds",
+   "scope": "event",
+   "unit": "seconds",
+   "answers": "Seconds spent in a home page section: which section holds attention longest"
   }
  ]
 }
