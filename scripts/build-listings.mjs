@@ -63,11 +63,11 @@ const slug = c => c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 /* Resale units on the site are the company's own stock; the company does not take outside owners' units to sell.
    OWN_NOTE goes on the listing index (under "For sale") and OWN_LINE on each sale page. Keep both languages in step. */
 const OWN_NOTE = en => en
-  ? `<section class="own" aria-labelledby="own-h"><h2 id="own-h">About our resale listings</h2><p>The resale units for sale on this site are SIChomes' own current listings, offered to anyone looking to buy in Bangkok.</p><p>Our resale sales are limited to the company's own units. We do not currently take on units from outside owners to sell or market on their behalf.</p><p>If a unit interests you, message Sean on LINE for the latest price, condition and purchase details.</p></section>`
-  : `<section class="own" aria-labelledby="own-h"><h2 id="own-h">關於公司旗下二手屋物件</h2><p>本網站的二手屋出售物件，為新享物業旗下現有的銷售物件，提供有意在曼谷購屋的客戶查詢與諮詢。</p><p>目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p><p>對物件有興趣，歡迎用 LINE 聯絡小靖，了解最新價格、屋況與購買資訊。</p></section>`;
+  ? `<section class="own" aria-labelledby="own-h"><h2 id="own-h">About our resale listings</h2><p>The resale units for sale on this site are CERTA's own current listings, offered to anyone looking to buy in Bangkok.</p><p>Our resale sales are limited to the company's own units. We do not currently take on units from outside owners to sell or market on their behalf.</p><p>If a unit interests you, message Sean on LINE for the latest price, condition and purchase details.</p></section>`
+  : `<section class="own" aria-labelledby="own-h"><h2 id="own-h">關於公司旗下二手屋物件</h2><p>本網站的二手屋出售物件，為誠境物業管理旗下現有的銷售物件，提供有意在曼谷購屋的客戶查詢與諮詢。</p><p>目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p><p>對物件有興趣，歡迎用 LINE 聯絡小靖，了解最新價格、屋況與購買資訊。</p></section>`;
 const OWN_LINE = en => en
-  ? `<p class="own"><b>About this resale unit</b>This unit is one of SIChomes' own listings for sale. Our resale sales are limited to the company's own units; we do not currently take on units from outside owners to sell on their behalf.</p>`
-  : `<p class="own"><b>關於這間二手屋</b>這間為新享物業旗下現有的銷售物件。目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p>`;
+  ? `<p class="own"><b>About this resale unit</b>This unit is one of CERTA's own listings for sale. Our resale sales are limited to the company's own units; we do not currently take on units from outside owners to sell on their behalf.</p>`
+  : `<p class="own"><b>關於這間二手屋</b>這間為誠境物業管理旗下現有的銷售物件。目前二手屋銷售僅限公司旗下物件，暫不接受外部屋主委託出售或代售。</p>`;
 const LINEMSG = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
 const baht = n => '฿' + Math.round(n).toLocaleString('en-US');
 const toks = a => (a || '').split(/\s*,\s*/).map(s => s.trim().toLowerCase()).filter(Boolean);

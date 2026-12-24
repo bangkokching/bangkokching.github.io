@@ -463,7 +463,7 @@ function sendCustomerConfirmation_(c, row) {
     '',
     '也可以直接回覆這封信。',
     '',
-    '曼谷小靖 Sean｜新享物業 SIChomes',
+    '曼谷小靖 Sean｜誠境物業管理 CERTA',
     'https://bangkokching.com/'
   ];
   const body = lines.filter((l, i) => l !== '' || lines[i - 1] !== '').join('\n');
