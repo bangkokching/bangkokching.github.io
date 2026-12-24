@@ -126,7 +126,7 @@ export default {
     quick: [
       ['Good Day Sukhumvit 93 是 AP 已完工的低層社區，附家具可以直接入住，建商公告起價 175 萬泰銖，是小靖整理的建案裡總價最低的之一。', 'Good Day Sukhumvit 93 is a completed, fully furnished low-rise AP community, from THB 1.75M according to the developer, one of the lowest prices among the projects Sean covers.'],
       ['3 棟 8 層共 604 戶，房型只有 26 平方米的 1 房和 35 平方米的 1 房 Plus。', 'Three 8-storey buildings with 604 units, in just two types: a 26 sq m 1-bed and a 35 sq m 1-bed Plus.'],
-      ['離 BTS Bang Chak 約 1.2 公里、BTS On Nut 約 2.1 公里，不是走路就到捷運的建案。', 'About 1.2 km from BTS Bang Chak and 2.1 km from BTS On Nut, so not a walk-to-the-station project.'],
+      ['離 BTS Bang Chak 約 1.3 公里、BTS On Nut 約 2.1 公里，不是走路就到捷運的建案。', 'About 1.3 km from BTS Bang Chak and 2.1 km from BTS On Nut, so not a walk-to-the-station project.'],
     ],
     lead: ['Good Day Sukhumvit 93 在素坤逸 93 巷，是 AP Thailand 入門品牌 Good Day 的低層社區。基地約 4 萊 1 安 17.3 平方哇，3 棟 8 層樓共 604 戶，停車位 185 個（約 31%）。建案已經完工，交屋附家具，房型只有 26 平方米的 1 房和 35 平方米的 1 房 Plus，主打小資族和第一次買房的人。', 'Good Day Sukhumvit 93 is a low-rise community on Sukhumvit Soi 93 under Good Day, AP Thailand\'s entry-level brand. On about 4-1-17.3 rai, three 8-storey buildings hold 604 units with 185 parking spaces (about 31%). It is completed and sold fully furnished, in just two types, a 26 sq m 1-bed and a 35 sq m 1-bed Plus, aimed at first-time buyers on a modest budget.'],
     points: [
@@ -153,12 +153,12 @@ export default {
       ['頂樓花園與社區綠地', 'Rooftop garden and green spaces'],
     ],
     transport: [
-      ['捷運', 'Rail', 'BTS Bang Chak 約 1.2 公里、BTS On Nut 約 2.1 公里', 'BTS Bang Chak about 1.2 km, BTS On Nut about 2.1 km'],
+      ['捷運', 'Rail', 'BTS Bang Chak 約 1.3 公里、BTS On Nut 約 2.1 公里', 'BTS Bang Chak about 1.3 km, BTS On Nut about 2.1 km'],
       ['購物', 'Shopping', 'Century The Movie Plaza Sukhumvit 約 2.3 公里、Big C On Nut 約 2.8 公里', 'Century The Movie Plaza Sukhumvit about 2.3 km, Big C On Nut about 2.8 km'],
       ['醫院', 'Hospitals', 'Ruamjairak 醫院約 2 公里', 'Ruamjairak Hospital about 2 km'],
       ['學校', 'Schools', 'Bangkok College of Technology 約 1.2 公里', 'Bangkok College of Technology about 1.2 km'],
     ],
-    transportNote: ['距離是 AP 官網公布的數字。1.2 公里到 BTS Bang Chak 要走 15 分鐘左右，平常很多住戶搭巷口的摩托車計程車，看房時可以問清楚有沒有接駁車。', 'Distances as published by AP. The 1.2 km to BTS Bang Chak is about a 15-minute walk, and many residents take a motorbike taxi from the soi; ask about a shuttle on your viewing.'],
+    transportNote: ['距離是 AP 官網公布的數字。1.3 公里到 BTS Bang Chak 要走 15 分鐘左右，平常很多住戶搭巷口的摩托車計程車，看房時可以問清楚有沒有接駁車。', 'Distances as published by AP. The 1.3 km to BTS Bang Chak is about a 15-minute walk, and many residents take a motorbike taxi from the soi; ask about a shuttle on your viewing.'],
     suits: [
       ['預算 200 萬泰銖以內、想買第一間曼谷公寓的人：已完工又附家具，不用等工期。', 'First-time Bangkok buyers with under THB 2M: it is finished and furnished, with no construction wait.'],
       ['想看實際已完工的 Good Day 社區、再決定要不要買同系列預售案的人：小靖介紹過的 Good Day Sukhumvit 101，就是參考這個社區的出租行情。', 'Buyers who want to see a finished Good Day community before buying the series\' pre-sale project: Sean\'s look at Good Day Sukhumvit 101 used this community\'s rents as a reference.'],
@@ -169,7 +169,7 @@ export default {
     faq: [
       ['Good Day Sukhumvit 93 多少錢？', 'How much is Good Day Sukhumvit 93?', 'AP 官網公告 175 萬泰銖起，實際價格依棟別、樓層和房型而定。', 'AP publishes a starting price of THB 1.75M; actual prices depend on building, floor and unit type.'],
       ['Good Day Sukhumvit 93 完工了嗎？', 'Is Good Day Sukhumvit 93 completed?', '已經完工，附家具交屋，可以直接入住或出租。', 'Yes. It is sold fully furnished and ready to live in or let.'],
-      ['Good Day Sukhumvit 93 離 BTS 多遠？', 'How far is Good Day Sukhumvit 93 from the BTS?', '離 BTS Bang Chak 約 1.2 公里、BTS On Nut 約 2.1 公里。', 'About 1.2 km from BTS Bang Chak and 2.1 km from BTS On Nut.'],
+      ['Good Day Sukhumvit 93 離 BTS 多遠？', 'How far is Good Day Sukhumvit 93 from the BTS?', '離 BTS Bang Chak 約 1.3 公里、BTS On Nut 約 2.1 公里。', 'About 1.3 km from BTS Bang Chak and 2.1 km from BTS On Nut.'],
       ['Good Day Sukhumvit 93 和 Good Day Sukhumvit 101 有什麼不同？', 'How does Good Day Sukhumvit 93 differ from Good Day Sukhumvit 101?', 'Good Day 93 已經完工、附家具；Good Day 101 是同系列的預售案，在 Punnawithi 一帶，還在等完工。', 'Good Day 93 is completed and furnished; Good Day 101 is a pre-sale project in the same series near Punnawithi, still awaiting completion.'],
     ],
     reads: ['goodday-101-review', 'bangkok-condos-under-5m-compare', 'thailand-condo-buying-process-costs'],
