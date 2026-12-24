@@ -83,7 +83,7 @@ const AREAS = [
   },
   {
     slug: 'rama4', name: 'Rama 4 / Phra Khanong', img: '/img/projects/g/life-1.jpg',
-    title: '曼谷 Rama 4／Phra Khanong 買房指南：One Bangkok 走廊建案與二手屋｜曼谷小靖',
+    title: '曼谷 Rama 4／Phra Khanong 買房指南：建案、二手屋與租金｜曼谷小靖',
     h1: 'Rama 4／Phra Khanong 買房指南：One Bangkok 商業走廊與推薦建案',
     desc: 'Rama 4 拉瑪四路沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，往東到 Phra Khanong 房價低不少。小靖整理 Rama 4／Phra Khanong 的交通、生活機能、租金行情、推薦建案，以及誠境物業管理旗下的二手屋與出租物件。',
     lead: 'Rama 4 拉瑪四路是曼谷市中心往東的主要幹道，沿線有 One Bangkok、Dusit Central Park 和詩麗吉國家會議中心，是這幾年變化最大的商業走廊之一。往東走到 Phra Khanong，房價和租金都比通羅低不少。',
@@ -173,7 +173,7 @@ const AREAS = [
   },
   {
     slug: 'onnut-udomsuk', name: 'On Nut / Udomsuk / Bang Na', img: '/img/areas/onnut-udomsuk.jpg',
-    title: '曼谷 On Nut 安努／Udomsuk／Bang Na 買房指南：入門價建案與二手屋｜曼谷小靖',
+    title: '曼谷 On Nut 安努／Udomsuk／Bang Na 買房指南：建案與二手屋｜曼谷小靖',
     h1: 'On Nut／Udomsuk／Bang Na 買房指南：素坤逸東段入門價與推薦建案',
     desc: '素坤逸路從 On Nut 往東到 Punnawithi、Udomsuk、Bang Na 和 Bearing，有 True Digital Park、Cloud 11、BITEC 和 T77 國際學校社區。小靖整理這一區的交通、生活機能、租金行情、推薦建案和公司旗下物件。',
     lead: '素坤逸路從 On Nut 往東，經過 Bang Chak、Punnawithi、Udomsuk，一直到 Bang Na 和 Bearing，是 BTS 沿線總價比較入門的一段。這一帶有 True Digital Park、Cloud 11 這些新開發，也有 T77 這樣的國際學校社區。',
@@ -202,7 +202,7 @@ const AREAS = [
   },
   {
     slug: 'charoen-nakhon', name: 'Charoen Nakhon 河岸', img: '/img/areas/charoen-nakhon.jpg',
-    title: '曼谷 Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈、河景建案與二手屋｜曼谷小靖',
+    title: '曼谷 Charoen Nakhon 河岸買房指南：河景建案與二手屋｜曼谷小靖',
     h1: 'Charoen Nakhon 河岸買房指南：ICONSIAM 生活圈與河景建案',
     desc: '昭披耶河西岸的 Charoen Nakhon 有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn、Silom。小靖整理這一區的交通、生活機能、河景租金行情、推薦建案，以及誠境物業管理旗下的河岸二手屋與出租物件。',
     lead: '昭披耶河西岸的 Charoen Nakhon 路，沿著河岸有 ICONSIAM 和多個河景住宅，對岸就是 Sathorn 和 Silom。想要河景、又不想離市中心太遠的人，可以看看這一區。',

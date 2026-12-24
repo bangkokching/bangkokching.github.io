@@ -353,9 +353,11 @@ const main = async () => {
     const L = en ? 'en' : 'zh';
     for (const x of all) {
       const sale = x.mode === 'sale', ty = typeOf(x.type, en), pr = priceOf(x, en);
+      /* another unit with the same project, layout, size and price: the listing number tells the two titles apart */
+      const twin = all.some(y => y !== x && y.mode === x.mode && y.n === x.n && typeOf(y.type, en) === ty && y.size === x.size && priceOf(y, en) === pr);
       const title = en
-        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Bangkok Ching`
-        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷小靖`;
+        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr}${twin ? ` | ${x.code}` : ''} | Bangkok Ching`
+        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}${twin ? `｜${x.code}` : ''}｜曼谷小靖`;
       const desc = en
         ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
         : `曼谷 ${x.area} ${x.n}${sale ? '出售' : '出租'}：${ty}、${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? '、' + x.fl + ' 樓' : ''}，${pr}。物件編號 ${x.code}，附實拍照片${x.videos ? '與影片' : ''}，LINE 傳編號給小靖即可預約看房。`;

@@ -91,6 +91,8 @@ function table(n) {
   return `<div class="tbl pl"><table><thead><tr>${TH.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
+const CRUMB = '<p class="crumb" style="font-size:14px;color:#c4cbd8;margin:0 0 8px"><a href="/" style="color:var(--gold2)">首頁</a> › <a href="/blog/" style="color:var(--gold2)">小靖專欄</a></p>';
+
 let n = 0;
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html');
 for (const f of files) {
@@ -122,6 +124,12 @@ for (const f of files) {
     if (!/<div class="vid">[\s\S]*?<\/iframe><\/div>/.test(s)) throw new Error(`blog/${f}: no video on the page`);
     s = s.replace(/<div class="vid">[\s\S]*?<\/iframe><\/div>/, m => m + '\n' + afterVideo(steps));
   }
+  /* where the article sits on the site: a line above its title, and the same in the structured data */
+  if (!s.includes('class="crumb"')) s = s.replace('<header class="hd"><div class="w2">', m => m + CRUMB);
+  if (!s.includes('"BreadcrumbList"')) s = s.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (_, a, j, z) => { const d = JSON.parse(j), h1 = JSON.parse(j)['@graph'][0].headline;
+    d['@graph'].push({ '@type': 'BreadcrumbList', itemListElement: [['首頁', '/'], ['小靖專欄', '/blog/'], [h1, `/blog/${f}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: 'https://bangkokching.com' + u })) });
+    return a + JSON.stringify(d) + z; });
+  for (const x of ['class="crumb"', '"BreadcrumbList"']) if (!s.includes(x)) throw new Error(`blog/${f}: could not place ${x}`);
   if (p && /-rent-yield$/.test(name)) s = withRentSource(s, id, /租金/);
   if (s !== before) { fs.writeFileSync(file, s); n++; }
 }

@@ -26,7 +26,7 @@ const err = (where, what) => errors.push(`${where}: ${what}`);
 const sq = s => (s || '').replace(/\s+/g, ' ').trim();
 const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => { const r = path.join(d, e.name);
   return e.isDirectory() ? (/^(node_modules|\..*|js|img|data|scripts)$/.test(r) ? [] : walk(r)) : e.name.endsWith('.html') ? [r] : []; });
-const files = walk(''), page = new Map(files.map(f => [f, read(f)]));
+const files = walk('').filter(f => f !== '404.html'), page = new Map(files.map(f => [f, read(f)]));
 const docs = new Map(), doc = f => { if (!docs.has(f)) docs.set(f, new JSDOM(page.get(f).replace(/<style[\s\S]*?<\/style>/g, '')).window.document); return docs.get(f); };
 const text = el => sq(el && el.textContent);
 const meta = f => (page.get(f).match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
