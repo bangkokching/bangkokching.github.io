@@ -45,6 +45,7 @@
     var p = zhPath.replace(/\/index\.html$/, '/'), page;
     if (p === '/') page = 'home';
     else if (/^\/faq(\.html)?$/.test(p)) page = 'faq';
+    else if (/^\/privacy(\.html)?$/.test(p)) page = 'privacy';
     else if (/^\/blog\/$/.test(p)) page = 'blog-index';
     else if (/^\/projects\/$/.test(p)) page = 'projects-index';
     else if (/^\/ebook\/$/.test(p)) page = 'ebook-index';

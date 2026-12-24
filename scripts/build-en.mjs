@@ -19,6 +19,7 @@ const dictFor = p => {
   p = p.replace(/\/index\.html$/, '/');
   if (p === '/') return 'home';
   if (p === '/faq.html') return 'faq';
+  if (p === '/privacy.html') return 'privacy';
   if (p === '/blog/') return 'blog-index';
   if (p === '/projects/') return 'projects-index';
   if (p === '/ebook/') return 'ebook-index';
