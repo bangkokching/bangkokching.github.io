@@ -4,8 +4,8 @@
 // Rents: PropertyScout's averages of the condos listed near each station (asking rents of all sizes and ages, not contracts).
 // Update them, and `updated`, together. Every outside fact has its page in `sources`.
 // Pictures: views from the company's own units (img/areas/) or the developer's official photo already on the site.
-const RENT_NOTE = ['泰國公開資料行情顯示：上表是 PropertyScout 各站附近公寓的刊登平均月租（2026 年 10 到 12 月查閱，取整數）。這是開價，不是實際成交，也混合了不同坪數、屋齡和裝潢，適合比較各站高低，不適合直接當成某一戶的租金。',
-  'Public Thai market data: the table shows PropertyScout\'s average asking rents for condos near each station (read October to December 2026, rounded). They are asking rents, not signed leases, and mix sizes, ages and fit-outs, so use them to compare stations rather than to price one unit.'];
+const RENT_NOTE = ['泰國公開資料行情顯示（PropertyScout 刊登）：上表是各站附近公寓的刊登平均月租（2026 年 10 到 12 月查閱，取整數）。這是開價，不是實際成交，也混合了不同坪數、屋齡和裝潢，適合比較各站高低，不適合直接當成某一戶的租金。',
+  'Public market data in Thailand (PropertyScout listings): the table shows average asking rents for condos near each station (read October to December 2026, rounded). They are asking rents, not agreed rents, and mix sizes, ages and fit-outs, so use them to compare stations rather than to price one unit.'];
 const TH = [['車站', 'Station'], ['路線', 'Line'], ['1 房刊登平均月租', 'Average asking rent, 1-bed'], ['特色', 'What it is like']];
 const ps = (kind, st, name) => [`https://propertyscout.co.th/en/bangkok/${kind}/${st}/rentals/condo`, [`PropertyScout：${name} 站附近公寓租金`, `PropertyScout: condo rents near ${name}`]];
 
@@ -19,7 +19,7 @@ export default [
     card: ['傳統金融區，BTS Silom 線與 MRT 藍線交會，Dusit Central Park 和 One Bangkok 都在附近。', 'The traditional financial district, where the BTS Silom Line meets the MRT Blue Line, near Dusit Central Park and One Bangkok.'],
     quick: [
       ['適合在金融區上班、想走路或搭一兩站通勤的人，以及想鎖定外商主管租客的屋主。', 'Suits people who work in the financial district and want a short commute, and owners aiming at corporate tenants.'],
-      ['租金：泰國公開資料行情顯示，Chong Nonsi、Sala Daeng、Saint Louis 三站附近 1 房刊登平均月租約 31,700 到 33,000 泰銖。', 'Rents: public market data puts the average asking rent for a one-bedroom near Chong Nonsi, Sala Daeng and Saint Louis at about THB 31,700 to 33,000 a month.'],
+      ['租金：泰國公開資料行情顯示（PropertyScout 刊登），Chong Nonsi、Sala Daeng、Saint Louis 三站附近 1 房刊登平均月租約 31,700 到 33,000 泰銖。', 'Rents: public market data in Thailand (PropertyScout listings) puts the average asking rent for a one-bedroom near Chong Nonsi, Sala Daeng and Saint Louis at about THB 31,700 to 33,000 a month.'],
       ['預算較低可以看河對岸 BTS Talat Phlu 的 Life Sathorn Sierra：搭 Silom 線可以直達 Chong Nonsi，不用轉車。', 'On a lower budget, look across the river at Life Sathorn Sierra by BTS Talat Phlu: the Silom Line runs straight to Chong Nonsi with no change.'],
     ],
     sections: [
@@ -49,7 +49,7 @@ export default [
     ],
     reads: ['bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'thailand-condo-buying-process-costs', 'bangkok-rail-fare-cap-45-baht-2027'],
     faq: [
-      [['Silom 和 Sathorn 的 1 房月租多少？', 'How much is a one-bedroom in Silom or Sathorn?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：BTS Chong Nonsi 附近 1 房約 31,700 泰銖，Sala Daeng 和 Saint Louis 約 33,000 泰銖。這是開價，不是實際成交；坪數小、屋齡高的單位會更低。', 'Public market data (PropertyScout asking averages): about THB 31,700 near BTS Chong Nonsi and THB 33,000 near Sala Daeng and Saint Louis. These are asking rents, not signed leases; smaller or older units cost less.']],
+      [['Silom 和 Sathorn 的 1 房月租多少？', 'How much is a one-bedroom in Silom or Sathorn?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：BTS Chong Nonsi 附近 1 房約 31,700 泰銖，Sala Daeng 和 Saint Louis 約 33,000 泰銖。這是開價，不是實際成交；坪數小、屋齡高的單位會更低。', 'Public market data in Thailand (PropertyScout asking averages): about THB 31,700 near BTS Chong Nonsi and THB 33,000 near Sala Daeng and Saint Louis. These are asking rents, not agreed rents; smaller or older units cost less.']],
       [['Life Sathorn Sierra 在 Sathorn 嗎？', 'Is Life Sathorn Sierra in Sathorn?'], ['不在。它離 BTS Talat Phlu 約 150 公尺，在昭披耶河西岸的 Thon Buri。搭 BTS Silom 線可以直達 Chong Nonsi 和 Sala Daeng，不用轉車。', 'No. It is about 150 m from BTS Talat Phlu, in Thon Buri on the west bank of the Chao Phraya. The BTS Silom Line runs straight to Chong Nonsi and Sala Daeng.']],
       [['在 Silom 上班，住哪一站比較省？', 'If I work in Silom, where is it cheaper to live?'], ['沿 BTS Silom 線過河，看 Krung Thon Buri 到 Talat Phlu；或沿 MRT 藍線往北看 Rama 9 和 Huai Khwang，都可以不轉車到 Silom。', 'Cross the river on the BTS Silom Line and look from Krung Thon Buri to Talat Phlu, or go north on the MRT Blue Line to Rama 9 and Huai Khwang. Both reach Silom without a change.']],
     ],
@@ -70,7 +70,7 @@ export default [
     card: ['使館區與精品百貨區，租金全市前段，買房要先分清永久產權和租賃產權。', 'The embassy and luxury-retail district, with rents near the top of the city; check freehold versus leasehold before buying.'],
     quick: [
       ['適合預算高、想住市中心，或鎖定外派主管租客的人。', 'Suits people with a larger budget who want to live in the centre, and owners aiming at senior expat tenants.'],
-      ['租金：泰國公開資料行情顯示，兩站附近 1 房刊登平均月租都約 40,000 泰銖，2 房約 81,000 到 86,000 泰銖。', 'Rents: public market data puts average asking rents near both stations at about THB 40,000 for a one-bedroom and THB 81,000 to 86,000 for a two-bedroom.'],
+      ['租金：泰國公開資料行情顯示（PropertyScout 刊登），兩站附近 1 房刊登平均月租都約 40,000 泰銖，2 房約 81,000 到 86,000 泰銖。', 'Rents: public market data in Thailand (PropertyScout listings) puts average asking rents near both stations at about THB 40,000 for a one-bedroom and THB 81,000 to 86,000 for a two-bedroom.'],
       ['小坪數不一定那麼貴：2026 年 12 月小靖團隊刊登的 Life One Wireless，28 平方米套房月租 19,000 泰銖、35 平方米 1 房 23,000 泰銖。', 'Small units need not cost that much: in December 2026 our team listed Life One Wireless at THB 19,000 a month for a 28 sq m studio and THB 23,000 for a 35 sq m one-bedroom.'],
     ],
     sections: [
@@ -100,7 +100,7 @@ export default [
     ],
     reads: ['check-bangkok-condo-real-price', 'bangkok-resale-exit', 'thailand-condo-buying-process-costs', 'buy-thailand-property-5-things'],
     faq: [
-      [['Phloen Chit 和 Chit Lom 的 1 房月租多少？', 'How much is a one-bedroom near Phloen Chit or Chit Lom?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：兩站附近 1 房都約 40,000 泰銖。小坪數會低很多，2026 年 12 月小靖團隊刊登的 Life One Wireless 35 平方米 1 房是 23,000 泰銖。', 'Public market data (PropertyScout asking averages): about THB 40,000 near both stations. Small units ask much less: in December 2026 our team listed a 35 sq m one-bedroom at Life One Wireless for THB 23,000.']],
+      [['Phloen Chit 和 Chit Lom 的 1 房月租多少？', 'How much is a one-bedroom near Phloen Chit or Chit Lom?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：兩站附近 1 房都約 40,000 泰銖。小坪數會低很多，2026 年 12 月小靖團隊刊登的 Life One Wireless 35 平方米 1 房是 23,000 泰銖。', 'Public market data in Thailand (PropertyScout asking averages): about THB 40,000 near both stations. Small units ask much less: in December 2026 our team listed a 35 sq m one-bedroom at Life One Wireless for THB 23,000.']],
       [['Lang Suan 的公寓都是租賃產權嗎？', 'Are all Lang Suan condos leasehold?'], ['不是，兩種都有。Sindhorn Residence、Baan Sindhorn 和 Urbana Langsuan 是租賃產權；買之前要逐棟確認產權和剩餘年限。', 'No, both kinds exist. Sindhorn Residence, Baan Sindhorn and Urbana Langsuan are leasehold; check the tenure and years remaining building by building.']],
       [['Phloen Chit 和 Asoke 哪一區比較適合出租？', 'Is Phloen Chit or Asoke better for renting out?'], ['看預算。Phloen Chit 靠近使館和高級飯店，租金上限高，但總價也高；Asoke 有 BTS 和 MRT 交會，社區和物件的選擇比較多。可以對照 Asoke／Phrom Phong 區域指南再決定。', 'It depends on budget. Phloen Chit is close to embassies and luxury hotels, with a higher rent ceiling and higher prices; Asoke has the BTS and MRT interchange and a wider choice of buildings. Compare it with the Asoke / Phrom Phong area guide.']],
     ],
@@ -121,7 +121,7 @@ export default [
     card: ['BTS 北段的咖啡街區，政府機關和商辦多；往北一站 Saphan Khwai，租金低約四分之一。', 'A café neighbourhood on the northern BTS with government and private offices; rents drop by about a quarter one stop north.'],
     quick: [
       ['適合喜歡街區生活、不想住在 Sukhumvit 觀光區的人；直達 Siam，不用轉車。', 'Suits people who like neighbourhood life away from tourist Sukhumvit, with a direct train to Siam.'],
-      ['租金：泰國公開資料行情顯示，1 房刊登平均月租 Ari 約 25,200 泰銖、Saphan Khwai 約 18,900 泰銖，差一站低約 25%。', 'Rents: public market data puts the average one-bedroom at about THB 25,200 in Ari and THB 18,900 in Saphan Khwai, about 25% less for one stop.'],
+      ['租金：泰國公開資料行情顯示（PropertyScout 刊登），1 房刊登平均月租 Ari 約 25,200 泰銖、Saphan Khwai 約 18,900 泰銖，差一站低約 25%。', 'Rents: public market data in Thailand (PropertyScout listings) puts the average one-bedroom at about THB 25,200 in Ari and THB 18,900 in Saphan Khwai, about 25% less for one stop.'],
       ['想買小坪數成屋：2026 年 12 月小靖團隊刊登的 The Line Phahon-Pradipat 26.91 平方米 1 房，售價 370 萬泰銖。', 'For a small completed unit: in December 2026 our team listed a 26.91 sq m one-bedroom at The Line Phahon-Pradipat for THB 3.7M.'],
     ],
     sections: [
@@ -147,7 +147,7 @@ export default [
     ],
     reads: ['bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'bangkok-cost-of-living-40k', 'bangkok-condos-under-5m-compare'],
     faq: [
-      [['BTS Ari 的 1 房月租多少？', 'How much is a one-bedroom near BTS Ari?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：約 25,200 泰銖；往北一站 Saphan Khwai 約 18,900 泰銖。這是開價，不是實際成交。', 'Public market data (PropertyScout asking averages): about THB 25,200, or about THB 18,900 one stop north at Saphan Khwai. These are asking rents, not signed leases.']],
+      [['BTS Ari 的 1 房月租多少？', 'How much is a one-bedroom near BTS Ari?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：約 25,200 泰銖；往北一站 Saphan Khwai 約 18,900 泰銖。這是開價，不是實際成交。', 'Public market data in Thailand (PropertyScout asking averages): about THB 25,200, or about THB 18,900 one stop north at Saphan Khwai. These are asking rents, not agreed rents.']],
       [['Ari 適合外國人住嗎？', 'Is Ari a good place for foreigners to live?'], ['適合喜歡咖啡廳和在地街區的人。生活比 Sukhumvit 更泰式，走路就有餐廳和 La Villa 商場；如果需要日系超市或國際學校就在旁邊，Phrom Phong 或通羅會更方便。', 'Yes, if you like cafés and a local neighbourhood. It feels more Thai than Sukhumvit, with restaurants and the La Villa mall within walking distance. If you need a Japanese supermarket or an international school next door, Phrom Phong or Thong Lo is easier.']],
       [['Ari 和 Saphan Khwai 買哪一站好？', 'Should I buy in Ari or Saphan Khwai?'], ['重視街區氣氛選 Ari，重視總價選 Saphan Khwai。兩站只差一站，建議用同坪數、同屋齡的物件比每平方米單價，再看走路到 BTS 的實際距離。', 'Choose Ari for atmosphere and Saphan Khwai for price. They are one stop apart, so compare price per sq m at the same size and age, then the real walking distance to the BTS.']],
     ],
@@ -166,7 +166,7 @@ export default [
     quick: [
       ['適合常飛的人、在醫院或 Siam 一帶工作的人，以及想住市中心但不想付 Phloen Chit 租金的人。', 'Suits frequent flyers, people working at the hospitals or around Siam, and anyone who wants to be central without Phloen Chit rents.'],
       ['機場：機場線從 Phaya Thai 到素萬那普機場約 27 分鐘，票價 15 到 45 泰銖。', 'Airport: the Airport Rail Link takes about 27 minutes from Phaya Thai to Suvarnabhumi and costs THB 15 to 45.'],
-      ['租金：泰國公開資料行情顯示，三站附近 1 房刊登平均月租約 23,800 到 25,200 泰銖，差距不大。', 'Rents: public market data puts average one-bedroom asking rents near the three stations at about THB 23,800 to 25,200, with little between them.'],
+      ['租金：泰國公開資料行情顯示（PropertyScout 刊登），三站附近 1 房刊登平均月租約 23,800 到 25,200 泰銖，差距不大。', 'Rents: public market data in Thailand (PropertyScout listings) puts average one-bedroom asking rents near the three stations at about THB 23,800 to 25,200, with little between them.'],
     ],
     sections: [
       { h: ['Ratchathewi、Phaya Thai、勝利紀念碑怎麼選？', 'Ratchathewi, Phaya Thai or Victory Monument?'], table: { head: TH, rows: [
@@ -195,7 +195,7 @@ export default [
     reads: ['bangkok-rail-fare-cap-45-baht-2027', 'bangkok-rental-yield-real-cost', 'check-bangkok-condo-real-price', 'thailand-relocation-5-pitfalls'],
     faq: [
       [['從 Phaya Thai 到素萬那普機場要多久？', 'How long from Phaya Thai to Suvarnabhumi Airport?'], ['機場線約 27 分鐘，票價 15 到 45 泰銖，每天 05:30 到 24:00 行駛。', 'About 27 minutes on the Airport Rail Link, for THB 15 to 45, running daily from 05:30 to 24:00.']],
-      [['Phaya Thai 的 1 房月租多少？', 'How much is a one-bedroom in Phaya Thai?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：Phaya Thai 站附近約 25,200 泰銖，Ratchathewi 約 25,000 泰銖，勝利紀念碑約 23,800 泰銖。這是開價，不是實際成交。', 'Public market data (PropertyScout asking averages): about THB 25,200 near Phaya Thai, THB 25,000 near Ratchathewi and THB 23,800 near Victory Monument. These are asking rents, not signed leases.']],
+      [['Phaya Thai 的 1 房月租多少？', 'How much is a one-bedroom in Phaya Thai?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：Phaya Thai 站附近約 25,200 泰銖，Ratchathewi 約 25,000 泰銖，勝利紀念碑約 23,800 泰銖。這是開價，不是實際成交。', 'Public market data in Thailand (PropertyScout asking averages): about THB 25,200 near Phaya Thai, THB 25,000 near Ratchathewi and THB 23,800 near Victory Monument. These are asking rents, not agreed rents.']],
       [['Phaya Thai 站和 Phaya Thai 區是同一個地方嗎？', 'Are Phaya Thai station and Phaya Thai district the same place?'], ['不是。BTS Phaya Thai 站在 Ratchathewi 區；行政上的 Phaya Thai 區在更北邊，BTS Ari 和 Saphan Khwai 一帶。看平台的區域行情時要分清楚。', 'No. BTS Phaya Thai station is in Ratchathewi district; the administrative Phaya Thai district is further north, around BTS Ari and Saphan Khwai. Keep that in mind when reading district averages.']],
     ],
     sources: [ps('bts', 'phaya-thai', 'BTS Phaya Thai'), ps('bts', 'ratchathewi', 'BTS Ratchathewi'),
@@ -215,7 +215,7 @@ export default [
     card: ['北曼谷交通節點，BTS、MRT 藍線與黃線都到，Central Ladprao 商圈，租金比市中心低。', 'North Bangkok\'s transport hub on the BTS and the MRT Blue and Yellow Lines, by Central Ladprao, with lower rents than the centre.'],
     quick: [
       ['適合想用較低租金住在捷運旁、可以接受到市中心多坐幾站的人。', 'Suits people who want to live by a station for less and can accept a few more stops into the centre.'],
-      ['租金：泰國公開資料行情顯示，1 房刊登平均月租 MRT Lat Phrao 約 16,100 泰銖、Mo Chit 約 17,700 泰銖、BTS Ha Yaek Lat Phrao 約 20,700 泰銖。', 'Rents: public market data puts average one-bedroom asking rents at about THB 16,100 near MRT Lat Phrao, THB 17,700 near Mo Chit and THB 20,700 near BTS Ha Yaek Lat Phrao.'],
+      ['租金：泰國公開資料行情顯示（PropertyScout 刊登），1 房刊登平均月租 MRT Lat Phrao 約 16,100 泰銖、Mo Chit 約 17,700 泰銖、BTS Ha Yaek Lat Phrao 約 20,700 泰銖。', 'Rents: public market data in Thailand (PropertyScout listings) puts average one-bedroom asking rents at about THB 16,100 near MRT Lat Phrao, THB 17,700 near Mo Chit and THB 20,700 near BTS Ha Yaek Lat Phrao.'],
       ['轉乘：BTS Ha Yaek Lat Phrao 有天橋連到 MRT Phahon Yothin；MRT Lat Phrao 可以轉黃線，但要出站。', 'Interchanges: a skywalk links BTS Ha Yaek Lat Phrao with MRT Phahon Yothin; at MRT Lat Phrao you can change to the Yellow Line, but outside the gates.'],
     ],
     sections: [
@@ -245,7 +245,7 @@ export default [
     ],
     reads: ['bangkok-rental-yield-real-cost', 'bangkok-condos-under-5m-compare', 'bangkok-rail-fare-cap-45-baht-2027', 'check-bangkok-condo-real-price'],
     faq: [
-      [['Lat Phrao 的 1 房月租多少？', 'How much is a one-bedroom in Lat Phrao?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：MRT Lat Phrao 站附近約 16,100 泰銖，BTS Ha Yaek Lat Phrao 站附近約 20,700 泰銖。這是開價，不是實際成交。', 'Public market data (PropertyScout asking averages): about THB 16,100 near MRT Lat Phrao and THB 20,700 near BTS Ha Yaek Lat Phrao. These are asking rents, not signed leases.']],
+      [['Lat Phrao 的 1 房月租多少？', 'How much is a one-bedroom in Lat Phrao?'], ['泰國公開資料行情顯示（PropertyScout 刊登平均）：MRT Lat Phrao 站附近約 16,100 泰銖，BTS Ha Yaek Lat Phrao 站附近約 20,700 泰銖。這是開價，不是實際成交。', 'Public market data in Thailand (PropertyScout asking averages): about THB 16,100 near MRT Lat Phrao and THB 20,700 near BTS Ha Yaek Lat Phrao. These are asking rents, not agreed rents.']],
       [['BTS Ha Yaek Lat Phrao 可以轉 MRT 嗎？', 'Can you change to the MRT at BTS Ha Yaek Lat Phrao?'], ['可以。走天橋到 MRT Phahon Yothin 站，搭的是藍線；兩邊站名不同，看地圖時不要漏掉。', 'Yes. A skywalk leads to MRT Phahon Yothin on the Blue Line. The two stations have different names, so do not miss it on the map.']],
       [['Lat Phrao 和 Rama 9 怎麼選？', 'Lat Phrao or Rama 9?'], ['在 Rama 9 或 Asok 上班、想住近一點，選 Rama 9；想要低一點的租金、又常去北邊或搭 BTS 到 Siam，選 Lat Phrao。兩區都在 MRT 藍線上，可以對照 Rama 9／Ratchada 區域指南。', 'Choose Rama 9 to live closer to work in Rama 9 or Asok; choose Lat Phrao for lower rents and easy access to the north or, by BTS, to Siam. Both are on the MRT Blue Line, so compare with the Rama 9 / Ratchada area guide.']],
     ],
