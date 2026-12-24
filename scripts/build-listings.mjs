@@ -118,6 +118,7 @@ const tplPage = read('projects/index.html');
 const headTop = tplPage.match(/^[\s\S]*?<script src="\/js\/i18n\.js[^"]*"><\/script>/)[0].replace(/^<!DOCTYPE html><html[^>]*><head>/i, '');
 const fonts = tplPage.match(/<link rel="preconnect"[\s\S]*?<\/noscript>/)[0];
 const style = tplPage.match(/<style>[\s\S]*?<\/style>/)[0];
+const icons = tplPage.match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g).join('');
 const navHtml = tplPage.match(/<nav>[\s\S]*?<\/nav>/)[0];
 // GTM noscript, click events (line_click, consult_click…) and the desktop LINE QR code, as on every other page
 const bodyTop = tplPage.match(/<noscript>[\s\S]*?(?=<nav>)/)[0];
@@ -178,7 +179,7 @@ function page({ zhPath, lang, title, desc, image, ld, body, mbar, item }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}<meta property="og:site_name" content="曼谷小靖 Sean">
 <link rel="canonical" href="${url}">
-${fonts}${style}${extra}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>
+${icons}${fonts}${style}${extra}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>
 ${bodyTop}${navHtml}
 ${body}
 ${mbar ? footHtml.replace(/<div class="mbar"[^>]*>[\s\S]*?<\/div>/, mbar) : footHtml}${item ? `<script>window.BC_ITEM=${JSON.stringify(item).replace(/</g, '\\u003c')};\n${PEV}</script>` : ''}</body></html>`;
