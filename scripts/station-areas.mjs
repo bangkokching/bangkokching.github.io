@@ -232,8 +232,8 @@ export default [
         ['開發商官網寫 2026 年第四季開幕，也有資料寫 2027 年。我們在 2026 年 12 月查閱時，官網仍列為開發中，實際日期請以官方公告為準。', 'The developer\'s website says Q4 2026, while other sources say 2027. When we checked in December 2026 it was still listed as under development, so follow the official announcement.'] ] },
       { h: ['代表社區', 'Well-known buildings'], pts: [
         ['Life Ladprao Valley：AP，44 層、1,140 戶，2021 年完工，離 BTS Ha Yaek Lat Phrao 約 110 到 130 公尺。2026 年 12 月小靖團隊刊登的 35 平方米 1 房月租 20,500 泰銖。', 'Life Ladprao Valley: AP, 44 storeys, 1,140 units, completed 2021, about 110 to 130 m from BTS Ha Yaek Lat Phrao. In December 2026 our team listed a 35 sq m one-bedroom at THB 20,500 a month.'],
-        ['Life Phahon-Ladprao：AP 與三菱合資，40 層、598 戶，2024 年完工，永久產權，離 BTS Ha Yaek Lat Phrao 約 200 到 310 公尺。', 'Life Phahon-Ladprao: a joint venture of AP and Mitsubishi, 40 storeys, 598 units, completed 2024, freehold, about 200 to 310 m from BTS Ha Yaek Lat Phrao.'],
-        ['The Line Phahonyothin Park：Sansiri，32 層、880 戶，2022 年完工，就在 Lotus\'s Lat Phrao 旁邊。到 MRT Phahon Yothin 的距離各平台寫法不同，從約 540 公尺到 1.5 公里都有，看屋時請實際走一次。', 'The Line Phahonyothin Park: Sansiri, 32 storeys, 880 units, completed 2022, right by Lotus\'s Lat Phrao. Listing sites put MRT Phahon Yothin anywhere from about 540 m to 1.5 km away, so walk it yourself when you view.'],
+        ['Life Phahon-Ladprao：AP 與三菱合資，40 層、598 戶，2024 年完工，永久產權，離 BTS Ha Yaek Lat Phrao 約 200 公尺。', 'Life Phahon-Ladprao: a joint venture of AP and Mitsubishi, 40 storeys, 598 units, completed 2024, freehold, about 200 m from BTS Ha Yaek Lat Phrao.'],
+        ['The Line Phahonyothin Park：Sansiri，32 層、880 戶，2022 年完工，就在 Lotus\'s Lat Phrao 旁邊，離 BTS Ha Yaek Lat Phrao 約 300 公尺。', 'The Line Phahonyothin Park: Sansiri, 32 storeys, 880 units, completed 2022, right by Lotus\'s Lat Phrao and about 300 m from BTS Ha Yaek Lat Phrao.'],
         ['Nue Noble Ratchada-Lat Phrao：Noble，34 層、565 戶，2023 年完工，離 MRT Ratchadaphisek 約 300 公尺、MRT Lat Phrao 約 600 公尺。同期刊登的 30 平方米 1 房月租 17,000 泰銖。', 'Nue Noble Ratchada-Lat Phrao: Noble, 34 storeys, 565 units, completed 2023, about 300 m from MRT Ratchadaphisek and 600 m from MRT Lat Phrao. A 30 sq m one-bedroom was listed at THB 17,000 a month in the same period.'] ] },
       { h: ['生活和通勤', 'Daily life and getting around'], pts: [
         ['購物：Central Ladprao、Union Mall 和 Lotus\'s 都在五叉路口周圍。', 'Shopping: Central Ladprao, Union Mall and Lotus\'s are all around the junction.'],
@@ -256,10 +256,10 @@ export default [
       ['https://www.centralpattana.co.th/en/our-business/shopping-center/1351/the-central', ['Central Pattana: The Central Phaholyothin', 'Central Pattana: The Central Phaholyothin']],
       ['https://propertyscout.co.th/en/bangkok/condo/life-ladprao-valley/', ['PropertyScout: Life Ladprao Valley', 'PropertyScout: Life Ladprao Valley']],
       ['https://www.ddproperty.com/en/project/life-phahon-ladprao-10855', ['DDproperty: Life Phahon-Ladprao', 'DDproperty: Life Phahon-Ladprao']],
-      ['https://propertyscout.co.th/en/bangkok/condo/life-phahon-ladprao/', ['PropertyScout: Life Phahon-Ladprao', 'PropertyScout: Life Phahon-Ladprao']],
+      ['https://www.apthai.com/en/condominium/life-phahon-ladprao', ['AP 官網：Life Phahon-Ladprao', 'AP: Life Phahon-Ladprao']],
       ['https://www.ddproperty.com/en/project/7511-the-line-phahonyothin-park', ['DDproperty: The Line Phahonyothin Park', 'DDproperty: The Line Phahonyothin Park']],
       ['https://propertyscout.co.th/en/bangkok/condo/the-line-phahonyothin-park/', ['PropertyScout: The Line Phahonyothin Park', 'PropertyScout: The Line Phahonyothin Park']],
-      ['https://www.fazwaz.com/projects/thailand/bangkok/chatuchak/chomphon/the-line-phahonyothin-park', ['FazWaz: The Line Phahonyothin Park', 'FazWaz: The Line Phahonyothin Park']],
+      ['https://www.checkraka.com/condo/article/120646', ['CheckRaka: The Line Phahonyothin Park', 'CheckRaka: The Line Phahonyothin Park']],
       ['https://www.fazwaz.com/projects/thailand/bangkok/chatuchak/chantharakasem/nue-noble-ratchada-lat-phrao', ['FazWaz: Nue Noble Ratchada-Lat Phrao', 'FazWaz: Nue Noble Ratchada-Lat Phrao']]],
   },
 ];
