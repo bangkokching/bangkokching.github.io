@@ -13,6 +13,7 @@ import path from 'path';
 import { loadProperties, listed, hasPrice, priceLabel, priceBasisText } from './property-db.mjs';
 import { dict, saveDict, esc, projectName, areaName, statusText } from './db-render.mjs';
 import { COMPARES } from './compare/content.mjs';
+import { withRentSource } from './rent-sources.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname), dir = path.join(root, 'blog');
 const DB = loadProperties(), PS = listed(DB), D = dict(), L = D.L;
@@ -121,6 +122,7 @@ for (const f of files) {
     if (!/<div class="vid">[\s\S]*?<\/iframe><\/div>/.test(s)) throw new Error(`blog/${f}: no video on the page`);
     s = s.replace(/<div class="vid">[\s\S]*?<\/iframe><\/div>/, m => m + '\n' + afterVideo(steps));
   }
+  if (p && /-rent-yield$/.test(name)) s = withRentSource(s, id, /租金/);
   if (s !== before) { fs.writeFileSync(file, s); n++; }
 }
 saveDict('articles', D);
