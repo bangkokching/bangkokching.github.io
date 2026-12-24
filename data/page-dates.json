@@ -1606,5 +1606,13 @@
  "en/search/index.html": {
   "h": "d7b76da597c0",
   "d": "2026-12-24"
+ },
+ "services/rental-management.html": {
+  "h": "e7cac16ca22e",
+  "d": "2026-12-24"
+ },
+ "en/services/rental-management.html": {
+  "h": "6d9317843cbf",
+  "d": "2026-12-24"
  }
 }
