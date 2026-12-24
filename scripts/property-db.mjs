@@ -21,7 +21,8 @@ import path from 'path';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 
-export const AREA_IDS = ['rama9', 'rama4', 'thonglor-ekkamai', 'onnut-udomsuk', 'charoen-nakhon', 'asoke-phromphong'];
+export const AREA_IDS = ['rama9', 'rama4', 'thonglor-ekkamai', 'onnut-udomsuk', 'charoen-nakhon', 'asoke-phromphong',
+  /* guides without a new project yet (scripts/station-areas.mjs) */ 'silom-sathorn', 'ploenchit-chidlom', 'ari-saphankhwai', 'phayathai-ratchathewi', 'ladprao-chatuchak'];
 export const ENUMS = {
   source_type: ['developer_official', 'real_estate_company', 'partner', 'company_research'],
   sales_access: ['direct_sales', 'confirmed_partner', 'inquiry_required', 'information_only'],

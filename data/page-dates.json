@@ -1,18 +1,18 @@
 {
  "index.html": {
-  "h": "e1d744019bdd",
+  "h": "1d8aef305057",
   "d": "2026-12-24"
  },
  "en/index.html": {
-  "h": "53ee31217064",
+  "h": "3828ba8178fa",
   "d": "2026-12-24"
  },
  "areas/index.html": {
-  "h": "8fd71b182ca1",
+  "h": "3f3d80a4be98",
   "d": "2026-12-24"
  },
  "en/areas/index.html": {
-  "h": "cf36210b4087",
+  "h": "679cf0135943",
   "d": "2026-12-24"
  },
  "blog/index.html": {
@@ -40,59 +40,99 @@
   "d": "2026-12-24"
  },
  "projects/index.html": {
-  "h": "c6b8b6be7a95",
+  "h": "8f772cea998e",
   "d": "2026-12-24"
  },
  "en/projects/index.html": {
-  "h": "831c9ee44394",
+  "h": "aae35b49bc55",
+  "d": "2026-12-24"
+ },
+ "areas/ari-saphankhwai.html": {
+  "h": "2a32eb38df13",
+  "d": "2026-12-24"
+ },
+ "en/areas/ari-saphankhwai.html": {
+  "h": "b5bb58a9263d",
   "d": "2026-12-24"
  },
  "areas/asoke-phromphong.html": {
-  "h": "932cb19691e4",
+  "h": "cf6464c3d666",
   "d": "2026-12-24"
  },
  "en/areas/asoke-phromphong.html": {
-  "h": "1a675957ff4c",
+  "h": "6f94ac49e4a0",
   "d": "2026-12-24"
  },
  "areas/charoen-nakhon.html": {
-  "h": "3c5300997866",
+  "h": "722539bda8e1",
   "d": "2026-12-24"
  },
  "en/areas/charoen-nakhon.html": {
-  "h": "beda3cb9738d",
+  "h": "92c2e4d49941",
+  "d": "2026-12-24"
+ },
+ "areas/ladprao-chatuchak.html": {
+  "h": "a5d4ef32bdc7",
+  "d": "2026-12-24"
+ },
+ "en/areas/ladprao-chatuchak.html": {
+  "h": "7561674598ca",
   "d": "2026-12-24"
  },
  "areas/onnut-udomsuk.html": {
-  "h": "7ea048aa4ff7",
+  "h": "5b4b928b8b59",
   "d": "2026-12-24"
  },
  "en/areas/onnut-udomsuk.html": {
-  "h": "f6d8d7e9a22a",
+  "h": "3bb12288b591",
+  "d": "2026-12-24"
+ },
+ "areas/phayathai-ratchathewi.html": {
+  "h": "09ffabe35079",
+  "d": "2026-12-24"
+ },
+ "en/areas/phayathai-ratchathewi.html": {
+  "h": "2282d788eec8",
+  "d": "2026-12-24"
+ },
+ "areas/ploenchit-chidlom.html": {
+  "h": "2af53f864584",
+  "d": "2026-12-24"
+ },
+ "en/areas/ploenchit-chidlom.html": {
+  "h": "79a5997e1bd4",
   "d": "2026-12-24"
  },
  "areas/rama4.html": {
-  "h": "ffe8362dccb9",
+  "h": "abc81c5f6a84",
   "d": "2026-12-24"
  },
  "en/areas/rama4.html": {
-  "h": "272878ab573b",
+  "h": "4d3da52b9881",
   "d": "2026-12-24"
  },
  "areas/rama9.html": {
-  "h": "4c990d94d2ce",
+  "h": "5edd4b592231",
   "d": "2026-12-24"
  },
  "en/areas/rama9.html": {
-  "h": "dc2f2eed2b49",
+  "h": "7df9c544b47b",
+  "d": "2026-12-24"
+ },
+ "areas/silom-sathorn.html": {
+  "h": "d1f5c159ee8b",
+  "d": "2026-12-24"
+ },
+ "en/areas/silom-sathorn.html": {
+  "h": "44fed6f16ac3",
   "d": "2026-12-24"
  },
  "areas/thonglor-ekkamai.html": {
-  "h": "777ba6660a72",
+  "h": "e2f1e0456bde",
   "d": "2026-12-24"
  },
  "en/areas/thonglor-ekkamai.html": {
-  "h": "2b43b92d3fd7",
+  "h": "0a23185babe3",
   "d": "2026-12-24"
  },
  "blog/aspire-rama4-location.html": {
@@ -128,11 +168,11 @@
   "d": "2026-12-24"
  },
  "blog/bangkok-condos-under-5m-compare.html": {
-  "h": "b6ae3ee2886b",
+  "h": "ad800aaf0d00",
   "d": "2026-12-24"
  },
  "en/blog/bangkok-condos-under-5m-compare.html": {
-  "h": "c76cde9c82d4",
+  "h": "7ad9ac69a7fd",
   "d": "2026-12-24"
  },
  "blog/bangkok-cost-of-living-40k.html": {
@@ -1528,11 +1568,11 @@
   "d": "2026-12-24"
  },
  "search/index.html": {
-  "h": "ae134a7407f2",
+  "h": "41e2e455a256",
   "d": "2026-12-24"
  },
  "en/search/index.html": {
-  "h": "efe2ece4e199",
+  "h": "cf30b91a09d5",
   "d": "2026-12-24"
  }
 }
