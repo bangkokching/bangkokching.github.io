@@ -101,7 +101,7 @@
   },
   "form_step1": {
    "stage": "form",
-   "when": "Step 1 of the enquiry form is filled in correctly, once per page. Sent since 2026-12-05",
+   "when": "Step 1 of the enquiry form is filled in correctly, once per page. Sent since 2026-12-05. Since 2026-12-24 step 1 also asks buyers for the purchase time, so compare rates before and after that date with care",
    "groups": ["form"]
   },
   "form_step2": {

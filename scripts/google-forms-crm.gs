@@ -229,7 +229,7 @@ function saveLead_(namedValues, sendNotification) {
     }
 
     const score = scoreLead_(lead);
-    const priority = score >= 65 ? 'A｜優先聯繫' : score >= 40 ? 'B｜一般跟進' : 'C｜長期培養';
+    const priority = score >= 60 ? 'A｜優先聯繫' : score >= 40 ? 'B｜一般跟進' : 'C｜長期培養';
     const leadId = Utilities.getUuid().slice(0, 8).toUpperCase();
     const row = [
       leadId, lead.receivedAt, lead.name, asText_(lead.phone), lead.email, asText_(lead.line),

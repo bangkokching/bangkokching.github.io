@@ -16,7 +16,7 @@
   try{var Q=new URLSearchParams(location.search),S=sessionStorage;if(!S.getItem('bc-land')){var r='';try{var R=new URL(document.referrer);if(R.origin!==location.origin)r=R.origin}catch(e){}S.setItem('bc-land',JSON.stringify({l:location.pathname,r:r}))}if(Q.get('utm_source'))S.setItem('bc-utm',JSON.stringify(['source','medium','campaign','content','term'].map(function(k){return Q.get('utm_'+k)||''})))}catch(e){}
 </script>
 <meta charset="utf-8">
-<script src="/js/i18n.js?v=2f7b8778"></script>
+<script src="/js/i18n.js?v=c9f59bae"></script>
 <meta name="msvalidate.01" content="E7554D2825C4E8C33649DDB5E2ED1CE1" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曼谷買房找小靖｜台灣人的泰國房地產顧問・預售屋、二手屋、租屋</title>
@@ -993,10 +993,10 @@ document.getElementById('vids').innerHTML=vids.map(([id,t,v])=>`<a class="vid" h
 const SVC={invest:'投資收租',home:'自住購屋',rental:'出租代管'},RENT=SVC.rental;
 const qs=[
  {k:'service',t:'你需要哪一種服務？',o:[SVC.invest,SVC.home,SVC.rental],req:1},
- {k:'budget',t:'你的購屋預算是多少？',o:['300萬泰銖以內','300–500萬泰銖','500–800萬泰銖','800–1,200萬泰銖','1,200–2,000萬泰銖','2,000萬泰銖以上','尚未確定'],req:1}
+ {k:'budget',t:'你的購屋預算是多少？',o:['300萬泰銖以內','300–500萬泰銖','500–800萬泰銖','800–1,200萬泰銖','1,200–2,000萬泰銖','2,000萬泰銖以上','尚未確定'],req:1},
+ {k:'timeline',t:'你預計什麼時候購買？',o:['1 個月內','1–3 個月','3–6 個月','6–12 個月','長期規劃／尚未確定'],req:1}
 ];
 const qbuy=[
- {k:'timeline',t:'你預計什麼時候購買？',o:['1 個月內','1–3 個月','3–6 個月','6–12 個月','長期規劃／尚未確定']},
  {k:'purpose',t:'你的購屋目的？',o:['投資收租','自己居住','長期居留／退休','資產配置','其他']},
  {k:'area',t:'你偏好的曼谷區域？',o:['Asoke／Phrom Phong','Rama 9／Ratchada','Sukhumvit 其他區域','Bang Na／Udom Suk','沒有特定偏好／其他'],m:1,h:'可複選'},
  {k:'progress',t:'目前你的購屋進度？',o:['第一次了解泰國房地產','已看過一些建案','已有幾個心儀選項','正在比較物件','已準備好購買']},
@@ -1286,7 +1286,7 @@ const EN=location.pathname.indexOf('/en/')===0,clean=(v,n)=>String(v||'').replac
 const showCtx=()=>{$f('ctx-lab').textContent=ctx.code?'詢問物件：':'詢問建案：';$f('ctx-name').textContent=ctx.name+(ctx.code?'（'+ctx.code+'）':'');$f('ctx-type').textContent=ctx.type+(ctx.intent?'・'+INTENT[ctx.intent]:'');$f('ctx').hidden=false};
 const fromPage=()=>{try{const r=new URL(document.referrer);if(r.origin===location.origin&&r.pathname!==location.pathname)return r.origin+r.pathname}catch(e){}return ctx.url};
 const isRent=()=>one('service')===RENT;
-const syncSvc=()=>{const r=isRent();form.querySelector('fieldset[data-k="budget"]').style.display=r?'none':'grid';$f('qs').style.display=r?'none':'grid';$f('qr').style.display=r?'grid':'none'};
+const syncSvc=()=>{const r=isRent();['budget','timeline'].forEach(k=>{form.querySelector(`fieldset[data-k="${k}"]`).style.display=r?'none':'grid'});$f('qs').style.display=r?'none':'grid';$f('qr').style.display=r?'grid':'none'};
 form.addEventListener('change',e=>{if(e.target.name==='service')syncSvc();if(e.target.name==='app')$f('wx-tip').hidden=e.target.value!=='WeChat';const f=e.target.closest('[data-k]');if(f)f.classList.remove('bad');if(e.target.id)e.target.removeAttribute('aria-invalid')});
 form.addEventListener('input',e=>{if(e.target.matches('input[type=text],input[type=tel],input[type=email]'))e.target.removeAttribute('aria-invalid')});
 const setSvc=v=>{const r=v&&form.querySelector(`input[name="service"][value="${v}"]`);if(r){r.checked=true;syncSvc()}};
@@ -1325,6 +1325,7 @@ const check1=()=>{
  const fs=k=>form.querySelector(`fieldset[data-k="${k}"]`);
  if(!one('service')){fs('service').classList.add('bad');probs.push(['請選擇你需要的服務。',fs('service').querySelector('input'),'missing_required'])}
  if(!isRent()&&!one('budget')){fs('budget').classList.add('bad');probs.push(['請選擇購屋預算，還不確定可以選「尚未確定」。',fs('budget').querySelector('input'),'missing_required'])}
+ if(!isRent()&&!one('timeline')){fs('timeline').classList.add('bad');probs.push(['請選擇預計購買時間，還沒決定可以選「長期規劃／尚未確定」。',fs('timeline').querySelector('input'),'missing_required'])}
  if(!val('f-name')){$f('f-name').setAttribute('aria-invalid','true');probs.push(['請填寫你的姓名。',$f('f-name'),'missing_required'])}
  if(!one('app')){fs('app').classList.add('bad');probs.push(['請選擇你用 LINE 還是 WeChat。',fs('app').querySelector('input'),'missing_required'])}
  if(!val('f-line')){$f('f-line').setAttribute('aria-invalid','true');probs.push(['請填寫 LINE / WeChat ID。',$f('f-line'),'missing_required'])}
