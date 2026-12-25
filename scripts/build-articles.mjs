@@ -28,7 +28,7 @@ const S = {
   search: step('想看目前有哪些建案和公司旗下二手屋？', 'Want to see the new projects and our own resale units?', '依預算找房', 'Search by budget', '/search/'),
   resale: step('想看公司旗下可買的二手屋？', 'Want to see the resale units we sell ourselves?', '看二手屋', 'See resale units', '/search/?kind=resale'),
   rent: step('想在曼谷租房子？', 'Looking to rent in Bangkok?', '看出租物件', 'See rental listings', '/listings/#rent'),
-  areas: step('還沒決定買哪一區？', 'Not sure which area to buy in?', '比較六個區域', 'Compare six areas', '/areas/'),
+  areas: step('還沒決定買哪一區？', 'Not sure which area to buy in?', '比較曼谷各區域', 'Compare Bangkok areas', '/areas/'),
   process: step('想知道從下訂到過戶怎麼走？', 'Want to know the steps from booking to transfer?', '看買房 8 步驟', 'See the 8 buying steps', '/blog/thailand-condo-buying-process-costs.html'),
   budget: step('想先算清楚要準備多少錢？', 'Want to work out how much money you need?', '看預算與現金試算', 'See budgets and cash needed', '/blog/thailand-property-budget-cash.html'),
   presale: step('手上有在看的預售案？把建案和單位傳給我，幫你看價格。', null, 'LINE 預約諮詢', null, LINEMSG('預約諮詢')),
