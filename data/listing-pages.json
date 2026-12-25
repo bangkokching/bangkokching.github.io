@@ -46,6 +46,7 @@
   "BGR14101": "/listings/rent/bgr14101.html",
   "BWO": "/listings/rent/bwo.html",
   "CCR140302": "/listings/rent/ccr140302.html",
+  "COE57801": "/listings/rent/coe57801.html",
   "CRR6507": "/listings/rent/crr6507.html",
   "CRR6508": "/listings/rent/crr6508.html",
   "CRR6510": "/listings/rent/crr6510.html",
@@ -703,6 +704,19 @@
    "zhPath": "/listings/rent/ccr140302.html",
    "img": "/img/listings/9d6476922479519f-480x300.webp",
    "slug": "charoen-nakhon"
+  },
+  {
+   "code": "COE57801",
+   "mode": "rent",
+   "n": "Chapter One Eco",
+   "area": "Huai Khwang",
+   "ty": "套房",
+   "size": 23.2,
+   "price": 12000,
+   "pr": "฿12,000／月",
+   "zhPath": "/listings/rent/coe57801.html",
+   "img": "/img/listings/db8d81d19add7c05-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "CRR6507",
