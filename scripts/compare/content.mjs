@@ -6,7 +6,8 @@
 // unpublished, never guessed. Rents are 實際成交 only where the team has let units there; listings are 泰國公開資料行情.
 // Links in a text: the English has the same links in the same order.
 const NP = ['官網未公布', 'Not published by the developer'];
-// a comparison whose projects are all NO_PETS shows no pets row (build-compare.mjs)
+// a comparison where no project can be offered to pet owners (NO_PETS or null) shows no pets row (build-compare.mjs).
+// null: do not mention pets at all, e.g. Nue Epic, whose pet-friendly units are Thai quota only
 export const NO_PETS = ['不可養寵物', 'Pets not allowed'];
 
 /* what the comparison table needs and data/properties.json does not have. sqm: the size the price per sq m is worked out on (default: the yield model's) */
@@ -14,7 +15,7 @@ export const PROJECTS = {
   'nue-rama9': { name: 'Nue Epic Asok-Rama 9',
     src: 'https://www.noblehome.com/en/condominium/nue-epic-asok-rama9', img: '/img/projects/g/nue-2.jpg',
     rail: ['MRT Phra Ram 9 約 450 公尺', 'MRT Phra Ram 9, about 450 m'], build: ['大型高樓社區，基地約 15 萊', 'Large high-rise community on about 15 rai'],
-    done: ['預計 2029 年 3 月', 'Expected March 2029'], pets: ['有寵物友善區', 'Pet-friendly zone'],
+    done: ['預計 2029 年 3 月', 'Expected March 2029'], pets: null,
     fee: ['每平方米約 55 泰銖（平台資料）', 'About THB 55 per sq m (portal data)'],
     rent: ['泰國公開資料行情顯示（FazWaz 刊登），以同區已完工社區推估', 'Public market data in Thailand (FazWaz asking rents), estimated from completed condos nearby'],
   },
@@ -123,7 +124,7 @@ export const COMPARES = [
       'klos-ratchada7': { good: [['已完工，可以先看到實際的房子再決定。', 'Completed, so you can see the actual unit before deciding.'], ['全案 111 戶，同社區搶租客的屋主少。', 'Only 111 units, so few owners compete for the same tenants.'], ['離 Big C 約 70 公尺，日常採買方便。', 'About 70 m from a Big C for daily shopping.']],
         bad: [['只有 26 到 36.4 平方米，不適合需要兩房的家庭。', 'Units are only 26 to 36.4 sq m, so it does not suit families who need two bedrooms.'], ['管理費每平方米約 70 泰銖，是三個裡最高的。', 'The common fee of about THB 70 per sq m is the highest of the three.'], ['停車位只有 43 個，公設也比大型社區少。', 'There are only 43 parking spaces and fewer facilities than in a large community.']],
         fit: ['想買現房馬上出租，或自己一個人住、不想等工期的人。', 'Buyers who want a finished unit to let straight away, or singles who do not want to wait for construction.'] },
-      'nue-rama9': { good: [['離 MRT 最近，約 450 公尺。', 'The closest to the MRT, at about 450 m.'], ['公設最多，官網寫約 11 萊的公共空間、超過 22 種設施。', 'The most facilities: Noble lists about 11 rai of common area with over 22 functions.'], ['有寵物友善區，房型從 1 房到 3 房都有。', 'A pet-friendly zone, and units from one to three bedrooms.']],
+      'nue-rama9': { good: [['離 MRT 最近，約 450 公尺。', 'The closest to the MRT, at about 450 m.'], ['公設最多，官網寫約 11 萊的公共空間、超過 22 種設施。', 'The most facilities: Noble lists about 11 rai of common area with over 22 functions.'], ['房型從 1 房到 3 房都有。', 'Units from one to three bedrooms.']],
         bad: [['預計 2029 年 3 月完工，資金要放兩年多才有租金。', 'Completion is due in March 2029, so your money earns no rent for over two years.'], ['3,107 戶是三個裡最多的，出租和轉售都會遇到同社區競爭。', 'At 3,107 units it is by far the largest, so you will compete with neighbours when letting and reselling.'], ['起價是入門戶的價格，30 平方米左右的 1 房要再高一些。', 'The starting price is for the smallest unit; a one-bedroom of about 30 sq m costs more.']],
         fit: ['看重捷運和公設、可以等到 2029 年交屋的買家。', 'Buyers who value the MRT and facilities and can wait until 2029.'] },
       'life-ratchada-rama9': { good: [['8 層樓的低層社區，住起來比高樓社區單純。', 'An 8-storey low-rise community, quieter to live in than a high-rise one.'], ['走路可到 Fortune Town 和 Central Rama 9，約 600 和 650 公尺。', 'Fortune Town and Central Rama 9 are within walking distance, about 600 m and 650 m.'], ['2 房從 45 到 60 平方米都有，自住比較好選。', 'Two-bedrooms from 45 to 60 sq m give owner-occupiers more choice.']],
@@ -133,13 +134,12 @@ export const COMPARES = [
     pick: [
       [['交屋就要收租', 'Rent from day one'], ['KLOS Ratchada 7', 'KLOS Ratchada 7']],
       [['離 MRT 越近越好', 'Shortest walk to the MRT'], ['Nue Epic Asok-Rama 9', 'Nue Epic Asok-Rama 9']],
-      [['要養寵物', 'Keeping a pet'], ['Nue Epic Asok-Rama 9，另外兩個不可養寵物', 'Nue Epic Asok-Rama 9; the other two do not allow pets']],
       [['需要兩房自住', 'Two bedrooms to live in'], ['Life Ratchada-Rama 9 或 Nue Epic Asok-Rama 9', 'Life Ratchada-Rama 9 or Nue Epic Asok-Rama 9']],
       [['不想和太多屋主搶租客', 'Few competing landlords'], ['KLOS Ratchada 7', 'KLOS Ratchada 7']],
     ],
     faq: [
       [['Rama 9 三個建案哪一個最便宜？', 'Which of the three Rama 9 condos is cheapest?'], ['以起價看是 KLOS Ratchada 7，{p:klos-ratchada7}起，其次是 Nue Epic Asok-Rama 9 的 {p:nue-rama9}和 Life Ratchada-Rama 9 的 {p:life-ratchada-rama9}。', 'By starting price it is KLOS Ratchada 7, from {p:klos-ratchada7}, followed by Nue Epic Asok-Rama 9 at {p:nue-rama9} and Life Ratchada-Rama 9 at {p:life-ratchada-rama9}.']],
-      [['Nue Epic 和 KLOS Ratchada 7 怎麼選？', 'Nue Epic or KLOS Ratchada 7?'], ['想現在就出租、不想等工期，選 KLOS Ratchada 7；想要更多公設、養寵物，而且可以等到 2029 年，選 Nue Epic。兩個的預估淨投報差不多，KLOS 約 {n:klos-ratchada7}，Nue Epic 約 {n:nue-rama9}。', 'Choose KLOS Ratchada 7 to let now without waiting for construction. Choose Nue Epic for more facilities and pets if you can wait until 2029. Their estimated net yields are close: about {n:klos-ratchada7} for KLOS and {n:nue-rama9} for Nue Epic.']],
+      [['Nue Epic 和 KLOS Ratchada 7 怎麼選？', 'Nue Epic or KLOS Ratchada 7?'], ['想現在就出租、不想等工期，選 KLOS Ratchada 7；想要更多公設，而且可以等到 2029 年，選 Nue Epic。兩個的預估淨投報差不多，KLOS 約 {n:klos-ratchada7}，Nue Epic 約 {n:nue-rama9}。', 'Choose KLOS Ratchada 7 to let now without waiting for construction. Choose Nue Epic for more facilities if you can wait until 2029. Their estimated net yields are close: about {n:klos-ratchada7} for KLOS and {n:nue-rama9} for Nue Epic.']],
       [['Rama 9 的 1 房可以租多少？', 'How much does a one-bedroom in Rama 9 rent for?'], ['小靖依泰國公開資料行情顯示（FazWaz 刊登），把這三個建案 26 到 28 平方米的 1 房估在每月 {r:klos-ratchada7}。預售案交屋時的實際租金可能不同。', 'From public market data in Thailand (FazWaz asking rents), Sean estimates {r:klos-ratchada7} a month for one-bedrooms of 26 to 28 sq m in these three projects. Actual rents when the off-plan projects complete may differ.']],
       [['這三個建案外國人都可以買嗎？', 'Can foreigners buy in all three?'], ['法律上可以，外國人合計最多持有每個公寓總面積的 49%。這三個建案目前剩多少外國人配額都沒有公布，可以先用 LINE 請小靖幫你確認，下訂前再拿到建商的書面確認。', 'Legally yes: foreigners together may own up to 49% of a condominium\'s total floor area. None of the three publishes how much foreign quota is left. Ask Sean on LINE to check it for you, then get the developer\'s written confirmation before booking.']],
     ],
