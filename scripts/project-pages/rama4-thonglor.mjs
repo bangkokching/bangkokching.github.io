@@ -9,7 +9,7 @@ export default {
     quick: [
       ['Life Sukhumvit-Rama 4 是 AP Thailand 的新預售案，一棟 46 層、共 1,054 戶，建商公告起價 389 萬泰銖。', 'Life Sukhumvit-Rama 4 is a new AP Thailand pre-sale project: one 46-storey tower with 1,054 units, from THB 3.89M according to the developer.'],
       ['離 BTS Phra Khanong 約 550 公尺，往 Ekkamai 約 1.2 公里，也接得上 Rama 4 路往 One Bangkok 和 Khlong Toei 的方向。', 'About 550 m from BTS Phra Khanong and 1.2 km from Ekkamai, with Rama 4 Road leading towards One Bangkok and Khlong Toei.'],
-      ['目前已經開放預售下訂；完工時間官網還沒有公布。想要價目表和付款方式，可以用 LINE 問小靖。', 'Pre-sale bookings are now open. The developer has not published a completion date. Ask Sean on LINE for the price list and payment terms.'],
+      ['目前已經開放預售下訂；預計 2028 年 2 月完工。想要價目表和付款方式，可以用 LINE 問小靖。', 'Pre-sale bookings are now open. Completion is expected in February 2028. Ask Sean on LINE for the price list and payment terms.'],
     ],
     lead: ['Life Sukhumvit-Rama 4 位在 Rama 4 路上的 Phra Khanong 段，是 AP Thailand Life 系列的新高樓。建案只有一棟 46 層大樓，共 1,054 戶住宅和 2 間店面，房型從 27 平方米的 1 房到 60 平方米的 2 房。走路到 BTS Phra Khanong 約 550 公尺，旁邊就是 Summer Hill 商場，屬於素坤逸和 Rama 4 兩條路之間的生活圈。', 'Life Sukhumvit-Rama 4 sits on the Phra Khanong stretch of Rama 4 Road and is the newest tower in AP Thailand\'s Life series. It is a single 46-storey building with 1,054 homes and 2 shops, from 27 sq m one-bedrooms to 60 sq m two-bedrooms. BTS Phra Khanong is about 550 m away on foot, Summer Hill mall is next door, and the project sits in the neighbourhood between Sukhumvit and Rama 4 roads.'],
     points: [
@@ -22,7 +22,7 @@ export default {
       ['規模', 'Buildings', '1 棟，46 層', '1 building, 46 storeys'],
       ['總戶數', 'Units', '1,054 戶住宅＋2 間店面', '1,054 homes + 2 shops'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，27.2 到 60.2 平方米', '1-bed, 1-bed Plus and 2-bed, 27.2 to 60.2 sq m'],
-      ['完工', 'Completion', '官網尚未公布', 'Not yet published by the developer'],
+      ['完工', 'Completion', '預計 2028 年 2 月完工，實際以建商公告與合約為準；整體工程進度 38.24%（AP 官網 2026 年 12 月 14 日更新）', 'Expected February 2028, subject to the developer\'s announcement and your contract; overall construction 38.24% (AP, updated 14 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '27–31 平方米（1 房 1 衛）', '27–31 sq m (1 bed, 1 bath)'],
@@ -46,7 +46,7 @@ export default {
     suits: [
       ['想買捷運站走路可到的新預售案、預算 400 萬泰銖上下的人：Life 系列是 AP 主打捷運沿線的品牌。', 'Buyers who want a new pre-sale project within walking distance of the BTS, with a budget of around THB 4M: Life is AP\'s brand for condos along the rail lines.'],
       ['在 Rama 4、Khlong Toei 或 Ekkamai 一帶上班，想要通勤方便的人。', 'People working around Rama 4, Khlong Toei or Ekkamai who want an easy commute.'],
-      ['要多想一下的人：一棟 1,054 戶，將來同一棟出租和轉售的競爭會比較多；完工時間也還沒公布，要把預售期的資金安排算進去。', 'Think twice if: with 1,054 units in one tower there will be more competition from other owners letting and reselling, and the completion date is not yet published, so plan your cash flow for the pre-sale period.'],
+      ['要多想一下的人：一棟 1,054 戶，將來同一棟出租和轉售的競爭會比較多；預計 2028 年 2 月才完工，要把預售期的資金安排算進去。', 'Think twice if: with 1,054 units in one tower there will be more competition from other owners letting and reselling, and completion is not expected until February 2028, so plan your cash flow for the pre-sale period.'],
     ],
     priceText: [['AP 官網公告的起價是 389 萬泰銖，這是最便宜的戶型的價格；樓層、座向和房型不同，價格也不同。目前已經開放預售下訂，各戶型的價目表和付款方式可以用 LINE 向小靖索取。', 'AP\'s published starting price is THB 3.89M, for the cheapest unit; prices vary by floor, orientation and unit type. Pre-sale bookings are now open; ask Sean on LINE for the price list and payment terms for each unit type.']],
     devExtra: ['Life Sukhumvit-Rama 4 和小靖介紹過的 Aspire Sukhumvit-Rama 4、Life Rama4-Asoke 在同一條 Rama 4 路上，三個案子的價位和完工狀態不同，可以放在一起比較。', 'Life Sukhumvit-Rama 4 is on the same Rama 4 Road as Aspire Sukhumvit-Rama 4 and Life Rama4-Asoke, which Sean has also covered; the three differ in price and completion status and are worth comparing side by side.'],
@@ -54,7 +54,7 @@ export default {
       ['Life Sukhumvit-Rama 4 多少錢？', 'How much is Life Sukhumvit-Rama 4?', 'AP 官網公告 389 萬泰銖起，實際價格依樓層、座向和房型而定。目前已經開放預售下訂，可以用 LINE 向小靖索取價目表。', 'AP publishes a starting price of THB 3.89M. Actual prices depend on floor, orientation and unit type. Pre-sale bookings are now open; ask Sean on LINE for the price list.'],
       ['Life Sukhumvit-Rama 4 離捷運多遠？', 'How far is Life Sukhumvit-Rama 4 from the BTS?', '離 BTS Phra Khanong 約 550 公尺，離 BTS Ekkamai 約 1.2 公里。', 'About 550 m from BTS Phra Khanong and 1.2 km from BTS Ekkamai.'],
       ['Life Sukhumvit-Rama 4 有哪些房型？', 'What unit types does Life Sukhumvit-Rama 4 have?', '1 房 27 到 31 平方米、1 房 Plus 35 平方米、2 房 50 到 60 平方米。', '1-bed of 27 to 31 sq m, 1-bed Plus of 35 sq m and 2-bed of 50 to 60 sq m.'],
-      ['Life Sukhumvit-Rama 4 什麼時候完工？', 'When will Life Sukhumvit-Rama 4 be completed?', 'AP 官網還沒有公布完工時間，公布後小靖會更新在這一頁。下訂前請先確認合約上寫的完工日期。', 'AP has not yet published a completion date; Sean will update this page when it does. Check the completion date in the contract before you book.'],
+      ['Life Sukhumvit-Rama 4 什麼時候完工？', 'When will Life Sukhumvit-Rama 4 be completed?', '預計 2028 年 2 月完工。AP 官網 2026 年 12 月 14 日更新的整體工程進度是 38.24%。下訂前請先確認合約上寫的完工日期。', 'Completion is expected in February 2028. AP\'s 14 December 2026 update puts overall construction at 38.24%. Check the completion date in the contract before you book.'],
       ['外國人可以買 Life Sukhumvit-Rama 4 嗎？', 'Can foreigners buy at Life Sukhumvit-Rama 4?', '法律上可以，但要看本案剩餘的外國人配額。外國人可以持有每棟大樓總面積 49% 以內的單位，購屋款要從海外匯入並取得外匯證明。本案剩餘配額需向建商確認，可以加 LINE 請小靖協助詢問。', 'By law, yes, but it depends on the foreign quota left in this project. Foreigners can own units within 49% of a building\'s total floor area, provided the money is transferred from abroad with a foreign exchange certificate. The remaining quota has to be confirmed with the developer; message Sean on LINE and he will help you ask.'],
     ],
     reads: ['aspire-sukhumvit-rama4-review', 'bangkok-presale-avoid-markup', 'thailand-condo-buying-process-costs'],
@@ -196,6 +196,7 @@ export default {
       ['總戶數', 'Units', '57 戶，停車位約 115 個', '57 units, about 115 parking spaces'],
       ['房型', 'Unit types', '1 房、2 房、3 房、Penthouse，50 到 188.75 平方米', '1-bed, 2-bed, 3-bed and penthouse, 50 to 188.75 sq m'],
       ['價格區間', 'Price range', '1,500 萬到 2,800 萬泰銖（Sansiri 官網建案列表）', 'THB 15M to 28M (Sansiri\'s project list)'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '50–66 平方米', '50–66 sq m'],

@@ -23,6 +23,7 @@ export default {
       ['規模', 'Buildings', 'A 棟住宅 37 層；B 棟停車樓 8 層', 'Building A: 37-storey residential; Building B: 8-storey car park'],
       ['總戶數', 'Units', '696 戶＋1 間店面，停車位 282 個', '696 units + 1 shop, 282 parking spaces'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，27 到 53 平方米', '1-bed, 1-bed Plus and 2-bed, 27 to 53 sq m'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '27–32 平方米（1 房 1 衛）', '27–32 sq m (1 bed, 1 bath)'],
@@ -46,7 +47,7 @@ export default {
     transportNote: ['距離是 AP 官網公布的數字。從 On Nut 搭 BTS 到 Asok 約 15 分鐘，是素坤逸線上通勤上班族很常選的一站。', 'Distances as published by AP. The BTS ride from On Nut to Asok takes about 15 minutes, which makes it a popular stop for Sukhumvit-line commuters.'],
     suits: [
       ['每天搭 BTS 通勤、要捷運站走路兩三分鐘就到的人。', 'Daily BTS commuters who want the station two or three minutes\' walk away.'],
-      ['想買入門價位、鎖定上班族租客的投資人：On Nut 是租屋需求很穩定的一站。', 'Investors at the entry level targeting office-worker tenants: On Nut has steady rental demand.'],
+      ['想買入門價位、鎖定上班族租客的投資人：On Nut 離市區不遠、總價比較低，是上班族租客會考慮的一站。', 'Investors at the entry level targeting office-worker tenants: On Nut is close to the centre with lower prices, so office-worker tenants consider it.'],
       ['要多想一下的人：On Nut 站附近新舊建案很多，出租競爭也多，選樓層和座向會比較重要。', 'Think twice if: On Nut has many new and older projects, so competition for tenants is real and floor and orientation matter more.'],
     ],
     priceText: [['AP 官網公告的起價是 399 萬泰銖，價格依樓層、座向和房型不同。AP 常有附家具或代付費用的促銷，條件會變動，用 LINE 詢問時會給你當下的價目表和促銷內容。', 'AP\'s published starting price is THB 3.99M, varying by floor, orientation and unit type. AP often runs furniture or fee-paid offers that change over time; ask on LINE for the current price list and offer.']],
@@ -82,6 +83,7 @@ export default {
       ['規模', 'Buildings', '6 棟，8 層', '6 buildings, 8 storeys'],
       ['總戶數', 'Units', '1,126 戶＋2 間店面，停車位 409 個（含電動車充電樁）', '1,126 units + 2 shops, 409 parking spaces (with EV chargers)'],
       ['各棟戶數', 'Units by building', 'A 棟 220、B 棟 217、C 棟 196（寵物友善）、D 棟 172（寵物友善）、E 棟 149、F 棟 172', 'A 220, B 217, C 196 (pet-friendly), D 172 (pet-friendly), E 149, F 172'],
+      ['完工', 'Completion', '預計 2027 年 8 月完工，實際以建商公告與合約為準；整體工程進度 50.14%（AP 官網 2026 年 12 月 14 日更新）', 'Expected August 2027, subject to the developer\'s announcement and your contract; overall construction 50.14% (AP, updated 14 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '27–30.5 平方米（1 房 1 衛）', '27–30.5 sq m (1 bed, 1 bath)'],
@@ -196,7 +198,7 @@ export default {
       ['規模', 'Buildings', '1 棟，28 層，4 層停車', '1 building, 28 storeys, 4 parking floors'],
       ['總戶數', 'Units', '580 戶＋1 間店面', '580 units + 1 shop'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，29.5 到 57 平方米', '1-bed, 1-bed Plus and 2-bed, 29.5 to 57 sq m'],
-      ['完工', 'Completion', '官網尚未公布', 'Not yet published by the developer'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '29.5–35 平方米（1 房 1 衛）', '29.5–35 sq m (1 bed, 1 bath)'],
@@ -220,7 +222,7 @@ export default {
     suits: [
       ['在 Sathorn、Silom 上班，想用比對岸低的預算住在一站之外的人。', 'People working in Sathorn or Silom who want to live one stop away for less than across the river.'],
       ['喜歡河岸和 ICONSIAM 生活圈、預算 400 萬泰銖以內的自住或投資買家。', 'Owner-occupiers or investors under THB 4M who like the riverside and the ICONSIAM area.'],
-      ['要多想一下的人：完工時間官網還沒公布，要把預售期的資金安排算進去；這一段 Charoen Nakhon 的新建案不少，出租時要和附近的案子比較。', 'Think twice if: the completion date is not yet published, so plan your cash flow for the pre-sale period, and there are plenty of new projects along this stretch to compete with for tenants.'],
+      ['要多想一下的人：一棟 580 戶同一時期交屋，出租競爭會比較多；這一段 Charoen Nakhon 的新建案不少，出租時要和附近的案子比較。', 'Think twice if: 580 units are being handed over at around the same time, so expect more competition for tenants, and there are plenty of new projects along this stretch too.'],
     ],
     priceText: [['AP 官網公告的起價是 369 萬泰銖，價格依樓層、座向和房型不同，看得到河景的樓層價格比較高。正式價目表和付款方式可以用 LINE 索取。', 'AP\'s published starting price is THB 3.69M, varying by floor, orientation and unit type, with river-view floors priced higher. Ask on LINE for the full price list and payment terms.']],
     devExtra: ['河岸這一區小靖也介紹過 Sansiri 和三井不動產合作的 LOVE Charoen Nakhon，兩個案子的價位接近，可以一起比較。', 'On this stretch of the river Sean has also covered LOVE Charoen Nakhon, a Sansiri and Mitsui Fudosan joint venture at a similar price, which makes a good comparison.'],

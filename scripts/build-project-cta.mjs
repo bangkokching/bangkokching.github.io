@@ -1,4 +1,6 @@
 // Adds the inquiry buttons to every project page (projects/<id>.html), between marker comments so it can run again:
+//  - <!--crumb-->: the visible breadcrumb above the title, the same three levels as the page's BreadcrumbList
+//  - og:site_name and twitter:card, for the preview when the page is shared
 //  - <!--hcta-->: "ask about this project" and "LINE about this project", in the header next to the price
 //  - <!--inq-->: three choices before the FAQ (latest price on LINE, book a viewing, project analysis)
 //  - the phone's bottom bar, with this project's own LINE message and form link
@@ -50,7 +52,13 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   const item = JSON.stringify({ id, type: 'new_project', name, area: AREA[id] }).replace(/</g, '\\u003c');
   const pev = `<!--pev--><script>window.BC_ITEM=${item};\n${PEV}\n/* the bottom bar waits while the header's own buttons are on screen */\n(function(){var b=document.querySelector('.mbar'),h=document.getElementById('hcta');if(b&&h&&'IntersectionObserver' in window)new IntersectionObserver(function(es){b.classList.toggle('off',es[0].isIntersecting)}).observe(h)})();</script><!--/pev-->`;
 
+  const crumb = `<!--crumb--><p class="crumb" style="font-size:14px;color:#c4cbd8;margin:0 0 8px"><a href="/" style="color:var(--gold2)">首頁</a> › <a href="/projects/" style="color:var(--gold2)">推薦建案</a> › ${N}</p><!--/crumb-->`;
+
   const before = s;
+  s = s.replace(/<!--crumb-->[\s\S]*?<!--\/crumb-->/, '');
+  s = s.replace('<header class="hd"><div class="w2">', '<header class="hd"><div class="w2">' + crumb);
+  s = s.replace(/<meta property="og:site_name"[^>]*>|<meta name="twitter:card"[^>]*>/g, '');
+  s = s.replace(/<meta property="og:image" content="[^"]*">/, m => m + '<meta property="og:site_name" content="曼谷小靖 Sean"><meta name="twitter:card" content="summary_large_image">');
   s = s.replace(/<style id="cta-css">[\s\S]*?<\/style>/, '');
   s = s.replace('</head>', CSS + '</head>');
   s = s.replace(/<!--hcta-->[\s\S]*?<!--\/hcta-->/, '');
@@ -61,7 +69,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   s = withRentSource(s, id, /租金行情和投報率/);
   s = s.replace(/<!--pev-->[\s\S]*?<!--\/pev-->/, '');
   s = s.replace('</body>', pev + '</body>');
-  for (const m of ['<!--hcta-->', '<!--inq-->', '<!--pev-->', 'id="cta-css"', 'data-cta="project_mbar"']) if (!s.includes(m)) throw new Error(`${f}: could not place ${m}`);
+  for (const m of ['<!--crumb-->', 'name="twitter:card"', '<!--hcta-->', '<!--inq-->', '<!--pev-->', 'id="cta-css"', 'data-cta="project_mbar"']) if (!s.includes(m)) throw new Error(`${f}: could not place ${m}`);
   if (s !== before) { fs.writeFileSync(p, s); n++; }
 }
 console.log(`project pages updated: ${n}`);

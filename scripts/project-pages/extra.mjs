@@ -32,7 +32,7 @@ export default {
       ]],
     ],
     pros: [['BTS Phra Khanong 約 550 公尺，一兩站到 Ekkamai 和通羅。', 'About 550 m to BTS Phra Khanong, one or two stops from Ekkamai and Thong Lo.'], ['AP 的 Life 品牌，坪數實用，房型從 27 到 60 平方米。', 'AP\'s Life brand with practical layouts from 27 to 60 sq m.'], ['Rama 4 路開車往 Khlong Toei、Silom 方便。', 'Rama 4 Road gives drivers easy access to Khlong Toei and Silom.']],
-    cons: [['完工時間官網還沒有公布，預售期的資金安排要先想好。', 'The developer has not published a completion date, so plan your cash flow for the pre-sale period.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
+    cons: [['預計 2028 年 2 月完工，預售期的資金安排要先想好。', 'Completion is expected in February 2028, so plan your cash flow for the pre-sale period.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
     verdict: [['Life Sukhumvit-Rama 4 的優勢是用低於通羅的總價，住在離 Ekkamai、通羅一兩站的位置。適合想搭 BTS 通勤、預算在 400 萬泰銖左右的買家。目前已經開放預售下訂，建議先拿價目表比較樓層和座向，並確認合約上的完工日期再決定。', 'Life Sukhumvit-Rama 4 offers a location one or two stops from Ekkamai and Thong Lo at a price well below Thong Lo. It suits buyers who commute by BTS with a budget of around THB 4M. Pre-sale bookings are now open: get the price list, compare floors and orientations, and check the completion date in the contract before deciding.']],
   },
 
@@ -93,7 +93,7 @@ export default {
     ],
     pros: [['BTS Thong Lo 約 250 公尺。', 'About 250 m to BTS Thong Lo.'], ['24 小時共享工作空間、清潔與洗衣服務。', '24-hour co-working space plus cleaning and laundry services.'], ['已完工，出租刊登多、租金行情透明。', 'Complete, with many rental listings and transparent rents.']],
     cons: [['Ananda 官網沒有公開售價和管理費。', 'Ananda does not publish prices or the common fee.'], ['總價高，預估淨投報約 2.9% 到 3.4%。', 'High prices put the estimated net yield at about 2.9% to 3.4%.'], ['小坪數為主，家庭客群比較少。', 'Mostly small units, with few family tenants.']],
-    verdict: [['Culture Thonglor 適合想要捷運站旁、通羅地址、以小坪數出租給單身外派或上班族的買家。投報率不算高，優勢在出租容易和地段保值；建議和附近同樣小坪數的大樓比較每平方米價格後再決定。', 'Culture Thonglor suits buyers who want a Thong Lo address next to the BTS and plan to let a small unit to single expatriates or professionals. The yield is modest; its strengths are ease of letting and a location that holds value. Compare the price per square metre with similar small units nearby before deciding.']],
+    verdict: [['Culture Thonglor 適合想要捷運站旁、通羅地址、以小坪數出租給單身外派或上班族的買家。投報率不算高，優勢是離 BTS 近、又在通羅；建議和附近同樣小坪數的大樓比較每平方米價格後再決定。', 'Culture Thonglor suits buyers who want a Thong Lo address next to the BTS and plan to let a small unit to single expatriates or professionals. The yield is modest; its strengths are being close to the BTS and in Thong Lo. Compare the price per square metre with similar small units nearby before deciding.']],
   },
 
   'via-61': {
@@ -171,7 +171,7 @@ export default {
     },
     deep: [
       ['On Nut 為什麼是租屋熱門的一站？', 'Why is On Nut such a popular rental stop?', [
-        ['On Nut 是 BTS 素坤逸線上租屋需求最穩定的一站之一。到 Asok 約 15 分鐘，房價和租金都比 Phra Khanong 以西低，Lotus\'s、Big C 和 Century 商場就在站旁，生活機能完整，很受上班族和外國年輕租客歡迎。', 'On Nut is one of the BTS Sukhumvit line\'s most reliable rental stops. Asok is about 15 minutes away, prices and rents are below those west of Phra Khanong, and Lotus\'s, Big C and the Century mall are by the station, so it is popular with office workers and young foreign tenants.'],
+        ['從 On Nut 搭 BTS 到 Asok 約 15 分鐘，房價和租金都比 Phra Khanong 以西低，Lotus\'s、Big C 和 Century 商場就在站旁，生活機能完整，很受上班族和外國年輕租客歡迎。', 'Asok is about 15 minutes from On Nut by BTS, prices and rents are below those west of Phra Khanong, and Lotus\'s, Big C and the Century mall are by the station, so it is popular with office workers and young foreign tenants.'],
       ], [['BTS On Nut', 'BTS On Nut', '約 200 公尺', 'About 200 m'], ['Lotus\'s Sukhumvit 50', 'Lotus\'s Sukhumvit 50', '約 200 公尺', 'About 200 m'], ['Si Rat 快速道路', 'Si Rat Expressway', '約 450 公尺', 'About 450 m'], ['Wells 國際學校 On Nut', 'Wells International School On Nut', '約 1.5 公里', 'About 1.5 km']]],
       ['這個地段有什麼缺點？', 'What are the drawbacks of the location?', [
         ['On Nut 站附近新舊建案非常多，出租競爭激烈，屋況、樓層和家具會影響租金。建案在素坤逸路上，面向大馬路和 BTS 軌道的戶別要注意噪音。', 'On Nut has a great many old and new projects, so competition for tenants is intense, and condition, floor and furniture affect the rent. The project is on Sukhumvit Road, so units facing the road and the BTS track may be noisy.'],
@@ -246,7 +246,7 @@ export default {
       label: ['約 29.5 平方米的 1 房', 'a one-bedroom of about 29.5 sq m'],
       ref: ['Charoen Nakhon 一帶已完工公寓的刊登租金', 'listed rents at completed condos around Charoen Nakhon'],
       basis: [
-        ['Life Charoennakhon-Sathorn 還沒完工，我參考同在河西岸、2025 年完工的 FLO by Sansiri。依 DDproperty 目前的刊登，FLO 24 到 26 平方米的 1 房月租約 14,000 到 16,000 泰銖，32 平方米約 24,000 泰銖；FazWaz 的區域資料顯示，Samre 一帶 1 房的一般行情約 14,100 泰銖。', 'Life Charoennakhon-Sathorn is not yet complete, so Sean looks at FLO by Sansiri, completed in 2025 on the same west bank. DDproperty currently shows FLO one-bedrooms of 24 to 26 sq m at about THB 14,000 to 16,000 a month and 32 sq m at about THB 24,000; FazWaz\'s area data puts a typical one-bedroom around Samre at about THB 14,100.'],
+        ['Life Charoennakhon-Sathorn 已經完工，2026 年 8 月開始交屋。它剛交屋不久，我參考同在河西岸、2025 年完工的 FLO by Sansiri。依 DDproperty 目前的刊登，FLO 24 到 26 平方米的 1 房月租約 14,000 到 16,000 泰銖，32 平方米約 24,000 泰銖；FazWaz 的區域資料顯示，Samre 一帶 1 房的一般行情約 14,100 泰銖。', 'Life Charoennakhon-Sathorn is complete, with handovers from August 2026. As it is so new, Sean looks at FLO by Sansiri, completed in 2025 on the same west bank. DDproperty currently shows FLO one-bedrooms of 24 to 26 sq m at about THB 14,000 to 16,000 a month and 32 sq m at about THB 24,000; FazWaz\'s area data puts a typical one-bedroom around Samre at about THB 14,100.'],
         ['Life 的 1 房約 29.5 平方米，離 BTS Krung Thon Buri 約 600 公尺，一站就到 Saphan Taksin，我抓保守 15,000、中間 16,500、樂觀 18,000 泰銖。', 'Life\'s one-bedroom is about 29.5 sq m and BTS Krung Thon Buri is about 600 m away, one stop from Saphan Taksin, so Sean uses THB 15,000, 16,500 and 18,000.'],
       ],
       feeShort: ['以每月每平方米約 55 泰銖試算（AP 尚未公告）', 'at about THB 55 per sq m a month (not yet published by AP)'],
@@ -264,7 +264,7 @@ export default {
       ]],
     ],
     pros: [['BTS Krung Thon Buri 約 600 公尺，一站到 Saphan Taksin。', 'About 600 m to BTS Krung Thon Buri, one stop from Saphan Taksin.'], ['樓下就是 Gump\'s Cross 商場。', 'Gump\'s Cross mall is downstairs.'], ['AP 的 Life 品牌，總價 369 萬泰銖起。', 'AP\'s Life brand from THB 3.69M.']],
-    cons: [['完工時間官網尚未公布。', 'The completion date has not been published.'], ['河西岸租金比 Sathorn 低。', 'West-bank rents are below Sathorn.']],
+    cons: [['一棟 580 戶同一時期交屋，出租競爭多。', '580 units handed over at around the same time means plenty of rental competition.'], ['河西岸租金比 Sathorn 低。', 'West-bank rents are below Sathorn.']],
     verdict: [['Life Charoennakhon-Sathorn 適合在 Sathorn、Silom 上班、想用比較低的總價住在河岸生活圈的買家，也適合鎖定這類上班族的投資人。挑得到河景的高樓層，出租和轉售時都比較有優勢。', 'Life Charoennakhon-Sathorn suits buyers who work in Sathorn or Silom and want a riverside neighbourhood at a lower price, and investors targeting those workers. A high floor with a river view lets and resells better.']],
   },
 
@@ -276,7 +276,7 @@ export default {
       label: ['35 平方米的 1 房', 'a 35 sq m one-bedroom'],
       ref: ['Rhythm Charoennakhon Iconic 的刊登租金', 'listed rents for Rhythm Charoennakhon Iconic'],
       basis: [
-        ['Rhythm Charoennakhon Iconic 已經完工，平台上已經有出租刊登。Living Insider 上 37 平方米的 1 房刊登月租 32,000 泰銖，換算每平方米約 865 泰銖。它在 ICONSIAM 對面、BTS 金線站旁，是這一區租金最高的大樓之一。', 'Rhythm Charoennakhon Iconic is complete and already has rental listings: a 37 sq m one-bedroom is listed on Living Insider at THB 32,000 a month, about THB 865 per sq m. Opposite ICONSIAM and next to a Gold Line station, it commands some of the highest rents in the area.'],
+        ['Rhythm Charoennakhon Iconic 已經完工，平台上已經有出租刊登。Living Insider 上 37 平方米的 1 房刊登月租 32,000 泰銖，換算每平方米約 865 泰銖。它在 ICONSIAM 對面、BTS 金線站旁，刊登租金比河西岸一般 1 房的行情高。', 'Rhythm Charoennakhon Iconic is complete and already has rental listings: a 37 sq m one-bedroom is listed on Living Insider at THB 32,000 a month, about THB 865 per sq m. Opposite ICONSIAM and next to a Gold Line station, it asks more than a typical one-bedroom on the west bank.'],
         ['刊登價通常比成交價高一點，35 平方米的 1 房我抓保守 26,000、中間 28,000、樂觀 30,000 泰銖。正面河景的戶別租金會更高。', 'Asking rents are usually above agreed rents, so for a 35 sq m one-bedroom Sean uses THB 26,000, 28,000 and 30,000. Units with a full river view let for more.'],
       ],
       feeShort: ['依 FazWaz 資料，每月每平方米約 65 泰銖', 'of about THB 65 per sq m a month according to FazWaz'],
@@ -295,7 +295,7 @@ export default {
     ],
     pros: [['ICONSIAM 對面，BTS 金線站約 100 公尺。', 'Opposite ICONSIAM, about 100 m from a Gold Line station.'], ['頂樓河景泳池和 Iconic Lounge，景觀一流。', 'A river-view rooftop pool and the Iconic Lounge, with first-rate views.'], ['已完工，AP 和三菱地所合作。', 'Complete, built by AP with Mitsubishi Estate.']],
     cons: [['總價高，預估淨投報約 3.2% 到 3.7%。', 'High prices and an estimated net yield of about 3.2% to 3.7%.'], ['ICONSIAM 周邊假日人潮和車流多。', 'Crowds and traffic around ICONSIAM at weekends.']],
-    verdict: [['Rhythm Charoennakhon Iconic 是河西岸最頂級的位置之一，適合想要河景和 ICONSIAM 生活圈的自住買家，也適合重視地段保值的長期持有。它不是高投報的建案，優勢在景觀、品牌和稀缺的位置。', 'Rhythm Charoennakhon Iconic occupies one of the best positions on the west bank. It suits owner-occupiers who want a river view and the ICONSIAM lifestyle, and long-term holders who value a location that holds its worth. It is not a high-yield buy; its strengths are the view, the brand and a scarce site.']],
+    verdict: [['Rhythm Charoennakhon Iconic 在 ICONSIAM 對面、BTS 金線站旁，適合想要河景和 ICONSIAM 生活圈的自住買家，也適合打算長期持有、不急著轉手的人。它不是高投報的建案，優勢在景觀和位置。', 'Rhythm Charoennakhon Iconic stands opposite ICONSIAM, next to a Gold Line station. It suits owner-occupiers who want a river view and the ICONSIAM lifestyle, and long-term holders in no hurry to resell. It is not a high-yield buy; its strengths are the view and the location.']],
   },
 
   'noble-emmerse-phromphong': {
