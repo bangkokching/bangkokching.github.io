@@ -1,5 +1,5 @@
 // Checks sitemap.xml and llms.txt: well-formed, complete, no page twice, sensible dates, no dead links,
-// and one address per page (canonical and og:url match the sitemap, no ?listing= links). Changes nothing.
+// and one address per page (og:url matches the sitemap, no ?listing= links). Changes nothing.
 // (scripts/check-consistency.mjs compares the prices, dates and statuses in llms.txt with the database.)
 // Run after the builders: node scripts/check-sitemap.mjs (needs jsdom)
 import fs from 'fs';
@@ -27,13 +27,13 @@ try {
     if (alt !== 'en,x-default,zh-Hant') errors.push(`sitemap.xml: ${loc} lists the languages ${alt || 'none'}`);
   }
   if (!urls.length) errors.push('sitemap.xml: no addresses');
-  /* one address per page: no parameters in the sitemap, and each page names the address the sitemap gives as its own */
+  /* one address per page: no parameters in the sitemap, and the address a page gives when shared is the one in the sitemap
+     (check-consistency.mjs compares the canonical) */
   for (const loc of urls) {
     if (/[?#]/.test(loc)) { errors.push(`sitemap.xml: ${loc} has a parameter`); continue; }
     if (!loc.startsWith(O + '/') || !fs.existsSync(path.join(root, file(loc)))) continue;
     const h = read(file(loc)), at = re => (h.match(re) || [])[1];
-    const canonical = at(/<link rel="canonical" href="([^"]*)"/), og = at(/<meta property="og:url" content="([^"]*)"/);
-    if (canonical !== loc) errors.push(`${file(loc)}: canonical is ${canonical || 'missing'}, the sitemap has ${loc}`);
+    const og = at(/<meta property="og:url" content="([^"]*)"/);
     if (og && og !== loc) errors.push(`${file(loc)}: og:url is ${og}, the sitemap has ${loc}`);
     if (/<meta name="robots" content="[^"]*noindex/.test(h)) errors.push(`${file(loc)}: noindex, but in the sitemap`);
     /* /?listing=<code> is an old address of a listing: link to its own page, or to /#listing-<code> for the tour. Listing pages are rebuilt hourly
