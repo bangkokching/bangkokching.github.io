@@ -1,4 +1,5 @@
-// Checks sitemap.xml and llms.txt: well-formed, complete, no page twice, sensible dates, no dead links. Changes nothing.
+// Checks sitemap.xml and llms.txt: well-formed, complete, no page twice, sensible dates, no dead links,
+// and one address per page (og:url matches the sitemap, no ?listing= links). Changes nothing.
 // (scripts/check-consistency.mjs compares the prices, dates and statuses in llms.txt with the database.)
 // Run after the builders: node scripts/check-sitemap.mjs (needs jsdom)
 import fs from 'fs';
@@ -26,6 +27,19 @@ try {
     if (alt !== 'en,x-default,zh-Hant') errors.push(`sitemap.xml: ${loc} lists the languages ${alt || 'none'}`);
   }
   if (!urls.length) errors.push('sitemap.xml: no addresses');
+  /* one address per page: no parameters in the sitemap, and the address a page gives when shared is the one in the sitemap
+     (check-consistency.mjs compares the canonical) */
+  for (const loc of urls) {
+    if (/[?#]/.test(loc)) { errors.push(`sitemap.xml: ${loc} has a parameter`); continue; }
+    if (!loc.startsWith(O + '/') || !fs.existsSync(path.join(root, file(loc)))) continue;
+    const h = read(file(loc)), at = re => (h.match(re) || [])[1];
+    const og = at(/<meta property="og:url" content="([^"]*)"/);
+    if (og && og !== loc) errors.push(`${file(loc)}: og:url is ${og}, the sitemap has ${loc}`);
+    if (/<meta name="robots" content="[^"]*noindex/.test(h)) errors.push(`${file(loc)}: noindex, but in the sitemap`);
+    /* /?listing=<code> is an old address of a listing: link to its own page, or to /#listing-<code> for the tour. Listing pages are rebuilt hourly
+       from the sheet, so one added while a pull request is open is only a warning */
+    if (/href="[^"]*[?&](amp;)?listing=/.test(h)) /\/listings\//.test(loc) ? console.log(`warning  ${file(loc)}: links to ?listing=, rebuilt by the next hourly run`) : errors.push(`${file(loc)}: links to ?listing=`);
+  }
 } catch (e) { errors.push('sitemap.xml does not parse: ' + e.message.split('\n')[0]); }
 
 const llms = read('llms.txt');

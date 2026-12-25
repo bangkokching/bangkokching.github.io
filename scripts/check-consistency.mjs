@@ -211,6 +211,7 @@ for (const p of PS.filter(p => hasPrice(p) && p.price_source_type !== 'developer
 /* every page: structured data, canonical, hreflang, pair, links, one click script */
 const ids = f => new Set([...page.get(f).matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 const sitemap = read('sitemap.xml'), locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+const TOURS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'data/listing-pages.json'), 'utf8')).pages));
 for (const [f, s] of page) {
   const u = O + pageUrl(f), en = f.startsWith('en/'), other = en ? f.slice(3) : 'en/' + f;
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { JSON.parse(m[1]); } catch (e) { err(f, 'structured data does not parse: ' + e.message); }
@@ -225,6 +226,8 @@ for (const [f, s] of page) {
     let h = m[1].replace(/&amp;/g, '&'); if (/^(https?:(?!\/\/bangkokching\.com)|mailto:|tel:|data:|javascript:|line:|\$\{)/.test(h) || h.startsWith('//')) continue;
     const x = new URL(h, u); let r = decodeURIComponent(x.pathname).slice(1); if (r === '' || r.endsWith('/')) r += 'index.html';
     if (!page.has(r) && !fs.existsSync(path.join(root, r))) err(f, 'broken link ' + h);
+    /* #listing-<code> on the home page opens that listing's photo tour (index.html); the code must be a listing we have */
+    else if (/^#listing-/.test(x.hash) && /^(en\/)?index\.html$/.test(r)) { if (!TOURS.has(decodeURIComponent(x.hash.slice(9)))) err(f, 'link to the tour of an unknown listing ' + h); }
     else if (x.hash && page.has(r) && !x.search && !ids(r).has(decodeURIComponent(x.hash.slice(1)))) err(f, 'link to a missing part of a page ' + h);
   }
 }
