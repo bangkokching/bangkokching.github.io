@@ -3,6 +3,7 @@
 //  - LINE buttons: one line_click each, a line_message_type from the plan, never the message; the link itself still opens with its message
 //  - GA4's own outbound click measurement never gets to see a LINE message, also when its listener was there before the page's
 //  - the enquiry form and both e-book forms: sent, refused, pressed twice, answered twice, already in the CRM, no answer, reloaded, sent again
+//  - where a visitor came from: UTM and first page reach the CRM from any later page, the CRM only; an old /?listing= link counts one visit, with its source
 //  - ?bc_team=1 marks this browser only, on later pages too, until ?bc_team=0
 // Run: node scripts/test-tracking.mjs (needs jsdom)
 import fs from 'fs';
@@ -15,17 +16,19 @@ let fails = 0, n = 0;
 const ok = (name, good, got) => { n++; if (!good) { fails++; console.log(`ERROR    ${name}: ${JSON.stringify(got)}`); } else if (process.argv.includes('--list')) console.log('ok       ' + name); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/* a page with its own scripts running; seen = the links GA4's outbound measurement would have sent, store = localStorage of an earlier page */
-function open(url, { store = {} } = {}) {
+/* a page with its own scripts running; seen = the links GA4's outbound measurement would have sent, store and session = localStorage and sessionStorage of an earlier page,
+   files = what the page can fetch */
+function open(url, { store = {}, session = {}, referrer = '', files = {} } = {}) {
   const u = new URL(url, O), file = path.join(root, u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname), posts = [], seen = [], timers = [];
-  const dom = new JSDOM(fs.readFileSync(file, 'utf8'), { url: u.href, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: new VirtualConsole().on('jsdomError', e => { if (e.type !== 'not-implemented' && !/Not implemented|parse CSS/i.test(e.message)) ok('script error on ' + url, false, e.message); }), beforeParse(w) {
+  const dom = new JSDOM(fs.readFileSync(file, 'utf8'), { url: u.href, ...(referrer && { referrer }), runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: new VirtualConsole().on('jsdomError', e => { if (e.type !== 'not-implemented' && !/Not implemented|parse CSS/i.test(e.message)) ok('script error on ' + url, false, e.message); }), beforeParse(w) {
     for (const [k, v] of Object.entries(store)) w.localStorage.setItem(k, v);
+    for (const [k, v] of Object.entries(session)) w.sessionStorage.setItem(k, v);
     w.document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.host !== w.location.host && !e.defaultPrevented) seen.push(a.href); });
     w.HTMLFormElement.prototype.submit = function () { posts.push(JSON.parse(this.querySelector('[name=payload]').value)); };
     w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; };
     w.HTMLElement.prototype.scrollIntoView = w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false, addEventListener() {} });
     const real = w.setTimeout; w.setTimeout = (f, ms, ...a) => ms === 30000 ? (timers.push(f), 0) : real.call(w, f, ms, ...a);   /* the form's 30 seconds, run by hand */
-    w.fetch = () => new Promise(() => {}); w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+    w.fetch = f => files[f] ? Promise.resolve({ ok: true, json: async () => files[f] }) : new Promise(() => {}); w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
   } });
   const w = dom.window, ev = name => w.dataLayer.filter(a => a[0] === 'event' && (!name || a[1] === name)).map(a => ({ name: a[1], ...a[2] }));
   return { w, d: w.document, posts, seen, ev, count: k => ev(k).length, timeout: () => timers.pop()(),
@@ -90,8 +93,35 @@ for (const L of ['', '/en']) {
   ok(`${at} not asked for rental management`, box(p).style.display === 'none' && p.posts.length === 1 && p.posts[0].timeline === '', p.posts); p.close();
 }
 
-/* ---- team devices ---- */
 const cfg = p => p.w.dataLayer.filter(a => a[0] === 'config' || a[0] === 'set').map(a => JSON.stringify(a[a.length - 1])).join(), OFF = 'ga-disable-G-R05R8MS127', gone = p => p.w.localStorage.getItem('bc-team');
+/* Enter in a field of step 1 sends the form without the Next button */
+for (const L of ['', '/en']) { const p = open(L + '/'); consult(p); p.d.getElementById('lead').dispatchEvent(new p.w.Event('submit', { cancelable: true })); p.answer({ ok: true });
+  is(`form ${L}/ sent with Enter`, p, { posts: 1, form_start: 1, form_step1: 1, form_step2: 0, form_submit: 1, generate_lead: 1 }); p.close(); }
+
+/* ---- where the visitor came from ---- */
+const session = p => Object.fromEntries(Object.entries(p.w.sessionStorage)), calls = p => p.w.dataLayer.filter(a => a[0] === 'config' || a[0] === 'set').map(a => a[a.length - 1]);
+const lead = p => { consult(p); p.d.getElementById('skip').click(); return p.posts[0].attribution.split('\n'); };
+for (const L of ['', '/en']) {
+  for (const src of ['youtube', 'line', 'facebook', 'instagram', 'threads', 'google']) {
+    let p = open(`${L}/projects/aspire.html?utm_source=${src}&utm_medium=social&utm_campaign=c1&utm_content=c2&utm_term=c3`); const s = session(p); ok(`source ${L} ${src}: GA4 reads the address itself`, JSON.stringify(calls(p)) === '[{}]', calls(p)); p.close();
+    p = open(L + '/', { session: s, referrer: `${O}${L}/projects/aspire.html` }); const a = lead(p);
+    ok(`source ${L} ${src}: UTM and first page reach the CRM`, ['來源：' + src, '媒介：social', '活動：c1', '內容：c2', '關鍵字：c3', `進站頁面：${O}${L}/projects/aspire.html`].every(x => a.includes(x)), a);
+    ok(`source ${L} ${src}: no source written into the events`, !/utm|c1|來源/.test(JSON.stringify(p.ev())), p.ev()); p.close();
+  }
+  let p = open(L + '/faq.html', { referrer: 'https://www.google.com/' }); const s = session(p); p.close(); p = open(L + '/', { session: s, referrer: `${O}${L}/faq.html` }); let a = lead(p);
+  ok(`source ${L} Google without UTM: kept as a site, not given a UTM`, a.includes('進站來源：https://www.google.com') && !a.some(x => /^(來源|媒介)：/.test(x)), a); p.close();
+  p = open(L + '/'); a = lead(p); ok(`source ${L} unknown: nothing is made up`, !a.some(x => /^(來源|媒介|前一頁|進站來源)：/.test(x)), a); p.close();
+
+  /* an old link /?listing=<code>, which the home page sends on to the listing's own page */
+  const pages = JSON.parse(fs.readFileSync(path.join(root, 'data/listing-pages.json'), 'utf8')).pages, code = Object.keys(pages)[0], files = { '/data/listing-pages.json': { pages } }, GA = { 'G-R05R8MS127': {} };
+  p = open(`${L}/?listing=${code}&utm_source=line`, { referrer: 'https://www.facebook.com/', files }); p.w.google_tag_manager = GA; await wait(700);
+  const on = session(p); ok(`old link ${L}: the home page counts nothing`, p.w[OFF] === true && !p.ev().length && on['bc-ref'] === 'https://www.facebook.com/' && JSON.parse(on['bc-land']).l === L + pages[code], [p.ev(), on]); p.close();
+  p = open(L + pages[code] + '?utm_source=line', { session: on, referrer: `${O}${L}/?listing=${code}` }); p.w.google_tag_manager = GA; await wait(600);
+  ok(`old link ${L}: one page_view and property_view, from where the visitor came`, p.count('page_view') === 1 && p.count('property_view') === 1 && p.w[OFF] === false && calls(p).some(x => x.page_referrer === 'https://www.facebook.com/') && !/internal/.test(cfg(p)) && !('bc-ref' in session(p)), [p.ev(), calls(p)]); p.close();
+  p = open(`${L}/?listing=no-such-unit`, { files }); p.w.google_tag_manager = GA; await wait(700); ok(`old link ${L}: a unit without a page stays on the home page and is counted there`, p.count('page_view') === 1 && p.w[OFF] === false && !('bc-ref' in session(p)), [p.ev(), session(p)]); p.close();
+}
+
+/* ---- team devices ---- */
 for (const L of ['', '/en']) {
   let p = open(L + '/faq.html'); ok(`team ${L}: a visitor is not marked`, cfg(p) === '{}' && !p.w[OFF] && !gone(p), cfg(p)); p.close();
   p = open(L + '/projects/aspire.html?utm_source=x&bc_team=1#a'); const held = p.ev().length === 0 && p.w[OFF] === true;
