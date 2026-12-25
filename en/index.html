@@ -1188,7 +1188,7 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   else if(t==='pause')pause(!paused);else if(t==='grid')openGrid();else if(t==='play'){vw.querySelectorAll('video').forEach(v=>v.pause());play(grid.hidden?0:gi)}else if(t==='replay')play(0);else if(t==='share')shareListing(x,m);else if(t==='cont'){end.hidden=true;pause(false);if(i<stop-1)go(i+1);else finish()}else if(t==='gnext')showG(gi+1);else if(t==='gprev')showG(gi-1);
   else if(t==='snd'){muted=!muted;music(!muted);d.querySelectorAll('[data-t=snd]').forEach(b=>{b.textContent=muted?'♫ 靜音':'♫ 音樂';b.classList.toggle('on',!muted);b.setAttribute('aria-label',muted?'開啟背景音樂':'關閉背景音樂')})}});
  d.addEventListener('keydown',e=>{if(!grid.hidden){if(e.key==='ArrowRight')showG(gi+1);else if(e.key==='ArrowLeft')showG(gi-1);return}if(e.key==='ArrowRight')d.querySelector('.tzone.r').click();else if(e.key==='ArrowLeft')d.querySelector('.tzone.l').click()});
- d.addEventListener('close',()=>{clear();music(false);if(/[?&]listing=/.test(location.search))history.replaceState(null,'',location.pathname+'#listings')});
+ d.addEventListener('close',()=>{clear();music(false);if(location.hash.startsWith('#listing-'))history.replaceState(null,'',location.pathname+'#listings')});
  /* browsing photos (or a paused tour) with no action for 3 minutes: invite them to LINE */
  const IDLE=180000;let act=Date.now();const poke=()=>{act=Date.now()};
  ['pointerdown','keydown','wheel','touchstart'].forEach(k=>d.addEventListener(k,poke,{passive:true}));
@@ -1209,10 +1209,13 @@ const TOUR=(()=>{const d=el('tour'),tv=el('tv'),st=el('tstage'),bar=el('tbar'),c
   ['tline','tg-line','tend-ask'].forEach(id=>Object.assign(el(id).dataset,{inq:'line',pid:x.code,ptype:m==='sale'?'resale':'rental',pname:x.n}));window.pview&&pview(x.code,m==='sale'?'resale':'rental',x.n);el('tend-p').textContent=`加小靖 LINE，傳物件編號 ${x.code}，幫你安排看屋、問最新價格。`;
   clear();clock=0;last=0;act=Date.now();if(!d.open)d.showModal();raf=requestAnimationFrame(tick);play(0);if(!muted)music(true);
   track('listing_tour_open',{listing_code:x.code,mode:m,photos:ph.length});
-  history.replaceState(null,'','?listing='+encodeURIComponent(x.code)+'#listings')}};
+  history.replaceState(null,'',location.pathname+'#listing-'+encodeURIComponent(x.code))}};
 })();
-/* every listing has its own link: https://bangkokching.com/?listing=<物件編號> opens it directly */
-const linkOf=x=>location.origin+location.pathname+'?listing='+encodeURIComponent(x.code);
+/* the address of a listing is its own page (listings/sale|rent/…, data/listing-pages.json); that is what gets shared. The tour on this page is
+   #listing-<物件編號>: search engines ignore what follows a #, so it never becomes a second address of the same listing. A listing too new to have
+   its page yet (they are built hourly) is shared as #listing-… */
+const EN=/^\/en(\/|$)/.test(location.pathname)?'/en':'',pageOf=c=>{const k=Object.keys(PG).find(k=>k.toLowerCase()===c.toLowerCase());return k?EN+PG[k]:''};
+const linkOf=x=>location.origin+(pageOf(x.code)||location.pathname+'#listing-'+encodeURIComponent(x.code));
 window.btoast=msg=>{const host=el('tour').open?el('tour'):document.body;const t=document.createElement('div');t.className='btoast';t.textContent=msg;host.appendChild(t);setTimeout(()=>t.remove(),2600)};
 const shareListing=(x,m)=>{const url=linkOf(x),price=m==='sale'?`${wan(x.price)}泰銖`:`฿${x.price.toLocaleString()}／月`,text=`${x.n}｜${price}｜物件編號 ${x.code}`;
  track('listing_share',{listing_code:x.code,mode:m});
@@ -1227,9 +1230,13 @@ el('ls-mode').addEventListener('click',e=>{const b=e.target.closest('button');if
 ['ls-q','ls-area','ls-type','ls-sort'].forEach(id=>el(id).addEventListener(id==='ls-q'?'input':'change',()=>{shown=12;draw()}));
 el('ls-more').addEventListener('click',()=>{shown+=12;draw()});
 let started=false;const start=()=>{if(!started){started=true;go()}};
-{const want=(new URLSearchParams(location.search).get('listing')||decodeURIComponent((location.hash.match(/^#listing-(.+)$/)||[])[1]||'')).trim().toLowerCase();
- if(want)(async()=>{started=true;await Promise.all([badp,albp,covp,pgp]);let hit=null;
-  for(const mm of ['sale','rent']){try{const f=(await load(mm)).find(x=>x.code.toLowerCase()===want);if(f){hit=f;if(mm!==mode){mode=mm;el('ls-mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mm))}break}}catch(e){}}
+/* links shared before 2026-12-26 look like /?listing=<物件編號>: go on to the listing's own page, keeping any other parameters (utm_…). GitHub Pages
+   cannot send a 301, and Google counts this as a redirect too. Without a page for it, the listing opens here as before. */
+{const qs=new URLSearchParams(location.search),old=(qs.get('listing')||'').trim(),want=(old||decodeURIComponent((location.hash.match(/^#listing-(.+)$/)||[])[1]||'')).trim().toLowerCase();
+ if(want)(async()=>{started=true;
+  if(old){await pgp;const to=pageOf(old);if(to){qs.delete('listing');const rest=qs.toString();location.replace(to+(rest?'?'+rest:''));return}}
+  await Promise.all([badp,albp,covp,pgp]);let hit=null;
+  for(const mm of ['sale','rent']){try{const f=(await load(mm)).find(x=>x.code.toLowerCase()===want&&!(x.pic&&BADPIC.has(x.pic)));if(f){hit=f;if(mm!==mode){mode=mm;el('ls-mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mm))}break}}catch(e){}}
   if(hit&&!photos(hit))el('ls-q').value=hit.code;
   await go();el('listings').scrollIntoView();
   if(!hit){btoast('這個物件已經成交或下架了，歡迎看看其他物件');history.replaceState(null,'',location.pathname+'#listings');return}
@@ -1248,7 +1255,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){setM(fa
 /* keep a #section link on target while content above it (listings, images) loads */
 {
 let moved=false;const stop=()=>{moved=true};['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,stop,{passive:true}));
-const align=()=>{const h=location.hash.slice(1);if(moved||!h||h.startsWith('p-'))return;const t=document.getElementById(h==='contact'&&innerWidth<=820?'lead':h);if(t)t.scrollIntoView({behavior:'instant',block:'start'})};
+const align=()=>{const h=location.hash.slice(1).replace(/^listing-.*/,'listings');if(moved||!h||h.startsWith('p-'))return;const t=document.getElementById(h==='contact'&&innerWidth<=820?'lead':h);if(t)t.scrollIntoView({behavior:'instant',block:'start'})};
 window.realign=align;
 addEventListener('load',()=>{align();[600,1500,2600,4000].forEach(ms=>setTimeout(align,ms))});
 addEventListener('hashchange',()=>{moved=false;[400,1200].forEach(ms=>setTimeout(align,ms))});
