@@ -566,7 +566,7 @@ export default {
       ['接駁車往返 BTS Krung Thon Buri', 'Shuttle to BTS Krung Thon Buri'],
     ],
     specs: [
-      ['地址', 'Address', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600（1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600）', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600 (1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600)'],
+      ['地址', 'Address', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600 (1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600)', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600 (1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600)'],
       ['基地', 'Land', '約 3-1-61.2 萊', 'About 3-1-61.2 rai'],
       ['規模', 'Buildings', '1 棟，28 層', '1 tower, 28 storeys'],
       ['總戶數', 'Units', '459 戶住宅＋2 間店面，停車位約 63%（不含併排）', '459 homes + 2 shops, parking for about 63% (excluding tandem)'],
