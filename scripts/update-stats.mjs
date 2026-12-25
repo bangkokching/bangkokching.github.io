@@ -30,8 +30,10 @@ try {
     for (const m of x.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[\s\S]*?views="(\d+)"/g)) out.videos[m[1]] = +m[2];
     try {
       const h = await get(`https://www.youtube.com/channel/${CH}?hl=zh-TW`, { 'Accept-Language': 'zh-TW' }).then(r => r.text());
-      const m = h.match(/"(?:content|simpleText)":"([\d.,]+)\s*(萬)?\s*位訂閱者"/);
-      console.log('subscriber text:', m ? m[0] : 'not found');
+      // YouTube has used "1160 位訂閱者" and, since December 2026, "1,180位訂閱者、24 部影片" in accessibilityLabel
+      const m = h.match(/"(?:content|simpleText|accessibilityLabel)":"([\d.,]+)\s*(萬)?\s*位訂閱者(?:、[^"]*)?"/);
+      // the ::warning:: line shows on the workflow run's page, so a new YouTube format doesn't go unnoticed
+      console.log(m ? 'subscriber text: ' + m[0] : '::warning::YouTube subscriber count not found on the channel page, keeping ' + out.subscribers);
       if (m) out.subscribers = Math.round(parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1e4 : 1));
     } catch (e) { console.warn('subscribers:', e.message, e.cause && (e.cause.code || e.cause.message)); }
     out.source = 'rss';
