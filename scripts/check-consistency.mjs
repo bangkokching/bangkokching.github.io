@@ -1,5 +1,6 @@
 // Checks the built site against data/properties.json and itself. Prints every problem and exits 1 when there is one. Changes nothing.
 //  - each project page, area page, project card, home page card and llms.txt: price, price source, sales status, checked date
+//  - listing pages: the photo tour button opens the home page of the same language, listing number, photo viewer, share button
 //  - structured data parses, and its prices and breadcrumbs match the page
 //  - canonical and hreflang on every page, Chinese and English pairs, sitemap, internal links
 //  - every video in the structured data has a publishing time with a time zone, the one in data/videos.json
@@ -18,6 +19,7 @@ import { areaName, projectName } from './db-render.mjs';
 import { HAND, yieldOf, pct, num, range } from './yield-model.mjs';
 import C from './project-pages/new-batch.mjs';
 import X from './project-pages/extra.mjs';
+import { checkListingPage } from './listing-page-check.mjs';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname), O = 'https://bangkokching.com';
 const DB = loadProperties(), PS = listed(DB), errors = [], warnings = [];
@@ -115,8 +117,9 @@ const sentences = t => t.split(/[。！？]|[.!?](?= |$)/);
 const faqOf = f => [...doc(f).querySelectorAll('.faq details')].map(d => { const q = d.querySelector('summary'); return [text(q), sq([...d.childNodes].filter(n => n !== q).map(n => n.textContent).join(' '))]; });
 const ldFaq = f => { const out = []; for (const m of page.get(f).matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let o; try { o = JSON.parse(m[1]); } catch { continue; }
   (function look(v) { if (!v || typeof v !== 'object') return; if (v['@type'] === 'FAQPage') for (const q of v.mainEntity || []) out.push([sq(q.name), sq(String(q.acceptedAnswer?.text).replace(/<[^>]+>/g, ''))]); Object.values(v).forEach(look); })(o); } return out; };
-/* amounts of money (5,000 baht and up) and percentages, in one form for both languages: 319 萬 = THB 3.19M = 3,190,000 */
-const amounts = (t, en) => { const out = new Set(pcts(t)); t = t.replace(/฿/g, '').replace(/ ?多萬/g, ' 萬').replace(/(\d+(?:\.\d+)?) ?億/g, (_, n) => +(n * 1e4).toFixed(2) + ' 萬');
+/* amounts of money (5,000 baht and up) and percentages, in one form for both languages: 319 萬 = THB 3.19M = 3,190,000,
+   and 2 萬 5,000 = 25,000, one amount and not two */
+const amounts = (t, en) => { const out = new Set(pcts(t)); t = t.replace(/฿/g, '').replace(/(\d+) ?萬 ?([1-9],\d{3})(?![\d,]| ?萬)/g, (_, a, b) => (a * 1e4 + +b.replace(',', '')).toLocaleString('en-US')).replace(/ ?多萬/g, ' 萬').replace(/(\d+(?:\.\d+)?) ?億/g, (_, n) => +(n * 1e4).toFixed(2) + ' 萬');
   for (const m of t.matchAll(/([一二兩三四五六七八九])成(?!交|本|為|熟|屋|立|長|家)/g)) out.add({ 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }[m[1]] * 10 + '%');
   for (const m of t.matchAll(/([六七八九])折/g)) out.add({ 六: 6, 七: 7, 八: 8, 九: 9 }[m[1]] * 10 + '%');
   const add = n => { n = Math.round(n); if (n >= 5000) out.add(String(n)); };
@@ -230,6 +233,12 @@ for (const [f, s] of page) {
     else if (/^#listing-/.test(x.hash) && /^(en\/)?index\.html$/.test(r)) { if (!TOURS.has(decodeURIComponent(x.hash.slice(9)))) err(f, 'link to the tour of an unknown listing ' + h); }
     else if (x.hash && page.has(r) && !x.search && !ids(r).has(decodeURIComponent(x.hash.slice(1)))) err(f, 'link to a missing part of a page ' + h);
   }
+}
+/* listing pages, both languages: the same check build-listings.mjs runs before it writes them */
+for (const [code, zhPath] of Object.entries(JSON.parse(read('data/listing-pages.json')).pages)) for (const en of [false, true]) {
+  const f = (en ? 'en' : '') + zhPath, rel = f.replace(/^\//, '');
+  if (!page.has(rel)) err(rel, `listing ${code} has no page`);
+  else checkListingPage({ html: page.get(rel), en, code, zhPath }).forEach(b => err(rel, b));
 }
 for (const l of locs) if (!page.has((l.slice(O.length + 1).replace(/\/$|^$/, m => m + 'index.html')))) err('sitemap.xml', 'no page for ' + l);
 

@@ -16,6 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { translatePage, hreflang } from './build-en.mjs';
+import { checkListingPage } from './listing-page-check.mjs';
 import { AREA_LISTINGS, areaOf, summary, injectAreaListings } from './area-listings.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
@@ -345,6 +346,7 @@ const main = async () => {
   }
 
   const out = new Map(); // file → html
+  const problems = []; // what checkListingPage finds; the pages are only written when there is nothing
   const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
   const shareBtn = (x, en) => `<button type="button" class="shr" data-u="${x.zhPath}" data-c="${esc(x.code)}" data-t="${esc(x.n + '｜' + priceOf(x, en))}" aria-label="${en ? `Share the link to ${esc(x.n)}` : `分享 ${esc(x.n)} 的連結`}">🔗 ${en ? 'Share' : '分享'}</button>`;
   const card = (x, en) => `<div class="lcw"><a class="lc" href="${x.zhPath}">${x.photos[0] ? `<img src="${esc(img(x, 0, 480, 300))}" alt="${esc(x.n)}" loading="lazy" width="480" height="300">` : `<span class="noimg">${en ? 'Photos on request' : 'LINE 索取照片'}</span>`}<div><b>${esc(x.n)}</b><span class="pr">${esc(priceOf(x, en))}</span><small>${[x.area, typeOf(x.type, en), x.size ? x.size + (en ? ' sq m' : ' ㎡') : ''].filter(Boolean).map(esc).join(' · ')}</small></div></a>${shareBtn(x, en)}</div>`;
@@ -418,15 +420,17 @@ d.addEventListener('close',()=>{im.removeAttribute('src')})})()</script>` : ''}
   : `${esc(x.n)} 位於曼谷 ${esc(x.area)}，這間${esc(ty)}室內 ${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? `，位在 ${esc(x.fl)} 樓` : ''}，${sale ? '售價' : '月租'} ${esc(pr)}。物件狀態變動很快，用 LINE 傳物件編號 ${esc(x.code)} 給小靖，就能確認是否還在、索取格局圖或預約看房。`}</p>
 ${profile(x, en)}
 ${market(x, en)}
-<div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row">${lineBtn(LINEMSG(ask), en ? 'Book a viewing on LINE' : 'LINE 預約看房', 'listing_box', true)}${sale ? `<a class="btn b-gold" href="${form('listing_box')}" data-inq="form" data-cta="listing_box">${en ? 'Ask about this unit' : '填表詢問這間'}</a>` : ''}${x.photos.length || x.videos ? `<a class="btn b-ghost" href="/#listing-${encodeURIComponent(x.code)}">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
+<div class="cta"><b>${en ? 'Interested in this unit?' : '對這間有興趣？'}</b><p>${en ? `Send the listing number on LINE and Sean's team will reply with details and viewing times.` : '用 LINE 傳物件編號，小靖團隊會回覆詳細資料與可看房時間。'}</p><div class="row">${lineBtn(LINEMSG(ask), en ? 'Book a viewing on LINE' : 'LINE 預約看房', 'listing_box', true)}${sale ? `<a class="btn b-gold" href="${form('listing_box')}" data-inq="form" data-cta="listing_box">${en ? 'Ask about this unit' : '填表詢問這間'}</a>` : ''}${x.photos.length || x.videos ? `<a class="btn b-ghost" href="${en ? '/en/' : '/'}#listing-${encodeURIComponent(x.code)}">${en ? (x.videos ? '▶ Video tour & all photos' : 'All photos') : (x.videos ? '▶ 看房影片與全部照片' : '看全部照片')}</a>` : ''}</div></div>
 ${sale ? OWN_LINE(en) : ''}
 ${same.length ? `<h2>${en ? `More units at ${esc(x.n)}` : `${esc(x.n)} 其他物件`}</h2><div class="lgrid">${same.map(y => card(y, en)).join('')}</div>` : ''}
 ${near.length ? `<h2>${en ? `More ${sale ? 'for sale' : 'for rent'} nearby` : `附近其他${sale ? '出售' : '出租'}物件`}</h2><div class="lgrid">${near.map(y => card(y, en)).join('')}</div>` : ''}
 ${x.ag ? `<p class="vcap"><a href="/areas/${x.ag}.html" style="color:var(--gold);font-weight:700">${en ? `See the ${esc(AREA_LISTINGS[x.ag].en)} area guide: transport, amenities, rents and projects →` : `看 ${esc(AREA_LISTINGS[x.ag].name)} 區域指南：交通、生活機能、租金與建案 →`}</a></p>` : ''}
 <p><a href="/listings/">${en ? '← All Bangkok listings' : '← 看全部曼谷物件'}</a></p>
 </article></main>`;
-      out.set(path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1)), page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body, mbar,
+      const file = path.join(L === 'en' ? 'en' : '', x.zhPath.slice(1));
+      out.set(file, page({ zhPath: x.zhPath, lang: L, title, desc, image: x.photos[0] ? x.photos[0] + '=w1200-h630-c' : '', ld, body, mbar,
         item: { id: x.code, type: sale ? 'resale' : 'rental', name: x.n, area: x.ag || undefined } }));
+      for (const b of checkListingPage({ html: out.get(file), en, code: x.code, zhPath: x.zhPath, media: !!(x.photos.length || x.videos) })) problems.push(`${file}: ${b}`);
     }
 
     // index of all listings, grouped by sale / rent, then area
@@ -446,6 +450,13 @@ ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.
 <div class="cta"><b>${en ? `Didn't find the right one?` : '沒看到適合的？'}</b><p>${en ? 'Tell Sean your budget, area and unit type on LINE: the team also has units that are not listed here.' : '在 LINE 告訴小靖預算、區域和房型，團隊還有很多沒有放上網站的物件。'}</p><div class="row"><a class="btn b-line" href="https://line.me/R/ti/p/@bkkhouse" target="_blank" rel="noopener">${en ? 'Ask Sean on LINE' : 'LINE 請小靖幫我找'}</a></div></div>
 </div></main>`;
     out.set(path.join(en ? 'en' : '', 'listings/index.html'), page({ zhPath: '/listings/', lang: L, title, desc, image: ORIGIN + '/img/sean-grey.jpg', ld, body }));
+  }
+
+  // a wrong link or a missing button never goes online: stop here and keep the pages of the last build (::error:: shows on the workflow run)
+  if (problems.length) {
+    problems.forEach(b => console.log('ERROR    ' + b));
+    console.log(`::error title=Listing pages not updated::${problems.length} problems, first: ${problems[0]}`);
+    throw new Error('listing pages failed their check, nothing written');
   }
 
   // write, and remove pages of listings that are gone
