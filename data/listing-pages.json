@@ -61,7 +61,6 @@
   "KBY33801": "/listings/rent/kby33801.html",
   "LAK4619": "/listings/rent/lak4619.html",
   "LAK4620": "/listings/rent/lak4620.html",
-  "LAH33902": "/listings/rent/lah33902.html",
   "LAH33912": "/listings/rent/lah33912.html",
   "LAH33914": "/listings/rent/lah33914.html",
   "LCS65601": "/listings/rent/lcs65601.html",
@@ -898,19 +897,6 @@
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/lak4620.html",
    "img": "/img/listings/94ad84692fc914b8-480x300.webp",
-   "slug": "rama9"
-  },
-  {
-   "code": "LAH33902",
-   "mode": "rent",
-   "n": "Life Asoke Hype",
-   "area": "Rama 9",
-   "ty": "1 房 1 衛",
-   "size": 30,
-   "price": 17000,
-   "pr": "฿17,000／月",
-   "zhPath": "/listings/rent/lah33902.html",
-   "img": "/img/listings/cadc66869e9a5c8b-480x300.webp",
    "slug": "rama9"
   },
   {
