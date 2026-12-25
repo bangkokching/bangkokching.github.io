@@ -56,6 +56,12 @@
    "groups": ["where"],
    "params": ["destination"]
   },
+  "rental_listing_entry_click": {
+   "stage": "next_step",
+   "when": "A click towards the rental units: a link to the rental part of the listings, the rental tab on the home page (each switch to it), or a link to one rental unit. page_type says from where (home, listings, listing, area) and property_id which unit, (none) for the list. Links to rentals and resale units together are not counted. Opening the unit is property_view; not a contact and not a lead. Sent since Phase 6.4",
+   "groups": ["where"],
+   "params": ["destination", "property_id", "property_type"]
+  },
   "line_click": {
    "stage": "contact_intent",
    "when": "Any LINE button. The visitor opened LINE; whether a message was sent is only known in LINE. On the search page filters holds the search on screen. line_message_type is the kind of button (keyword: a button that sends a code such as 123 for the e-book). The message itself is never sent",

@@ -2,6 +2,7 @@
 // dataLayer here, and the CRM is a stand-in that answers what each case needs. So this is not a test of the real CRM or of the GA4 account.
 //  - LINE buttons: one line_click each, a line_message_type from the plan, never the message; the link itself still opens with its message
 //  - GA4's own outbound click measurement never gets to see a LINE message, also when its listener was there before the page's
+//  - rental units: one rental_listing_entry_click on the way in, one property_view, and LINE clicks with the unit's number
 //  - the enquiry form and both e-book forms: sent, refused, pressed twice, answered twice, already in the CRM, no answer, reloaded, sent again
 //  - where a visitor came from: UTM and first page reach the CRM from any later page, the CRM only; an old /?listing= link counts one visit, with its source
 //  - ?bc_team=1 marks this browser only, on later pages too, until ?bc_team=0
@@ -59,6 +60,29 @@ for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
 /* every LINE button of every page gets a type from the plan */
 { const src = fs.readFileSync(path.join(root, 'scripts/click-events.js'), 'utf8'), line = src.slice(src.indexOf('function lineType')), used = [...line.matchAll(/'([a-z_]+)'/g)].map(m => m[1]).filter(x => !['new_project', 'search'].includes(x) && /_|calculator|keyword|other/.test(x));
   ok('line_message_type: code and plan have the same values', [...new Set(used)].sort().join() === [...TYPES].sort().join(), used); }
+
+/* ---- rental units: the way in, the unit, LINE ---- */
+{ const units = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'data/listing-pages.json'), 'utf8')).pages).filter(([, u]) => u.startsWith('/listings/rent/')), [code, page] = units[0], NAME = 'rental_listing_entry_click';
+  for (const [c, u] of units) if (u.match(/([^/]+)\.html$/)[1].toUpperCase() !== c) console.log(`warning  ${u}: ${NAME} will call this unit by its file name, not ${c}`);
+  for (const L of ['', '/en']) {
+    const go = (from, find, want) => { const p = open(L + from), a = find(p), at = `rental ${L}${from} ${JSON.stringify(want)}`; if (!a) { ok(at, false, 'link not found'); p.close(); return; }
+      a.addEventListener('click', e => e.preventDefault()); const n = p.ev().length; click(p, a); const e = p.ev().slice(n);
+      ok(at, e.length === (want ? 1 : 0) && (!want || e[0].name === NAME && e[0].property_type === 'rental' && e[0].page_path === L + from && Object.entries(want).every(([k, v]) => e[0][k] === v)), e); p.close(); };
+    const list = { property_id: '(none)', destination: '/listings/' }, link = p => [...p.d.querySelectorAll('a.lc')].find(a => a.pathname.replace(/^\/en/, '').startsWith('/listings/rent/')), to = u => { const p = open(L + u), a = link(p), d = a && a.pathname.replace(/^\/en/, ''); p.close(); return { destination: d, property_id: (units.find(x => x[1] === d) || [])[0] }; };
+    go('/', p => p.d.querySelector('header a[href$="listings/#rent"]'), { page_type: 'home', cta_location: 'header', ...list });
+    go('/', p => p.d.querySelector('#ls-mode [data-m=rent]'), { page_type: 'home', cta_location: 'section_listings', property_id: '(none)' });
+    go('/', p => p.d.querySelector('#ls-mode [data-m=sale]'), null);
+    go('/', p => p.d.querySelector('header a[href$="listings/#sale"]'), null);
+    go('/listings/', p => p.d.querySelector(`a.lc[href$="${page}"]`), { page_type: 'listings', destination: page, property_id: code });
+    go('/listings/', p => p.d.querySelector('a.lc[href*="/listings/sale/"]'), null);
+    go('/areas/rama4.html', link, { page_type: 'area', area_id: 'rama4', ...to('/areas/rama4.html') });
+    go(page, link, { page_type: 'listing', ...to(page) });
+    const p = open(L + page), v = p.ev('property_view'); ok(`rental ${L} unit: one view, its own number`, v.length === 1 && v[0].property_id === code && v[0].property_type === 'rental' && !p.count(NAME), v);
+    const b = [...p.d.querySelectorAll('a[data-inq=line]')]; ok(`rental ${L} unit: has LINE buttons`, b.length > 0, b.length);
+    for (const a of b) { const n = p.ev().length; click(p, a); const e = p.ev().slice(n), one = e.find(x => /^(property_inquiry|appointment_click)$/.test(x.name)) || {}, l = e.find(x => x.name === 'line_click') || {};
+      ok(`rental ${L} unit: ${a.dataset.cta} is one line_click and one enquiry about the unit`, e.length === 2 && l.line_message_type === 'listing_inquiry' && l.page_path === L + page && one.property_id === code && one.property_type === 'rental' && one.method === 'line' && !/oaMessage/.test(JSON.stringify(e)), e); }
+    p.close();
+  } }
 
 /* ---- forms ---- */
 const consult = p => { const f = p.d.getElementById('lead'); f.dispatchEvent(new p.w.Event('focusin', { bubbles: true })); for (const k of ['service', 'budget', 'timeline', 'app']) f.querySelector(`input[name=${k}]`).click(); for (const [i, v] of [['f-name', 'SECRETNAME'], ['f-line', 'SECRETLINE'], ['f-phone', '0812345678'], ['f-email', 'secret@example.com'], ['f-note', 'SECRETNOTE']]) p.d.getElementById(i).value = v; };

@@ -12,7 +12,7 @@ const CLICK = src('click-events.js'), PEV = src('property-events.js'), SETUP = s
 /* the set-up lines in the head, whatever version a page has */
 const SETUP_RE = /gtag\('js', new Date\(\)\);[\s\S]*?gtag\('config', 'G-R05R8MS127'[^\n]*\);/;
 /* from the click listener to the end of its script element or, on the home page, to the next comment block */
-const CLICK_RE = /document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest&&e\.target\.closest\('a,button'\);[\s\S]*?\n\},true\);(?:\nfunction where\(a,h,o\)\{[\s\S]*?\n return o\})?(?:\nfunction lineType\([^\n]*\n[^\n]*\n[^\n]*\})?/;
+const CLICK_RE = /document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest&&e\.target\.closest\('a,button'\);[\s\S]*?\n\},true\);(?:\nfunction rentalEntry\([^\n]*)?(?:\nfunction where\(a,h,o\)\{[\s\S]*?\n return o\})?(?:\nfunction lineType\([^\n]*\n[^\n]*\n[^\n]*\})?/;
 const PEV_RE = /\/\* property events for GA4[\s\S]*?\},true\)\}\)\(\);/;
 
 /* what happens after a click on a LINE link, whatever version a page has */
