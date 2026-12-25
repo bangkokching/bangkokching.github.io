@@ -8,7 +8,7 @@
  "events": {
   "page_view": {
    "stage": "visit",
-   "when": "GA4 sends it by itself when a page opens. With 'page changes based on browser history events' switched on it also fires each time a search filter changes, because the filters go in the address",
+   "when": "GA4 sends it by itself when a page opens. An old listing link (/?listing=) counts once, on the listing's own page, with the site the visitor came from. With 'page changes based on browser history events' switched on it also fires each time a search filter changes, because the filters go in the address",
    "automatic": true
   },
   "project_view": {
@@ -101,7 +101,7 @@
   },
   "form_step1": {
    "stage": "form",
-   "when": "Step 1 of the enquiry form is filled in correctly, once per page. Sent since 2026-12-05. Since 2026-12-24 step 1 also asks buyers for the purchase time, so compare rates before and after that date with care",
+   "when": "Step 1 of the enquiry form is filled in correctly, once per page, also when the visitor sends it with the Enter key (missing before Phase 6.2). Sent since 2026-12-05. Since 2026-12-24 step 1 also asks buyers for the purchase time, so compare rates before and after that date with care",
    "groups": ["form"]
   },
   "form_step2": {
@@ -292,6 +292,24 @@
    "scope": "event",
    "requested_before_phase_5": false,
    "answers": "Which kind of LINE button: project, unit, calculator, search, e-book code, general or add friend"
+  },
+  {
+   "parameter": "service",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "What a form was about: investment, own home or rental management"
+  },
+  {
+   "parameter": "property_type",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "New project, company resale unit or rental unit, for views and enquiries"
+  },
+  {
+   "parameter": "property_id",
+   "scope": "event",
+   "requested_before_phase_5": false,
+   "answers": "Which unit: project_id is (none) for resale and rental units"
   },
   {
    "parameter": "section_id",
