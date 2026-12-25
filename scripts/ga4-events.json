@@ -8,7 +8,7 @@
  "events": {
   "page_view": {
    "stage": "visit",
-   "when": "GA4 sends it by itself when a page opens. An old listing link (/?listing=) counts once, on the listing's own page, with the site the visitor came from. With 'page changes based on browser history events' switched on it also fires each time a search filter changes, because the filters go in the address",
+   "when": "GA4 sends it by itself when a page opens. An old listing link (/?listing=) counts once, on the listing's own page, with the site the visitor came from; so does a Chinese page that goes on to its English twin. With 'page changes based on browser history events' switched on it also fires each time a search filter changes, because the filters go in the address",
    "automatic": true
   },
   "project_view": {
