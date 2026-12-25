@@ -29,6 +29,7 @@ export default {
       ['規模', 'Buildings', 'A 棟 34 層、B 棟 35 層，C 棟 17 層停車樓', 'Building A 34 storeys, Building B 35 storeys, Building C 17-storey car park'],
       ['總戶數', 'Units', '1,274 戶（A 棟 634、B 棟 640）＋1 間店面，停車約 40%', '1,274 units (A 634, B 640) + 1 shop, parking for about 40%'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，27 到 45 平方米，各有挑高版本', '1-bed, 1-bed Plus and 2-bed, 27 to 45 sq m, each with a high-ceiling version'],
+      ['完工', 'Completion', '官網尚未公布；整體工程進度 89.55%（AP 官網 2026 年 12 月 16 日更新）', 'Not yet published; overall construction 89.55% (AP, updated 16 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '27–30 平方米（1 房 1 衛）', '27–30 sq m (1 bed, 1 bath)'],
@@ -90,7 +91,7 @@ export default {
       ]],
     ],
     pros: [['總價 319 萬泰銖起，在 Rama 9 生活圈裡門檻低。', 'From THB 3.19M, a low entry price for the Rama 9 area.'], ['有 4.45 米挑高戶型。', '4.45 m high-ceiling units.'], ['三層頂樓公設 3,940 平方米，24 小時開放。', 'Three rooftop floors of facilities covering 3,940 sq m, open 24 hours.']],
-    cons: [['離 MRT Huai Khwang 約 750 公尺。', 'About 750 m from MRT Huai Khwang.'], ['全案 1,274 戶，出租競爭多。', '1,274 units means plenty of rental competition.'], ['完工時間官網沒有公布。', 'The completion date has not been published.']],
+    cons: [['離 MRT Huai Khwang 約 750 公尺。', 'About 750 m from MRT Huai Khwang.'], ['全案 1,274 戶，出租競爭多。', '1,274 units means plenty of rental competition.'], ['官網還沒公布完工時間，目前整體工程進度 89.55%。', 'No completion date published yet; overall construction stands at 89.55%.']],
     verdict: [['Aspire Huai Khwang 適合想用 300 萬泰銖出頭、住在 Rama 9 新 CBD 旁邊的自住買家，也適合鎖定學生和上班族的小坪數投資人。挑高戶型是它和附近建案最大的差別，看樣品屋時可以比較一般和挑高兩種。', 'Aspire Huai Khwang suits owner-occupiers who want to live beside the new Rama 9 CBD for just over THB 3M, and small-unit investors targeting students and office workers. The high-ceiling units are what set it apart, so compare both versions at the show unit.']],
   },
 
@@ -111,11 +112,12 @@ export default {
       ['官網有 8 個 360° 導覽，含 Loft 和 2 房樣品屋', '8 360° tours on the developer\'s site, including loft and two-bedroom show units'],
     ],
     specs: [
-      ['地址', 'Address', 'Rama 9 路一帶，近 MRT Phra Ram 9', 'Off Rama 9 Road, near MRT Phra Ram 9'],
+      ['地址', 'Address', 'Rama 9 路，Huai Khwang 區', 'Rama 9 Road, Huai Khwang'],
       ['基地', 'Land', '約 1,600 平方米', 'About 1,600 sq m'],
       ['規模', 'Buildings', '1 棟高樓，公設在 22 樓與 27 到 29 樓', '1 tower, with facilities on the 22nd and 27th to 29th floors'],
       ['總戶數', 'Units', '311 戶', '311 units'],
       ['房型', 'Unit types', '1 房、Loft 挑高 1 房、2 房', '1-bed, double-height loft 1-bed and 2-bed'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '1A 約 28 平方米、1D 約 35.25 平方米', 'Type 1A about 28 sq m, 1D about 35.25 sq m'],
@@ -168,7 +170,7 @@ export default {
       label: ['約 28 平方米的 1 房', 'a one-bedroom of about 28 sq m'],
       ref: ['MRT Rama 9 站附近已完工公寓的刊登租金', 'listed rents at completed condos near MRT Rama 9'],
       basis: [
-        ['The Base Urban Rama 9 還沒完工，我參考同在 MRT Rama 9 站附近、已完工的 Life Asoke Rama 9。依 FazWaz 的刊登，32 平方米的 1 房月租約 23,000 泰銖、40 平方米約 25,000 泰銖，換算每平方米約 625 到 720 泰銖；Huai Khwang 一帶 1 房的一般行情約 15,000 泰銖。', 'The Base Urban Rama 9 is not yet complete, so Sean looks at Life Asoke Rama 9, a completed project near MRT Rama 9. FazWaz listings show a 32 sq m one-bedroom at about THB 23,000 a month and 40 sq m at about THB 25,000, about THB 625 to 720 per sq m; a typical one-bedroom in Huai Khwang is about THB 15,000.'],
+        ['The Base Urban Rama 9 已經完工，我參考同在 MRT Rama 9 站附近、已完工的 Life Asoke Rama 9。依 FazWaz 的刊登，32 平方米的 1 房月租約 23,000 泰銖、40 平方米約 25,000 泰銖，換算每平方米約 625 到 720 泰銖；Huai Khwang 一帶 1 房的一般行情約 15,000 泰銖。', 'The Base Urban Rama 9 is complete; for rents, Sean looks at Life Asoke Rama 9, a completed project near MRT Rama 9. FazWaz listings show a 32 sq m one-bedroom at about THB 23,000 a month and 40 sq m at about THB 25,000, about THB 625 to 720 per sq m; a typical one-bedroom in Huai Khwang is about THB 15,000.'],
         ['28 平方米的 1 房坪數比較小，離 MRT 也有 800 公尺，我抓保守 15,000、中間 16,500、樂觀 18,000 泰銖。Loft 戶型出租時通常可以多收一點。', 'A 28 sq m one-bedroom is smaller and 800 m from the MRT, so Sean uses THB 15,000, 16,500 and 18,000. Lofts usually let for a little more.'],
       ],
       feeShort: ['以每月每平方米約 55 泰銖試算（尚未公告）', 'at about THB 55 per sq m a month (not yet published)'],
@@ -179,14 +181,14 @@ export default {
         ['Rama 9 一帶近十幾年蓋了大量辦公大樓，G Tower、Unilever House、泰國地鐵局 MRTA 的總部都在這裡，加上 Central Rama 9、Fortune Town 等商場，已經是 Silom、Sathorn 以外曼谷最重要的商辦區之一。MRT 藍線和未來的橘線在 Rama 9 交會，交通還會再升級。', 'Over the past decade and more, Rama 9 has filled with office towers: G Tower, Unilever House and the MRTA head office are all here, along with malls such as Central Rama 9 and Fortune Town, making it one of Bangkok\'s main business districts after Silom and Sathorn. The MRT Blue Line and the future Orange Line meet at Rama 9, so transport will improve further.'],
       ], [['MRT Phra Ram 9', 'MRT Phra Ram 9', '約 800 公尺', 'About 800 m'], ['Central Rama 9', 'Central Rama 9', '約 900 公尺', 'About 900 m'], ['G Tower', 'G Tower', '約 750 公尺', 'About 750 m'], ['Praram 9 醫院', 'Praram 9 Hospital', '約 600 公尺', 'About 600 m']]],
       ['誰會來租這裡？', 'Who rents here?', [
-        ['在 Rama 9 商辦區上班的泰國和外國上班族，以及喜歡 Loft 格局的年輕租客。Praram 9 醫院約 600 公尺，醫護人員也是這一區穩定的租客。', 'Thai and foreign office workers in the Rama 9 district, and young tenants who like loft layouts. Praram 9 Hospital is about 600 m away, and medical staff are steady tenants in the area.'],
+        ['在 Rama 9 商辦區上班的泰國和外國上班族，以及喜歡 Loft 格局的年輕租客。Praram 9 醫院約 600 公尺，醫護人員也是這一區可能的租客。', 'Thai and foreign office workers in the Rama 9 district, and young tenants who like loft layouts. Praram 9 Hospital is about 600 m away, and medical staff are also potential tenants.'],
       ]],
       ['這個地段有什麼缺點？', 'What are the drawbacks of the location?', [
         ['離 MRT 約 800 公尺，不是捷運站旁的建案。Rama 9 一帶新建案很多，租客選擇多，出租時要比樓層和景觀。', 'At about 800 m from the MRT, it is not a station-side project. Rama 9 has many new projects, so tenants have choice and landlords compete on floor and view.'],
       ]],
     ],
     pros: [['Rama 9 新 CBD，辦公大樓和商場都在 1 公里左右。', 'In the new Rama 9 CBD, with offices and malls about 1 km away.'], ['27 樓無邊際泳池和 22 樓 Sky Lawn。', 'A 27th-floor infinity pool and a 22nd-floor Sky Lawn.'], ['官網有 8 個 360° 導覽，看房很方便。', '8 360° tours make it easy to view online.']],
-    cons: [['離 MRT Phra Ram 9 約 800 公尺。', 'About 800 m from MRT Phra Ram 9.'], ['完工時間官網沒有公布。', 'The completion date has not been published.']],
+    cons: [['離 MRT Phra Ram 9 約 800 公尺。', 'About 800 m from MRT Phra Ram 9.'], ['官網沒有寫完工年份，看屋時要一起確認。', 'The developer does not state the completion year, so check it when you view.']],
     verdict: [['The Base Urban Rama 9 適合在 Rama 9 上班、想要中價位新大樓的自住買家，以及喜歡 Loft 格局的年輕買家。311 戶的規模不大，公設不會太擁擠；先看官網的 360° 導覽，再決定要不要約實地看房。', 'The Base Urban Rama 9 suits owner-occupiers working in Rama 9 who want a mid-priced new tower, and young buyers who like lofts. At 311 units it is not too large, so the facilities should not feel crowded. Start with the developer\'s 360° tours, then decide whether to book a viewing.']],
   },
 
@@ -304,6 +306,7 @@ export default {
       ['規模', 'Buildings', '1 棟，32 層（官網問答寫 33 層）', '1 tower, 32 storeys (33 in the developer\'s FAQ)'],
       ['總戶數', 'Units', '303 戶＋1 間店面，停車位 202 個', '303 units + 1 shop, 202 parking spaces'],
       ['房型', 'Unit types', '1 房到 Penthouse，35 到 177 平方米', '1-bed to penthouse, 35 to 177 sq m'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '35 平方米（1 房 1 衛）', '35 sq m (1 bed, 1 bath)'],
@@ -350,7 +353,7 @@ export default {
       ref: ['FazWaz 上 Khlong Tan Nuea（通羅、Ekkamai）一帶的租金行情', 'FazWaz rent data for Khlong Tan Nuea (Thong Lo and Ekkamai)'],
       basis: [
         ['依 FazWaz 的區域資料，Khlong Tan Nuea（通羅、Ekkamai 一帶）35 平方米 1 房的一般行情約 27,500 泰銖，半數刊登落在 21,700 到 35,400 泰銖之間。附近已完工的 Noble Form Thonglor，33 平方米左右的 1 房刊登租金大多是 31,000 到 34,000 泰銖。', 'FazWaz\'s area data puts a typical 35 sq m one-bedroom in Khlong Tan Nuea (Thong Lo and Ekkamai) at about THB 27,500 a month, with half of listings between THB 21,700 and 35,400. At the nearby, completed Noble Form Thonglor, one-bedrooms of about 33 sq m mostly ask THB 31,000 to 34,000.'],
-        ['Rhythm 是新的頂級大樓，但離 BTS 約 1.2 公里，我抓保守 26,000、中間 29,000、樂觀 32,000 泰銖。', 'Rhythm is a new top-tier tower, but it is about 1.2 km from the BTS, so Sean uses THB 26,000, 29,000 and 32,000.'],
+        ['Rhythm 是 AP 的高端系列，但離 BTS 約 1.2 公里，我抓保守 26,000、中間 29,000、樂觀 32,000 泰銖。', 'Rhythm is AP\'s high-end series, but it is about 1.2 km from the BTS, so Sean uses THB 26,000, 29,000 and 32,000.'],
       ],
       feeShort: ['以每月每平方米約 75 泰銖試算（尚未公告）', 'at about THB 75 per sq m a month (not yet published)'],
       feeSrc: assume('AP ', 'Rhythm Ekkamai Estate', 75, ['Rhythm 系列高樓常見', 'typical of Rhythm towers']),
@@ -394,6 +397,7 @@ export default {
       ['總戶數', 'Units', '320 戶，停車位約 63%', '320 units, parking for about 63%'],
       ['房型', 'Unit types', '1 到 4 房，35 到 140 平方米', 'One to four bedrooms, 35 to 140 sq m'],
       ['開賣', 'Launch', '2026 年 10 月開賣', 'Launched in October 2026'],
+      ['完工', 'Completion', '官網尚未公布', 'Not yet published by the developer'],
     ],
     units: [
       ['1 房', '1-bed', '約 35 平方米起', 'From about 35 sq m'],
@@ -568,6 +572,7 @@ export default {
       ['總戶數', 'Units', '459 戶住宅＋2 間店面，停車位約 63%（不含併排）', '459 homes + 2 shops, parking for about 63% (excluding tandem)'],
       ['房型', 'Unit types', '1 到 3 房，35 到 163.5 平方米', 'One to three bedrooms, 35 to 163.5 sq m'],
       ['工程進度', 'Construction', '約 47%（官網 2026 年 12 月 1 日更新）', 'About 47% (developer update of 1 December 2026)'],
+      ['完工', 'Completion', '官網尚未公布；整體工程進度約 47%（Supalai 官網 2026 年 12 月 1 日更新）', 'Not yet published; overall construction about 47% (Supalai, updated 1 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '35–37.5 平方米', '35–37.5 sq m'],
@@ -711,7 +716,7 @@ export default {
         ['Sukhumvit 33 巷在 Phrom Phong 和 Asok 之間，巷子裡有很多日本料理、酒吧和服務式公寓，是日本外派人員很集中的一段。走到 EM District 約 350 公尺，Benchasiri 和 Benchakitti 公園也在附近，生活機能很完整。', 'Sukhumvit Soi 33 lies between Phrom Phong and Asok, with many Japanese restaurants, bars and serviced apartments, and it is a favourite of Japanese expatriates. The EM District is about 350 m away, and Benchasiri and Benchakitti parks are nearby, so everything is close at hand.'],
       ], [['EM District', 'EM District', '約 350 公尺', 'About 350 m'], ['BTS Phrom Phong', 'BTS Phrom Phong', '走路可到', 'Walkable']]],
       ['誰會來租這裡？', 'Who rents here?', [
-        ['日本和歐美的外派人員、在 Asok 和 Phrom Phong 上班的高收入上班族。這一區的租屋需求穩定，但租客對屋況和家具要求高。', 'Japanese and Western expatriates and well-paid professionals working in Asok and Phrom Phong. Demand is steady, but tenants expect good condition and furniture.'],
+        ['日本和歐美的外派人員、在 Asok 和 Phrom Phong 上班的高收入上班族。這些租客對屋況和家具的要求比較高。', 'Japanese and Western expatriates and well-paid professionals working in Asok and Phrom Phong. These tenants expect good condition and furniture.'],
       ]],
       ['買已完工多年的大樓要注意什麼？', 'What should you check when buying in an older building?', [
         ['2019 年完工的大樓，各戶的屋況、裝潢和家具差異很大，看屋時要檢查漏水、冷氣和家電。也要確認管委會的財務狀況和維修基金，這會影響未來的管理品質。', 'In a building completed in 2019, condition, finishes and furniture vary widely by unit, so check for leaks and inspect the air-conditioning and appliances. Also check the juristic person\'s finances and sinking fund, which shape future management.'],
@@ -799,7 +804,7 @@ export default {
         ['日本和歐美的外派人員、在 Asok 和 Phrom Phong 上班的上班族。附家具、離 BTS 近，是這類租客最在意的兩件事，所以出租刊登多、流動也快。', 'Japanese and Western expatriates and office workers in Asok and Phrom Phong. Furniture and a short walk to the BTS are what these tenants care about most, so there are many listings and units let quickly.'],
       ]],
       ['買已完工多年的大樓要注意什麼？', 'What should you check when buying in an older building?', [
-        ['2020 年完工，各戶的家具新舊和屋況差異大，看屋時要檢查漏水、冷氣和家電。出租刊登多代表需求穩定，也代表同棟競爭多，屋況好的戶別才租得到好價格。', 'Completed in 2020, units vary widely in the age of their furniture and their condition, so check for leaks and inspect the air-conditioning and appliances. Many listings show steady demand but also competition within the building, and only units in good condition achieve good rents.'],
+        ['2020 年完工，各戶的家具新舊和屋況差異大，看屋時要檢查漏水、冷氣和家電。同棟的出租刊登多，代表競爭也多，屋況好的戶別才租得到好價格。', 'Completed in 2020, units vary widely in the age of their furniture and their condition, so check for leaks and inspect the air-conditioning and appliances. Many units are listed for rent in the building, which means competition, and only units in good condition achieve good rents.'],
       ]],
     ],
     pros: [['BTS Phrom Phong 約 350 公尺。', 'About 350 m to BTS Phrom Phong.'], ['已完工、附家具，可以馬上出租。', 'Complete and furnished, ready to let.'], ['出租刊登多，租金行情透明。', 'Many listings and transparent rents.']],

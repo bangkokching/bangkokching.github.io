@@ -22,7 +22,7 @@ export default {
       ['規模', 'Buildings', '1 棟，46 層', '1 building, 46 storeys'],
       ['總戶數', 'Units', '1,054 戶住宅＋2 間店面', '1,054 homes + 2 shops'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，27.2 到 60.2 平方米', '1-bed, 1-bed Plus and 2-bed, 27.2 to 60.2 sq m'],
-      ['完工', 'Completion', '官網尚未公布', 'Not yet published by the developer'],
+      ['完工', 'Completion', '官網尚未公布；整體工程進度 38.24%（AP 官網 2026 年 12 月 14 日更新），房產平台刊登約 2028 年初完工', 'Not yet published; overall construction 38.24% (AP, updated 14 December 2026). Property portals say early 2028'],
     ],
     units: [
       ['1 房', '1-bed', '27–31 平方米（1 房 1 衛）', '27–31 sq m (1 bed, 1 bath)'],
@@ -54,7 +54,7 @@ export default {
       ['Life Sukhumvit-Rama 4 多少錢？', 'How much is Life Sukhumvit-Rama 4?', 'AP 官網公告 389 萬泰銖起，實際價格依樓層、座向和房型而定。目前已經開放預售下訂，可以用 LINE 向小靖索取價目表。', 'AP publishes a starting price of THB 3.89M. Actual prices depend on floor, orientation and unit type. Pre-sale bookings are now open; ask Sean on LINE for the price list.'],
       ['Life Sukhumvit-Rama 4 離捷運多遠？', 'How far is Life Sukhumvit-Rama 4 from the BTS?', '離 BTS Phra Khanong 約 550 公尺，離 BTS Ekkamai 約 1.2 公里。', 'About 550 m from BTS Phra Khanong and 1.2 km from BTS Ekkamai.'],
       ['Life Sukhumvit-Rama 4 有哪些房型？', 'What unit types does Life Sukhumvit-Rama 4 have?', '1 房 27 到 31 平方米、1 房 Plus 35 平方米、2 房 50 到 60 平方米。', '1-bed of 27 to 31 sq m, 1-bed Plus of 35 sq m and 2-bed of 50 to 60 sq m.'],
-      ['Life Sukhumvit-Rama 4 什麼時候完工？', 'When will Life Sukhumvit-Rama 4 be completed?', 'AP 官網還沒有公布完工時間，公布後小靖會更新在這一頁。下訂前請先確認合約上寫的完工日期。', 'AP has not yet published a completion date; Sean will update this page when it does. Check the completion date in the contract before you book.'],
+      ['Life Sukhumvit-Rama 4 什麼時候完工？', 'When will Life Sukhumvit-Rama 4 be completed?', 'AP 官網還沒有公布完工時間，2026 年 12 月 14 日更新的整體工程進度是 38.24%；FazWaz 和 Aster of Asia 等房產平台刊登約 2028 年初完工。下訂前請先確認合約上寫的完工日期。', 'AP has not yet published a completion date; its 14 December 2026 update puts overall construction at 38.24%. Portals such as FazWaz and Aster of Asia say early 2028. Check the completion date in the contract before you book.'],
       ['外國人可以買 Life Sukhumvit-Rama 4 嗎？', 'Can foreigners buy at Life Sukhumvit-Rama 4?', '法律上可以，但要看本案剩餘的外國人配額。外國人可以持有每棟大樓總面積 49% 以內的單位，購屋款要從海外匯入並取得外匯證明。本案剩餘配額需向建商確認，可以加 LINE 請小靖協助詢問。', 'By law, yes, but it depends on the foreign quota left in this project. Foreigners can own units within 49% of a building\'s total floor area, provided the money is transferred from abroad with a foreign exchange certificate. The remaining quota has to be confirmed with the developer; message Sean on LINE and he will help you ask.'],
     ],
     reads: ['aspire-sukhumvit-rama4-review', 'bangkok-presale-avoid-markup', 'thailand-condo-buying-process-costs'],
@@ -196,6 +196,7 @@ export default {
       ['總戶數', 'Units', '57 戶，停車位約 115 個', '57 units, about 115 parking spaces'],
       ['房型', 'Unit types', '1 房、2 房、3 房、Penthouse，50 到 188.75 平方米', '1-bed, 2-bed, 3-bed and penthouse, 50 to 188.75 sq m'],
       ['價格區間', 'Price range', '1,500 萬到 2,800 萬泰銖（Sansiri 官網建案列表）', 'THB 15M to 28M (Sansiri\'s project list)'],
+      ['完工', 'Completion', '已完工，可以入住', 'Completed, ready to move in'],
     ],
     units: [
       ['1 房', '1-bed', '50–66 平方米', '50–66 sq m'],

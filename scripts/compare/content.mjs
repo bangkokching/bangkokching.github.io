@@ -75,7 +75,7 @@ export const PROJECTS = {
   'xelf': { name: 'Xelf by Sansiri',
     src: 'https://www.sansiri.com/condominium/xelf-by-sansiri/en/', img: '/img/projects/g/xelf-4.jpg',
     rail: ['BTS Thong Lo 約 900 公尺，有接駁車', 'BTS Thong Lo, about 900 m, with a shuttle'], build: ['1 棟 37 層', 'One 37-storey tower'],
-    done: ['官網未公布（平台資料約 2028 年 7 月）', 'Not published by Sansiri (portals say about July 2028)'], pets: NP,
+    done: ['預計 2028 年 8 月（Sansiri 官網）', 'Expected August 2028 (Sansiri)'], pets: NP,
     fee: ['每平方米約 49 泰銖（平台資料）', 'About THB 49 per sq m (portal data)'],
     rent: ['泰國公開資料行情顯示（DDproperty 刊登），以附近已完工社區推估', 'Public market data in Thailand (DDproperty asking rents), estimated from a completed condo nearby'],
   },
@@ -262,7 +262,7 @@ export const COMPARES = [
     ],
     pros: {
       'xelf': { good: [['起價和每平方米單價都是三個裡最低。', 'The lowest starting price and price per square metre of the three.'], ['有平層和挑高 Loft 兩種設計，1 房到 3 房都有。', 'Both single-level and loft designs, from one to three bedrooms.'], ['有接駁車，開車往 Rama 4 和市中心方便。', 'A shuttle service, and an easy drive along Rama 4 to the centre.']],
-        bad: [['不在通羅路上，想天天逛通羅的人要先走一次路線。', 'It is not on Thonglor Road; walk the route first if you plan to be there every day.'], ['946 戶是三個裡最多，交屋時出租競爭多。', 'With 946 units, the most of the three, expect competition for tenants at handover.'], ['預售案，官網沒有公布完工時間。', 'Off-plan, with no completion date on Sansiri\'s site.']],
+        bad: [['不在通羅路上，想天天逛通羅的人要先走一次路線。', 'It is not on Thonglor Road; walk the route first if you plan to be there every day.'], ['946 戶是三個裡最多，交屋時出租競爭多。', 'With 946 units, the most of the three, expect competition for tenants at handover.'], ['預售案，Sansiri 官網寫預計 2028 年 8 月完工，還要等一段時間。', 'Off-plan; Sansiri expects completion in August 2028, so there is a wait.']],
         fit: ['預算有限、想住在通羅周邊，可以等交屋的人。', 'Buyers on a tighter budget who want to be near Thonglor and can wait for handover.'] },
       'xt10-ekkamai': { good: [['三個裡唯一明確寫寵物友善，有專屬寵物公園。', 'The only one that states it is pet-friendly, with its own pet park.'], ['離 Donki Mall 約 150 公尺，適合鎖定日本租客。', 'About 150 m from Donki Mall, which suits Japanese tenants.'], ['兩棟都有頂樓泳池，還能使用其他 XT 建案的部分公設。', 'Rooftop pools on both towers, plus access to some facilities at other XT projects.']],
         bad: [['離 BTS Ekkamai 約 1.5 公里，平常要靠接駁車。', 'About 1.5 km from BTS Ekkamai, so you will rely on the shuttle.'], ['每平方米單價最高，管理費也偏高，約 72 泰銖。', 'The highest price per square metre, and a high common fee of about THB 72.'], ['等待期最長，約 2029 年 5 月才完工。', 'The longest wait, with completion around May 2029.']],

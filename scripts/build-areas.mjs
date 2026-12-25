@@ -159,7 +159,7 @@ const AREAS = [
       { h: '已完工、走路到 BTS 的社區', pts: ['BTS Thong Lo：Noble Remix 約 150 公尺、The Esse Sukhumvit 36 約 180 公尺、Quattro by Sansiri 約 550 公尺、HQ by Sansiri 約 800 公尺（有 BTS 接駁車）。', 'BTS Ekkamai：Wyndham Garden Sukhumvit 42 約 300 公尺、Mode Sukhumvit 61 約 440 公尺。', '這些都是完工多年的社區，可以直接看屋、馬上出租；價格和租金以下面公司旗下物件的最新資料為準。'] },
       { h: '生活機能怎麼樣？', pts: ['Donki Mall：離 XT 10 約 150 公尺，有日系超市和餐廳。', '通羅和 Ekkamai 是曼谷餐廳、咖啡廳和酒吧最集中的區域之一。', '學校和醫院：Ekkamai 國際學校離 XT 10 約 600 公尺，Samitivej Sukhumvit 醫院約 1.6 公里。'] },
       { h: '誰會來租？租金行情多少？', p: ['租客以日本人、外派人士和在附近上班的人為主。以 2026 年 12 月小靖團隊的出租物件來看，這一區 1 房的月租大約從 23,000 泰銖（Rhythm Sukhumvit 36-38，33 平方米）到 50,000 泰銖（Khun By Yoo，約 50 平方米），每平方米月租的中位數是 6 個區域指南裡最高的。', '我估 XT 10 Ekkamai 的租金每平方米每月約 750 泰銖，25 平方米約 18,750 泰銖；Xelf 23.75 平方米的 1 房約 15,000 到 17,000 泰銖。'] },
-      { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依平台資料 Xelf 預計 2028 年 7 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不一定是走路幾分鐘：XT 10 Ekkamai 和 Xelf 都要靠接駁車、計程車或摩托計程車。'] },
+      { h: '這一區要注意什麼？', pts: ['每平方米單價高：用小坪數換地段，要先確認空間夠不夠用。', '預售等待期：依 Sansiri 官網，Xelf 預計 2028 年 8 月完工，XT 10 預計 2029 年 5 月完工。', '離捷運不一定是走路幾分鐘：XT 10 Ekkamai 和 Xelf 都要靠接駁車、計程車或摩托計程車。'] },
     ],
     projects: ['xt10-ekkamai', 'xelf', 'noble-form-thonglor', 'culture-thonglor', 'via-61', 'via-34', 'rhythm-ekkamai-estate'],
     reads: ['xt10-ekkamai-location', 'xt10-ekkamai-review', 'xelf-sansiri-location', 'xelf-sansiri-review', 'check-bangkok-condo-real-price', 'thailand-property-budget-cash'],

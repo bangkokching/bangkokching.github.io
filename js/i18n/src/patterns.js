@@ -56,6 +56,8 @@
   P(/^฿([\d,]+)⟦0⟧／月⟦\/0⟧$/, function (_, n) { return '฿' + n + '⟦0⟧/mo⟦/0⟧'; });
   P(/^⟦0⟧物件編號 ⟦\/0⟧(.+)$/, function (_, c) { return '⟦0⟧Listing ID\u00a0⟦/0⟧' + c; });
   P(/^開啟 (.+) 完整介紹頁 →$/, function (_, n) { return 'View the full ' + part(n) + ' page →'; });
+  /* breadcrumb above a project's name (scripts/build-project-cta.mjs) */
+  P(/^⟦0⟧首頁⟦\/0⟧ › ⟦1⟧推薦建案⟦\/1⟧ › (.+)$/, function (_, n) { return '⟦0⟧' + T('首頁') + '⟦/0⟧ › ⟦1⟧' + T('推薦建案') + '⟦/1⟧ › ' + part(n); });
   /* inquiry buttons on project and listing pages (scripts/build-project-cta.mjs, scripts/build-listings.mjs) */
   P(/^我想詢問建案：(.+)$/, function (_, n) { return "Hi Sean, I'd like to ask about " + part(n) + '.'; });
   P(/^想了解這個建案的最新價格：(.+)$/, function (_, n) { return 'Hi Sean, could you send me the latest prices and available units for ' + part(n) + '?'; });
