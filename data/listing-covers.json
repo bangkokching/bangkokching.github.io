@@ -275,11 +275,6 @@
    "label": "a bright condo room interior with furniture",
    "score": 0.996
   },
-  "https://photos.app.goo.gl/wYuaF22Sp7ank7AH7": {
-   "photo": "https://lh3.googleusercontent.com/pw/AP1GczN29H7piDZFSLpK51rzUqCsWxOL-p7_slTZnFW84thX9KlzU_c5k57Q-n3l8K_ThjLVXaM_RDd7kAZZ5vCdqlQGupMbpGghc6kiXk-nFJUVffDYhdyp",
-   "label": "a bright condo room interior with furniture",
-   "score": 0.99
-  },
   "https://photos.app.goo.gl/3NqNKwrVRjpFJshT6": {
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczNNi9Ea6fVxzLcfXRA3fsqhSFRT1P9DR-m-v-M5vYpRZl31KGxDtAAjJbnYvM8oZFaH3MVi_ZyW_8BQUz6z6l5ctNcGeupvWAAUvXiv5ykhEDneF1tV",
    "label": "a bright condo room interior with furniture",
@@ -314,11 +309,6 @@
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczNCs77zymSQbMkP7t2TjJlu46bav3QxuN3nMpAqa16NEXaLtoEVPsIf3Idh-2oFxHekBliWz46wEGPyaTqO7f28181Amb5x34xTZ83Vg730fTm1FyJZ",
    "label": "a bright condo room interior with furniture",
    "score": 0.993
-  },
-  "https://photos.app.goo.gl/vDu4z5ftJ7KUPkY1A": {
-   "photo": "https://lh3.googleusercontent.com/pw/AP1GczNUt9ZeTZk3Ofb7Mhdk-h6Jo7-nCZeW923TTVFEOjyHET_2PMje6aebICTUMaF_Pb-OjpcMpagx6L4wP3_P7brLwGQTJ4eMSF9TAhT8O0CoFGAc5Hvv",
-   "label": "a bright condo room interior with furniture",
-   "score": 0.999
   },
   "https://photos.app.goo.gl/c2iFpZavgXDbv7wU8": {
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczN6X7DBv1MpZ6ZW3vMbZUbI2ryfeFF8x0IInOxGb08SM9yT-UF1yAv7eA-SB_30duAWLv3UVBKCYd-uravakI8hzyPvclO9H8NjjgNsR0fp8Ym2Of0a",
@@ -469,6 +459,11 @@
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczO28SnvumbmBQ-7AyJtjmuyJGKUMFNWWYmo5vqMsRD2yZ5w89WxyQ-03bhoBkXmdnCa3Sj2l3XmZiznspiSXbLHIdvLfWMyXLxgNrcx492MaajdHVIW",
    "label": "a bright condo room interior with furniture",
    "score": 0.996
+  },
+  "https://photos.app.goo.gl/pKQLbdKAVqq9UoeU9": {
+   "photo": "https://lh3.googleusercontent.com/pw/AP1GczPG81mQjDt5c6yzRdNdsQ9fZF7ynFP-YPwFEvLubNnNLaMaJehsLFkAgYoM-1teZgmFvuJPhispcYrUQ9cB6-vKgLz-3oE98rcrlVMTs12KqLLjay_f",
+   "label": "a cozy bedroom with a bed",
+   "score": 0.992
   }
  }
 }

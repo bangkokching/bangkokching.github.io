@@ -46,6 +46,7 @@
   "BGR14101": "/listings/rent/bgr14101.html",
   "BWO": "/listings/rent/bwo.html",
   "CCR140302": "/listings/rent/ccr140302.html",
+  "COE57801": "/listings/rent/coe57801.html",
   "CRR6507": "/listings/rent/crr6507.html",
   "CRR6508": "/listings/rent/crr6508.html",
   "CRR6510": "/listings/rent/crr6510.html",
@@ -60,7 +61,6 @@
   "KBY33801": "/listings/rent/kby33801.html",
   "LAK4619": "/listings/rent/lak4619.html",
   "LAK4620": "/listings/rent/lak4620.html",
-  "LAH33902": "/listings/rent/lah33902.html",
   "LAH33912": "/listings/rent/lah33912.html",
   "LAH33914": "/listings/rent/lah33914.html",
   "LCS65601": "/listings/rent/lcs65601.html",
@@ -68,7 +68,6 @@
   "LOW102": "/listings/rent/low102.html",
   "LOW110": "/listings/rent/low110.html",
   "LOW115": "/listings/rent/low115.html",
-  "L4A259907": "/listings/rent/l4a259907.html",
   "L481505": "/listings/rent/l481505.html",
   "LSS9901": "/listings/rent/lss9901.html",
   "LSP151501": "/listings/rent/lsp151501.html",
@@ -706,6 +705,19 @@
    "slug": "charoen-nakhon"
   },
   {
+   "code": "COE57801",
+   "mode": "rent",
+   "n": "Chapter One Eco",
+   "area": "Huai Khwang",
+   "ty": "套房",
+   "size": 23.2,
+   "price": 12000,
+   "pr": "฿12,000／月",
+   "zhPath": "/listings/rent/coe57801.html",
+   "img": "/img/listings/db8d81d19add7c05-480x300.webp",
+   "slug": "rama9"
+  },
+  {
    "code": "CRR6507",
    "mode": "rent",
    "n": "COBE Ratchada-Rama 9",
@@ -888,19 +900,6 @@
    "slug": "rama9"
   },
   {
-   "code": "LAH33902",
-   "mode": "rent",
-   "n": "Life Asoke Hype",
-   "area": "Rama 9",
-   "ty": "1 房 1 衛",
-   "size": 30,
-   "price": 17000,
-   "pr": "฿17,000／月",
-   "zhPath": "/listings/rent/lah33902.html",
-   "img": "/img/listings/cadc66869e9a5c8b-480x300.webp",
-   "slug": "rama9"
-  },
-  {
    "code": "LAH33912",
    "mode": "rent",
    "n": "Life Asoke Hype",
@@ -990,19 +989,6 @@
    "zhPath": "/listings/rent/low115.html",
    "img": "/img/listings/f1f7709313f44858-480x300.webp",
    "slug": "ploenchit-chidlom"
-  },
-  {
-   "code": "L4A259907",
-   "mode": "rent",
-   "n": "Life Rama 4 - Asoke",
-   "area": "MRT : Queen Sirikit National Convention Centre, Rama 4",
-   "ty": "1 房 1 衛",
-   "size": 35,
-   "price": 26000,
-   "pr": "฿26,000／月",
-   "zhPath": "/listings/rent/l4a259907.html",
-   "img": "/img/listings/24d5bb19da87f9ad-480x300.webp",
-   "slug": "rama4"
   },
   {
    "code": "L481505",

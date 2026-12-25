@@ -458,8 +458,10 @@ ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.
     const dir = path.join(root, d); if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) if (!out.has(path.join(d, f))) { fs.unlinkSync(path.join(dir, f)); removed++; }
   }
-  // saved photos that no page uses any more (listing gone, album changed)
+  // saved photos that no page uses any more (listing gone, album changed); project pages show some of them in their gallery, so those stay
   const imgDir = path.join(root, IMG); let imgGone = 0;
+  for (const f of fs.readdirSync(path.join(root, 'projects'))) if (f.endsWith('.html'))
+    for (const m of fs.readFileSync(path.join(root, 'projects', f), 'utf8').matchAll(/\/(img\/listings\/[\w-]+\.webp)/g)) keepImg.add(m[1]);
   if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) if (!keepImg.has(IMG + '/' + f)) { fs.unlinkSync(path.join(imgDir, f)); imgGone++; }
   if (imgGone) console.log(`photos: ${imgGone} no longer used, deleted`);
   const map = Object.fromEntries(all.map(x => [x.code, x.zhPath]));
