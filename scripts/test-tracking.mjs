@@ -121,6 +121,19 @@ for (const L of ['', '/en']) {
   p = open(`${L}/?listing=no-such-unit`, { files }); p.w.google_tag_manager = GA; await wait(700); ok(`old link ${L}: a unit without a page stays on the home page and is counted there`, p.count('page_view') === 1 && p.w[OFF] === false && !('bc-ref' in session(p)), [p.ev(), session(p)]); p.close();
 }
 
+/* a Chinese page goes on to its English twin for somebody who chose English before, or by ?lang=en (js/i18n.js does the going on) */
+{ const google = 'https://www.google.com/', GA = { 'G-R05R8MS127': {} }, on = async (name, url, o, ref) => { const p = open(url, o); p.w.google_tag_manager = GA; await wait(600); const s = session(p); ok(`language ${name}: the page that sends on counts nothing`, p.w[OFF] === true && !p.ev().length && s['bc-ref'] === ref, [p.ev(), s]); p.close(); return s; };
+  const arrive = async (name, url, o, ref) => { const p = open(url, o); p.w.google_tag_manager = GA; await wait(600); const c = calls(p); ok(`language ${name}: one page_view, from where the visitor came`, p.count('page_view') === 1 && c.some(x => x.page_referrer === ref) && !('bc-ref' in session(p)), [p.ev(), c]); p.close(); };
+  const EN = { 'bc-lang': 'en' };
+  let s = await on('chosen before', '/projects/aspire.html', { store: EN, referrer: google }, google); await arrive('chosen before', '/en/projects/aspire.html', { store: EN, session: s, referrer: O + '/projects/aspire.html' }, google);
+  await on('?lang=en', '/faq.html?lang=en', { referrer: google }, google);
+  const pages = JSON.parse(fs.readFileSync(path.join(root, 'data/listing-pages.json'), 'utf8')).pages, code = Object.keys(pages)[0];
+  s = await on('old listing link, first step', `/?listing=${code}`, { store: EN, referrer: google }, google);
+  s = await on('old listing link, second step', `/en/?listing=${code}`, { store: EN, session: s, referrer: `${O}/?listing=${code}`, files: { '/data/listing-pages.json': { pages } } }, google); ok('language: old listing link, first page is the listing', JSON.parse(s['bc-land']).l === '/en' + pages[code], s);
+  await arrive('old listing link', '/en' + pages[code], { store: EN, session: s, referrer: `${O}/en/?listing=${code}` }, google);
+  for (const [name, url, o] of [['Chinese chosen', '/faq.html', { store: { 'bc-lang': 'zh' } }], ['?lang=zh', '/faq.html?lang=zh', { store: EN }], ['English page', '/en/faq.html', { store: EN }], ['left-over source', '/en/faq.html', { store: EN, session: { 'bc-ref': google }, referrer: 'https://www.facebook.com/' }]]) {
+    const p = open(url, o); ok(`language ${name}: the plain set-up`, JSON.stringify(calls(p)) === '[{}]' && !p.w[OFF] && !('bc-ref' in session(p)), [calls(p), session(p)]); p.close(); } }
+
 /* ---- team devices ---- */
 for (const L of ['', '/en']) {
   let p = open(L + '/faq.html'); ok(`team ${L}: a visitor is not marked`, cfg(p) === '{}' && !p.w[OFF] && !gone(p), cfg(p)); p.close();
