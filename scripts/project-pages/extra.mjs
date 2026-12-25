@@ -32,7 +32,7 @@ export default {
       ]],
     ],
     pros: [['BTS Phra Khanong 約 550 公尺，一兩站到 Ekkamai 和通羅。', 'About 550 m to BTS Phra Khanong, one or two stops from Ekkamai and Thong Lo.'], ['AP 的 Life 品牌，坪數實用，房型從 27 到 60 平方米。', 'AP\'s Life brand with practical layouts from 27 to 60 sq m.'], ['Rama 4 路開車往 Khlong Toei、Silom 方便。', 'Rama 4 Road gives drivers easy access to Khlong Toei and Silom.']],
-    cons: [['完工時間官網還沒有公布，預售期的資金安排要先想好。', 'The developer has not published a completion date, so plan your cash flow for the pre-sale period.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
+    cons: [['預計 2028 年 2 月完工，預售期的資金安排要先想好。', 'Completion is expected in February 2028, so plan your cash flow for the pre-sale period.'], ['全案 1,054 戶，交屋時出租競爭多。', '1,054 units means plenty of rental competition at handover.'], ['面向 Rama 4 路的戶別要注意噪音。', 'Units facing Rama 4 Road may be noisy.']],
     verdict: [['Life Sukhumvit-Rama 4 的優勢是用低於通羅的總價，住在離 Ekkamai、通羅一兩站的位置。適合想搭 BTS 通勤、預算在 400 萬泰銖左右的買家。目前已經開放預售下訂，建議先拿價目表比較樓層和座向，並確認合約上的完工日期再決定。', 'Life Sukhumvit-Rama 4 offers a location one or two stops from Ekkamai and Thong Lo at a price well below Thong Lo. It suits buyers who commute by BTS with a budget of around THB 4M. Pre-sale bookings are now open: get the price list, compare floors and orientations, and check the completion date in the contract before deciding.']],
   },
 

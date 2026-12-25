@@ -83,7 +83,7 @@ export default {
       ['規模', 'Buildings', '6 棟，8 層', '6 buildings, 8 storeys'],
       ['總戶數', 'Units', '1,126 戶＋2 間店面，停車位 409 個（含電動車充電樁）', '1,126 units + 2 shops, 409 parking spaces (with EV chargers)'],
       ['各棟戶數', 'Units by building', 'A 棟 220、B 棟 217、C 棟 196（寵物友善）、D 棟 172（寵物友善）、E 棟 149、F 棟 172', 'A 220, B 217, C 196 (pet-friendly), D 172 (pet-friendly), E 149, F 172'],
-      ['完工', 'Completion', '官網尚未公布；整體工程進度 50.14%（AP 官網 2026 年 12 月 14 日更新）', 'Not yet published; overall construction 50.14% (AP, updated 14 December 2026)'],
+      ['完工', 'Completion', '預計 2027 年 8 月完工，實際以建商公告與合約為準；整體工程進度 50.14%（AP 官網 2026 年 12 月 14 日更新）', 'Expected August 2027, subject to the developer\'s announcement and your contract; overall construction 50.14% (AP, updated 14 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '27–30.5 平方米（1 房 1 衛）', '27–30.5 sq m (1 bed, 1 bath)'],

@@ -85,7 +85,7 @@
    "property_type": "condominium",
    "primary_area": "rama9",
    "nearby_areas": [],
-   "address": null,
+   "address": "Soi Ratchadaphisek 7 Yaek 1, Din Daeng Subdistrict, Din Daeng District, Bangkok 10400",
    "latitude": 13.770736,
    "longitude": 100.568265,
    "nearest_bts": null,
@@ -161,8 +161,8 @@
    "project_type": "low_rise",
    "total_units": 851,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "官網未公布完工時間；AP 官網整體工程進度 21.36%（2026-12-11 更新）",
+   "completion_date": "2028-Q1",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；AP 官網整體工程進度 21.36%（2026-12-11 更新）",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -624,7 +624,7 @@
    "total_units": 408,
    "building_details": null,
    "completion_date": "2026-12",
-   "completion_note": "小靖團隊 2026-12-22 確認已完工，仍有戶別銷售中；官網未寫完工時間",
+   "completion_note": "小靖 2026-12-25 再次確認已完工，仍有戶別銷售中",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -759,8 +759,8 @@
    "project_type": "high_rise",
    "total_units": 1274,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "官網未公布完工時間；AP 官網整體工程進度 89.55%（2026-12-16 更新）",
+   "completion_date": "2027-09",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；AP 官網整體工程進度 89.55%（2026-12-16 更新）",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -1154,8 +1154,8 @@
    "project_type": "high_rise",
    "total_units": 1054,
    "building_details": "1 棟 46 層，1,054 戶＋2 店面",
-   "completion_date": null,
-   "completion_note": "已開放預售下訂（小靖 2026-12-23 確認）；官網尚未公布完工時間，整體工程進度 38.24%（2026-12-14 更新）；房產平台刊登約 2028 年初",
+   "completion_date": "2028-02",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；已開放預售下訂（小靖 2026-12-23 確認）；AP 官網整體工程進度 38.24%（2026-12-14 更新）",
    "facilities": [
     "頂樓空中交誼",
     "花園休憩區"
@@ -2122,8 +2122,8 @@
    "project_type": "low_rise",
    "total_units": 1126,
    "building_details": "6 棟 8 層，1,126 戶＋2 店面，409 車位",
-   "completion_date": null,
-   "completion_note": "官網未公布完工時間；AP 官網整體工程進度 50.14%（2026-12-14 更新）",
+   "completion_date": "2027-08",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；AP 官網整體工程進度 50.14%（2026-12-14 更新）",
    "facilities": [
     "寵物美容",
     "寵物遊戲室",
@@ -2395,8 +2395,8 @@
    "project_type": "low_rise",
    "total_units": 320,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "官網 2026 年 10 月開賣，尚未公布完工時間",
+   "completion_date": "2028",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；官網 2026 年 10 月開賣",
    "facilities": [],
    "unit_types": [
     "1 房",
@@ -2868,7 +2868,7 @@
    "property_type": "condominium",
    "primary_area": "charoen-nakhon",
    "nearby_areas": [],
-   "address": null,
+   "address": "1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600",
    "latitude": null,
    "longitude": null,
    "nearest_bts": {
@@ -2882,8 +2882,8 @@
    "project_type": "high_rise",
    "total_units": 459,
    "building_details": null,
-   "completion_date": null,
-   "completion_note": "官網未公布完工時間；Supalai 官網整體進度約 47%（2026-12-01 更新）",
+   "completion_date": "2028-Q2",
+   "completion_note": "完工時間由小靖 2026-12-25 提供，官網未公布；Supalai 官網整體進度約 47%（2026-12-01 更新）",
    "facilities": [],
    "unit_types": [
     "1 房",

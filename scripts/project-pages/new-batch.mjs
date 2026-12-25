@@ -29,7 +29,7 @@ export default {
       ['規模', 'Buildings', 'A 棟 34 層、B 棟 35 層，C 棟 17 層停車樓', 'Building A 34 storeys, Building B 35 storeys, Building C 17-storey car park'],
       ['總戶數', 'Units', '1,274 戶（A 棟 634、B 棟 640）＋1 間店面，停車約 40%', '1,274 units (A 634, B 640) + 1 shop, parking for about 40%'],
       ['房型', 'Unit types', '1 房、1 房 Plus、2 房，27 到 45 平方米，各有挑高版本', '1-bed, 1-bed Plus and 2-bed, 27 to 45 sq m, each with a high-ceiling version'],
-      ['完工', 'Completion', '官網尚未公布；整體工程進度 89.55%（AP 官網 2026 年 12 月 16 日更新）', 'Not yet published; overall construction 89.55% (AP, updated 16 December 2026)'],
+      ['完工', 'Completion', '預計 2027 年 9 月完工，實際以建商公告與合約為準；整體工程進度 89.55%（AP 官網 2026 年 12 月 16 日更新）', 'Expected September 2027, subject to the developer\'s announcement and your contract; overall construction 89.55% (AP, updated 16 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '27–30 平方米（1 房 1 衛）', '27–30 sq m (1 bed, 1 bath)'],
@@ -91,7 +91,7 @@ export default {
       ]],
     ],
     pros: [['總價 319 萬泰銖起，在 Rama 9 生活圈裡門檻低。', 'From THB 3.19M, a low entry price for the Rama 9 area.'], ['有 4.45 米挑高戶型。', '4.45 m high-ceiling units.'], ['三層頂樓公設 3,940 平方米，24 小時開放。', 'Three rooftop floors of facilities covering 3,940 sq m, open 24 hours.']],
-    cons: [['離 MRT Huai Khwang 約 750 公尺。', 'About 750 m from MRT Huai Khwang.'], ['全案 1,274 戶，出租競爭多。', '1,274 units means plenty of rental competition.'], ['官網還沒公布完工時間，目前整體工程進度 89.55%。', 'No completion date published yet; overall construction stands at 89.55%.']],
+    cons: [['離 MRT Huai Khwang 約 750 公尺。', 'About 750 m from MRT Huai Khwang.'], ['全案 1,274 戶，出租競爭多。', '1,274 units means plenty of rental competition.'], ['預計 2027 年 9 月完工，交屋前沒有租金收入。', 'Completion is expected in September 2027, so there is no rental income until handover.']],
     verdict: [['Aspire Huai Khwang 適合想用 300 萬泰銖出頭、住在 Rama 9 新 CBD 旁邊的自住買家，也適合鎖定學生和上班族的小坪數投資人。挑高戶型是它和附近建案最大的差別，看樣品屋時可以比較一般和挑高兩種。', 'Aspire Huai Khwang suits owner-occupiers who want to live beside the new Rama 9 CBD for just over THB 3M, and small-unit investors targeting students and office workers. The high-ceiling units are what set it apart, so compare both versions at the show unit.']],
   },
 
@@ -397,7 +397,7 @@ export default {
       ['總戶數', 'Units', '320 戶，停車位約 63%', '320 units, parking for about 63%'],
       ['房型', 'Unit types', '1 到 4 房，35 到 140 平方米', 'One to four bedrooms, 35 to 140 sq m'],
       ['開賣', 'Launch', '2026 年 10 月開賣', 'Launched in October 2026'],
-      ['完工', 'Completion', '官網尚未公布', 'Not yet published by the developer'],
+      ['完工', 'Completion', '預計 2028 年完工，實際以建商公告與合約為準', 'Expected 2028, subject to the developer\'s announcement and your contract'],
     ],
     units: [
       ['1 房', '1-bed', '約 35 平方米起', 'From about 35 sq m'],
@@ -566,13 +566,13 @@ export default {
       ['接駁車往返 BTS Krung Thon Buri', 'Shuttle to BTS Krung Thon Buri'],
     ],
     specs: [
-      ['地址', 'Address', 'Charoen Nakhon 路，Khlong San 區', 'Charoen Nakhon Road, Khlong San'],
+      ['地址', 'Address', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600（1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600）', '1164 Charoen Nakhon Road (between Soi Charoen Nakhon 46 and 48), Bang Lamphu Lang Subdistrict, Khlong San District, Bangkok 10600 (1164 ถนนเจริญนคร (ระหว่างซอยเจริญนคร 46 และ 48) แขวงบางลำภูล่าง เขตคลองสาน กรุงเทพมหานคร 10600)'],
       ['基地', 'Land', '約 3-1-61.2 萊', 'About 3-1-61.2 rai'],
       ['規模', 'Buildings', '1 棟，28 層', '1 tower, 28 storeys'],
       ['總戶數', 'Units', '459 戶住宅＋2 間店面，停車位約 63%（不含併排）', '459 homes + 2 shops, parking for about 63% (excluding tandem)'],
       ['房型', 'Unit types', '1 到 3 房，35 到 163.5 平方米', 'One to three bedrooms, 35 to 163.5 sq m'],
       ['工程進度', 'Construction', '約 47%（官網 2026 年 12 月 1 日更新）', 'About 47% (developer update of 1 December 2026)'],
-      ['完工', 'Completion', '官網尚未公布；整體工程進度約 47%（Supalai 官網 2026 年 12 月 1 日更新）', 'Not yet published; overall construction about 47% (Supalai, updated 1 December 2026)'],
+      ['完工', 'Completion', '預計 2028 年第二季完工，實際以建商公告與合約為準；整體工程進度約 47%（Supalai 官網 2026 年 12 月 1 日更新）', 'Expected Q2 2028, subject to the developer\'s announcement and your contract; overall construction about 47% (Supalai, updated 1 December 2026)'],
     ],
     units: [
       ['1 房', '1-bed', '35–37.5 平方米', '35–37.5 sq m'],
@@ -607,7 +607,7 @@ export default {
     devExtra: ['Charoen Nakhon 河岸小靖也介紹過 AP 的 Life Charoennakhon-Sathorn 和 Sansiri 的 LOVE Charoen Nakhon，Supalai Tyme 的坪數比它們大，可以一起比較每平方米的價格。', 'On the Charoen Nakhon riverside Sean has also covered AP\'s Life Charoennakhon-Sathorn and Sansiri\'s LOVE Charoen Nakhon; Supalai Tyme\'s units are larger, so compare the price per square metre.'],
     faq: [
       ['Supalai Tyme Charoen Nakhon 多少錢？', 'How much is Supalai Tyme Charoen Nakhon?', '小靖團隊參考市場價格後確認的起價是 359 萬泰銖；Supalai 官網目前寫 265 萬泰銖起，簽約前以正式價目表為準。', 'The starting price confirmed by Sean\'s team against market prices is THB 3.59M; Supalai\'s site currently says from THB 2.65M, and the official price list prevails.'],
-      ['Supalai Tyme Charoen Nakhon 什麼時候完工？', 'When will Supalai Tyme Charoen Nakhon be complete?', '還在興建中，Supalai 官網 2026 年 12 月 1 日更新的整體進度約 47%，完工時間以建商公告為準。', 'It is under construction; Supalai\'s update of 1 December 2026 put overall progress at about 47%, and the developer will confirm completion.'],
+      ['Supalai Tyme Charoen Nakhon 什麼時候完工？', 'When will Supalai Tyme Charoen Nakhon be complete?', '預計 2028 年第二季完工。Supalai 官網 2026 年 12 月 1 日更新的整體進度約 47%，實際交屋時間以建商公告與合約為準。', 'Completion is expected in Q2 2028. Supalai\'s update of 1 December 2026 put overall progress at about 47%; the developer\'s announcement and your contract set the actual handover date.'],
       ['Supalai Tyme Charoen Nakhon 有哪些房型？', 'What unit types does Supalai Tyme Charoen Nakhon have?', '1 房 35 到 37.5 平方米、1 房 Plus 43 到 44.5 平方米、2 房 53 到 97 平方米，以及 3 房和 3 房複層，最大 163.5 平方米。', '1-bed of 35 to 37.5 sq m, 1-bed Plus of 43 to 44.5 sq m, 2-bed of 53 to 97 sq m, and three-bedrooms and duplexes of up to 163.5 sq m.'],
       ['Supalai Tyme Charoen Nakhon 離 BTS 多遠？', 'How far is Supalai Tyme Charoen Nakhon from the BTS?', '離 BTS Krung Thon Buri 約 2.2 公里，社區有接駁車往返。', 'About 2.2 km from BTS Krung Thon Buri, with a resident shuttle.'],
     ],
