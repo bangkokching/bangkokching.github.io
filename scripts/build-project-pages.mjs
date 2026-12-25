@@ -126,7 +126,10 @@ for (const [id, c] of Object.entries(CONTENT)) {
     faq.push([`${name} 管理費多少？`, `What is the common fee at ${nameEn}?`, r.feeSrc[0], r.feeSrc[1]]);
   }
 
-  const title = L(`${name}｜${c.tag[0]}・${price[0]}｜曼谷小靖`, `${nameEn} | ${c.tag[1]} · ${price[1]} | Bangkok Ching`);
+  /* Google shows about 60 half-width characters: leave out the last parts of the tag when the price would be cut off */
+  const width = s => [...s].reduce((n, ch) => n + (ch.codePointAt(0) > 0x2e7f || '・｜'.includes(ch) ? 2 : 1), 0);
+  const fit = (n, tag, pr, bar, dot) => { let t = tag.split(dot); while (t.length && width(n + bar + [...t, pr].join(dot)) > 60) t = t.slice(0, -1); return n + bar + [...t, pr].join(dot); };
+  const title = L(fit(name, c.tag[0], price[0], '｜', '・') + '｜曼谷小靖', fit(nameEn, c.tag[1], price[1], ' | ', ' · ') + ' | Bangkok Ching');
   const desc = L(`${c.desc[0]}${price[0]}。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。`,
     `${c.desc[1]} ${price[1]}. Bangkok property advisor Sean sets out the specifications, unit types, transport and developer details; get the latest price list free on LINE.`);
   const specs = [['建案名稱', 'Project', name, nameEn], ['價格', 'Price', ...price], ['區域', 'Area', ...c.area], ...c.specs, ['開發商', 'Developer', p.developer, p.developer], ['銷售狀態', 'Sales status', ...status], ...(p.foreign_quota_status === 'ask_developer' ? [QUOTA] : [])];

@@ -127,6 +127,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
 let total = 0, missingAll = 0;
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join('/');
+  if (rel === '404.html') continue; // one page for both languages: js/i18n.js translates it when the address starts with /en/
   const zhPath = urlPath(rel), zhURL = ORIGIN + zhPath, enURL = ORIGIN + '/en' + zhPath;
 
   // hreflang on the Chinese page itself

@@ -12,7 +12,7 @@ const ps = (kind, st, name) => [`https://propertyscout.co.th/en/bangkok/${kind}/
 export default [
   {
     slug: 'silom-sathorn', name: 'Silom / Sathorn', img: '/img/projects/official/ashton-silom/2.webp',
-    title: ['曼谷 Silom 是隆／Sathorn 沙吞買房租屋指南：BTS Chong Nonsi、Sala Daeng 房價與租金', 'Silom / Sathorn Condo Guide: Prices and Rents near BTS Chong Nonsi and Sala Daeng'],
+    title: ['曼谷 Silom 是隆／Sathorn 沙吞買房租屋指南：房價與租金', 'Silom / Sathorn Condo Guide: Prices and Rents'],
     h1: ['Silom／Sathorn 買房租屋指南：金融區各站的房價與租金', 'Silom / Sathorn Area Guide: Prices and Rents in Bangkok\'s Financial District'],
     desc: ['Silom 是隆和 Sathorn 沙吞是曼谷傳統金融區。小靖比較 BTS Sala Daeng、Chong Nonsi、Saint Louis 與 MRT Lumphini 的租金行情、通勤、代表社區，並說明河對岸的「Sathorn」建案差在哪。', 'Silom and Sathorn form Bangkok\'s traditional financial district. Sean compares rents, commutes and well-known condos around BTS Sala Daeng, Chong Nonsi, Saint Louis and MRT Lumphini, and explains the "Sathorn" projects across the river.'],
     lead: ['Silom 和 Sathorn 是曼谷的傳統金融區，銀行、外商和大使館集中，BTS Silom 線和 MRT 藍線都經過。這一頁比較各站的租金、通勤和代表社區，也提醒你：有些名字有「Sathorn」的建案，其實在河的對岸。', 'Silom and Sathorn are Bangkok\'s traditional financial district, home to banks, multinationals and embassies, on both the BTS Silom Line and the MRT Blue Line. This page compares rents, commutes and well-known buildings station by station, and flags the projects named "Sathorn" that are actually across the river.'],
@@ -63,7 +63,7 @@ export default [
   },
   {
     slug: 'ploenchit-chidlom', name: 'Phloen Chit / Chit Lom', img: '/img/projects/official/life-one-wireless/1.webp',
-    title: ['曼谷 Phloen Chit／Chit Lom 奇隆買房租屋指南：使館區公寓、租金與產權', 'Phloen Chit / Chit Lom Condo Guide: Embassy District Rents, Prices and Tenure'],
+    title: ['曼谷 Phloen Chit／Chit Lom 奇隆買房租屋指南：租金與產權', 'Phloen Chit / Chit Lom Condo Guide: Rents and Tenure'],
     h1: ['Phloen Chit／Chit Lom 買房租屋指南：使館區的租金與產權', 'Phloen Chit / Chit Lom Area Guide: Rents and Tenure in the Embassy District'],
     desc: ['Phloen Chit 和 Chit Lom 奇隆是曼谷使館區與精品百貨區，1 房刊登平均月租約 4 萬泰銖。小靖整理兩站差別、Life One Wireless 與 98 Wireless 等社區，以及 Lang Suan 一帶租賃產權要注意什麼。', 'Phloen Chit and Chit Lom are Bangkok\'s embassy and luxury-retail district, where one-bedrooms ask about THB 40,000 a month on average. Sean covers how the two stations differ, buildings such as Life One Wireless and 98 Wireless, and the leasehold condos around Lang Suan.'],
     lead: ['Phloen Chit 和 Chit Lom 是相鄰的兩站 BTS，周邊是使館、五星飯店和精品百貨，也是曼谷租金最高的地段之一。這一區買房最容易忽略的不是價格，而是產權：Lang Suan 一帶有不少公寓是租賃產權，不是永久產權。', 'Phloen Chit and Chit Lom are neighbouring BTS stations surrounded by embassies, five-star hotels and luxury malls, with some of the highest rents in Bangkok. What buyers here most often miss is not the price but the tenure: a number of condos around Lang Suan are leasehold, not freehold.'],
@@ -114,7 +114,7 @@ export default [
   },
   {
     slug: 'ari-saphankhwai', name: 'Ari / Saphan Khwai', img: '/img/areas/ari-saphankhwai.jpg',
-    title: ['曼谷 BTS Ari／Saphan Khwai 買房租屋指南：咖啡街區租金、房價與社區', 'BTS Ari / Saphan Khwai Condo Guide: Rents, Prices and Buildings'],
+    title: ['曼谷 BTS Ari／Saphan Khwai 買房租屋指南：租金與房價', 'BTS Ari / Saphan Khwai Condo Guide: Rents and Prices'],
     h1: ['Ari／Saphan Khwai 買房租屋指南：差一站，月租差多少？', 'Ari / Saphan Khwai Area Guide: How Much Rent Does One Stop Save?'],
     desc: ['BTS Ari 是曼谷有名的咖啡街區，下一站 Saphan Khwai 的 1 房刊登平均月租低約四分之一。小靖比較 Sanam Pao、Ari、Saphan Khwai 的租金、生活機能、代表社區和買房要注意的事。', 'BTS Ari is one of Bangkok\'s best-known café neighbourhoods, and one-bedrooms at the next stop, Saphan Khwai, ask about a quarter less on average. Sean compares rents, amenities and buildings at Sanam Pao, Ari and Saphan Khwai.'],
     lead: ['Ari 是 BTS 素坤逸線北段的咖啡街區，巷子裡是餐廳、老屋和小店，附近又有財政部等政府機關。往北一站的 Saphan Khwai 生活更在地，租金也低一截。這一頁幫你比較兩站的差別。', 'Ari is a café neighbourhood on the northern part of the BTS Sukhumvit Line, its lanes full of restaurants, old houses and small shops, with the Ministry of Finance and other government offices nearby. One stop north, Saphan Khwai is more local and noticeably cheaper. This page compares the two.'],
@@ -158,7 +158,7 @@ export default [
   },
   {
     slug: 'phayathai-ratchathewi', name: 'Phaya Thai / Ratchathewi', img: '/img/areas/phayathai-ratchathewi.jpg',
-    title: ['曼谷 Phaya Thai 帕亞泰／Ratchathewi 買房租屋指南：機場線、醫院與租金', 'Phaya Thai / Ratchathewi Condo Guide: Airport Link, Hospitals and Rents'],
+    title: ['曼谷 Phaya Thai 帕亞泰／Ratchathewi 買房租屋指南：租金', 'Phaya Thai / Ratchathewi Condo Guide: Rents and Transport'],
     h1: ['Phaya Thai／Ratchathewi 買房租屋指南：機場線起點、離 Siam 兩站內', 'Phaya Thai / Ratchathewi Area Guide: The Airport Link, Two Stops from Siam'],
     desc: ['Phaya Thai 站可以從 BTS 轉機場線，約 27 分鐘到素萬那普機場。小靖比較 Ratchathewi、Phaya Thai、勝利紀念碑三站的租金、醫院與學區租客、代表社區，以及未來 MRT 橘線的影響。', 'At Phaya Thai you change from the BTS to the Airport Rail Link, about 27 minutes from Suvarnabhumi. Sean compares rents, tenants and buildings at Ratchathewi, Phaya Thai and Victory Monument, and what the future MRT Orange Line will add.'],
     lead: ['Ratchathewi、Phaya Thai 和勝利紀念碑是 Siam 往北的三站 BTS。Phaya Thai 是機場線的市區端點，周圍又有好幾間大型醫院，租客和 Sukhumvit 很不一樣。', 'Ratchathewi, Phaya Thai and Victory Monument are the three BTS stops north of Siam. Phaya Thai is the city end of the Airport Rail Link, and several large hospitals are nearby, so the tenants differ from those in Sukhumvit.'],
@@ -207,7 +207,7 @@ export default [
   },
   {
     slug: 'ladprao-chatuchak', name: 'Lat Phrao / Chatuchak', img: '/img/areas/ladprao-chatuchak.jpg',
-    title: ['曼谷 Lat Phrao 拉抛／Chatuchak 洽圖洽買房租屋指南：Ha Yaek Lat Phrao 房價與租金', 'Lat Phrao / Chatuchak Condo Guide: Rents near Ha Yaek Lat Phrao and Mo Chit'],
+    title: ['曼谷 Lat Phrao 拉抛／Chatuchak 洽圖洽買房租屋指南：租金', 'Lat Phrao / Chatuchak Condo Guide: Rents and Prices'],
     h1: ['Lat Phrao／Chatuchak 買房租屋指南：三條捷運線的北曼谷', 'Lat Phrao / Chatuchak Area Guide: North Bangkok on Three Rail Lines'],
     desc: ['Ha Yaek Lat Phrao、MRT Lat Phrao 和 Mo Chit 名字像、位置不同。小靖比較 BTS、MRT 藍線與黃線各站的租金、Central Ladprao 商圈、代表社區，以及新開發 The Central Phaholyothin。', 'Ha Yaek Lat Phrao, MRT Lat Phrao and Mo Chit sound alike but are different places. Sean compares rents along the BTS and the MRT Blue and Yellow Lines, the Central Ladprao area, key buildings and the coming The Central Phaholyothin.'],
     lead: ['Lat Phrao 和 Chatuchak 是北曼谷的交通節點，BTS 素坤逸線、MRT 藍線和黃線都在這裡。最容易搞混的是車站：BTS Ha Yaek Lat Phrao 和 MRT Lat Phrao 不是同一站，租金也差了一截。', 'Lat Phrao and Chatuchak are north Bangkok\'s transport hub, served by the BTS Sukhumvit Line and the MRT Blue and Yellow Lines. The stations are easy to mix up: BTS Ha Yaek Lat Phrao and MRT Lat Phrao are not the same place, and rents differ.'],

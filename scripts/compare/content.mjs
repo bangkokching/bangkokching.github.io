@@ -98,6 +98,7 @@ export const PROJECTS = {
 export const COMPARES = [
   {
     slug: 'rama9-condo-compare', area: 'rama9', ids: ['klos-ratchada7', 'nue-rama9', 'life-ratchada-rama9'], published: '2026-12-24', updated: '2026-12-24',
+    seo: ['曼谷 Rama 9 建案比較：Nue Epic、KLOS、Life 怎麼選？', 'Rama 9 Condos Compared: Nue Epic, KLOS or Life?'], // the page title in search results; title is the H1
     title: ['曼谷 Rama 9 建案比較：Nue Epic、KLOS Ratchada 7、Life Ratchada-Rama 9 怎麼選？', 'Rama 9 condos compared: Nue Epic, KLOS Ratchada 7 or Life Ratchada-Rama 9?'],
     desc: ['曼谷 Rama 9 買哪個建案好？小靖用同一張表比較 Nue Epic Asok-Rama 9、KLOS Ratchada 7 和 Life Ratchada-Rama 9 的起價、單價、離 MRT 距離、完工時間、租金與淨投報，優缺點都寫。', 'Which Rama 9 condo should you buy? Sean compares Nue Epic Asok-Rama 9, KLOS Ratchada 7 and Life Ratchada-Rama 9 on price, price per sq m, distance to the MRT, completion, rent and net yield, with the drawbacks of each.'],
     quick: [
@@ -145,6 +146,7 @@ export const COMPARES = [
   },
   {
     slug: 'rama4-condo-compare', area: 'rama4', ids: ['aspire', 'life-sukhumvit-rama4', 'life-rama4-asoke'], published: '2026-12-24', updated: '2026-12-24',
+    seo: ['曼谷 Rama 4 建案比較：Aspire 與兩個 Life 建案怎麼選？', 'Rama 4 Condos Compared: Aspire vs Two Life Projects'], // the page title in search results; title is the H1
     title: ['曼谷 Rama 4 建案比較：Aspire、Life Sukhumvit-Rama 4、Life Rama4-Asoke 怎麼選？', 'Rama 4 condos compared: Aspire, Life Sukhumvit-Rama 4 or Life Rama4-Asoke?'],
     desc: ['曼谷 Rama 4 買哪個建案好？三個都是 AP 開發，名字很像。小靖用同一張表比較 Aspire Sukhumvit-Rama 4、Life Sukhumvit-Rama 4 和 Life Rama4-Asoke 的起價、位置、完工、租金與淨投報。', 'Which Rama 4 condo should you buy? All three are by AP and their names are easy to mix up. Sean compares Aspire Sukhumvit-Rama 4, Life Sukhumvit-Rama 4 and Life Rama4-Asoke on price, location, completion, rent and net yield.'],
     quick: [
@@ -192,6 +194,7 @@ export const COMPARES = [
   },
   {
     slug: 'sukhumvit-condos-under-3m-compare', area: 'onnut-udomsuk', ids: ['goodday-sukhumvit-93', 'goodday-101', 'aspire-sukhumvit-103'], published: '2026-12-24', updated: '2026-12-24',
+    seo: ['曼谷 300 萬泰銖內建案比較：素坤逸東段三案怎麼選？', 'Bangkok Condos Under THB 3M: Three Compared'], // the page title in search results; title is the H1
     title: ['曼谷 300 萬泰銖內建案比較：Good Day 93、Good Day 101、Aspire 103 怎麼選？', 'Bangkok condos under THB 3M: Good Day 93, Good Day 101 or Aspire 103?'],
     desc: ['預算 300 萬泰銖以內，素坤逸東段買哪個建案好？小靖用同一張表比較 Good Day Sukhumvit 93、Good Day Sukhumvit 101 和 Aspire Sukhumvit 103 的起價、離 BTS 距離、完工、寵物規定、租金與淨投報。', 'Which condo in eastern Sukhumvit should you buy with under THB 3M? Sean compares Good Day Sukhumvit 93, Good Day Sukhumvit 101 and Aspire Sukhumvit 103 on price, distance to the BTS, completion, pets, rent and net yield.'],
     quick: [
@@ -239,6 +242,7 @@ export const COMPARES = [
   },
   {
     slug: 'thonglor-ekkamai-condo-compare', area: 'thonglor-ekkamai', ids: ['xelf', 'xt10-ekkamai', 'noble-form-thonglor'], published: '2026-12-24', updated: '2026-12-24',
+    seo: ['曼谷通羅、Ekkamai 建案比較：Xelf、XT 10、Noble Form', 'Thonglor & Ekkamai: Xelf, XT 10 or Noble Form?'], // the page title in search results; title is the H1
     title: ['曼谷通羅、Ekkamai 建案比較：Xelf、XT 10 Ekkamai、Noble Form 怎麼選？', 'Thonglor and Ekkamai condos: Xelf, XT 10 Ekkamai or Noble Form?'],
     desc: ['曼谷通羅、Ekkamai 買哪個建案好？小靖用同一張表比較 Xelf by Sansiri、XT 10 Ekkamai 和 Noble Form Thonglor 的起價、每平方米單價、位置、完工、寵物規定與租金，優缺點都寫。', 'Which condo should you buy in Thonglor or Ekkamai? Sean compares Xelf by Sansiri, XT 10 Ekkamai and Noble Form Thonglor on price, price per sq m, location, completion, pets and rent, with the drawbacks of each.'],
     quick: [

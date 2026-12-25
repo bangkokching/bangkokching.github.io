@@ -353,9 +353,11 @@ const main = async () => {
     const L = en ? 'en' : 'zh';
     for (const x of all) {
       const sale = x.mode === 'sale', ty = typeOf(x.type, en), pr = priceOf(x, en);
+      /* another unit with the same project, layout, size and price: the listing number tells the two titles apart */
+      const twin = all.some(y => y !== x && y.mode === x.mode && y.n === x.n && typeOf(y.type, en) === ty && y.size === x.size && priceOf(y, en) === pr);
       const title = en
-        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr} | Bangkok Ching`
-        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}｜曼谷小靖`;
+        ? `${x.n} ${ty}, ${x.size} sq m for ${sale ? 'sale' : 'rent'} | ${pr}${twin ? ` | ${x.code}` : ''} | Bangkok Ching`
+        : `${x.n} ${ty} ${x.size}㎡ ${sale ? '出售' : '出租'}｜${pr}${twin ? `｜${x.code}` : ''}｜曼谷小靖`;
       const desc = en
         ? `${x.n} in ${x.area || 'Bangkok'}, Bangkok, for ${sale ? 'sale' : 'rent'}: ${ty}, ${x.size} sq m${x.fl ? ', floor ' + x.fl : ''}, ${pr}. Listing ${x.code}. Photos${x.videos ? ' and video' : ''} on this page; message Sean on LINE to book a viewing.`
         : `曼谷 ${x.area} ${x.n}${sale ? '出售' : '出租'}：${ty}、${x.size} 平方米（約 ${ping(x.size)} 坪）${x.fl ? '、' + x.fl + ' 樓' : ''}，${pr}。物件編號 ${x.code}，附實拍照片${x.videos ? '與影片' : ''}，LINE 傳編號給小靖即可預約看房。`;
@@ -456,8 +458,10 @@ ${groups.map(([m, xs]) => `<h2 id="${m}">${en ? (m === 'sale' ? `For sale (${xs.
     const dir = path.join(root, d); if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) if (!out.has(path.join(d, f))) { fs.unlinkSync(path.join(dir, f)); removed++; }
   }
-  // saved photos that no page uses any more (listing gone, album changed)
+  // saved photos that no page uses any more (listing gone, album changed); project pages show some of them in their gallery, so those stay
   const imgDir = path.join(root, IMG); let imgGone = 0;
+  for (const f of fs.readdirSync(path.join(root, 'projects'))) if (f.endsWith('.html'))
+    for (const m of fs.readFileSync(path.join(root, 'projects', f), 'utf8').matchAll(/\/(img\/listings\/[\w-]+\.webp)/g)) keepImg.add(m[1]);
   if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir)) if (!keepImg.has(IMG + '/' + f)) { fs.unlinkSync(path.join(imgDir, f)); imgGone++; }
   if (imgGone) console.log(`photos: ${imgGone} no longer used, deleted`);
   const map = Object.fromEntries(all.map(x => [x.code, x.zhPath]));

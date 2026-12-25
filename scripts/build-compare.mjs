@@ -68,6 +68,7 @@ for (const c of COMPARES) {
   const title = core.L(...c.title), desc = core.L(...c.desc);
   core.L(`${title} →`, `${c.title[1]} →`);
   core.L(`${title}｜曼谷小靖`, `${c.title[1]} | Bangkok Ching`);
+  const seo = core.L(`${c.seo[0]}｜曼谷小靖`, `${c.seo[1]} | Bangkok Ching`);
   const name = id => PROJECTS[id].name, link = id => `<a href="/projects/${id}.html">${esc(name(id))}</a>`;
 
   /* ---------- the table ---------- */
@@ -123,7 +124,7 @@ for (const c of COMPARES) {
     { '@type': 'BreadcrumbList', itemListElement: [['首頁', '/'], ['小靖專欄', '/blog/'], [title, url]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: O + u })) },
   ] };
 
-  const head = PART.top + `<title>${esc(title)}｜曼谷小靖</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${O + url}">\n`
+  const head = PART.top + `<title>${esc(seo)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${O + url}">\n`
     + `<meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="${esc(title)}｜曼谷小靖"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${O + url}"><meta property="og:image" content="${O + img}">\n`
     + PART.css + CSS + `</style><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
   const pj = `<div class="pj">${c.ids.map(id => `<a href="/projects/${id}.html"><img src="${PROJECTS[id].img}" alt="" loading="lazy"><span>${esc(name(id))}<small>${priceLabel(byId[id], DB)}</small></span></a>`).join('')}</div>`;
