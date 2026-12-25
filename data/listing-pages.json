@@ -68,7 +68,6 @@
   "LOW102": "/listings/rent/low102.html",
   "LOW110": "/listings/rent/low110.html",
   "LOW115": "/listings/rent/low115.html",
-  "L4A259907": "/listings/rent/l4a259907.html",
   "L481505": "/listings/rent/l481505.html",
   "LSS9901": "/listings/rent/lss9901.html",
   "LSP151501": "/listings/rent/lsp151501.html",
@@ -990,19 +989,6 @@
    "zhPath": "/listings/rent/low115.html",
    "img": "/img/listings/f1f7709313f44858-480x300.webp",
    "slug": "ploenchit-chidlom"
-  },
-  {
-   "code": "L4A259907",
-   "mode": "rent",
-   "n": "Life Rama 4 - Asoke",
-   "area": "MRT : Queen Sirikit National Convention Centre, Rama 4",
-   "ty": "1 房 1 衛",
-   "size": 35,
-   "price": 26000,
-   "pr": "฿26,000／月",
-   "zhPath": "/listings/rent/l4a259907.html",
-   "img": "/img/listings/24d5bb19da87f9ad-480x300.webp",
-   "slug": "rama4"
   },
   {
    "code": "L481505",
