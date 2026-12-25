@@ -13,7 +13,7 @@ import { dict, saveDict, esc, statusText, unitTypeEn, areaName } from './db-rend
 import { HAND, yieldOf, range, num } from './yield-model.mjs';
 import C from './project-pages/new-batch.mjs';
 import X from './project-pages/extra.mjs';
-import { COMPARES, PROJECTS } from './compare/content.mjs';
+import { COMPARES, PROJECTS, NO_PETS } from './compare/content.mjs';
 
 const O = 'https://bangkokching.com', TEMPLATE = 'blog/bangkok-condos-under-5m-compare.html';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
@@ -87,7 +87,7 @@ for (const c of COMPARES) {
     [['建築規模', 'Buildings'], id => PROJECTS[id].build],
     [['總戶數', 'Total units'], id => [`${num(byId[id].total_units)} 戶`, `${num(byId[id].total_units)} units`]],
     [['公共管理費（每月）', 'Common fee (monthly)'], id => PROJECTS[id].fee],
-    [['寵物', 'Pets'], id => PROJECTS[id].pets],
+    ...(c.ids.every(id => PROJECTS[id].pets === NO_PETS) ? [] : [[['寵物', 'Pets'], id => PROJECTS[id].pets]]),
     [['剩餘外國人配額', 'Foreign quota left'], id => { if (byId[id].foreign_quota_status !== 'ask_developer') throw new Error(`${id}: foreign quota has been checked, write how to show it here`); 
       /* the visitor asks Sean, who checks with the developer: the cell opens LINE with the project and the question filled in */
       const ask = `我想確認 ${name(id)} 目前剩餘的外國人配額。頁面：${O}${url}`;
