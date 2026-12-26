@@ -459,6 +459,11 @@
    "photo": "https://lh3.googleusercontent.com/pw/AP1GczPG81mQjDt5c6yzRdNdsQ9fZF7ynFP-YPwFEvLubNnNLaMaJehsLFkAgYoM-1teZgmFvuJPhispcYrUQ9cB6-vKgLz-3oE98rcrlVMTs12KqLLjay_f",
    "label": "a cozy bedroom with a bed",
    "score": 0.992
+  },
+  "https://photos.app.goo.gl/7q1Geb8GM3sSK65S6": {
+   "photo": "https://lh3.googleusercontent.com/pw/AP1GczMOmS55PGwM-AGzBpYRXcYyr6inqQKxIBRR8QaoSdPHks4V_mniceuvpIRa55Vc_4VrH8YDg6nVrPvFebPbBWZJh_8dZM8xLr99RCnNgCD4UrY-O856",
+   "label": "a bright condo room interior with furniture",
+   "score": 0.998
   }
  }
 }
