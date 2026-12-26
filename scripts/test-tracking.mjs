@@ -69,7 +69,7 @@ for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
       a.addEventListener('click', e => e.preventDefault()); const n = p.ev().length; click(p, a); const e = p.ev().slice(n);
       ok(at, e.length === (want ? 1 : 0) && (!want || e[0].name === NAME && e[0].property_type === 'rental' && e[0].page_path === L + from && Object.entries(want).every(([k, v]) => e[0][k] === v)), e); p.close(); };
     const list = { property_id: '(none)', destination: '/listings/' }, link = p => [...p.d.querySelectorAll('a.lc')].find(a => a.pathname.replace(/^\/en/, '').startsWith('/listings/rent/')), to = u => { const p = open(L + u), a = link(p), d = a && a.pathname.replace(/^\/en/, ''); p.close(); return { destination: d, property_id: (units.find(x => x[1] === d) || [])[0] }; };
-    go('/', p => p.d.querySelector('header a[href$="listings/#rent"]'), { page_type: 'home', cta_location: 'header', ...list });
+    go(page, p => p.d.querySelector('a[href$="listings/#rent"]'), { page_type: 'listing', ...list });
     go('/', p => p.d.querySelector('#ls-mode [data-m=rent]'), { page_type: 'home', cta_location: 'section_listings', property_id: '(none)' });
     go('/', p => p.d.querySelector('#ls-mode [data-m=sale]'), null);
     go('/', p => p.d.querySelector('header a[href$="listings/#sale"]'), null);
