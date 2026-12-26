@@ -47,6 +47,7 @@
   "BWO": "/listings/rent/bwo.html",
   "CCR140302": "/listings/rent/ccr140302.html",
   "COE57801": "/listings/rent/coe57801.html",
+  "CRR6501": "/listings/rent/crr6501.html",
   "CRR6507": "/listings/rent/crr6507.html",
   "CRR6508": "/listings/rent/crr6508.html",
   "CRR6511": "/listings/rent/crr6511.html",
@@ -717,6 +718,19 @@
    "pr": "฿12,000／月",
    "zhPath": "/listings/rent/coe57801.html",
    "img": "/img/listings/db8d81d19add7c05-480x300.webp",
+   "slug": "rama9"
+  },
+  {
+   "code": "CRR6501",
+   "mode": "rent",
+   "n": "COBE Ratchada-Rama 9",
+   "area": "Ratchada",
+   "ty": "1 房 1 衛",
+   "size": 36.49,
+   "price": 23000,
+   "pr": "฿23,000／月",
+   "zhPath": "/listings/rent/crr6501.html",
+   "img": "/img/listings/e79d5ac5a571738a-480x300.webp",
    "slug": "rama9"
   },
   {
