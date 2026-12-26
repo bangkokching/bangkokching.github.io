@@ -51,6 +51,7 @@
   "CRR6507": "/listings/rent/crr6507.html",
   "CRR6508": "/listings/rent/crr6508.html",
   "CRR6511": "/listings/rent/crr6511.html",
+  "HHT119901": "/listings/rent/hht119901.html",
   "HQS19801": "/listings/rent/hqs19801.html",
   "ID219505": "/listings/rent/id219505.html",
   "ID981807": "/listings/rent/id981807.html",
@@ -233,8 +234,8 @@
    "area": "Phra Khanong",
    "ty": "2 房 1 衛",
    "size": 49.48,
-   "price": 5500000,
-   "pr": "550 萬泰銖",
+   "price": 4500000,
+   "pr": "450 萬泰銖",
    "zhPath": "/listings/sale/l481505-02.html",
    "img": "/img/listings/2d4ae36f1ab65958-480x300.webp",
    "slug": "rama4"
@@ -771,6 +772,19 @@
    "zhPath": "/listings/rent/crr6511.html",
    "img": "/img/listings/26c27d42b54a7b54-480x300.webp",
    "slug": "rama9"
+  },
+  {
+   "code": "HHT119901",
+   "mode": "rent",
+   "n": "Hyde Heritage Thonglor",
+   "area": "Ekkamai, Thonglor",
+   "ty": "1 房 1 衛",
+   "size": 59,
+   "price": 70000,
+   "pr": "฿70,000／月",
+   "zhPath": "/listings/rent/hht119901.html",
+   "img": "/img/listings/97fb79dd5f247834-480x300.webp",
+   "slug": "thonglor-ekkamai"
   },
   {
    "code": "HQS19801",
