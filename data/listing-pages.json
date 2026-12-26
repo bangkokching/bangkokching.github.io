@@ -49,7 +49,6 @@
   "COE57801": "/listings/rent/coe57801.html",
   "CRR6507": "/listings/rent/crr6507.html",
   "CRR6508": "/listings/rent/crr6508.html",
-  "CRR6510": "/listings/rent/crr6510.html",
   "CRR6511": "/listings/rent/crr6511.html",
   "HQS19801": "/listings/rent/hqs19801.html",
   "ID219505": "/listings/rent/id219505.html",
@@ -68,6 +67,7 @@
   "LOW102": "/listings/rent/low102.html",
   "LOW110": "/listings/rent/low110.html",
   "LOW115": "/listings/rent/low115.html",
+  "L4A259914": "/listings/rent/l4a259914.html",
   "L481505": "/listings/rent/l481505.html",
   "LSS9901": "/listings/rent/lss9901.html",
   "LSP151501": "/listings/rent/lsp151501.html",
@@ -744,19 +744,6 @@
    "slug": "rama9"
   },
   {
-   "code": "CRR6510",
-   "mode": "rent",
-   "n": "COBE Ratchada-Rama 9",
-   "area": "Ratchada",
-   "ty": "套房",
-   "size": 24.9,
-   "price": 15500,
-   "pr": "฿15,500／月",
-   "zhPath": "/listings/rent/crr6510.html",
-   "img": "/img/listings/9f25055d14e8effe-480x300.webp",
-   "slug": "rama9"
-  },
-  {
    "code": "CRR6511",
    "mode": "rent",
    "n": "COBE Ratchada-Rama 9",
@@ -989,6 +976,19 @@
    "zhPath": "/listings/rent/low115.html",
    "img": "/img/listings/f1f7709313f44858-480x300.webp",
    "slug": "ploenchit-chidlom"
+  },
+  {
+   "code": "L4A259914",
+   "mode": "rent",
+   "n": "Life Rama 4 - Asoke",
+   "area": "MRT : Queen Sirikit National Convention Centre, Rama 4",
+   "ty": "套房",
+   "size": 26.5,
+   "price": 19000,
+   "pr": "฿19,000／月",
+   "zhPath": "/listings/rent/l4a259914.html",
+   "img": "",
+   "slug": "rama4"
   },
   {
    "code": "L481505",
