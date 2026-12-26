@@ -78,6 +78,7 @@
   "NR918506": "/listings/rent/nr918506.html",
   "P246804": "/listings/rent/p246804.html",
   "POT9906": "/listings/rent/pot9906.html",
+  "QMH17601": "/listings/rent/qmh17601.html",
   "QBS13401": "/listings/rent/qbs13401.html",
   "RA238807": "/listings/rent/ra238807.html",
   "R365503": "/listings/rent/r365503.html",
@@ -1119,6 +1120,19 @@
    "zhPath": "/listings/rent/pot9906.html",
    "img": "/img/listings/eeb70101b5ee6bd2-480x300.webp",
    "slug": "thonglor-ekkamai"
+  },
+  {
+   "code": "QMH17601",
+   "mode": "rent",
+   "n": "QUINTARA MHy'GEN RATCHADA - HUAI KHWANG",
+   "area": "Huai Khwang",
+   "ty": "1 房 1 衛",
+   "size": 27,
+   "price": 15500,
+   "pr": "฿15,500／月",
+   "zhPath": "/listings/rent/qmh17601.html",
+   "img": "/img/listings/0eefaa982dea9048-480x300.webp",
+   "slug": "rama9"
   },
   {
    "code": "QBS13401",
