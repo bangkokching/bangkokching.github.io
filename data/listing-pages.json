@@ -71,6 +71,7 @@
   "LOW110": "/listings/rent/low110.html",
   "LOW115": "/listings/rent/low115.html",
   "L4A259914": "/listings/rent/l4a259914.html",
+  "L4A259915": "/listings/rent/l4a259915.html",
   "L4A259927": "/listings/rent/l4a259927.html",
   "L481505": "/listings/rent/l481505.html",
   "LSS9901": "/listings/rent/lss9901.html",
@@ -1032,6 +1033,19 @@
    "pr": "฿19,000／月",
    "zhPath": "/listings/rent/l4a259914.html",
    "img": "/img/listings/c5fd0acddf313ba8-480x300.webp",
+   "slug": "rama4"
+  },
+  {
+   "code": "L4A259915",
+   "mode": "rent",
+   "n": "Life Rama 4 - Asoke",
+   "area": "MRT : Queen Sirikit National Convention Centre, Rama 4",
+   "ty": "1 房 1 衛",
+   "size": 35,
+   "price": 27000,
+   "pr": "฿27,000／月",
+   "zhPath": "/listings/rent/l4a259915.html",
+   "img": "/img/listings/48c7b1fa318d1998-480x300.webp",
    "slug": "rama4"
   },
   {
