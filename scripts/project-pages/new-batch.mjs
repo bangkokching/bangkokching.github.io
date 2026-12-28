@@ -346,7 +346,7 @@ export default {
     reads: ['xt10-ekkamai-location', 'check-bangkok-condo-real-price', 'thailand-condo-buying-process-costs'],
     map: 'RHYTHM Ekkamai Estate, Soi Ekkamai, Sukhumvit 63, Bangkok',
     tours: { items: [['Rhythm Ekkamai Estate 360° 導覽（建商官方）', 'Rhythm Ekkamai Estate 360° tour (developer)', 'https://dp-studio.com/virtualtours/rythm-ekkamai-estate/']] },
-    videos: [['8V3h9BuZQsY', 'AP Thailand 官方影片：Rhythm Ekkamai Estate', 'AP Thailand official video: Rhythm Ekkamai Estate']],
+    videos: [['G50FHCDUdIA', 'AP Thailand 官方影片：Rhythm Ekkamai Estate', 'AP Thailand official video: Rhythm Ekkamai Estate']],
     rent: {
       size: 35, price: 6690000, rents: [26000, 29000, 32000], fee: 75,
       label: ['35 平方米的 1 房', 'a 35 sq m one-bedroom'],
