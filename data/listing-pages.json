@@ -54,6 +54,7 @@
   "CRR6510": "/listings/rent/crr6510.html",
   "CRR6511": "/listings/rent/crr6511.html",
   "CRR6512": "/listings/rent/crr6512.html",
+  "CRR6513": "/listings/rent/crr6513.html",
   "HHT119901": "/listings/rent/hht119901.html",
   "HQS19801": "/listings/rent/hqs19801.html",
   "ID219505": "/listings/rent/id219505.html",
@@ -783,11 +784,11 @@
    "n": "COBE Ratchada-Rama 9",
    "area": "Ratchada",
    "ty": "套房",
-   "size": 23.73,
-   "price": 15000,
-   "pr": "฿15,000／月",
+   "size": 24.9,
+   "price": 15500,
+   "pr": "฿15,500／月",
    "zhPath": "/listings/rent/crr6510.html",
-   "img": "/img/listings/b18335de67a8cdcd-480x300.webp",
+   "img": "",
    "slug": "rama9"
   },
   {
@@ -814,6 +815,19 @@
    "pr": "฿15,000／月",
    "zhPath": "/listings/rent/crr6512.html",
    "img": "",
+   "slug": "rama9"
+  },
+  {
+   "code": "CRR6513",
+   "mode": "rent",
+   "n": "COBE Ratchada-Rama 9",
+   "area": "Ratchada",
+   "ty": "套房",
+   "size": 23.73,
+   "price": 15000,
+   "pr": "฿15,000／月",
+   "zhPath": "/listings/rent/crr6513.html",
+   "img": "/img/listings/b18335de67a8cdcd-480x300.webp",
    "slug": "rama9"
   },
   {
