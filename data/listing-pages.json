@@ -66,6 +66,7 @@
   "KBY33801": "/listings/rent/kby33801.html",
   "LAK4619": "/listings/rent/lak4619.html",
   "LAK4620": "/listings/rent/lak4620.html",
+  "LAH33910": "/listings/rent/lah33910.html",
   "LAH33912": "/listings/rent/lah33912.html",
   "LAH33914": "/listings/rent/lah33914.html",
   "LCS65601": "/listings/rent/lcs65601.html",
@@ -974,6 +975,19 @@
    "slug": "rama9"
   },
   {
+   "code": "LAH33910",
+   "mode": "rent",
+   "n": "Life Asoke Hype",
+   "area": "Rama 9",
+   "ty": "1 房 1 衛",
+   "size": 35,
+   "price": 23000,
+   "pr": "฿23,000／月",
+   "zhPath": "/listings/rent/lah33910.html",
+   "img": "/img/listings/f0933f9e42d6f426-480x300.webp",
+   "slug": "rama9"
+  },
+  {
    "code": "LAH33912",
    "mode": "rent",
    "n": "Life Asoke Hype",
@@ -1006,8 +1020,8 @@
    "area": "Charoen Nakhon, Sathorn",
    "ty": "1 房 1 衛",
    "size": 35.26,
-   "price": 25000,
-   "pr": "฿25,000／月",
+   "price": 23000,
+   "pr": "฿23,000／月",
    "zhPath": "/listings/rent/lcs65601.html",
    "img": "/img/listings/68a014b836c732b6-480x300.webp",
    "slug": "charoen-nakhon"
