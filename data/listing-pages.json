@@ -814,7 +814,7 @@
    "price": 15000,
    "pr": "฿15,000／月",
    "zhPath": "/listings/rent/crr6512.html",
-   "img": "",
+   "img": "/img/listings/a8a235557e44c481-480x300.webp",
    "slug": "rama9"
   },
   {
@@ -1380,7 +1380,7 @@
    "code": "TCG27002",
    "mode": "rent",
    "n": "TC Green",
-   "area": "Saint Louis",
+   "area": "Rama 9",
    "ty": "套房",
    "size": 29.26,
    "price": 12000,
