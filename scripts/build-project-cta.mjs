@@ -3,6 +3,7 @@
 //  - og:site_name and twitter:card, for the preview when the page is shared
 //  - <!--hcta-->: "ask about this project" and "LINE about this project", in the header next to the price
 //  - <!--inq-->: three choices before the FAQ (latest price on LINE, book a viewing, project analysis)
+//  - the foreign quota row of the specification table: while the quota is not confirmed, a LINE button instead of a text
 //  - the phone's bottom bar, with this project's own LINE message and form link
 //  - <!--rent-src-->: where the rents come from (scripts/rent-sources.mjs)
 //  - <!--pev-->: GA4 property events for the page (property_view, property_inquiry, appointment_click), no personal data
@@ -29,11 +30,14 @@ const CSS = `<style id="cta-css">
 .io{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);line-height:1.5;min-height:48px}.io:hover{border-color:var(--gold)}
 .io b{font-size:16px;color:var(--ink)}.io b::after{content:" →";color:var(--gold)}.io span{font-size:13.5px;color:var(--mute)}.io.ln b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line);margin-right:6px}
 @media(max-width:720px){.inqg{grid-template-columns:1fr}.hcta .btn{flex:1 1 auto}}
+/* the button in the specification table: smaller than the others, and its text may wrap on a phone */
+.sp td .qask{padding:8px 18px;min-height:44px;font-size:15px;line-height:1.4;text-align:center;white-space:normal}
 .mbar{transition:transform .25s}.mbar.off{transform:translateY(110%)}
 </style>`;
 
 const PEV = fs.readFileSync(path.join(root, 'scripts/property-events.js'), 'utf8').replace(/^\/\/.*\n/gm, '').trim();
 
+const ASK_QUOTA = new Set(loadProperties().properties.filter(p => p.foreign_quota_status === 'ask_developer').map(p => p.property_id));
 const AREA = Object.fromEntries(loadProperties().properties.map(p => [p.property_id, p.primary_area]));
 
 let n = 0;
@@ -48,6 +52,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
 
   const hcta = `<!--hcta--><div class="hcta" id="hcta"><a class="btn b-gold" href="${form('project_hero')}" data-inq="form" data-cta="project_hero">詢問這個建案</a><a class="btn b-line" href="${ask}" target="_blank" rel="noopener" data-inq="line" data-cta="project_hero">LINE 諮詢此建案</a></div><p class="hnote">免費索取最新價目表、格局圖與付款方式，也可以預約實地或視訊看房。</p><!--/hcta-->`;
   const inq = `<!--inq--><section class="inq" aria-labelledby="inq-h"><h2 id="inq-h">對 ${N} 有興趣？</h2><p>選一個你現在最需要的，小靖團隊會針對這個建案回覆你。</p><div class="inqg"><a class="io ln" href="${price}" target="_blank" rel="noopener" data-inq="line" data-cta="project_price"><b>了解最新價格</b><span>用 LINE 索取最新價目表與可選戶別</span></a><a class="io" href="${form('project_viewing', '&amp;intent=viewing')}" data-appt data-inq="form" data-cta="project_viewing"><b>預約看房</b><span>實地或視訊看房，留下聯絡方式約 1 分鐘</span></a><a class="io" href="${form('project_analysis')}" data-inq="form" data-cta="project_analysis"><b>索取建案分析</b><span>投資或自住適不適合，小靖依你的預算給建議</span></a></div></section><!--/inq-->`;
+  const quota = `<a class="btn b-line qask" href="${LINEMSG(`想了解這個建案最新的銷售單位、價格和剩餘外國人配額：${name}`)}" target="_blank" rel="noopener" data-inq="line" data-cta="project_quota">詢問小靖最新銷售單位及價格</a>`;
   const mbar = `<div class="mbar" aria-label="快速聯絡"><a class="btn b-line" href="${ask}" target="_blank" rel="noopener" data-inq="line" data-cta="project_mbar">LINE 諮詢此建案</a><a class="btn b-gold" href="${form('project_mbar')}" data-inq="form" data-cta="project_mbar">詢問這個建案</a></div>`;
   const item = JSON.stringify({ id, type: 'new_project', name, area: AREA[id] }).replace(/</g, '\\u003c');
   const pev = `<!--pev--><script>window.BC_ITEM=${item};\n${PEV}\n/* the bottom bar waits while the header's own buttons are on screen */\n(function(){var b=document.querySelector('.mbar'),h=document.getElementById('hcta');if(b&&h&&'IntersectionObserver' in window)new IntersectionObserver(function(es){b.classList.toggle('off',es[0].isIntersecting)}).observe(h)})();</script><!--/pev-->`;
@@ -66,6 +71,10 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   s = s.replace(/<!--inq-->[\s\S]*?<!--\/inq-->/, '');
   s = s.replace('<section class="faq">', inq + '<section class="faq">');
   s = s.replace(/<div class="mbar" aria-label="快速聯絡">[\s\S]*?<\/div>/, mbar);
+  if (ASK_QUOTA.has(id)) {
+    s = s.replace(/(<tr><th>剩餘外國人配額<\/th><td>)[\s\S]*?(<\/td><\/tr>)/, (_, a, b) => a + quota + b);
+    if (!s.includes('data-cta="project_quota"')) throw new Error(`${f}: no foreign quota row for the LINE button`);
+  }
   s = withRentSource(s, id, /租金行情和投報率/);
   s = s.replace(/<!--pev-->[\s\S]*?<!--\/pev-->/, '');
   s = s.replace('</body>', pev + '</body>');
