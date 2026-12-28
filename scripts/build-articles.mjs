@@ -52,6 +52,8 @@ const PLAN = {
   'thailand-appraisal-value-2027': [S.taxbook, S.budget],
   'bangkok-rail-fare-cap-45-baht-2027': [S.areas, S.calc],
   'bangkok-pet-law-2027-condo': [S.guide, S.rent],
+  'thailand-entry-fee-450-baht-2027': [S.guide, S.rent],
+  'bangkok-property-market-2027-outlook': [S.areas, S.calc],
   'bangkok-rental-yield-real-cost': [S.calc, S.areas],
   'bangkok-resale-exit': [S.areas, S.resale],
   'check-bangkok-condo-real-price': [S.check, S.resale],
