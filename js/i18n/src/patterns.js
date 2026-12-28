@@ -61,6 +61,7 @@
   /* inquiry buttons on project and listing pages (scripts/build-project-cta.mjs, scripts/build-listings.mjs) */
   P(/^我想詢問建案：(.+)$/, function (_, n) { return "Hi Sean, I'd like to ask about " + part(n) + '.'; });
   P(/^想了解這個建案的最新價格：(.+)$/, function (_, n) { return 'Hi Sean, could you send me the latest prices and available units for ' + part(n) + '?'; });
+  P(/^想了解這個建案最新的銷售單位、價格和剩餘外國人配額：(.+)$/, function (_, n) { return 'Hi Sean, could you send me the latest available units, prices and remaining foreign quota for ' + part(n) + '?'; });
   P(/^想了解這間的最新價格：(.+)（物件編號 (.+)）$/, function (_, n, c) { return "Hi Sean, I'd like the latest price for " + n + ' (listing ' + c + ').'; });
   /* the property on the contact form: "name（listing no.）" */
   P(/^([^（⟦]+)（([A-Za-z0-9.-]*\d[A-Za-z0-9.-]*)）$/, function (_, n, c) { return part(n.trim()) + ' (' + c + ')'; });

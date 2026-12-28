@@ -139,9 +139,9 @@ for (const p of PS.filter(p => p.page)) for (const pre of ['', 'en/']) {
     if (/^(銷售狀態|Sales status)$/.test(k) && v !== LABELS.sales_status[p.sales_status][+en]) err(f, `sales status "${v}", database ${p.sales_status}`); }
   const quota = [...d.querySelectorAll('table.sp tr')].find(tr => /^(剩餘外國人配額|Remaining foreign quota)$/.test(text(tr.querySelector('th'))));
   if (p.foreign_quota_status === 'ask_developer') {
-    if (!quota || text(quota.querySelector('td')) !== (en ? 'To be confirmed with the developer' : '需向建商確認')) err(f, 'foreign quota is not confirmed, and the page does not say so');
+    if (!quota || !quota.querySelector('td a[data-cta="project_quota"][href^="https://line.me/R/oaMessage/@bkkhouse/"]')) err(f, 'foreign quota is not confirmed, and its row has no LINE button to ask (build-project-cta.mjs)');
     for (const x of [...main.querySelectorAll('p,li,td,summary,h1,h2,h3')].flatMap(e => sentences(text(e)))) if (en ? /quota (?:is|units? (?:are|is)) (?:still )?(?:available|open)|(?:still|has) (?:foreign )?quota (?:left|available)/i.test(x) && !/whether|check|confirm|ask/i.test(x) : /(還有|尚有|仍有|剩餘).{0,6}(外國人)?(配額|名額|份額)(可|供|充足)|(配額|名額|份額)(充足|還有|尚有)/.test(x) && !/是否|確認|詢問/.test(x)) err(f, 'says foreign quota is available: ' + x.trim().slice(0, 80));
-  } else if (quota && text(quota.querySelector('td')) === (en ? 'To be confirmed with the developer' : '需向建商確認')) err(f, `foreign quota is ${p.foreign_quota_status} in the database, the page says to be confirmed`);
+  } else if (quota && (quota.querySelector('[data-cta="project_quota"]') || text(quota.querySelector('td')) === (en ? 'To be confirmed with the developer' : '需向建商確認'))) err(f, `foreign quota is ${p.foreign_quota_status} in the database, the page says to be confirmed`);
   /* 需要更新 / needs updating under the starting price, exactly when the price is past its window */
   const src = (page.get(f).match(/<!--psrc-->([\s\S]*?)<!--\/psrc-->/) || [])[1] || '';
   if (hasPrice(p) && OLD[+en].test(src) !== old) err(f, old ? 'the starting price is past its check window but the page does not say so' : 'the starting price is marked as needing an update, but it is within its check window');
