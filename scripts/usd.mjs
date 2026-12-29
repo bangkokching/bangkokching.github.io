@@ -6,7 +6,7 @@ export const RATE = 34.079, SOURCE = 'Bank of Thailand reference rate', DATE = '
 /* articles whose text already has its own dollar figures, at the rate of the day they are about */
 const OWN = { '/blog/thai-baht-20-month-low-2026.html': 'US dollar figures in this article are approximate and use the rate of 18 December 2026, THB 34.159 per US dollar.' };
 
-const MIN = 400;           // smaller amounts (a train fare, a coffee) say little in dollars
+const MIN = 1000;          // smaller amounts (the entry fee, a train fare, a coffee) stay in baht only, as Sean asked
 const MIN_UNIT = 10000;    // the same for prices per square metre, and for table cells
 const MAX = 3;             // per paragraph, so that the text stays readable
 
@@ -27,7 +27,7 @@ export function addUsd(s, st, min = MIN) {
     const lo = c ? val(c, uc) : val(a, ua || (b && +a.replace(/,/g, '') < 1000 ? ub : '')), hi = b ? val(b, ub) : 0;
     if (hi && hi <= lo) return m;
     const perUnit = /^\s*(\(.*?\)\s*)?(per|a|\/)\s*(sq m|m²|square met|unit)/i.test(after);
-    if ((hi || lo) < (perUnit ? Math.max(min, MIN_UNIT) : min) || lo < 100) return m;
+    if (lo < (perUnit ? Math.max(min, MIN_UNIT) : min)) return m;
     const key = lo + '-' + hi;
     if (st.left <= 0 || st.seen.has(key)) return m;
     st.seen.add(key); st.left--;
