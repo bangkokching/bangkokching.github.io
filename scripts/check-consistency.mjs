@@ -89,6 +89,9 @@ for (const p of PS) {
     if (p.price_last_verified && !en && !t.includes(p.price_last_verified)) warnings.push(`${f}: price date ${p.price_last_verified} not on the page`);
     for (const a of doc(f).querySelectorAll('[data-cta^="project_"]')) {
       const h = decodeURIComponent(a.getAttribute('href')), name = text(doc(f).querySelector('h1'));
+      /* the messages in the page's own text may shorten the name (Xelf, Life Udomsuk): every word of it has to be in the title */
+      const words = t => t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean), said = words((h.match(/(?:索取建案資料：|project details for )(.+)$/) || [])[1] || '');
+      if (/^project_(mid|end)$/.test(a.dataset.cta) && h.includes('line.me') && said.length && said.every(w => words(name).includes(w))) continue;
       if (!(h.includes('line.me') ? h.includes(name) || h.includes(projectName(p)) || h.includes(p.project_name_en) : h.includes('project=' + id))) err(f, `button ${a.dataset.cta} does not name the project`);
     }
     for (const m of page.get(f).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
