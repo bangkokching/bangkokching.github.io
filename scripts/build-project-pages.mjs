@@ -134,6 +134,7 @@ for (const [id, c] of Object.entries(CONTENT)) {
   /* metaDesc: a description of its own for the search result, with {price} where the starting price goes */
   const desc = c.metaDesc ? L(...c.metaDesc.map((d, i) => d.replace('{price}', price[i]))) : L(`${c.desc[0]}${price[0]}。曼谷房地產顧問小靖 Sean 整理建案規格、房型、交通與建商資料，LINE 免費索取最新價目表。`,
     `${c.desc[1]} ${price[1]}. Bangkok property advisor Sean sets out the specifications, unit types, transport and developer details; get the latest price list free on LINE.`);
+  L(...c.desc); // the project's description in the structured data, in English on the English page
   const specs = [['建案名稱', 'Project', name, nameEn], ['價格', 'Price', ...price], ['區域', 'Area', ...c.area], ...c.specs, ['開發商', 'Developer', p.developer, p.developer], ['銷售狀態', 'Sales status', ...status], ...(p.foreign_quota_status === 'ask_developer' ? [QUOTA] : [])];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'ApartmentComplex', '@id': url + '#project', name: nameEn, description: c.desc[0], url, image: imgs.map(i => ORIGIN + i.src),
