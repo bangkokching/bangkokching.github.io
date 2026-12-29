@@ -122,7 +122,7 @@ const ldFaq = f => { const out = []; for (const m of page.get(f).matchAll(/<scri
   (function look(v) { if (!v || typeof v !== 'object') return; if (v['@type'] === 'FAQPage') for (const q of v.mainEntity || []) out.push([sq(q.name), sq(String(q.acceptedAnswer?.text).replace(/<[^>]+>/g, ''))]); Object.values(v).forEach(look); })(o); } return out; };
 /* amounts of money (5,000 baht and up) and percentages, in one form for both languages: 319 萬 = THB 3.19M = 3,190,000,
    and 2 萬 5,000 = 25,000, one amount and not two */
-const amounts = (t, en) => { const out = new Set(pcts(t)); t = t.replace(/฿/g, '').replace(/(\d+) ?萬 ?([1-9],\d{3})(?![\d,]| ?萬)/g, (_, a, b) => (a * 1e4 + +b.replace(',', '')).toLocaleString('en-US')).replace(/ ?多萬/g, ' 萬').replace(/(\d+(?:\.\d+)?) ?億/g, (_, n) => +(n * 1e4).toFixed(2) + ' 萬');
+const amounts = (t, en) => { const out = new Set(pcts(t)); if (en) t = t.replace(/(?: \(|, )about US\$[\d.,]*\d(?: [mb]illion)?(?:(?:–| to US\$)[\d.,]*\d(?: [mb]illion)?)?\)?/g, ''); /* added by scripts/usd.mjs */ t = t.replace(/฿/g, '').replace(/(\d+) ?萬 ?([1-9],\d{3})(?![\d,]| ?萬)/g, (_, a, b) => (a * 1e4 + +b.replace(',', '')).toLocaleString('en-US')).replace(/ ?多萬/g, ' 萬').replace(/(\d+(?:\.\d+)?) ?億/g, (_, n) => +(n * 1e4).toFixed(2) + ' 萬');
   for (const m of t.matchAll(/([一二兩三四五六七八九])成(?!交|本|為|熟|屋|立|長|家)/g)) out.add({ 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }[m[1]] * 10 + '%');
   for (const m of t.matchAll(/([六七八九])折/g)) out.add({ 六: 6, 七: 7, 八: 8, 九: 9 }[m[1]] * 10 + '%');
   const add = n => { n = Math.round(n); if (n >= 5000) out.add(String(n)); };
