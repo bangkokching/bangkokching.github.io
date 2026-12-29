@@ -2,6 +2,7 @@
 // dataLayer here, and the CRM is a stand-in that answers what each case needs. So this is not a test of the real CRM or of the GA4 account.
 //  - LINE buttons: one line_click each, a line_message_type from the plan, never the message; the link itself still opens with its message
 //  - GA4's own outbound click measurement never gets to see a LINE message, also when its listener was there before the page's
+//  - project and area pages: every LINE and form button in the page itself names its place, and on a project page the project
 //  - rental units: one rental_listing_entry_click on the way in, one property_view, and LINE clicks with the unit's number
 //  - the enquiry form and both e-book forms: sent, refused, pressed twice, answered twice, already in the CRM, no answer, reloaded, sent again
 //  - where a visitor came from: UTM and first page reach the CRM from any later page, the CRM only; an old /?listing= link counts one visit, with its source
@@ -60,6 +61,14 @@ for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
 /* every LINE button of every page gets a type from the plan */
 { const src = fs.readFileSync(path.join(root, 'scripts/click-events.js'), 'utf8'), line = src.slice(src.indexOf('function lineType')), used = [...line.matchAll(/'([a-z_]+)'/g)].map(m => m[1]).filter(x => !['new_project', 'search'].includes(x) && /_|calculator|keyword|other/.test(x));
   ok('line_message_type: code and plan have the same values', [...new Set(used)].sort().join() === [...TYPES].sort().join(), used); }
+
+/* ---- project and area pages: the buttons in the page itself (not the site's own menu, footer and phone bar) ---- */
+for (const L of ['', '/en']) for (const dir of ['projects', 'areas']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.html') && f !== 'index.html')) {
+  const p = open(`${L}/${dir}/${f}`), id = f.slice(0, -5), bad = [], list = [...p.d.querySelectorAll('a[href*="line.me"],a[href$="#contact"]')].filter(a => !a.closest('nav,footer,.mbar,#lineqr'));
+  for (const a of list) { const n = p.ev().length; a.addEventListener('click', e => e.preventDefault()); click(p, a); const e = p.ev().slice(n), c = e.filter(x => /^(line|consult)_click$/.test(x.name)), q = e.filter(x => /^(property_inquiry|appointment_click)$/.test(x.name));
+    if (c.length !== 1 || c[0].cta_location === 'body' || (dir === 'projects' && !(e.length === 2 && q.length === 1 && q[0].property_id === id && q[0].property_type === 'new_project' && q[0].cta === c[0].cta_location && c[0].project_id === id && q[0].method === (c[0].name === 'line_click' ? 'line' : 'form')))) bad.push([a.textContent.trim().slice(0, 30), e]); }
+  ok(`buttons ${L}/${dir}/${f}`, list.length > 1 && !bad.length, bad); p.close();
+}
 
 /* ---- rental units: the way in, the unit, LINE ---- */
 { const units = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'data/listing-pages.json'), 'utf8')).pages).filter(([, u]) => u.startsWith('/listings/rent/')), [code, page] = units[0], NAME = 'rental_listing_entry_click';

@@ -79,7 +79,7 @@
   },
   "property_inquiry": {
    "stage": "contact_intent",
-   "when": "The LINE or form button of one property. The same click also sends line_click or consult_click, so never add them up",
+   "when": "The LINE or form button of one property. The same click also sends line_click or consult_click, so never add them up. Since Phase 6.5 also the buttons in the text and at the end of a project page (cta project_mid, project_end), which sent only line_click or consult_click before: do not compare property_inquiry across that date, line_click and consult_click did not change",
    "params": ["property_id", "property_type", "property_name", "method", "cta", "area_id", "page_path"],
    "same_action": ["line_click", "consult_click"]
   },

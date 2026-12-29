@@ -344,7 +344,7 @@ function head({ title, desc, urlPath, img, ld }) {
 
 const blogTitle = slug => { const m = read('blog/' + slug + '.html').match(/<h1>([^<]*)<\/h1>/); return m ? m[1] : slug; };
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) });
-const CTA = (b, p, msg) => `<div class="cta"><b>${b}</b><p>${p}</p><div class="row"><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINE 告訴小靖你的需求</a><a class="btn b-gold" href="/?cta=areas#contact">免費預約需求評估</a></div></div>`;
+const CTA = (b, p, msg) => `<div class="cta"><b>${b}</b><p>${p}</p><div class="row"><a class="btn b-line" href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-cta="area_end">LINE 告訴小靖你的需求</a><a class="btn b-gold" href="/?cta=areas#contact" data-cta="area_end">免費預約需求評估</a></div></div>`;
 
 let LISTINGS = []; try { LISTINGS = JSON.parse(read('data/listing-pages.json')).items || []; } catch {}
 /* the area's other projects in the database, as cards: on sale first, then by price (no public price last) */
@@ -382,7 +382,7 @@ for (const a of AREAS) {
   const html = head({ title: a.title, desc: a.desc, urlPath, img: a.img, ld })
     + `<header class="hd"><div class="w2"><p class="crumb"><a href="/projects/">推薦建案</a> › <a href="/areas/">區域指南</a></p><span class="cat">區域指南</span><h1>${a.h1}</h1><p style="margin:0;color:#c4cbd8">${a.lead}</p></div></header>\n`
     + `<main><article class="w2">\n<div class="sqa"><b>小靖快答</b><ul>${a.quick.map(t => `<li>${t}</li>`).join('')}</ul></div>\n`
-    + `<p class="qcta">想直接問這一區的建案或二手屋？<a href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(`我想了解 ${a.name} 的建案和二手屋，預算和需求是：`)}" target="_blank" rel="noopener">LINE 問小靖 →</a></p>\n`
+    + `<p class="qcta">想直接問這一區的建案或二手屋？<a href="https://line.me/R/oaMessage/@bkkhouse/?${encodeURIComponent(`我想了解 ${a.name} 的建案和二手屋，預算和需求是：`)}" target="_blank" rel="noopener" data-cta="area_top">LINE 問小靖 →</a></p>\n`
     + (a.projects.length ? `<h2>${a.name} 的推薦建案</h2><div class="pl">${a.projects.map(s => cards[s]).join('')}</div>\n${table}\n` : '')
     + dbSection(a)
     /* a guide without projects starts with its own text, then the units */

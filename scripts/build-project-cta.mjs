@@ -4,6 +4,7 @@
 //  - <!--hcta-->: "ask about this project" and "LINE about this project", in the header next to the price
 //  - <!--inq-->: three choices before the FAQ (latest price on LINE, book a viewing, project analysis)
 //  - the foreign quota row of the specification table: while the quota is not confirmed, a LINE button instead of a text
+//  - the buttons in the page's own text, in the middle (project_mid) and at the end (project_end): the attributes GA4 needs, the links stay as they are
 //  - the phone's bottom bar, with this project's own LINE message and form link
 //  - <!--rent-src-->: where the rents come from (scripts/rent-sources.mjs)
 //  - <!--pev-->: GA4 property events for the page (property_view, property_inquiry, appointment_click), no personal data
@@ -74,6 +75,11 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   if (ASK_QUOTA.has(id)) {
     s = s.replace(/(<tr><th>剩餘外國人配額<\/th><td>)[\s\S]*?(<\/td><\/tr>)/, (_, a, b) => a + quota + b);
     if (!s.includes('data-cta="project_quota"')) throw new Error(`${f}: no foreign quota row for the LINE button`);
+  }
+  /* one LINE button and one form button in each: .mini in the text, .cta at the end */
+  for (const [cls, cta] of [['mini', 'project_mid'], ['cta', 'project_end']]) {
+    s = s.replace(new RegExp(`<div class="${cls}">[\\s\\S]*?</div>`), box => box.replace(/<a class="btn (b-line|b-gold)"([^>]*?)(?: data-inq="\w+" data-cta="\w+")?>/g, (_, k, rest) => `<a class="btn ${k}"${rest} data-inq="${k === 'b-line' ? 'line' : 'form'}" data-cta="${cta}">`));
+    if (s.split(`data-cta="${cta}"`).length !== 3) throw new Error(`${f}: expected one LINE and one form button in .${cls}`);
   }
   s = withRentSource(s, id, /租金行情和投報率/);
   s = s.replace(/<!--pev-->[\s\S]*?<!--\/pev-->/, '');
