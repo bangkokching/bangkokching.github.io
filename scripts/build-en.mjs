@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import { JSDOM } from 'jsdom';
+import { usdArticle } from './usd.mjs';
 
 const ORIGIN = 'https://bangkokching.com';
 const root = path.resolve(new URL('..', import.meta.url).pathname);
@@ -130,6 +131,8 @@ export function translatePage(withAlt, zhPath) {
     for (const n of [].concat(j['@graph'] || j)) if (n && n['@type'] === 'WebSite') { n.name = SITE_NAME_EN; n.alternateName = [SITE_NAME, 'Sean · Bangkok Ching']; }
     s.textContent = JSON.stringify(j);
   }
+
+  usdArticle(D, zhPath);
 
   const html = '<!DOCTYPE html>' + D.documentElement.outerHTML;
   W.close();
