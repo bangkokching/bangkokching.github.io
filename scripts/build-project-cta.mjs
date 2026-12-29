@@ -63,7 +63,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'in
   s = s.replace(/<!--crumb-->[\s\S]*?<!--\/crumb-->/, '');
   s = s.replace('<header class="hd"><div class="w2">', '<header class="hd"><div class="w2">' + crumb);
   s = s.replace(/<meta property="og:site_name"[^>]*>|<meta name="twitter:card"[^>]*>/g, '');
-  s = s.replace(/<meta property="og:image" content="[^"]*">/, m => m + '<meta property="og:site_name" content="曼谷小靖 Sean"><meta name="twitter:card" content="summary_large_image">');
+  s = s.replace(/<meta property="og:image" content="[^"]*">/, m => m + '<meta property="og:site_name" content="曼谷小靖"><meta name="twitter:card" content="summary_large_image">');
   s = s.replace(/<style id="cta-css">[\s\S]*?<\/style>/, '');
   s = s.replace('</head>', CSS + '</head>');
   s = s.replace(/<!--hcta-->[\s\S]*?<!--\/hcta-->/, '');

@@ -34,6 +34,15 @@ export function hreflang(html, zhURL, enURL) {
   return html.replace(/(<link rel="canonical" href="[^"]*">)/, '$1' + tags);
 }
 
+/* every Chinese page names the site the same way, so Google shows "曼谷小靖" as the site name instead of guessing one */
+export const SITE_NAME = '曼谷小靖', SITE_NAME_EN = 'Bangkok Ching';
+export function siteName(html) {
+  const tag = `<meta property="og:site_name" content="${SITE_NAME}">`;
+  if (/<meta property="og:site_name"[^>]*>/.test(html)) return html.replace(/<meta property="og:site_name"[^>]*>/, tag);
+  if (/<meta property="og:title"[^>]*>/.test(html)) return html.replace(/(<meta property="og:title"[^>]*>)/, '$1' + tag);
+  return html.replace(/(<title>[^<]*<\/title>)/, '$1' + tag);
+}
+
 /* phone layout fixes for the English pages only (the Chinese pages are unchanged) */
 const EN_MOBILE_CSS = '@media(max-width:640px){'
   + '.btn:not(nav .btn,.mbar .btn){white-space:normal;text-align:center;line-height:1.3;padding:10px 18px;font-size:15.5px;max-width:100%}'
@@ -99,6 +108,7 @@ export function translatePage(withAlt, zhPath) {
   set('link[rel=canonical]', 'href', enURL);
   set('meta[property="og:url"]', 'content', enURL);
   set('meta[property="og:locale"]', 'content', 'en_US');
+  set('meta[property="og:site_name"]', 'content', SITE_NAME_EN);
 
   // structured data: English text where the dictionary has it, English page URLs
   for (const s of D.querySelectorAll('script[type="application/ld+json"]')) {
@@ -115,7 +125,10 @@ export function translatePage(withAlt, zhPath) {
       if (/[㐀-鿿]/.test(o)) { const t = I.t(o.replace(/\s+/g, ' ').trim()); if (t != null) return t; }
       return o;
     };
-    s.textContent = JSON.stringify(fix(j));
+    fix(j);
+    /* the site's name in English, with the Chinese name kept as another name of the same site */
+    for (const n of [].concat(j['@graph'] || j)) if (n && n['@type'] === 'WebSite') { n.name = SITE_NAME_EN; n.alternateName = [SITE_NAME, 'Sean · Bangkok Ching']; }
+    s.textContent = JSON.stringify(j);
   }
 
   const html = '<!DOCTYPE html>' + D.documentElement.outerHTML;
@@ -131,7 +144,7 @@ for (const file of walk(root)) {
   const zhPath = urlPath(rel), zhURL = ORIGIN + zhPath, enURL = ORIGIN + '/en' + zhPath;
 
   // hreflang on the Chinese page itself
-  const zhHtml = fs.readFileSync(file, 'utf8'), withAlt = hreflang(zhHtml, zhURL, enURL);
+  const zhHtml = fs.readFileSync(file, 'utf8'), withAlt = siteName(hreflang(zhHtml, zhURL, enURL));
   if (withAlt !== zhHtml) fs.writeFileSync(file, withAlt);
 
   const { html, missing } = translatePage(withAlt, zhPath);
