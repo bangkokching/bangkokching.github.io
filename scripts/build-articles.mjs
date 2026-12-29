@@ -54,6 +54,7 @@ const PLAN = {
   'bangkok-pet-law-2027-condo': [S.guide, S.rent],
   'thailand-entry-fee-450-baht-2027': [S.guide, S.rent],
   'bangkok-property-market-2027-outlook': [S.areas, S.calc],
+  'thailand-2027-new-rules-taiwanese': [S.areas, S.guide],
   'bangkok-rental-yield-real-cost': [S.calc, S.areas],
   'bangkok-resale-exit': [S.areas, S.resale],
   'check-bangkok-condo-real-price': [S.check, S.resale],
