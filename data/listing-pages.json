@@ -42,7 +42,6 @@
   "AOS156811": "/listings/rent/aos156811.html",
   "AS4445416": "/listings/rent/as4445416.html",
   "AS4445417": "/listings/rent/as4445417.html",
-  "AS4445419": "/listings/rent/as4445419.html",
   "BGR14101": "/listings/rent/bgr14101.html",
   "BWO": "/listings/rent/bwo.html",
   "CCR140302": "/listings/rent/ccr140302.html",
@@ -112,7 +111,6 @@
   "TC50-001": "/listings/rent/tc50-001.html",
   "WGS1901": "/listings/rent/wgs1901.html",
   "XTE25906": "/listings/rent/xte25906.html",
-  "XTH29806": "/listings/rent/xth29806.html",
   "XTP51501": "/listings/rent/xtp51501.html"
  },
  "items": [
@@ -660,19 +658,6 @@
    "pr": "฿20,000／月",
    "zhPath": "/listings/rent/as4445417.html",
    "img": "/img/listings/6bbea4325af90ad6-480x300.webp",
-   "slug": "rama4"
-  },
-  {
-   "code": "AS4445419",
-   "mode": "rent",
-   "n": "Aspire Sukhumvit Rama4",
-   "area": "Phra Khanong",
-   "ty": "2 房 2 衛（合併戶）",
-   "size": 62,
-   "price": 35000,
-   "pr": "฿35,000／月",
-   "zhPath": "/listings/rent/as4445419.html",
-   "img": "/img/listings/ad899302cdd64742-480x300.webp",
    "slug": "rama4"
   },
   {
@@ -1571,19 +1556,6 @@
    "zhPath": "/listings/rent/xte25906.html",
    "img": "/img/listings/1b888e2a91dc44ce-480x300.webp",
    "slug": "thonglor-ekkamai"
-  },
-  {
-   "code": "XTH29806",
-   "mode": "rent",
-   "n": "XT Huaikhwang",
-   "area": "Huai Khwang",
-   "ty": "1 房 1 衛",
-   "size": 35,
-   "price": 19000,
-   "pr": "฿19,000／月",
-   "zhPath": "/listings/rent/xth29806.html",
-   "img": "/img/listings/c9fea6ed70912d86-480x300.webp",
-   "slug": "rama9"
   },
   {
    "code": "XTP51501",
