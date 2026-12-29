@@ -817,6 +817,7 @@ export default {
     tag: ['Sukhumvit 39・低密度現房', 'Sukhumvit 39 · Low-rise, completed'],
     card: ['Eastern Star 日式低層公寓，Sukhumvit 39，276 戶，附家具，270 萬泰銖起。', 'Eastern Star\'s Japanese-style low-rise on Sukhumvit 39: 276 furnished units from THB 2.7M.'],
     desc: ['Eastern Star 在 Sukhumvit 39 巷的 QUINTARA MHy\'ZEN Phrom Phong 第二期，2 棟 8 層共 276 戶，日式禪風設計，已完工附家具，離 BTS Phrom Phong 約 1.2 公里，有接駁車。', 'Eastern Star\'s QUINTARA MHy\'ZEN Phrom Phong Phase 2 on Sukhumvit Soi 39: 2 buildings of 8 storeys and 276 units with a Japanese Zen design, completed and furnished, about 1.2 km from BTS Phrom Phong with a shuttle.'],
+    metaDesc: ['QUINTARA MHy\'ZEN Phrom Phong 第二期在 Sukhumvit 39 巷，2 棟 8 層共 276 戶，已完工附家具，離 BTS Phrom Phong 約 1.2 公里，有接駁車。{price}，頁內標明起價來源與查證日期，並整理房型坪數、租金試算、持有成本與優缺點。', 'QUINTARA MHy\'ZEN Phrom Phong Phase 2 on Sukhumvit Soi 39: 276 furnished units, completed, about 1.2 km from BTS Phrom Phong with a shuttle. {price}. See the price source and date, unit sizes, estimated rents, holding costs, and pros and cons.'],
     quick: [
       ['QUINTARA MHy\'ZEN Phrom Phong 第二期是 Eastern Star 在 Sukhumvit 39 巷的低密度公寓，2 棟 8 層共 276 戶，已完工、附家具和空調。', 'QUINTARA MHy\'ZEN Phrom Phong Phase 2 is Eastern Star\'s low-density condo on Sukhumvit Soi 39: 2 buildings of 8 storeys and 276 units, completed and furnished with air-conditioning.'],
       ['總價 270 萬泰銖起，在 Phrom Phong 生活圈裡門檻很低；22 平方米左右的套房平台刊登租金約 15,000 到 18,000 泰銖。', 'From THB 2.7M, a low entry price for the Phrom Phong area; studios of about 22 sq m list at about THB 15,000 to 18,000 a month.'],
