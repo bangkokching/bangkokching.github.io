@@ -49,8 +49,7 @@
     "75%",
     "3.2%",
     "3.8%",
-    "2.5%",
-    "500"
+    "2.5%"
    ],
    "known_differences": [
     "Edition year is 2027 in both; the figures are from 2026 and say so. In the PDF, 2026 stays on slide 2, in the note under 4.5-6% on slide 3 and in the title of the chart on slide 4",
@@ -59,9 +58,9 @@
     "Chapter 8: the 5% withholding tax was removed from both on 2026-12-30 at Sean's request; the chart is before tax. The PDF gives 3.0-5.5% net, the web page 3.0-4.2% and up to 5.5% on the MRT",
     "The web page leaves out the PDF's closing slides (WeChat ID, ten places a month)"
    ],
-   "pdf_sha256": "42bb4a5034eefe902550d5927cf81e86eb4db53c04ff0d2244b095042b4fb6fe",
-   "web_zh_sha256": "6f0d45d9bbb157cca059a00946068c25892d9d171d4cb34d5c6fd39757cb3c0a",
-   "web_en_sha256": "09a811169185732ab6f02503ce33f1671c0ae2cbdbc815229822e7a531e121c1",
+   "pdf_sha256": "8fca934380ad0fc3804e03d26689d97c4ae84e9416f69381f06b97c732c9d20c",
+   "web_zh_sha256": "45eaf7a0dccfbf1c018560f477f60d5c8ac43fb5270affd5cd6fd435a30370e7",
+   "web_en_sha256": "fe82070e9486ea770c68a2e1233ca9541e3ce6f9cd920af67efb3d21f666bd16",
    "compared_at": "2026-12-30"
   }
  ]
