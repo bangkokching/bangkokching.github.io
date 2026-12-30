@@ -1,11 +1,11 @@
 {
  "index.html": {
-  "h": "a0c81783cb5f",
-  "d": "2026-12-26"
+  "h": "410559f5e505",
+  "d": "2026-12-30"
  },
  "en/index.html": {
-  "h": "6ada49bd6b11",
-  "d": "2026-12-29"
+  "h": "b959d9fc39a6",
+  "d": "2026-12-30"
  },
  "areas/index.html": {
   "h": "9516f54c6378",
@@ -808,20 +808,28 @@
   "d": "2026-12-28"
  },
  "ebook/index.html": {
-  "h": "8590bb84be0b",
-  "d": "2026-12-22"
+  "h": "551e6db48c6d",
+  "d": "2026-12-30"
  },
  "en/ebook/index.html": {
-  "h": "4dfbe5247afd",
-  "d": "2026-12-22"
+  "h": "a73b9d3ced0d",
+  "d": "2026-12-30"
  },
  "ebook/bangkok-property-guide-2027.html": {
-  "h": "4854581d48d1",
-  "d": "2026-12-24"
+  "h": "cef5cc2334ef",
+  "d": "2026-12-30"
  },
  "en/ebook/bangkok-property-guide-2027.html": {
-  "h": "908ab60a089b",
-  "d": "2026-12-24"
+  "h": "544103106a4d",
+  "d": "2026-12-30"
+ },
+ "ebook/bangkok-transit-rental-map-2027.html": {
+  "h": "98d26ba3f083",
+  "d": "2026-12-30"
+ },
+ "en/ebook/bangkok-transit-rental-map-2027.html": {
+  "h": "5f4fbc4eed09",
+  "d": "2026-12-30"
  },
  "ebook/thailand-property-tax-legal-guide.html": {
   "h": "18222bd9cb2d",
