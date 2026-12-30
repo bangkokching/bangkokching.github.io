@@ -56,6 +56,7 @@
   "CRR6513": "/listings/rent/crr6513.html",
   "HHT119901": "/listings/rent/hht119901.html",
   "HQS19801": "/listings/rent/hqs19801.html",
+  "ID219503": "/listings/rent/id219503.html",
   "ID219505": "/listings/rent/id219505.html",
   "ID981807": "/listings/rent/id981807.html",
   "IDL909": "/listings/rent/idl909.html",
@@ -841,6 +842,19 @@
    "zhPath": "/listings/rent/hqs19801.html",
    "img": "/img/listings/d1ad1b96cb61eae5-480x300.webp",
    "slug": "thonglor-ekkamai"
+  },
+  {
+   "code": "ID219503",
+   "mode": "rent",
+   "n": "IDEO O2",
+   "area": "Bang Na",
+   "ty": "2 房 1 衛",
+   "size": 47,
+   "price": 20000,
+   "pr": "฿20,000／月",
+   "zhPath": "/listings/rent/id219503.html",
+   "img": "/img/listings/45b2520b6c3b601c-480x300.webp",
+   "slug": "onnut-udomsuk"
   },
   {
    "code": "ID219505",
