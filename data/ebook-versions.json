@@ -46,7 +46,7 @@
    "pdf_created": "2026-07-13",
    "key_figures": [
     "49%",
-    "69%",
+    "74%",
     "3.2%",
     "3.8%",
     "2.5%",
@@ -56,12 +56,12 @@
     "Edition year is 2027 in both; the figures are from 2026 and say so. In the PDF, 2026 stays on slide 2, in the note under 4.5-6% on slide 3 and in the title of the chart on slide 4",
     "Chapter 2: the web page adds a warning on daily rentals and a check against JLL and Global Property Guide",
     "Chapter 4: the web page sets the PDF's 3-5% a year against the wider market index, and leaves out the PDF's claims of very low vacancy and demand always above supply",
-    "Chapter 8: the PDF gives 5% withholding tax only; the web page adds 15% for landlords who are not Thai tax residents. The PDF gives 3.0-5.5% net, the web page 3.0-4.2% and up to 5.5% on the MRT",
+    "Chapter 8: the 5% withholding tax was removed from both on 2026-12-30 at Sean's request; the chart is before tax. The PDF gives 3.0-5.5% net, the web page 3.0-4.2% and up to 5.5% on the MRT",
     "The web page leaves out the PDF's closing slides (WeChat ID, ten places a month)"
    ],
-   "pdf_sha256": "6a77cd639fc0f1632180df20973b9d6b78011813f8d07ee2064195d8078b1ddb",
-   "web_zh_sha256": "1671636d825a09debb5505a6e675c8797cc15506dc3911b3019a0aa9aa4db8df",
-   "web_en_sha256": "057e048ad23658122649f5bccb85522735eccb6e3ea58e2d1a51d42cdc35348e",
+   "pdf_sha256": "0c18a6fe7af8431744752f745267de6e54097d40d5e2e6d7f43a853e3527252f",
+   "web_zh_sha256": "988469147726f0e389e6835d5fab2cdcdd6f7be41adb41f33f3fe07879f0ea9d",
+   "web_en_sha256": "025be86faea4b499e335ceed448be84039b35b5cb2a4ee43786f924d1755938d",
    "compared_at": "2026-12-30"
   }
  ]
