@@ -55,6 +55,7 @@ const PLAN = {
   'thailand-entry-fee-450-baht-2027': [S.guide, S.rent],
   'bangkok-property-market-2027-outlook': [S.areas, S.calc],
   'thailand-2027-new-rules-taiwanese': [S.areas, S.guide],
+  'bangkok-congestion-charge-50-baht': [S.areas, S.calc],
   'thailand-property-buying-requirements': [S.taxbook, S.process],
   'what-foreigners-can-buy-thailand': [S.taxbook, S.search],
   'thailand-property-scams': [S.check, S.process],
