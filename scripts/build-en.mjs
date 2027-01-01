@@ -162,7 +162,8 @@ export function translatePage(withAlt, zhPath) {
   usdArticle(D, zhPath);
   whatsapp(D, zhPath);
 
-  const html = '<!DOCTYPE html>' + D.documentElement.outerHTML;
+  /* an e-book cover with Chinese on it has an English one next to it: <name>-cover-en.jpg (the photo-only cover has none) */
+  const html = ('<!DOCTYPE html>' + D.documentElement.outerHTML).replace(/\/img\/ebook\/([\w-]+-cover)\.jpg/g, (m, n) => fs.existsSync(path.join(root, `img/ebook/${n}-en.jpg`)) ? `/img/ebook/${n}-en.jpg` : m);
   W.close();
   return { html, missing };
 }
