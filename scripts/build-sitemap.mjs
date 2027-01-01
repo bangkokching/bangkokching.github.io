@@ -1,5 +1,5 @@
 // Writes sitemap.xml: every Chinese page with its English twin under /en/, linked to each other with hreflang.
-// Pages marked noindex (404, the e-books, which are only handed out on LINE) stay out.
+// Pages marked noindex (the Chinese e-books, which are only handed out on LINE) stay out; their English twins are in.
 // lastmod is the day a page's content last changed, kept in data/page-dates.json. Run after the other build scripts.
 import fs from 'fs';
 import path from 'path';
@@ -27,16 +27,17 @@ const stamp = rel => {
 };
 
 const order = p => p === '/' ? 0 : /^\/(faq\.html|projects\/|areas\/|blog\/|listings\/)$/.test(p) ? 1 : /^\/(projects|areas|blog)\//.test(p) ? 2 : 3;
-const pages = walk(root).map(f => path.relative(root, f).split(path.sep).join('/')).filter(rel => !/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(root, rel), 'utf8')))
+const pages = walk(root).map(f => path.relative(root, f).split(path.sep).join('/')).filter(rel => rel !== '404.html')
   .map(rel => ({ rel, p: urlPath(rel) }))
   .sort((a, b) => order(a.p) - order(b.p) || a.p.localeCompare(b.p));
 
+const noindex = rel => /<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(root, rel), 'utf8'));
 const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
 let n = 0;
 for (const { rel, p } of pages) {
   const zh = ORIGIN + p, en = ORIGIN + '/en' + p, zd = stamp(rel), ed = stamp('en/' + rel);
   const alt = `<xhtml:link rel="alternate" hreflang="zh-Hant" href="${zh}"/>` + (ed ? `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>` : '') + `<xhtml:link rel="alternate" hreflang="x-default" href="${zh}"/>`;
-  out.push(`<url><loc>${zh}</loc><lastmod>${zd}</lastmod>${alt}</url>`); n++;
+  if (!noindex(rel)) { out.push(`<url><loc>${zh}</loc><lastmod>${zd}</lastmod>${alt}</url>`); n++; }
   if (ed) { out.push(`<url><loc>${en}</loc><lastmod>${ed}</lastmod>${alt}</url>`); n++; }
 }
 out.push('</urlset>');

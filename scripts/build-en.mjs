@@ -107,6 +107,8 @@ export function translatePage(withAlt, zhPath) {
   // head: canonical, og, locale
   const set = (sel, attr, val) => { const e = D.querySelector(sel); if (e) e.setAttribute(attr, val); };
   set('link[rel=canonical]', 'href', enURL);
+  /* only the Chinese e-books stay out of search engines (owner's choice, 2027-01-01) */
+  D.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   set('meta[property="og:url"]', 'content', enURL);
   set('meta[property="og:locale"]', 'content', 'en_US');
   set('meta[property="og:site_name"]', 'content', SITE_NAME_EN);
