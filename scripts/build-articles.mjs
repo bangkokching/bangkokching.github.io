@@ -19,11 +19,11 @@ const root = path.resolve(new URL('..', import.meta.url).pathname), dir = path.j
 const DB = loadProperties(), PS = listed(DB), D = dict(), L = D.L;
 const LINEMSG = t => 'https://line.me/R/oaMessage/@bkkhouse/?' + encodeURIComponent(t);
 
-/* next steps: [text, button, link], each text with its English */
+/* next steps: [text, button, link], each text with its English. The e-books are only handed out on LINE: link to the keyword, never to /ebook/<book>.html */
 const step = (t, te, b, be, href) => ({ t: L(t, te), b: L(b, be), href });
 const S = {
-  taxbook: step('想把產權、匯款和稅費一次看懂？', 'Want ownership, remittance and taxes explained in one place?', '免費閱讀稅費與法律手冊', 'Read the free tax & legal handbook', '/ebook/thailand-property-tax-legal-guide.html'),
-  guide: step('想先看完整的市場數據、規則和風險？', 'Want the full picture first: market data, rules and risks?', '免費閱讀置產指南 2027', 'Read the free 2027 buyer\'s guide', '/ebook/bangkok-property-guide-2027.html'),
+  taxbook: step('想把產權、匯款和稅費一次看懂？', 'Want ownership, remittance and taxes explained in one place?', 'LINE 傳「666」領取稅費手冊', 'Get the tax & legal handbook on LINE', LINEMSG('666')),
+  guide: step('想先看完整的市場數據、規則和風險？', 'Want the full picture first: market data, rules and risks?', 'LINE 傳「123」領取置產指南', 'Get the free buyer\'s guide on LINE', LINEMSG('123')),
   calc: step('想用你看中的房子算一次投報？', 'Want to run the yield on a unit you like?', '開啟投報計算器', 'Open the yield calculator', '/#calc'),
   search: step('想看目前有哪些建案和公司旗下二手屋？', 'Want to see the new projects and our own resale units?', '依預算找房', 'Search by budget', '/search/'),
   resale: step('想看公司旗下可買的二手屋？', 'Want to see the resale units we sell ourselves?', '看二手屋', 'See resale units', '/search/?kind=resale'),
@@ -82,7 +82,8 @@ const VIDEO = {
   'central-grand-rama9': [areaGuide('rama9'), S.guide],
 };
 const AFTER = L('看完影片，接著可以：', 'After the video, you can:'), PROJECT_PAGE = L('看建案完整資料', 'See the full project details');
-const afterVideo = steps => `<div class="mini after-video"><span>${AFTER}</span><div style="display:flex;gap:10px;flex-wrap:wrap">${steps.map((x, i) => `<a class="btn ${i ? 'b-ghost' : 'b-gold'}" href="${esc(x.href)}" data-cta="article_video">${x.b}</a>`).join('')}</div></div>`;
+const blank = h => h.includes('line.me') ? ' target="_blank" rel="noopener"' : '';
+const afterVideo = steps => `<div class="mini after-video"><span>${AFTER}</span><div style="display:flex;gap:10px;flex-wrap:wrap">${steps.map((x, i) => `<a class="btn ${blank(x.href) ? 'b-line' : i ? 'b-ghost' : 'b-gold'}" href="${esc(x.href)}"${blank(x.href)} data-cta="article_video">${x.b}</a>`).join('')}</div></div>`;
 /* articles about one project, by file-name prefix */
 const PROJECT = [[/^aspire-(rama4|sukhumvit-rama4)-/, 'aspire'], [/^goodday-101-/, 'goodday-101'], [/^klos-ratchada7-/, 'klos-ratchada7'], [/^nue-epic-rama9-/, 'nue-rama9'],
   [/^valles-haus-/, 'valles-haus'], [/^xelf-sansiri-/, 'xelf'], [/^xt10-ekkamai-/, 'xt10-ekkamai']];
