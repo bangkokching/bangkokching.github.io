@@ -45,6 +45,13 @@ const WANT = [['/', '#calc', 'calculator', p => { for (const [i, v] of [['c-pric
   ['/search/?area=rama4&budget=0-3000000', 'no results', 'search_result', p => p.d.getElementById('swish')],
   ['/listings/' + fs.readdirSync(path.join(root, 'listings/sale')).filter(f => f.endsWith('.html')).map(f => 'sale/' + f)[0], 'unit page', 'listing_inquiry'],
   ['/faq.html', 'add friend', 'add_friend', p => p.d.querySelector('a[href*="/ti/p/"]')], ['/faq.html', 'e-book code', 'keyword', p => p.d.querySelector('a[href$="?123"]')]];
+/* WhatsApp, English pages only: one whatsapp_click without the message, and none on the Chinese page */
+for (const url of ['/', '/ebook/', '/ebook/bangkok-property-guide-2027.html', '/blog/buy-thailand-property-5-things.html']) {
+  const z = open(url); ok(`WhatsApp ${url}: not on the Chinese page`, !z.d.querySelector('a[href*="wa.me"]')); z.close();
+  const p = open('/en' + url), a = p.d.querySelector('a[href*="wa.me"]'); if (!a) { ok(`WhatsApp /en${url}`, false, 'button not found'); p.close(); continue; }
+  const before = p.ev().length; click(p, a); const e = p.ev().slice(before);
+  ok(`WhatsApp /en${url}: one whatsapp_click, nothing of the message`, e.length === 1 && e[0].name === 'whatsapp_click' && !/wa\.me|Hi Sean/.test(JSON.stringify(e)), e); p.close();
+}
 for (const L of ['', '/en']) for (const [url, what, type, find] of WANT) {
   const p = open(L + url), a = (find || (p => p.d.querySelector('a[href*=oaMessage]')))(p), name = `LINE ${L}${url} ${what}`;
   if (!a) { ok(name, false, 'button not found'); p.close(); continue; }

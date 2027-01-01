@@ -70,6 +70,12 @@
    "values": {"line_message_type": ["add_friend", "general_inquiry", "project_inquiry", "listing_inquiry", "calculator", "search_result", "keyword", "other"]},
    "same_action": ["property_inquiry", "calc_line_click"]
   },
+  "whatsapp_click": {
+   "stage": "contact_intent",
+   "when": "Any WhatsApp button (English pages). The visitor opened WhatsApp; whether a message was sent is only known there. The message itself is never sent",
+   "groups": ["where"],
+   "params": ["link_text"]
+  },
   "consult_click": {
    "stage": "contact_intent",
    "when": "Any button to the enquiry form",

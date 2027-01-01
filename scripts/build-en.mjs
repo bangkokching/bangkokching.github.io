@@ -28,6 +28,31 @@ const dictFor = p => {
   return m ? m[1] + '-' + m[2] : '';
 };
 
+/* WhatsApp, on the English pages only: many buyers outside Asia do not have LINE. Every button that hands out an e-book on LINE gets one beside it
+   that asks for the same book, and the e-book pages get one to ask Sean a question. The number is in data/contact.json; without it nothing is added */
+const WHATSAPP = JSON.parse(fs.readFileSync(path.join(root, 'data/contact.json'), 'utf8')).whatsapp.replace(/\D/g, '');
+const BOOKS = { 123: ['bangkok-property-guide-2027', 'Bangkok Property Field Guide 2027'], 666: ['thailand-property-tax-legal-guide', 'Thailand Property Tax and Legal Compliance Handbook'], 588: ['bangkok-transit-rental-map-2027', 'Bangkok Rail-Line Pitfalls Map 2027'] };
+const WA_CSS = '.b-wa{background:#0f7a6e;color:#fff}.wa-pair{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:640px){.magnet .gift{grid-template-columns:1fr}.gift .wa-pair .btn{flex:1}}';
+function whatsapp(D, zhPath) {
+  if (!WHATSAPP) return;
+  const button = (label, text, cta) => { const a = D.createElement('a'); a.className = 'btn b-wa'; a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; a.target = '_blank'; a.rel = 'noopener'; if (cta) a.dataset.cta = cta; a.textContent = label; return a; };
+  let n = 0;
+  const book = Object.values(BOOKS).find(([slug]) => zhPath === `/ebook/${slug}.html`);
+  if (book) {
+    const ask = cta => button('Ask Sean on WhatsApp', `Hi Sean, I have been reading your ${book[1]} and have a question about buying in Bangkok.`, cta);
+    const top = D.querySelector('.ebget button'), end = D.querySelector('.endbox .row');
+    if (!top || !end) throw new Error(`${zhPath}: no place for the WhatsApp buttons`);
+    top.after(ask('ebook_top')); end.append(ask('ebook_end')); n = 2;
+  } else for (const a of [...D.querySelectorAll('a.btn[href*="oaMessage/@bkkhouse/?"]')]) {
+    const b = BOOKS[a.getAttribute('href').split('?')[1]]; if (!b || a.closest('.mbar')) continue; // the bar at the bottom of a phone has room for two buttons
+    const wa = button(a.closest('.gift') ? 'WhatsApp' : 'Get it on WhatsApp', `Hi Sean, I would like the free e-book: ${b[1]}.`, (a.dataset.cta || '').replace(/_line$/, '_whatsapp'));
+    if (a.closest('.after-video') || a.parentNode.matches('.row')) a.after(wa);
+    else { const pair = D.createElement('div'); pair.className = 'wa-pair'; a.replaceWith(pair); pair.append(a, wa); }
+    n++;
+  }
+  if (n) { const st = D.createElement('style'); st.id = 'en-whatsapp'; st.textContent = WA_CSS; D.head.appendChild(st); }
+}
+
 /* <link rel=alternate hreflang> for both language versions, replacing any old ones */
 export function hreflang(html, zhURL, enURL) {
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '');
@@ -135,6 +160,7 @@ export function translatePage(withAlt, zhPath) {
   }
 
   usdArticle(D, zhPath);
+  whatsapp(D, zhPath);
 
   const html = '<!DOCTYPE html>' + D.documentElement.outerHTML;
   W.close();

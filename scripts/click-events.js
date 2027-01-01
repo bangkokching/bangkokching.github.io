@@ -1,4 +1,4 @@
-// GA4 click events for every page (line_click, consult_click, project_view, social_click,
+// GA4 click events for every page (line_click, whatsapp_click (English pages), consult_click, project_view, social_click,
 // content_to_project, area_to_search, article_cta_click, rental_listing_entry_click). scripts/sync-tracking.mjs copies it into each page's
 // inline script, so change it here only, then run node scripts/sync-tracking.mjs.
 // One click sends one of these events at most. Three of them (content_to_project, area_to_search, article_cta_click) follow a reader from an article, area guide, e-book or the FAQ to the next page
@@ -17,6 +17,7 @@
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,40);
  if(a.closest('#lineqr'))return;
  if(h.indexOf('line.me')>-1){var l=where(a,h,{link_text:t,page_path:location.pathname});l.line_message_type=lineType(a,h,l);track('line_click',l);}
+ else if(h.indexOf('wa.me/')>-1){track('whatsapp_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(/#contact$/.test(h)){track('consult_click',where(a,h,{link_text:t,page_path:location.pathname}));}
  else if(a.hasAttribute('data-open')){var v=where(a,h,{view_type:'home_popup',page_path:location.pathname}),y=a.getAttribute('data-open');v.project_id=y;v.area_id=(typeof PAREA!=='undefined'&&PAREA[y])||'(none)';track('project_view',v);}
  else if(/instagram\.com|facebook\.com|youtube\.com/.test(h)&&!a.closest('.vid')){track('social_click',{link_url:h});}
