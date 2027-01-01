@@ -1,4 +1,5 @@
 // Writes sitemap.xml: every Chinese page with its English twin under /en/, linked to each other with hreflang.
+// Pages marked noindex (404, the e-books, which are only handed out on LINE) stay out.
 // lastmod is the day a page's content last changed, kept in data/page-dates.json. Run after the other build scripts.
 import fs from 'fs';
 import path from 'path';
@@ -26,7 +27,7 @@ const stamp = rel => {
 };
 
 const order = p => p === '/' ? 0 : /^\/(faq\.html|projects\/|areas\/|blog\/|listings\/)$/.test(p) ? 1 : /^\/(projects|areas|blog)\//.test(p) ? 2 : 3;
-const pages = walk(root).map(f => path.relative(root, f).split(path.sep).join('/')).filter(rel => rel !== '404.html')
+const pages = walk(root).map(f => path.relative(root, f).split(path.sep).join('/')).filter(rel => !/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(root, rel), 'utf8')))
   .map(rel => ({ rel, p: urlPath(rel) }))
   .sort((a, b) => order(a.p) - order(b.p) || a.p.localeCompare(b.p));
 

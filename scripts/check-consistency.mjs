@@ -225,7 +225,10 @@ for (const [f, s] of page) {
   const can = (s.match(/<link rel="canonical" href="([^"]*)"/) || [])[1]; if (can !== u) err(f, `canonical is ${can}`);
   if (!page.has(other)) err(f, 'no page in the other language');
   for (const [l, h] of [['zh-Hant', O + pageUrl(en ? other : f)], ['en', O + pageUrl(en ? f : other)]]) if (!s.includes(`hreflang="${l}" href="${h}"`)) err(f, `hreflang ${l} missing or wrong`);
-  if (!locs.has(u)) err('sitemap.xml', 'missing ' + u);
+  /* the e-books themselves are only handed out on LINE: kept out of search engines, so not in the sitemap. Any other page must be in it */
+  const book = /^(en\/)?ebook\/(?!index\.html)/.test(f);
+  if (book !== /<meta name="robots" content="noindex">/.test(s)) err(f, book ? 'an e-book page must be noindex' : 'noindex on a page that should be found');
+  if (!book && !locs.has(u)) err('sitemap.xml', 'missing ' + u);
   if ((s.match(/track\('line_click'/g) || []).length !== 1) err(f, 'click-events script missing or doubled');
   if (!s.includes('o.cta_location=')) err(f, 'click-events script is an old version: run sync-tracking.mjs');
   for (const m of s.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<(?:a|img|source)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
