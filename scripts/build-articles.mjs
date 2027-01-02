@@ -56,6 +56,7 @@ const PLAN = {
   'bangkok-property-market-2027-outlook': [S.areas, S.calc],
   'thailand-2027-new-rules-taiwanese': [S.areas, S.guide],
   'bangkok-congestion-charge-50-baht': [S.areas, S.calc],
+  'thailand-ev-tax-35-tesla-2027': [S.areas, S.rent],
   'thailand-nominee-crackdown-2026': [S.taxbook, S.process],
   'thailand-property-buying-requirements': [S.taxbook, S.process],
   'what-foreigners-can-buy-thailand': [S.taxbook, S.search],

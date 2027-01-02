@@ -16,12 +16,12 @@
   "d": "2026-12-24"
  },
  "blog/index.html": {
-  "h": "99578c0c5cef",
-  "d": "2027-01-01"
+  "h": "41d8959ac939",
+  "d": "2027-01-02"
  },
  "en/blog/index.html": {
-  "h": "99c4fafa92f0",
-  "d": "2027-01-01"
+  "h": "efb0c87068b8",
+  "d": "2027-01-02"
  },
  "faq.html": {
   "h": "7d9f5d2f8502",
@@ -414,6 +414,14 @@
  "en/blog/thailand-entry-fee-450-baht-2027.html": {
   "h": "e12cb9bf4900",
   "d": "2027-01-01"
+ },
+ "blog/thailand-ev-tax-35-tesla-2027.html": {
+  "h": "fe2a6b82d35b",
+  "d": "2027-01-02"
+ },
+ "en/blog/thailand-ev-tax-35-tesla-2027.html": {
+  "h": "68df7341f216",
+  "d": "2027-01-02"
  },
  "blog/thailand-foreign-condo-transfers-2026q3.html": {
   "h": "df17d981d743",
